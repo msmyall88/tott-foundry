@@ -1,0 +1,19 @@
+<section class="tab equipment {{tab.cssClass}}" data-group="primary" data-tab="equipment">
+  <div class="panel currency">
+    <h3>{{localize "TOTT.Currency.Title"}}</h3>
+    <div class="currency-row">
+      {{#each currencies}}<div class="form-group currency-{{key}}"><label data-tooltip="{{label}}">{{abbr}}</label><input type="number" name="system.currency.{{key}}" value="{{value}}" min="0"></div>{{/each}}
+    </div>
+  </div>
+  <div class="panel weight-summary">
+    <span>{{localize "TOTT.Weight.Equip"}}: {{system.weights.equip}} / {{system.weights.equipMax}}</span>
+    <span>{{localize "TOTT.Weight.Carry"}}: {{system.weights.carry}} / {{system.weights.carryMax}}</span>
+    {{#if system.weights.encumbered}}<span class="warning">{{localize "TOTT.Weight.Encumbered"}}</span>{{/if}}
+  </div>
+  {{#each inventory}}
+  <div class="panel">
+    <h3>{{localize label}} <a class="item-create" data-action="itemCreate" data-type="{{key}}"><i class="fa-solid fa-plus"></i></a></h3>
+    <ol class="item-list inventory">{{#each items}}{{> "systems/tott/templates/actor/parts/item-row.hbs"}}{{else}}<li class="empty">—</li>{{/each}}</ol>
+  </div>
+  {{/each}}
+</section>

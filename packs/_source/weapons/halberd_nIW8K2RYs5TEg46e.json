@@ -1,0 +1,65 @@
+{
+  "_id": "nIW8K2RYs5TEg46e",
+  "_key": "!items!nIW8K2RYs5TEg46e",
+  "name": "Halberd",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "<p><em>Polearms</em></p>",
+    "source": "ToTT Players Guide",
+    "identifier": "halberd",
+    "quantity": 1,
+    "weight": 6.8,
+    "value": 423,
+    "location": "carried",
+    "craftLevel": "common",
+    "durability": 19,
+    "hp": {
+      "value": 81,
+      "max": 81
+    },
+    "slot": "none",
+    "category": "polearm",
+    "hands": "half",
+    "grip": "one",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 19,
+    "critFailure": 3,
+    "damage": {
+      "parts": [
+        {
+          "formula": "2d6",
+          "type": "slashing"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "4d6",
+          "type": "slashing"
+        }
+      ]
+    },
+    "keywords": [
+      "Heavy",
+      "Reach"
+    ],
+    "notes": "",
+    "acTarget": "gac"
+  },
+  "effects": [],
+  "folder": "Vwa18wixnwxoW6TW",
+  "sort": 53,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

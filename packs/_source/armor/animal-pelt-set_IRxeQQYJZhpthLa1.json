@@ -1,0 +1,44 @@
+{
+  "_id": "IRxeQQYJZhpthLa1",
+  "_key": "!items!IRxeQQYJZhpthLa1",
+  "name": "Animal Pelt Set",
+  "type": "armor",
+  "img": "icons/svg/statue.svg",
+  "system": {
+    "description": "",
+    "source": "ToTT Players Guide",
+    "identifier": "animal-pelt-set",
+    "quantity": 1,
+    "weight": 23.9,
+    "value": 610,
+    "location": "carried",
+    "hp": {
+      "value": 137,
+      "max": 137
+    },
+    "slot": "set",
+    "category": "light",
+    "pieces": 5,
+    "ac": 2.79,
+    "dp": 1.35,
+    "dr": 0.53,
+    "cp": 1.74,
+    "mac": 0,
+    "cover": 0
+  },
+  "effects": [],
+  "folder": "iLv2YCZOJ3PFLXBt",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

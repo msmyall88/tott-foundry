@@ -1,0 +1,28 @@
+{
+  "_id": "pbeHteEL4IZyXBcv",
+  "_key": "!items!pbeHteEL4IZyXBcv",
+  "name": "Cold-Blooded Recovery (Half-Scale Human)",
+  "type": "feature",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "description": "<p>Short Rests recover +2 Fatigue and +1 Exhaustion; Long Rests recover +5 Fatigue and +2 Exhaustion.</p>",
+    "source": "ToTT Players Guide",
+    "featureType": "ethnic",
+    "durationText": "Permanent"
+  },
+  "effects": [],
+  "folder": "cSEhWw0LLuV9I9vY",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

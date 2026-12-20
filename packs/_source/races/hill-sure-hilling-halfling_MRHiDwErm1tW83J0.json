@@ -1,0 +1,28 @@
+{
+  "_id": "MRHiDwErm1tW83J0",
+  "_key": "!items!MRHiDwErm1tW83J0",
+  "name": "Hill-Sure (Hilling Halfling)",
+  "type": "feature",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "description": "<p>Benefits gained from High Ground are doubled. Other creatures gain no High Ground benefit against you.</p>",
+    "source": "ToTT Players Guide",
+    "featureType": "ethnic",
+    "durationText": "Permanent"
+  },
+  "effects": [],
+  "folder": "cSEhWw0LLuV9I9vY",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

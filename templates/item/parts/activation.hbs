@@ -1,0 +1,19 @@
+<fieldset class="activation">
+  <legend>{{localize "TOTT.Activation.Title"}}</legend>
+  <div class="form-grid">
+    <div class="form-group"><label>{{localize "TOTT.Activation.Type"}}</label><select name="system.activation.type">{{selectOptions config.activationTypes selected=source.activation.type}}</select></div>
+    <div class="form-group"><label>{{localize "TOTT.Activation.Cost"}}</label><input type="number" name="system.activation.cost" value="{{source.activation.cost}}" min="0"></div>
+    <div class="form-group wide"><label>{{localize "TOTT.Activation.Trigger"}}</label><input type="text" name="system.activation.trigger" value="{{source.activation.trigger}}"></div>
+    <div class="form-group"><label>{{localize "TOTT.Activation.Resource"}}</label><select name="system.cost.resource">{{selectOptions config.costResources selected=source.cost.resource}}</select></div>
+    <div class="form-group"><label>{{localize "TOTT.Activation.Amount"}}</label><input type="text" name="system.cost.amount" value="{{source.cost.amount}}"></div>
+    <div class="form-group"><label>{{localize "TOTT.Activation.Uses"}}</label><input type="number" name="system.uses.value" value="{{source.uses.value}}" min="0"> / <input type="text" name="system.uses.max" value="{{source.uses.max}}" placeholder="—"></div>
+    <div class="form-group"><label>{{localize "TOTT.Activation.Per"}}</label><select name="system.uses.per">{{selectOptions config.usePeriods selected=source.uses.per}}</select></div>
+    <div class="form-group"><label>{{localize "TOTT.Activation.Range"}}</label><select name="system.range.type">{{selectOptions config.rangeTypes selected=source.range.type}}</select></div>
+    <div class="form-group"><label>{{localize "TOTT.Activation.RangeValue"}}</label><input type="number" name="system.range.value" value="{{source.range.value}}"> / <input type="number" name="system.range.long" value="{{source.range.long}}"></div>
+    <div class="form-group"><label>{{localize "TOTT.Activation.Target"}}</label><select name="system.target.type">{{selectOptions config.targetTypes selected=source.target.type}}</select></div>
+    <div class="form-group"><label>{{localize "TOTT.Activation.TargetCount"}}</label><input type="text" name="system.target.count" value="{{source.target.count}}"></div>
+    <div class="form-group"><label>{{localize "TOTT.Activation.Area"}}</label><select name="system.area.shape">{{selectOptions config.areaShapes selected=source.area.shape}}</select><input type="number" name="system.area.size" value="{{source.area.size}}"></div>
+    <div class="form-group"><label>{{localize "TOTT.Activation.Duration"}}</label><input type="text" name="system.duration.value" value="{{source.duration.value}}"><select name="system.duration.units">{{selectOptions config.durationUnits selected=source.duration.units}}</select></div>
+    <div class="form-group"><label>{{localize "TOTT.Activation.Concentration"}}</label><input type="checkbox" name="system.duration.concentration" {{checked source.duration.concentration}}></div>
+  </div>
+</fieldset>

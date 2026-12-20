@@ -1,0 +1,70 @@
+{
+  "_id": "pJmuHQNXLTMKmT0x",
+  "_key": "!items!pJmuHQNXLTMKmT0x",
+  "name": "Heavy Crossbow",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "<p><em>Crossbows</em></p>",
+    "source": "ToTT Players Guide",
+    "identifier": "heavy-crossbow",
+    "quantity": 1,
+    "weight": 14.0,
+    "value": 1107,
+    "location": "carried",
+    "craftLevel": "common",
+    "durability": 22,
+    "hp": {
+      "value": 56,
+      "max": 56
+    },
+    "slot": "none",
+    "category": "crossbow",
+    "hands": "two",
+    "grip": "two",
+    "ranged": true,
+    "attackAttribute": "auto",
+    "critSuccess": 19,
+    "critFailure": 2,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d8",
+          "type": "ammo"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "2d8",
+          "type": "ammo"
+        }
+      ]
+    },
+    "keywords": [
+      "Ranged Two Handed",
+      "Range Medium",
+      "Bolt",
+      "Heavy",
+      "Penetration",
+      "Reload",
+      "Round 1"
+    ],
+    "notes": "",
+    "acTarget": "gac"
+  },
+  "effects": [],
+  "folder": "E3QN01yjKJyDSuPq",
+  "sort": 14,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

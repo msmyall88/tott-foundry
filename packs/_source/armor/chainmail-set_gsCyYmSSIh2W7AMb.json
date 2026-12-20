@@ -1,0 +1,44 @@
+{
+  "_id": "gsCyYmSSIh2W7AMb",
+  "_key": "!items!gsCyYmSSIh2W7AMb",
+  "name": "Chainmail Set",
+  "type": "armor",
+  "img": "icons/svg/statue.svg",
+  "system": {
+    "description": "",
+    "source": "ToTT Players Guide",
+    "identifier": "chainmail-set",
+    "quantity": 1,
+    "weight": 44.0,
+    "value": 2592,
+    "location": "carried",
+    "hp": {
+      "value": 360,
+      "max": 360
+    },
+    "slot": "set",
+    "category": "heavy",
+    "pieces": 4,
+    "ac": 7.81,
+    "dp": 2.8,
+    "dr": 1.32,
+    "cp": 4.06,
+    "mac": 0,
+    "cover": 0
+  },
+  "effects": [],
+  "folder": "iLv2YCZOJ3PFLXBt",
+  "sort": 20,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

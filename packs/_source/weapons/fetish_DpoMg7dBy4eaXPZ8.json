@@ -1,0 +1,54 @@
+{
+  "_id": "DpoMg7dBy4eaXPZ8",
+  "_key": "!items!DpoMg7dBy4eaXPZ8",
+  "name": "Fetish",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "<p><em>Eldritch Foci</em></p><p>+1 to Maximum Die Roll results</p>",
+    "source": "ToTT Players Guide",
+    "identifier": "fetish",
+    "quantity": 1,
+    "weight": 0.4,
+    "value": 330,
+    "location": "carried",
+    "craftLevel": "common",
+    "durability": 1,
+    "hp": {
+      "value": 1,
+      "max": 1
+    },
+    "slot": "none",
+    "category": "eldritchFocus",
+    "hands": "one",
+    "grip": "one",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 20,
+    "critFailure": 1,
+    "damage": {
+      "parts": [],
+      "critParts": []
+    },
+    "keywords": [
+      "Focus"
+    ],
+    "notes": "+1 to Maximum Die Roll results",
+    "acTarget": "gac"
+  },
+  "effects": [],
+  "folder": "F7F0JlAmm1COi6fp",
+  "sort": 38,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

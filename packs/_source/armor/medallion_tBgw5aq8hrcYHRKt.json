@@ -1,0 +1,42 @@
+{
+  "_id": "tBgw5aq8hrcYHRKt",
+  "_key": "!items!tBgw5aq8hrcYHRKt",
+  "name": "Medallion",
+  "type": "armor",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "",
+    "source": "ToTT Players Guide",
+    "identifier": "medallion",
+    "quantity": 1,
+    "weight": 0.6,
+    "value": 89,
+    "location": "carried",
+    "durability": 6,
+    "hp": {
+      "value": 10,
+      "max": 10
+    },
+    "slot": "neck",
+    "category": "accessory",
+    "ac": 0.01,
+    "dp": 0.014,
+    "dr": 0.008,
+    "cp": 0.008
+  },
+  "effects": [],
+  "folder": "3zCnTBOBDmec6mTw",
+  "sort": 36,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

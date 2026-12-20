@@ -1,0 +1,28 @@
+{
+  "_id": "fDNKyO6yu6tzgWUL",
+  "_key": "!items!fDNKyO6yu6tzgWUL",
+  "name": "Personal Guard (Cand-Manscher Dog-Kin)",
+  "type": "feature",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "description": "<p>Allies within 5 feet of you gain a bonus to AC equal to your Strength modifier.</p>",
+    "source": "ToTT Players Guide",
+    "featureType": "ethnic",
+    "durationText": "Permanent"
+  },
+  "effects": [],
+  "folder": "cSEhWw0LLuV9I9vY",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

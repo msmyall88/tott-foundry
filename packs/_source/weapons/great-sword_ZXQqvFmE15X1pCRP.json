@@ -1,0 +1,64 @@
+{
+  "_id": "ZXQqvFmE15X1pCRP",
+  "_key": "!items!ZXQqvFmE15X1pCRP",
+  "name": "Great Sword",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "<p><em>Straight Swords</em></p>",
+    "source": "ToTT Players Guide",
+    "identifier": "great-sword",
+    "quantity": 1,
+    "weight": 8.0,
+    "value": 715,
+    "location": "carried",
+    "craftLevel": "common",
+    "durability": 20,
+    "hp": {
+      "value": 96,
+      "max": 96
+    },
+    "slot": "none",
+    "category": "straightSword",
+    "hands": "two",
+    "grip": "two",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 19,
+    "critFailure": 1,
+    "damage": {
+      "parts": [
+        {
+          "formula": "2d6",
+          "type": "slashing"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "4d6",
+          "type": "slashing"
+        }
+      ]
+    },
+    "keywords": [
+      "Reliable"
+    ],
+    "notes": "",
+    "acTarget": "gac"
+  },
+  "effects": [],
+  "folder": "kwrw09dZpK2wJDZk",
+  "sort": 69,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

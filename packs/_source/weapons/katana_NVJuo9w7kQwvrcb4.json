@@ -1,0 +1,65 @@
+{
+  "_id": "NVJuo9w7kQwvrcb4",
+  "_key": "!items!NVJuo9w7kQwvrcb4",
+  "name": "Katana",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "<p><em>Curved Swords</em></p>",
+    "source": "ToTT Players Guide",
+    "identifier": "katana",
+    "quantity": 1,
+    "weight": 2.4,
+    "value": 485,
+    "location": "carried",
+    "craftLevel": "common",
+    "durability": 12,
+    "hp": {
+      "value": 24,
+      "max": 24
+    },
+    "slot": "none",
+    "category": "curvedSword",
+    "hands": "half",
+    "grip": "one",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 19,
+    "critFailure": 1,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d10",
+          "type": "slashing"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "2d10",
+          "type": "slashing"
+        }
+      ]
+    },
+    "keywords": [
+      "Exotic",
+      "Lethal"
+    ],
+    "notes": "",
+    "acTarget": "gac"
+  },
+  "effects": [],
+  "folder": "KKR9xtGbgAvS2JOk",
+  "sort": 24,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

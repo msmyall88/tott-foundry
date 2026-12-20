@@ -1,0 +1,68 @@
+{
+  "_id": "dDFTvYpoS9o2Y9AS",
+  "_key": "!items!dDFTvYpoS9o2Y9AS",
+  "name": "Sling Staff",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "<p><em>Ranged Weapons</em></p>",
+    "source": "ToTT Players Guide",
+    "identifier": "sling-staff",
+    "quantity": 1,
+    "weight": 2.6,
+    "value": 85,
+    "location": "carried",
+    "craftLevel": "common",
+    "durability": 9,
+    "hp": {
+      "value": 21,
+      "max": 21
+    },
+    "slot": "none",
+    "category": "ranged",
+    "hands": "two",
+    "grip": "two",
+    "ranged": true,
+    "attackAttribute": "auto",
+    "critSuccess": 19,
+    "critFailure": 2,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d6",
+          "type": "ammo"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "1d12",
+          "type": "ammo"
+        }
+      ]
+    },
+    "keywords": [
+      "Ranged Two Handed",
+      "Stone",
+      "Range Medium",
+      "Compound",
+      "Precision"
+    ],
+    "notes": "",
+    "acTarget": "gac"
+  },
+  "effects": [],
+  "folder": "8CDSHiz9F4CCJf6F",
+  "sort": 57,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "_id": "fVodbAaPznTKCo8X",
+  "_key": "!items!fVodbAaPznTKCo8X",
+  "name": "Falchion",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "<p><em>Curved Swords</em></p>",
+    "source": "ToTT Players Guide",
+    "identifier": "falchion",
+    "quantity": 1,
+    "weight": 3.5,
+    "value": 281,
+    "location": "carried",
+    "craftLevel": "common",
+    "durability": 11,
+    "hp": {
+      "value": 28,
+      "max": 28
+    },
+    "slot": "none",
+    "category": "curvedSword",
+    "hands": "half",
+    "grip": "one",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 18,
+    "critFailure": 1,
+    "damage": {
+      "parts": [
+        {
+          "formula": "2d4",
+          "type": "slashing"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "4d4",
+          "type": "slashing"
+        }
+      ]
+    },
+    "keywords": [
+      "Deadly"
+    ],
+    "notes": "",
+    "acTarget": "gac"
+  },
+  "effects": [],
+  "folder": "KKR9xtGbgAvS2JOk",
+  "sort": 22,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

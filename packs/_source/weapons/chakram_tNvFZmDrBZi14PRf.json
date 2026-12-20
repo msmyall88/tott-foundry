@@ -1,0 +1,66 @@
+{
+  "_id": "tNvFZmDrBZi14PRf",
+  "_key": "!items!tNvFZmDrBZi14PRf",
+  "name": "Chakram",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "<p><em>Thrown Weapons</em></p>",
+    "source": "ToTT Players Guide",
+    "identifier": "chakram",
+    "quantity": 1,
+    "weight": 0.8,
+    "value": 143,
+    "location": "carried",
+    "craftLevel": "common",
+    "durability": 6,
+    "hp": {
+      "value": 7,
+      "max": 7
+    },
+    "slot": "none",
+    "category": "thrown",
+    "hands": "one",
+    "grip": "one",
+    "ranged": true,
+    "attackAttribute": "auto",
+    "critSuccess": 19,
+    "critFailure": 2,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d6",
+          "type": "slashing"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "2d6",
+          "type": "slashing"
+        }
+      ]
+    },
+    "keywords": [
+      "Ranged One Handed",
+      "Returning",
+      "Thrown Short"
+    ],
+    "notes": "",
+    "acTarget": "gac"
+  },
+  "effects": [],
+  "folder": "7jt0somQluhoX6sU",
+  "sort": 74,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

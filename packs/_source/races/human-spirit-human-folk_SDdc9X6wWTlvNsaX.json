@@ -1,0 +1,28 @@
+{
+  "_id": "SDdc9X6wWTlvNsaX",
+  "_key": "!items!SDdc9X6wWTlvNsaX",
+  "name": "Human Spirit (Human Folk)",
+  "type": "feature",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "description": "<p>At character creation, gain: one additional Feat for which you qualify. When using Hardcore Rules, you may instead choose to begin with: no mandatory Character Flaw.</p>",
+    "source": "ToTT Players Guide",
+    "featureType": "folk",
+    "durationText": "Permanent"
+  },
+  "effects": [],
+  "folder": "TONtwf9jD0pyHS5n",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

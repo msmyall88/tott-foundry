@@ -1,0 +1,66 @@
+{
+  "_id": "oSBfB6S2GpM2rbpp",
+  "_key": "!items!oSBfB6S2GpM2rbpp",
+  "name": "Rapier",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "<p><em>Straight Swords</em></p>",
+    "source": "ToTT Players Guide",
+    "identifier": "rapier",
+    "quantity": 1,
+    "weight": 2.4,
+    "value": 220,
+    "location": "carried",
+    "craftLevel": "common",
+    "durability": 8,
+    "hp": {
+      "value": 14,
+      "max": 14
+    },
+    "slot": "none",
+    "category": "straightSword",
+    "hands": "one",
+    "grip": "one",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 18,
+    "critFailure": 2,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d6",
+          "type": "piercing"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "3d6",
+          "type": "piercing"
+        }
+      ]
+    },
+    "keywords": [
+      "Handguard",
+      "Lethal",
+      "Parry"
+    ],
+    "notes": "",
+    "acTarget": "gac"
+  },
+  "effects": [],
+  "folder": "kwrw09dZpK2wJDZk",
+  "sort": 71,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

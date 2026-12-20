@@ -1,0 +1,28 @@
+{
+  "_id": "0x7mB6y6WC4DNbF5",
+  "_key": "!items!0x7mB6y6WC4DNbF5",
+  "name": "Inherited Longevity (Half-Elf Human)",
+  "type": "feature",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "description": "<p>Increase Maximum Lifespan by 5 × Constitution Score and gain resistance to magical aging.</p>",
+    "source": "ToTT Players Guide",
+    "featureType": "ethnic",
+    "durationText": "Permanent"
+  },
+  "effects": [],
+  "folder": "cSEhWw0LLuV9I9vY",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

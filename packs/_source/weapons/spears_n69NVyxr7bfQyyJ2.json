@@ -1,0 +1,20 @@
+{
+  "_id": "n69NVyxr7bfQyyJ2",
+  "_key": "!folders!n69NVyxr7bfQyyJ2",
+  "name": "Spears",
+  "type": "Item",
+  "folder": null,
+  "sorting": "a",
+  "sort": 15,
+  "color": "#3a2a1a",
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

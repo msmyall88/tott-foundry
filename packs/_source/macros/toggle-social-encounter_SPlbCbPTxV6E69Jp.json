@@ -1,0 +1,24 @@
+{
+  "_id": "SPlbCbPTxV6E69Jp",
+  "_key": "!macros!SPlbCbPTxV6E69Jp",
+  "name": "Toggle Social Encounter",
+  "type": "script",
+  "img": "icons/svg/sound.svg",
+  "command": "if (!game.combat) return ui.notifications.warn('No active encounter');\nawait game.combat.setFlag('tott','social', !game.combat.getFlag('tott','social'));\nui.notifications.info(game.combat.getFlag('tott','social') ? 'Social encounter: initiative uses Enthusiasm.' : 'Combat encounter: initiative uses Initiative.');",
+  "scope": "global",
+  "author": null,
+  "folder": null,
+  "sort": 5,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

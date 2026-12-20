@@ -1,0 +1,65 @@
+{
+  "_id": "YtELYBJTm7XyfhA0",
+  "_key": "!items!YtELYBJTm7XyfhA0",
+  "name": "Bastard Sword",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "<p><em>Straight Swords</em></p>",
+    "source": "ToTT Players Guide",
+    "identifier": "bastard-sword",
+    "quantity": 1,
+    "weight": 4.0,
+    "value": 484,
+    "location": "carried",
+    "craftLevel": "common",
+    "durability": 14,
+    "hp": {
+      "value": 40,
+      "max": 40
+    },
+    "slot": "none",
+    "category": "straightSword",
+    "hands": "two",
+    "grip": "two",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 20,
+    "critFailure": 1,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d10",
+          "type": "slashing"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "2d10",
+          "type": "slashing"
+        }
+      ]
+    },
+    "keywords": [
+      "Reliable",
+      "Sturdy"
+    ],
+    "notes": "",
+    "acTarget": "gac"
+  },
+  "effects": [],
+  "folder": "kwrw09dZpK2wJDZk",
+  "sort": 66,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

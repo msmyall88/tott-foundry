@@ -1,0 +1,67 @@
+{
+  "_id": "SdCPvVW2uiU4blnA",
+  "_key": "!items!SdCPvVW2uiU4blnA",
+  "name": "Shortbow",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "<p><em>Bows</em></p>",
+    "source": "ToTT Players Guide",
+    "identifier": "shortbow",
+    "quantity": 1,
+    "weight": 2.0,
+    "value": 282,
+    "location": "carried",
+    "craftLevel": "common",
+    "durability": 8,
+    "hp": {
+      "value": 6,
+      "max": 6
+    },
+    "slot": "none",
+    "category": "bow",
+    "hands": "two",
+    "grip": "two",
+    "ranged": true,
+    "attackAttribute": "auto",
+    "critSuccess": 19,
+    "critFailure": 1,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d6",
+          "type": "ammo"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "2d6",
+          "type": "ammo"
+        }
+      ]
+    },
+    "keywords": [
+      "Ranged Two Handed",
+      "Range Short",
+      "Arrow",
+      "Reliable"
+    ],
+    "notes": "",
+    "acTarget": "gac"
+  },
+  "effects": [],
+  "folder": "gVxBoTsWf877hTR4",
+  "sort": 12,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

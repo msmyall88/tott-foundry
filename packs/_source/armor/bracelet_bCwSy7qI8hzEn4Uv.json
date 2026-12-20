@@ -1,0 +1,42 @@
+{
+  "_id": "bCwSy7qI8hzEn4Uv",
+  "_key": "!items!bCwSy7qI8hzEn4Uv",
+  "name": "Bracelet",
+  "type": "armor",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "",
+    "source": "ToTT Players Guide",
+    "identifier": "bracelet",
+    "quantity": 1,
+    "weight": 0.2,
+    "value": 44,
+    "location": "carried",
+    "durability": 5,
+    "hp": {
+      "value": 6,
+      "max": 6
+    },
+    "slot": "wrist",
+    "category": "accessory",
+    "ac": 0.005,
+    "dp": 0.008,
+    "dr": 0.005,
+    "cp": 0.006
+  },
+  "effects": [],
+  "folder": "3zCnTBOBDmec6mTw",
+  "sort": 58,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

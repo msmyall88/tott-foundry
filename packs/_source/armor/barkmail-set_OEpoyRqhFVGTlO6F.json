@@ -1,0 +1,44 @@
+{
+  "_id": "OEpoyRqhFVGTlO6F",
+  "_key": "!items!OEpoyRqhFVGTlO6F",
+  "name": "Barkmail Set",
+  "type": "armor",
+  "img": "icons/svg/statue.svg",
+  "system": {
+    "description": "",
+    "source": "ToTT Players Guide",
+    "identifier": "barkmail-set",
+    "quantity": 1,
+    "weight": 25.7,
+    "value": 873,
+    "location": "carried",
+    "hp": {
+      "value": 163,
+      "max": 163
+    },
+    "slot": "set",
+    "category": "medium",
+    "pieces": 4,
+    "ac": 4.6,
+    "dp": 1.52,
+    "dr": 0.8,
+    "cp": 3.24,
+    "mac": 0,
+    "cover": 0
+  },
+  "effects": [],
+  "folder": "iLv2YCZOJ3PFLXBt",
+  "sort": 9,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

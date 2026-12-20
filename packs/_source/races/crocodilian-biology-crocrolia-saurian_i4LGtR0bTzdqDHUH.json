@@ -1,0 +1,28 @@
+{
+  "_id": "i4LGtR0bTzdqDHUH",
+  "_key": "!items!i4LGtR0bTzdqDHUH",
+  "name": "Crocodilian Biology (Crocrolia Saurian)",
+  "type": "feature",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "description": "<p>You gain a 30 foot swim speed. You may safely drink saltwater as if it were water. While grappling a creature that succeeds a check to escape your grapple, you may use your reaction to force a new saving throw once per round.</p>",
+    "source": "ToTT Players Guide",
+    "featureType": "ethnic",
+    "durationText": "Permanent"
+  },
+  "effects": [],
+  "folder": "cSEhWw0LLuV9I9vY",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

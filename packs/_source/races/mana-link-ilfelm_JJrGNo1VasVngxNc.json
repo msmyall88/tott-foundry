@@ -1,0 +1,28 @@
+{
+  "_id": "JJrGNo1VasVngxNc",
+  "_key": "!items!JJrGNo1VasVngxNc",
+  "name": "Mana Link (Ilfelm)",
+  "type": "feature",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "description": "<p>You possess mana equal to your Luck score. If you already have a class which grants mana, gain additional mana equal to your Luck score. After a long rest you may recover from half of any accumulated Mana Burn. The other half of the accumulated Mana Burn remains permanent.</p>",
+    "source": "ToTT Players Guide",
+    "featureType": "racial",
+    "durationText": "Permanent"
+  },
+  "effects": [],
+  "folder": "TONtwf9jD0pyHS5n",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

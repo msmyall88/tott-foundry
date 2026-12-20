@@ -1,0 +1,28 @@
+{
+  "_id": "cPfe3wdMTOoAYtI5",
+  "_key": "!items!cPfe3wdMTOoAYtI5",
+  "name": "Elven Vitality (Elf Folk)",
+  "type": "feature",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "description": "<p>Your Maximum Lifespan is increased by 10 × Constitution Score. You cannot be magically aged. Negative effects caused by aging and age-related Attribute loss are reduced by half.</p>",
+    "source": "ToTT Players Guide",
+    "featureType": "folk",
+    "durationText": "Permanent"
+  },
+  "effects": [],
+  "folder": "TONtwf9jD0pyHS5n",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

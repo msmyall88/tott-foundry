@@ -1,0 +1,28 @@
+{
+  "_id": "SbJqEEygsFJuq19W",
+  "_key": "!items!SbJqEEygsFJuq19W",
+  "name": "Silvered Blood (Argung Dwarf)",
+  "type": "feature",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "description": "<p>Your natural weapons and unarmed strikes are treated as silver for purposes of determining weakness, resistance, immunity, or vulnerability. Creatures weak or vulnerable to those materials take 2d6 damage when ingesting your blood.</p>",
+    "source": "ToTT Players Guide",
+    "featureType": "ethnic",
+    "durationText": "Permanent"
+  },
+  "effects": [],
+  "folder": "cSEhWw0LLuV9I9vY",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "_id": "jmX7GXlPQJAzsPuN",
+  "_key": "!items!jmX7GXlPQJAzsPuN",
+  "name": "Chatelaine",
+  "type": "armor",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "",
+    "source": "ToTT Players Guide",
+    "identifier": "chatelaine",
+    "quantity": 1,
+    "weight": 0.6,
+    "value": 75,
+    "location": "carried",
+    "durability": 6,
+    "hp": {
+      "value": 9,
+      "max": 9
+    },
+    "slot": "waist",
+    "category": "accessory",
+    "ac": 0.008,
+    "dp": 0.012,
+    "dr": 0.008,
+    "cp": 0.007
+  },
+  "effects": [],
+  "folder": "3zCnTBOBDmec6mTw",
+  "sort": 53,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

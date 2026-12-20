@@ -1,0 +1,51 @@
+{
+  "_id": "SeStKS6whtQXThqb",
+  "_key": "!items!SeStKS6whtQXThqb",
+  "name": "Spiked Buckler",
+  "type": "armor",
+  "img": "icons/svg/shield.svg",
+  "system": {
+    "description": "<p>Buckler fitted with a central spike or boss for offensive punches and binds.</p>",
+    "source": "ToTT Players Guide",
+    "identifier": "spiked-buckler",
+    "quantity": 1,
+    "weight": 3.2,
+    "value": 190,
+    "location": "carried",
+    "durability": 15,
+    "hp": {
+      "value": 50,
+      "max": 50
+    },
+    "slot": "shield",
+    "category": "shieldLight",
+    "ac": 1.19,
+    "dp": 0.55,
+    "dr": 0.23,
+    "cp": 0.93,
+    "cover": 15,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d3",
+          "type": "bludgeon"
+        }
+      ]
+    }
+  },
+  "effects": [],
+  "folder": "BHUPO41DdGZ9UH7P",
+  "sort": 2,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

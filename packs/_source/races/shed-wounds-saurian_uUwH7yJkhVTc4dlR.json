@@ -1,0 +1,28 @@
+{
+  "_id": "uUwH7yJkhVTc4dlR",
+  "_key": "!items!uUwH7yJkhVTc4dlR",
+  "name": "Shed Wounds (Saurian)",
+  "type": "feature",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "description": "<p>For Conditions, Wounds, Diseases, Toxins, and Poisons the first Short Rest completed each day reduces remaining Duration by 1 Day. Each Long Rest reduces remaining Duration by 2 Days.</p>",
+    "source": "ToTT Players Guide",
+    "featureType": "racial",
+    "durationText": "Permanent"
+  },
+  "effects": [],
+  "folder": "TONtwf9jD0pyHS5n",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

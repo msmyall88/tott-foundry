@@ -1,0 +1,66 @@
+{
+  "_id": "JAwitNncGEjSauL5",
+  "_key": "!items!JAwitNncGEjSauL5",
+  "name": "Assassins Gauntlet",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "<p><em>Daggers</em></p>",
+    "source": "ToTT Players Guide",
+    "identifier": "assassins-gauntlet",
+    "quantity": 1,
+    "weight": 1.3,
+    "value": 275,
+    "location": "carried",
+    "craftLevel": "common",
+    "durability": 7,
+    "hp": {
+      "value": 8,
+      "max": 8
+    },
+    "slot": "none",
+    "category": "dagger",
+    "hands": "one",
+    "grip": "one",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 18,
+    "critFailure": 2,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d6",
+          "type": "piercing"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "2d6",
+          "type": "piercing"
+        }
+      ]
+    },
+    "keywords": [
+      "Concealed",
+      "Light",
+      "Lethal"
+    ],
+    "notes": "",
+    "acTarget": "gac"
+  },
+  "effects": [],
+  "folder": "x0vWBePt98J9SNQV",
+  "sort": 27,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

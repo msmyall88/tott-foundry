@@ -1,0 +1,44 @@
+{
+  "_id": "OPmcHMauqZWqom6v",
+  "_key": "!items!OPmcHMauqZWqom6v",
+  "name": "Half-Plate Set",
+  "type": "armor",
+  "img": "icons/svg/statue.svg",
+  "system": {
+    "description": "",
+    "source": "ToTT Players Guide",
+    "identifier": "half-plate-set",
+    "quantity": 1,
+    "weight": 41.5,
+    "value": 3314,
+    "location": "carried",
+    "hp": {
+      "value": 387,
+      "max": 387
+    },
+    "slot": "set",
+    "category": "heavy",
+    "pieces": 4,
+    "ac": 8.38,
+    "dp": 3.06,
+    "dr": 1.42,
+    "cp": 4.38,
+    "mac": 0,
+    "cover": 0
+  },
+  "effects": [],
+  "folder": "iLv2YCZOJ3PFLXBt",
+  "sort": 21,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

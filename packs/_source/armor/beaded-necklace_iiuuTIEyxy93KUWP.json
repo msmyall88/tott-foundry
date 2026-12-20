@@ -1,0 +1,42 @@
+{
+  "_id": "iiuuTIEyxy93KUWP",
+  "_key": "!items!iiuuTIEyxy93KUWP",
+  "name": "Beaded Necklace",
+  "type": "armor",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "",
+    "source": "ToTT Players Guide",
+    "identifier": "beaded-necklace",
+    "quantity": 1,
+    "weight": 0.4,
+    "value": 42,
+    "location": "carried",
+    "durability": 5,
+    "hp": {
+      "value": 7,
+      "max": 7
+    },
+    "slot": "neck",
+    "category": "accessory",
+    "ac": 0.007,
+    "dp": 0.01,
+    "dr": 0.006,
+    "cp": 0.007
+  },
+  "effects": [],
+  "folder": "3zCnTBOBDmec6mTw",
+  "sort": 31,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

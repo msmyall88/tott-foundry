@@ -1,0 +1,44 @@
+{
+  "_id": "M5h3MtJ32Axjp79G",
+  "_key": "!items!M5h3MtJ32Axjp79G",
+  "name": "Twisted Silk Set",
+  "type": "armor",
+  "img": "icons/svg/statue.svg",
+  "system": {
+    "description": "",
+    "source": "ToTT Players Guide",
+    "identifier": "twisted-silk-set",
+    "quantity": 1,
+    "weight": 7.1,
+    "value": 506,
+    "location": "carried",
+    "hp": {
+      "value": 75,
+      "max": 75
+    },
+    "slot": "set",
+    "category": "light",
+    "pieces": 4,
+    "ac": 1.86,
+    "dp": 0.85,
+    "dr": 0.38,
+    "cp": 1.66,
+    "mac": 0,
+    "cover": 0
+  },
+  "effects": [],
+  "folder": "iLv2YCZOJ3PFLXBt",
+  "sort": 8,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

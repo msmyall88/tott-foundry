@@ -1,0 +1,65 @@
+{
+  "_id": "VnCG3sLJ12sOKmQd",
+  "_key": "!items!VnCG3sLJ12sOKmQd",
+  "name": "Broadaxe",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "<p><em>Axes</em></p><p>Damage types: Bludgeon, Slashing (choose per attack).</p>",
+    "source": "ToTT Players Guide",
+    "identifier": "broadaxe",
+    "quantity": 1,
+    "weight": 4.6,
+    "value": 286,
+    "location": "carried",
+    "craftLevel": "common",
+    "durability": 12,
+    "hp": {
+      "value": 37,
+      "max": 37
+    },
+    "slot": "none",
+    "category": "axe",
+    "hands": "half",
+    "grip": "one",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 20,
+    "critFailure": 1,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d8",
+          "type": "bludgeon"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "2d8",
+          "type": "bludgeon"
+        }
+      ]
+    },
+    "keywords": [
+      "Dual Damage",
+      "Sunder"
+    ],
+    "notes": "Damage types: Bludgeon, Slashing (choose per attack).",
+    "acTarget": "gac"
+  },
+  "effects": [],
+  "folder": "R4y3UFHvPFnVzEv2",
+  "sort": 5,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

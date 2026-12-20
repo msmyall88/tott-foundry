@@ -1,0 +1,66 @@
+{
+  "_id": "JGSPxRiEt4TDdxyg",
+  "_key": "!items!JGSPxRiEt4TDdxyg",
+  "name": "Cestus",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "<p><em>Fist Weapons</em></p>",
+    "source": "ToTT Players Guide",
+    "identifier": "cestus",
+    "quantity": 1,
+    "weight": 2.0,
+    "value": 110,
+    "location": "carried",
+    "craftLevel": "common",
+    "durability": 8,
+    "hp": {
+      "value": 12,
+      "max": 12
+    },
+    "slot": "none",
+    "category": "fist",
+    "hands": "one",
+    "grip": "one",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 20,
+    "critFailure": 0,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d6",
+          "type": "bludgeon"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "1d10",
+          "type": "bludgeon"
+        }
+      ]
+    },
+    "keywords": [
+      "Compound",
+      "Guard",
+      "Light"
+    ],
+    "notes": "",
+    "acTarget": "gac"
+  },
+  "effects": [],
+  "folder": "9Mv0MSHExjePMM6H",
+  "sort": 42,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

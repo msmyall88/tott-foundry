@@ -1,0 +1,65 @@
+{
+  "_id": "L2seVB3aRsDOUQHm",
+  "_key": "!items!L2seVB3aRsDOUQHm",
+  "name": "Short Sword",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "<p><em>Straight Swords</em></p>",
+    "source": "ToTT Players Guide",
+    "identifier": "short-sword",
+    "quantity": 1,
+    "weight": 1.5,
+    "value": 154,
+    "location": "carried",
+    "craftLevel": "common",
+    "durability": 7,
+    "hp": {
+      "value": 9,
+      "max": 9
+    },
+    "slot": "none",
+    "category": "straightSword",
+    "hands": "one",
+    "grip": "one",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 19,
+    "critFailure": 1,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d6",
+          "type": "slashing"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "2d4",
+          "type": "slashing"
+        }
+      ]
+    },
+    "keywords": [
+      "Light",
+      "Reliable"
+    ],
+    "notes": "",
+    "acTarget": "gac"
+  },
+  "effects": [],
+  "folder": "kwrw09dZpK2wJDZk",
+  "sort": 72,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

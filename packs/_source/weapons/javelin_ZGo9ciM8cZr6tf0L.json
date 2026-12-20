@@ -1,0 +1,65 @@
+{
+  "_id": "ZGo9ciM8cZr6tf0L",
+  "_key": "!items!ZGo9ciM8cZr6tf0L",
+  "name": "Javelin",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "<p><em>Spears</em></p>",
+    "source": "ToTT Players Guide",
+    "identifier": "javelin",
+    "quantity": 1,
+    "weight": 3.0,
+    "value": 80,
+    "location": "carried",
+    "craftLevel": "common",
+    "durability": 7,
+    "hp": {
+      "value": 12,
+      "max": 12
+    },
+    "slot": "none",
+    "category": "spear",
+    "hands": "one",
+    "grip": "one",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 20,
+    "critFailure": 1,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d4",
+          "type": "piercing"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "2d4",
+          "type": "piercing"
+        }
+      ]
+    },
+    "keywords": [
+      "Light",
+      "Thrown Far"
+    ],
+    "notes": "",
+    "acTarget": "gac"
+  },
+  "effects": [],
+  "folder": "n69NVyxr7bfQyyJ2",
+  "sort": 60,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

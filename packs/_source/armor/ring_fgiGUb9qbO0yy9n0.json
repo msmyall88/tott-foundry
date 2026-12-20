@@ -1,0 +1,42 @@
+{
+  "_id": "fgiGUb9qbO0yy9n0",
+  "_key": "!items!fgiGUb9qbO0yy9n0",
+  "name": "Ring",
+  "type": "armor",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "",
+    "source": "ToTT Players Guide",
+    "identifier": "ring",
+    "quantity": 1,
+    "weight": 0.1,
+    "value": 47,
+    "location": "carried",
+    "durability": 6,
+    "hp": {
+      "value": 9,
+      "max": 9
+    },
+    "slot": "finger",
+    "category": "accessory",
+    "ac": 0.003,
+    "dp": 0.004,
+    "dr": 0.003,
+    "cp": 0.005
+  },
+  "effects": [],
+  "folder": "3zCnTBOBDmec6mTw",
+  "sort": 14,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

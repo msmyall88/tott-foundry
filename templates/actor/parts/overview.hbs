@@ -1,0 +1,53 @@
+<section class="tab overview {{tab.cssClass}}" data-group="primary" data-tab="overview">
+  <div class="overview-grid">
+    <div class="panel attributes-compact">
+      <h3>{{localize "TOTT.Tab.Attributes"}}</h3>
+      <div class="attr-strip">
+        {{#each attributes}}
+        <div class="attr-box rollable" data-action="roll" data-roll-type="attribute" data-key="{{key}}" data-tooltip="{{tooltip}}">
+          <label>{{abbr}}</label><span class="score">{{score}}</span><span class="mod">{{modLabel}}</span>
+        </div>
+        {{/each}}
+      </div>
+      <div class="attr-strip compounds">
+        {{#each compounds}}
+        <div class="attr-box save rollable" data-action="roll" data-roll-type="save" data-key="{{key}}" data-tooltip="{{tooltip}}">
+          <label>{{abbr}}</label><span class="score">{{score}}</span><span class="mod">{{modLabel}}</span>
+        </div>
+        {{/each}}
+      </div>
+    </div>
+
+    <div class="panel quick-actions">
+      <h3>{{localize "TOTT.Overview.Actions"}}</h3>
+      <ol class="item-list">
+        {{#each usable}}{{> "systems/tott/templates/actor/parts/item-row.hbs"}}{{else}}<li class="empty">{{localize "TOTT.Overview.NoActions"}}</li>{{/each}}
+      </ol>
+    </div>
+
+    <div class="panel rests">
+      <h3>{{localize "TOTT.Rest.Title"}}</h3>
+      <div class="button-row">
+        <button type="button" data-action="rest" data-rest="combat"><i class="fa-solid fa-heart-pulse"></i> {{localize "TOTT.Rest.Combat"}}</button>
+        <button type="button" data-action="rest" data-rest="short"><i class="fa-solid fa-mug-hot"></i> {{localize "TOTT.Rest.Short"}}</button>
+        <button type="button" data-action="rest" data-rest="long"><i class="fa-solid fa-bed"></i> {{localize "TOTT.Rest.Long"}}</button>
+        <button type="button" data-action="rest" data-rest="extended"><i class="fa-solid fa-campground"></i> {{localize "TOTT.Rest.Extended"}}</button>
+      </div>
+      <div class="hit-dice">
+        <label>{{localize "TOTT.Resource.HitDice"}}</label>
+        {{#each system.resources.hitDice.pools}}
+        <a class="hd-pool rollable" data-action="roll" data-roll-type="hitDie" data-key="{{faces}}" data-tooltip="TOTT.Roll.SpendHitDie">{{available}}/{{total}}{{die}}</a>
+        {{else}}<span class="empty">—</span>{{/each}}
+      </div>
+    </div>
+
+    <div class="panel conditions">
+      <h3>{{localize "TOTT.Conditions"}}</h3>
+      <div class="condition-grid">
+        {{#each conditions}}
+        <a class="condition {{#if active}}active{{/if}}" data-action="toggleCondition" data-condition="{{id}}" data-tooltip="<strong>{{name}}</strong><br>{{desc}}"><img src="{{img}}"><span>{{name}}</span></a>
+        {{/each}}
+      </div>
+    </div>
+  </div>
+</section>

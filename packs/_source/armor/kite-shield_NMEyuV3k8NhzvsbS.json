@@ -1,0 +1,51 @@
+{
+  "_id": "NMEyuV3k8NhzvsbS",
+  "_key": "!items!NMEyuV3k8NhzvsbS",
+  "name": "Kite Shield",
+  "type": "armor",
+  "img": "icons/svg/shield.svg",
+  "system": {
+    "description": "<p>Elongated teardrop shield offering improved leg protection for cavalry and infantry.</p>",
+    "source": "ToTT Players Guide",
+    "identifier": "kite-shield",
+    "quantity": 1,
+    "weight": 9.0,
+    "value": 320,
+    "location": "carried",
+    "durability": 24,
+    "hp": {
+      "value": 86,
+      "max": 86
+    },
+    "slot": "shield",
+    "category": "shieldMedium",
+    "ac": 1.52,
+    "dp": 0.79,
+    "dr": 0.44,
+    "cp": 1.37,
+    "cover": 25,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d2",
+          "type": "bludgeon"
+        }
+      ]
+    }
+  },
+  "effects": [],
+  "folder": "BHUPO41DdGZ9UH7P",
+  "sort": 4,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

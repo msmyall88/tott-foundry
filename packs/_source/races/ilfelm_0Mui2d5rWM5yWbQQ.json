@@ -1,0 +1,445 @@
+{
+  "_id": "0Mui2d5rWM5yWbQQ",
+  "_key": "!items!0Mui2d5rWM5yWbQQ",
+  "name": "Ilfelm",
+  "type": "race",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "description": "<p>Ilfelm communities are ancient, magic-saturated societies shaped by long memory, inherited obligation, and an intimate relationship with elemental and arcane forces. Their settlements are commonly old and aesthetically deliberate, often developing around whatever magical principle has become most important to the local ethnicity. Ilfelm communities may take the form of shadowed archive-cities, river courts, forest sanctuaries, volcanic settlements, crystalline towers, disciplined academies, ancestral estates, or other places where civilization and inherited magic have developed together. Authority may rest with hereditary houses, mage councils, priestly jurists, scholarly orders, communal circles, or custodians entrusted with protecting important sources of magic. Psychologically, Ilfelm tend to understand magic as part of their nature rather than merely a skill they have learned. Long lives encourage them to cultivate identities, customs, relationships, and obligations over decades or centuries. Individual ethnicities differ considerably in temperament, but dignity, refinement, historical memory, and the responsible expression of inherited power remain recurring values. Other peoples may regard Ilfelm as graceful, magical, arrogant, emotionally complicated, or politically dangerous, while Ilfelm themselves often measure present decisions against histories considerably older than most mortal societies.</p><ul><li><strong>Resistances:</strong> Temporal</li><li><strong>Immunities:</strong> None</li><li><strong>Weaknesses:</strong> Mana Burn</li><li><strong>Vulnerability:</strong> None</li><li><strong>Damage Protection:</strong> Arcane 1</li></ul>",
+    "source": "ToTT Players Guide",
+    "identifier": "ilfelm",
+    "folk": "Elf Folk",
+    "playable": true,
+    "attributes": {
+      "str": {
+        "formula": "4d4",
+        "base": 10,
+        "max": null
+      },
+      "dex": {
+        "formula": "4d4",
+        "base": 10,
+        "max": null
+      },
+      "con": {
+        "formula": "4d4",
+        "base": 10,
+        "max": null
+      },
+      "int": {
+        "formula": "5d4",
+        "base": 13,
+        "max": null
+      },
+      "wis": {
+        "formula": "6d4",
+        "base": 15,
+        "max": null
+      },
+      "per": {
+        "formula": "6d4",
+        "base": 15,
+        "max": null
+      },
+      "cha": {
+        "formula": "4d4",
+        "base": 10,
+        "max": null
+      },
+      "dis": {
+        "formula": "5d4",
+        "base": 13,
+        "max": null
+      },
+      "luk": {
+        "formula": "7d4",
+        "base": 18,
+        "max": null
+      }
+    },
+    "compounds": {
+      "agi": {
+        "formula": "3d3",
+        "base": 6,
+        "max": null
+      },
+      "app": {
+        "formula": "4d3",
+        "base": 8,
+        "max": null
+      },
+      "end": {
+        "formula": "3d3",
+        "base": 6,
+        "max": null
+      },
+      "ent": {
+        "formula": "4d3",
+        "base": 8,
+        "max": null
+      },
+      "ini": {
+        "formula": "5d3",
+        "base": 10,
+        "max": null
+      },
+      "met": {
+        "formula": "4d3",
+        "base": 8,
+        "max": null
+      },
+      "poi": {
+        "formula": "4d3",
+        "base": 8,
+        "max": null
+      },
+      "psy": {
+        "formula": "4d3",
+        "base": 8,
+        "max": null
+      },
+      "spi": {
+        "formula": "5d3",
+        "base": 10,
+        "max": null
+      }
+    },
+    "lifespan": 250,
+    "stages": {
+      "baby": "0–3",
+      "toddler": "4–9",
+      "child": "10–27",
+      "preteen": "28–37",
+      "teenager": "38–54",
+      "youngAdult": "55–89",
+      "adult": "90–144",
+      "matureAdult": "145–187",
+      "senior": "188–224",
+      "elder": "225–250"
+    },
+    "size": "medium",
+    "heightWeight": "5'2\"–5'7\", 111–188 lb; 5'1\"–5'6\", 105–180 lb",
+    "movement": {
+      "land": 30,
+      "burrow": 0,
+      "climb": 0,
+      "jump": 0,
+      "swim": 0,
+      "fly": 0,
+      "glide": 0
+    },
+    "senses": {
+      "vision": 5,
+      "lowlight": 7.5,
+      "duskvision": 0,
+      "darkvision": 0,
+      "special": ""
+    },
+    "languages": "Common, Elven (Ilwena)",
+    "drTypes": {
+      "temporal": 1
+    },
+    "dpTypes": {
+      "arcane": 1
+    },
+    "dp": 0,
+    "resourceAccess": {
+      "stamina": false,
+      "mana": true,
+      "favor": false,
+      "spellpower": false,
+      "ki": false,
+      "influence": false
+    },
+    "folkRacial": "<p>Folk Racial — Elven Vitality Your Maximum Lifespan is increased by 10 × Constitution Score. You cannot be magically aged. Negative effects caused by aging and age-related Attribute loss are reduced by half.</p>",
+    "raceRacial": "<p>You possess mana equal to your Luck score. If you already have a class which grants mana, gain additional mana equal to your Luck score. After a long rest you may recover from half of any accumulated Mana Burn. The other half of the accumulated Mana Burn remains permanent.</p>",
+    "ethnicities": [
+      {
+        "name": "Black",
+        "bonuses": {
+          "str": 0,
+          "dex": 1,
+          "con": 0,
+          "int": 1,
+          "wis": 0,
+          "per": 0,
+          "cha": 0,
+          "dis": 0,
+          "luk": 0,
+          "agi": 0,
+          "app": 0,
+          "end": 0,
+          "ent": 0,
+          "ini": 0,
+          "met": 0,
+          "poi": 1,
+          "psy": 1,
+          "spi": 0
+        },
+        "trait": "Innate Umbramancy: You gain access to all Dark domain cantrips. You gain access to an additional number of spells equal to Luck score of the Dark domain, the chosen spells may be 1st, 2nd, or 3rd level.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.cF5J3wZLjgf9FKmx",
+            "name": "Innate Umbramancy",
+            "level": 0,
+            "optional": false
+          }
+        ]
+      },
+      {
+        "name": "Blue",
+        "bonuses": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "per": 1,
+          "cha": 0,
+          "dis": 1,
+          "luk": 0,
+          "agi": 0,
+          "app": 0,
+          "end": 0,
+          "ent": 0,
+          "ini": 0,
+          "met": 0,
+          "poi": 2,
+          "psy": 0,
+          "spi": 0
+        },
+        "trait": "Innate Hydromancy: You gain access to all Water domain cantrips. You gain access to an additional number of spells equal to Luck score of the Water domain, the chosen spells may be 1st, 2nd, or 3rd level.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.WVD950vZFvXPnvdy",
+            "name": "Innate Hydromancy",
+            "level": 0,
+            "optional": false
+          }
+        ]
+      },
+      {
+        "name": "Brown",
+        "bonuses": {
+          "str": 1,
+          "dex": 0,
+          "con": 1,
+          "int": 0,
+          "wis": 0,
+          "per": 0,
+          "cha": 0,
+          "dis": 0,
+          "luk": 0,
+          "agi": 0,
+          "app": 0,
+          "end": 2,
+          "ent": 0,
+          "ini": 0,
+          "met": 0,
+          "poi": 0,
+          "psy": 0,
+          "spi": 0
+        },
+        "trait": "Innate Terramancy: You gain access to all Earth domain cantrips. You gain access to an additional number of spells equal to Luck score of the Earth domain, the chosen spells may be 1st, 2nd, or 3rd level.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.spb8SM27dRg8Cawv",
+            "name": "Innate Terramancy",
+            "level": 0,
+            "optional": false
+          }
+        ]
+      },
+      {
+        "name": "Gray",
+        "bonuses": {
+          "str": 0,
+          "dex": 0,
+          "con": 1,
+          "int": 0,
+          "wis": 1,
+          "per": 0,
+          "cha": 0,
+          "dis": 0,
+          "luk": 0,
+          "agi": 0,
+          "app": 0,
+          "end": 0,
+          "ent": 0,
+          "ini": 0,
+          "met": 2,
+          "poi": 0,
+          "psy": 0,
+          "spi": 0
+        },
+        "trait": "Innate Cryomancy: You gain access to all Ice domain cantrips. You gain access to an additional number of spells equal to Luck score of the Ice domain, the chosen spells may be 1st, 2nd, or 3rd level.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.Z4zISjOx6n7WcbXk",
+            "name": "Innate Cryomancy",
+            "level": 0,
+            "optional": false
+          }
+        ]
+      },
+      {
+        "name": "Green",
+        "bonuses": {
+          "str": 0,
+          "dex": 0,
+          "con": 1,
+          "int": 0,
+          "wis": 0,
+          "per": 0,
+          "cha": 1,
+          "dis": 0,
+          "luk": 0,
+          "agi": 0,
+          "app": 2,
+          "end": 0,
+          "ent": 0,
+          "ini": 0,
+          "met": 0,
+          "poi": 0,
+          "psy": 0,
+          "spi": 0
+        },
+        "trait": "Innate Umbramancy: You gain access to all Nature domain cantrips. You gain access to an additional number of spells equal to Luck score of the Nature domain, the chosen spells may be 1st, 2nd, or 3rd level.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.dhnFPJR6OIE5TX9Z",
+            "name": "Innate Umbramancy",
+            "level": 0,
+            "optional": false
+          }
+        ]
+      },
+      {
+        "name": "Red",
+        "bonuses": {
+          "str": 0,
+          "dex": 1,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "per": 0,
+          "cha": 1,
+          "dis": 0,
+          "luk": 0,
+          "agi": 0,
+          "app": 0,
+          "end": 0,
+          "ent": 2,
+          "ini": 0,
+          "met": 0,
+          "poi": 0,
+          "psy": 0,
+          "spi": 0
+        },
+        "trait": "Innate Pyromancy: You gain access to all Fire domain cantrips. You gain access to an additional number of spells equal to Luck score of the Fire domain, the chosen spells may be 1st, 2nd, or 3rd level.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.tW4YpwcPyOcgN4oL",
+            "name": "Innate Pyromancy",
+            "level": 0,
+            "optional": false
+          }
+        ]
+      },
+      {
+        "name": "White",
+        "bonuses": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 2,
+          "wis": 0,
+          "per": 0,
+          "cha": 0,
+          "dis": 0,
+          "luk": 0,
+          "agi": 0,
+          "app": 0,
+          "end": 1,
+          "ent": 0,
+          "ini": 0,
+          "met": 0,
+          "poi": 0,
+          "psy": 0,
+          "spi": 1
+        },
+        "trait": "Innate Photomancy: You gain access to all Light domain cantrips. You gain access to an additional number of spells equal to Luck score of the Light domain, the chosen spells may be 1st, 2nd, or 3rd level.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.zE3JXEPCsHYYWdyV",
+            "name": "Innate Photomancy",
+            "level": 0,
+            "optional": false
+          }
+        ]
+      },
+      {
+        "name": "Yellow",
+        "bonuses": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 0,
+          "wis": 2,
+          "per": 0,
+          "cha": 0,
+          "dis": 0,
+          "luk": 0,
+          "agi": 1,
+          "app": 0,
+          "end": 0,
+          "ent": 0,
+          "ini": 0,
+          "met": 0,
+          "poi": 0,
+          "psy": 0,
+          "spi": 1
+        },
+        "trait": "Innate Electromancy: You gain access to all Lightning domain cantrips. You gain access to an additional number of spells equal to Luck score of the Lightning domain, the chosen spells may be 1st, 2nd, or 3rd level.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.m71qfgBGOgdWLq9y",
+            "name": "Innate Electromancy",
+            "level": 0,
+            "optional": false
+          }
+        ]
+      }
+    ],
+    "ethnicity": -1,
+    "grants": [
+      {
+        "uuid": "Compendium.tott.races.Item.cPfe3wdMTOoAYtI5",
+        "name": "Elven Vitality (Elf Folk)",
+        "level": 0,
+        "optional": false
+      },
+      {
+        "uuid": "Compendium.tott.races.Item.JJrGNo1VasVngxNc",
+        "name": "Mana Link",
+        "level": 0,
+        "optional": false
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "EYkqsJOaVl0ItgfS",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

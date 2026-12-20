@@ -1,0 +1,28 @@
+{
+  "_id": "v6UjR59wX8dFPKOz",
+  "_key": "!items!v6UjR59wX8dFPKOz",
+  "name": "Gator Shell (Algara Kaptle)",
+  "type": "feature",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "description": "<p>Gain +2 AC against attacks from behind or from your Flank. When creatures attempt to grapple, swallow, or make unarmed strikes against you they take damage equal to your Natural AC from Shell Body.</p>",
+    "source": "ToTT Players Guide",
+    "featureType": "ethnic",
+    "durationText": "Permanent"
+  },
+  "effects": [],
+  "folder": "cSEhWw0LLuV9I9vY",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

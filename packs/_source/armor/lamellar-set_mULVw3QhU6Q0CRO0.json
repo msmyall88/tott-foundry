@@ -1,0 +1,44 @@
+{
+  "_id": "mULVw3QhU6Q0CRO0",
+  "_key": "!items!mULVw3QhU6Q0CRO0",
+  "name": "Lamellar Set",
+  "type": "armor",
+  "img": "icons/svg/statue.svg",
+  "system": {
+    "description": "",
+    "source": "ToTT Players Guide",
+    "identifier": "lamellar-set",
+    "quantity": 1,
+    "weight": 28.7,
+    "value": 1429,
+    "location": "carried",
+    "hp": {
+      "value": 189,
+      "max": 189
+    },
+    "slot": "set",
+    "category": "medium",
+    "pieces": 3,
+    "ac": 4.02,
+    "dp": 1.46,
+    "dr": 0.84,
+    "cp": 3.06,
+    "mac": 0,
+    "cover": 0
+  },
+  "effects": [],
+  "folder": "iLv2YCZOJ3PFLXBt",
+  "sort": 15,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

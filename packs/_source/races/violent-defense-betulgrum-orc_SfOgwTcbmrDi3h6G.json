@@ -1,0 +1,28 @@
+{
+  "_id": "SfOgwTcbmrDi3h6G",
+  "_key": "!items!SfOgwTcbmrDi3h6G",
+  "name": "Violent Defense (Betulgrum Orc)",
+  "type": "feature",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "description": "<p>Your melee and unarmed attacks deal Stagger Damage equal to your Strength Modifier.</p>",
+    "source": "ToTT Players Guide",
+    "featureType": "ethnic",
+    "durationText": "Permanent"
+  },
+  "effects": [],
+  "folder": "cSEhWw0LLuV9I9vY",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

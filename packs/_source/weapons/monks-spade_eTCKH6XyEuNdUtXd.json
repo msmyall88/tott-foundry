@@ -1,0 +1,67 @@
+{
+  "_id": "eTCKH6XyEuNdUtXd",
+  "_key": "!items!eTCKH6XyEuNdUtXd",
+  "name": "Monks Spade",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "<p><em>Polearms</em></p><p>Damage types: Bludgeon, Slashing (choose per attack).</p>",
+    "source": "ToTT Players Guide",
+    "identifier": "monks-spade",
+    "quantity": 1,
+    "weight": 6.0,
+    "value": 291,
+    "location": "carried",
+    "craftLevel": "common",
+    "durability": 14,
+    "hp": {
+      "value": 48,
+      "max": 48
+    },
+    "slot": "none",
+    "category": "polearm",
+    "hands": "half",
+    "grip": "one",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 20,
+    "critFailure": 2,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d8",
+          "type": "bludgeon"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "2d8",
+          "type": "bludgeon"
+        }
+      ]
+    },
+    "keywords": [
+      "Exotic",
+      "Heavy",
+      "Parry",
+      "Reach"
+    ],
+    "notes": "Damage types: Bludgeon, Slashing (choose per attack).",
+    "acTarget": "gac"
+  },
+  "effects": [],
+  "folder": "Vwa18wixnwxoW6TW",
+  "sort": 55,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "_id": "BdzfHkQvE653Cy6T",
+  "_key": "!items!BdzfHkQvE653Cy6T",
+  "name": "Chaplet",
+  "type": "armor",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "",
+    "source": "ToTT Players Guide",
+    "identifier": "chaplet",
+    "quantity": 1,
+    "weight": 0.2,
+    "value": 18,
+    "location": "carried",
+    "durability": 3,
+    "hp": {
+      "value": 3,
+      "max": 3
+    },
+    "slot": "headband",
+    "category": "accessory",
+    "ac": 0.008,
+    "dp": 0.008,
+    "dr": 0.005,
+    "cp": 0.005
+  },
+  "effects": [],
+  "folder": "3zCnTBOBDmec6mTw",
+  "sort": 21,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

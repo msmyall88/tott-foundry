@@ -1,0 +1,68 @@
+{
+  "_id": "8xp3Rm6Tz9W9QyOy",
+  "_key": "!items!8xp3Rm6Tz9W9QyOy",
+  "name": "Meteor Hammer",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "<p><em>Flexible Weapons</em></p>",
+    "source": "ToTT Players Guide",
+    "identifier": "meteor-hammer",
+    "quantity": 1,
+    "weight": 6.0,
+    "value": 168,
+    "location": "carried",
+    "craftLevel": "common",
+    "durability": 16,
+    "hp": {
+      "value": 30,
+      "max": 30
+    },
+    "slot": "none",
+    "category": "flexible",
+    "hands": "two",
+    "grip": "two",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 20,
+    "critFailure": 2,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d10",
+          "type": "bludgeon"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "2d8",
+          "type": "bludgeon"
+        }
+      ]
+    },
+    "keywords": [
+      "Awkward",
+      "Flexible",
+      "Grapple",
+      "Reach Far",
+      "Stagger"
+    ],
+    "notes": "",
+    "acTarget": "gac"
+  },
+  "effects": [],
+  "folder": "tq5kGhzFnz3WPPJq",
+  "sort": 45,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

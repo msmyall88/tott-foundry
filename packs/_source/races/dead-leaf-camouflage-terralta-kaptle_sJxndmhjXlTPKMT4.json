@@ -1,0 +1,28 @@
+{
+  "_id": "sJxndmhjXlTPKMT4",
+  "_key": "!items!sJxndmhjXlTPKMT4",
+  "name": "Dead-Leaf Camouflage (Terralta Kaptle)",
+  "type": "feature",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "description": "<p>While motionless among mud, swamps, leaf litter, submerged vegetation, roots, or foliage, automatically succeed applicable Covert Checks to hide.</p>",
+    "source": "ToTT Players Guide",
+    "featureType": "ethnic",
+    "durationText": "Permanent"
+  },
+  "effects": [],
+  "folder": "cSEhWw0LLuV9I9vY",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

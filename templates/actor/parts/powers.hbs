@@ -1,0 +1,36 @@
+<section class="tab powers {{tab.cssClass}}" data-group="primary" data-tab="powers">
+  <div class="spellcasting-summary">
+  {{#if system.access.mana}}<span class="tag">{{localize "TOTT.Spell.ArcaneMax"}}: +{{system.spellcasting.arcaneMaxLevel}}</span>{{/if}}
+  {{#if system.access.favor}}<span class="tag">{{localize "TOTT.Spell.DivineMin"}}: {{system.spellcasting.divineMinLevel}}</span>{{/if}}
+  {{#if system.access.spellpower}}<span class="tag">{{localize "TOTT.Spell.EldritchPrep"}}: {{system.spellcasting.prepared}} / {{system.resources.spellpower.max}} ({{localize "TOTT.Spell.MaxPrepLevel"}} {{system.spellcasting.eldritchMaxPrep}})</span>{{/if}}
+  </div>
+
+  <div class="panel">
+    <h3>{{localize "TOTT.Powers.Features"}} <a class="item-create" data-action="itemCreate" data-type="feature"><i class="fa-solid fa-plus"></i></a></h3>
+    {{#each featureGroups}}
+    <h4>{{label}}</h4>
+    <ol class="item-list">{{#each items}}{{> "systems/tott/templates/actor/parts/item-row.hbs"}}{{/each}}</ol>
+    {{else}}<p class="empty">—</p>{{/each}}
+  </div>
+
+  <div class="panel">
+    <h3>{{localize "TOTT.Powers.Abilities"}} <a class="item-create" data-action="itemCreate" data-type="ability"><i class="fa-solid fa-plus"></i></a></h3>
+    <ol class="item-list">{{#each abilities}}{{> "systems/tott/templates/actor/parts/item-row.hbs"}}{{else}}<li class="empty">—</li>{{/each}}</ol>
+  </div>
+
+  <div class="panel">
+    <h3>{{localize "TOTT.Powers.Maneuvers"}} <a class="item-create" data-action="itemCreate" data-type="maneuver"><i class="fa-solid fa-plus"></i></a></h3>
+    <ol class="item-list">{{#each maneuvers}}{{> "systems/tott/templates/actor/parts/item-row.hbs"}}{{else}}<li class="empty">—</li>{{/each}}</ol>
+  </div>
+
+  <div class="panel">
+    <h3>{{localize "TOTT.Powers.Spells"}} <a class="item-create" data-action="itemCreate" data-type="spell"><i class="fa-solid fa-plus"></i></a></h3>
+    {{#each spellGroups}}
+    <h4 class="spell-type">{{label}}</h4>
+    {{#each levels}}
+    <h5>{{label}}</h5>
+    <ol class="item-list">{{#each spells}}{{> "systems/tott/templates/actor/parts/item-row.hbs"}}{{/each}}</ol>
+    {{/each}}
+    {{else}}<p class="empty">—</p>{{/each}}
+  </div>
+</section>

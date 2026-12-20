@@ -1,0 +1,43 @@
+<fieldset class="resolution">
+  <legend>{{localize "TOTT.Resolution.Title"}}</legend>
+  <div class="form-grid">
+    <div class="form-group"><label>{{localize "TOTT.Resolution.Type"}}</label><select name="system.resolution">{{selectOptions config.resolutionTypes selected=source.resolution}}</select></div>
+  </div>
+  {{#if (tottEq source.resolution "attack")}}
+  <div class="form-grid">
+    <div class="form-group"><label>{{localize "TOTT.Attack.Attribute"}}</label><select name="system.attack.attribute">{{selectOptions config.attackAttributes selected=source.attack.attribute}}</select></div>
+    <div class="form-group"><label>{{localize "TOTT.Attack.Proficiency"}}</label><select name="system.attack.proficiency"><option value="">—</option>{{selectOptions config.weaponCategories selected=source.attack.proficiency}}</select></div>
+    <div class="form-group"><label>{{localize "TOTT.Attack.Bonus"}}</label><input type="text" name="system.attack.bonus" value="{{source.attack.bonus}}"></div>
+    <div class="form-group"><label>{{localize "TOTT.Attack.ACTarget"}}</label><select name="system.attack.acTarget">{{selectOptions config.acTargets selected=source.attack.acTarget}}</select></div>
+    <div class="form-group"><label>{{localize "TOTT.Attack.CritSuccess"}}</label><input type="number" name="system.attack.critSuccess" value="{{source.attack.critSuccess}}"></div>
+    <div class="form-group"><label>{{localize "TOTT.Attack.CritFailure"}}</label><input type="number" name="system.attack.critFailure" value="{{source.attack.critFailure}}"></div>
+  </div>
+  {{/if}}
+  {{#if (tottOr (tottEq source.resolution "save") (tottEq source.resolution "mac"))}}
+  <div class="form-grid">
+    <div class="form-group"><label>{{localize "TOTT.Save.Attribute"}}</label><select name="system.save.attribute">{{selectOptions compoundAttributes selected=source.save.attribute}}</select></div>
+    <div class="form-group"><label data-tooltip="TOTT.Save.DCHint">{{localize "TOTT.Save.DC"}}</label><input type="text" name="system.save.dc" value="{{source.save.dc}}"></div>
+    <div class="form-group"><label>{{localize "TOTT.Save.OnSuccess"}}</label><select name="system.save.onSuccess">{{selectOptions config.saveEffects selected=source.save.onSuccess}}</select></div>
+  </div>
+  {{/if}}
+  {{#if (tottEq source.resolution "check")}}
+  <div class="form-grid">
+    <div class="form-group"><label>{{localize "TOTT.Check.Skill"}}</label><select name="system.check.category"><option value="">—</option>{{selectOptions config.skillCategories selected=source.check.category}}</select></div>
+    <div class="form-group"><label>{{localize "TOTT.Save.DC"}}</label><input type="text" name="system.check.dc" value="{{source.check.dc}}"></div>
+  </div>
+  {{/if}}
+  <h4>{{localize "TOTT.Damage.Title"}}</h4>
+  {{> "systems/tott/templates/item/parts/damage.hbs" path="system.damage.parts" list=source.damage.parts}}
+  <h4>{{localize "TOTT.Damage.Critical"}}</h4>
+  {{> "systems/tott/templates/item/parts/damage.hbs" path="system.damage.critParts" list=source.damage.critParts}}
+  <h4>{{localize "TOTT.Damage.Healing"}}</h4>
+  <div class="form-grid">
+    <div class="form-group"><label>{{localize "TOTT.Damage.Formula"}}</label><input type="text" name="system.healing.formula" value="{{source.healing.formula}}"></div>
+    <div class="form-group"><label>{{localize "TOTT.Damage.Type"}}</label><select name="system.healing.type"><option value="healing" {{#if (tottEq source.healing.type "healing")}}selected{{/if}}>{{localize "TOTT.Damage.Healing"}}</option><option value="temphp" {{#if (tottEq source.healing.type "temphp")}}selected{{/if}}>{{localize "TOTT.Resource.TempHP"}}</option></select></div>
+  </div>
+  <h4>{{localize "TOTT.Resolution.Conditions"}}</h4>
+  <div class="condition-picker">
+    {{#each conditionList}}<a class="condition {{#if active}}active{{/if}}" data-action="conditionToggle" data-key="{{id}}" data-tooltip="{{name}}"><img src="{{img}}"></a>{{/each}}
+  </div>
+  <div class="form-group wide"><label>{{localize "TOTT.Resolution.EffectText"}}</label><input type="text" name="system.effectText" value="{{source.effectText}}"></div>
+</fieldset>

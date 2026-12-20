@@ -1,0 +1,71 @@
+{
+  "_id": "2HWb3D4ElJps7TWM",
+  "_key": "!items!2HWb3D4ElJps7TWM",
+  "name": "Greatbow",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "<p><em>Bows</em></p>",
+    "source": "ToTT Players Guide",
+    "identifier": "greatbow",
+    "quantity": 1,
+    "weight": 6.0,
+    "value": 813,
+    "location": "carried",
+    "craftLevel": "common",
+    "durability": 18,
+    "hp": {
+      "value": 36,
+      "max": 36
+    },
+    "slot": "none",
+    "category": "bow",
+    "hands": "two",
+    "grip": "two",
+    "ranged": true,
+    "attackAttribute": "auto",
+    "critSuccess": 20,
+    "critFailure": 2,
+    "damage": {
+      "parts": [
+        {
+          "formula": "2d6",
+          "type": "ammo"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "3d10",
+          "type": "ammo"
+        }
+      ]
+    },
+    "keywords": [
+      "Ranged Two Handed",
+      "Range Medium",
+      "Arrow",
+      "Deadly",
+      "Compound",
+      "Lethal",
+      "Recoil",
+      "Stagger"
+    ],
+    "notes": "",
+    "acTarget": "gac"
+  },
+  "effects": [],
+  "folder": "gVxBoTsWf877hTR4",
+  "sort": 10,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

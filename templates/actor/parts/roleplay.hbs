@@ -1,0 +1,55 @@
+<section class="tab roleplay {{tab.cssClass}}" data-group="primary" data-tab="roleplay">
+  <div class="roleplay-grid">
+    <div class="panel">
+      <h3>{{localize "TOTT.Roleplay.Biography"}}</h3>
+      <prose-mirror name="system.details.biography" value="{{source.details.biography}}" toggled>{{{enriched.biography}}}</prose-mirror>
+    </div>
+    <div class="panel">
+      <h3>{{localize "TOTT.Roleplay.Appearance"}}</h3>
+      <prose-mirror name="system.details.appearance" value="{{source.details.appearance}}" toggled>{{{enriched.appearance}}}</prose-mirror>
+      <h3>{{localize "TOTT.Roleplay.Personality"}}</h3>
+      <prose-mirror name="system.details.personality" value="{{source.details.personality}}" toggled>{{{enriched.personality}}}</prose-mirror>
+    </div>
+    <div class="panel traits">
+      <div class="form-group stacked"><label>{{localize "TOTT.Roleplay.Ideals"}}</label><input type="text" name="system.details.ideals" value="{{source.details.ideals}}"></div>
+      <div class="form-group stacked"><label>{{localize "TOTT.Roleplay.Bonds"}}</label><input type="text" name="system.details.bonds" value="{{source.details.bonds}}"></div>
+      <div class="form-group stacked"><label>{{localize "TOTT.Roleplay.Flaws"}}</label><input type="text" name="system.details.flaws" value="{{source.details.flaws}}"></div>
+      <h3>{{localize "TOTT.Roleplay.Goals"}}</h3>
+      <prose-mirror name="system.details.goals" value="{{source.details.goals}}" toggled>{{{enriched.goals}}}</prose-mirror>
+    </div>
+    <div class="panel needs">
+      <h3>{{localize "TOTT.Needs.Title"}}</h3>
+      <table>
+        <tr><td>{{localize "TOTT.Needs.Food"}}</td><td><input type="number" name="system.needs.food.value" value="{{source.needs.food.value}}"> / <input type="number" name="system.needs.food.max" value="{{source.needs.food.max}}"></td><td>{{localize "TOTT.Needs.DaysWithout"}} <input type="number" name="system.needs.daysWithoutFood" value="{{source.needs.daysWithoutFood}}"></td></tr>
+        <tr><td>{{localize "TOTT.Needs.Water"}}</td><td><input type="number" name="system.needs.water.value" value="{{source.needs.water.value}}"> / <input type="number" name="system.needs.water.max" value="{{source.needs.water.max}}"></td><td>{{localize "TOTT.Needs.DaysWithout"}} <input type="number" name="system.needs.daysWithoutWater" value="{{source.needs.daysWithoutWater}}"></td></tr>
+        <tr><td>{{localize "TOTT.Needs.Sleep"}}</td><td><input type="number" name="system.needs.sleep.value" value="{{source.needs.sleep.value}}"> / <input type="number" name="system.needs.sleep.max" value="{{source.needs.sleep.max}}"></td><td>{{localize "TOTT.Needs.DaysWithout"}} <input type="number" name="system.needs.daysWithoutSleep" value="{{source.needs.daysWithoutSleep}}"></td></tr>
+      </table>
+      <h3>{{localize "TOTT.Reputation.Title"}}</h3>
+      <div class="form-row">
+        <div class="form-group"><label>{{localize "TOTT.Reputation.Notoriety"}}</label><input type="number" name="system.reputation.notoriety" value="{{source.reputation.notoriety}}"></div>
+        <div class="form-group"><label>{{localize "TOTT.Reputation.Renown"}}</label><input type="number" name="system.reputation.renown" value="{{source.reputation.renown}}"></div>
+        <div class="form-group"><label>{{localize "TOTT.Reputation.Reputation"}}</label><input type="number" name="system.reputation.reputation" value="{{source.reputation.reputation}}"></div>
+        <div class="form-group"><label>{{localize "TOTT.Reputation.Standing"}}</label><input type="number" name="system.reputation.standing" value="{{source.reputation.standing}}"></div>
+      </div>
+    </div>
+    <div class="panel relationships wide">
+      <h3>{{localize "TOTT.Relationships.Title"}} <a data-action="arrayAdd" data-path="system.relationships" data-default='{"name":"","type":"friend","attitude":0}'><i class="fa-solid fa-plus"></i></a></h3>
+      <p class="hint">{{localize "TOTT.Relationships.Hint"}}</p>
+      <table class="relationship-table">
+        {{#each source.relationships}}
+        <tr>
+          <td><input type="text" name="system.relationships.{{@index}}.name" value="{{name}}">{{#if uuid}}<a data-action="openLinked" data-uuid="{{uuid}}"><i class="fa-solid fa-up-right-from-square"></i></a>{{/if}}</td>
+          <td><select name="system.relationships.{{@index}}.type">{{selectOptions @root.relationshipTypes selected=type}}</select></td>
+          <td><input type="number" name="system.relationships.{{@index}}.attitude" value="{{attitude}}" data-tooltip="TOTT.Relationships.Attitude"></td>
+          <td><input type="text" name="system.relationships.{{@index}}.notes" value="{{notes}}"></td>
+          <td><a data-action="arrayRemove" data-path="system.relationships" data-index="{{@index}}"><i class="fa-solid fa-trash"></i></a></td>
+        </tr>
+        {{/each}}
+      </table>
+    </div>
+    <div class="panel wide">
+      <h3>{{localize "TOTT.Roleplay.Notes"}}</h3>
+      <prose-mirror name="system.details.notes" value="{{source.details.notes}}" toggled>{{{enriched.notes}}}</prose-mirror>
+    </div>
+  </div>
+</section>

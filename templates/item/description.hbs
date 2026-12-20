@@ -1,0 +1,25 @@
+<section class="tab description {{tab.cssClass}}" data-group="primary" data-tab="description">
+  <prose-mirror name="system.description" value="{{source.description}}" toggled>{{{enrichedDescription}}}</prose-mirror>
+  {{#if (tottEq type "race")}}
+  <h3>{{localize "TOTT.Race.Culture"}}</h3>
+  <prose-mirror name="system.culture" value="{{source.culture}}" toggled>{{{source.culture}}}</prose-mirror>
+  <h3>{{localize "TOTT.Race.Psychology"}}</h3>
+  <prose-mirror name="system.psychology" value="{{source.psychology}}" toggled>{{{source.psychology}}}</prose-mirror>
+  {{/if}}
+  {{#if (tottEq type "class")}}
+  <h3>{{localize "TOTT.Class.Progression"}}</h3>
+  <prose-mirror name="system.progression" value="{{source.progression}}" toggled>{{{source.progression}}}</prose-mirror>
+  {{/if}}
+  {{#if (tottEq type "maneuver")}}
+  <h3>{{localize "TOTT.Maneuver.BaseEffect"}}</h3>
+  <prose-mirror name="system.baseEffect" value="{{source.baseEffect}}" toggled>{{{source.baseEffect}}}</prose-mirror>
+  <h3>{{localize "TOTT.Maneuver.StaminaEffect"}}</h3>
+  <prose-mirror name="system.staminaEffect" value="{{source.staminaEffect}}" toggled>{{{source.staminaEffect}}}</prose-mirror>
+  {{/if}}
+  {{#if (tottEq type "faction")}}
+  <h3>{{localize "TOTT.Faction.Benefits"}}</h3>
+  <prose-mirror name="system.benefits" value="{{source.benefits}}" toggled>{{{source.benefits}}}</prose-mirror>
+  <h3>{{localize "TOTT.Faction.Obligations"}}</h3>
+  <prose-mirror name="system.obligations" value="{{source.obligations}}" toggled>{{{source.obligations}}}</prose-mirror>
+  {{/if}}
+</section>

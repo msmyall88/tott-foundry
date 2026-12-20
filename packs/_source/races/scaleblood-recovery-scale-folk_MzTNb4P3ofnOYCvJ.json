@@ -1,0 +1,28 @@
+{
+  "_id": "MzTNb4P3ofnOYCvJ",
+  "_key": "!items!MzTNb4P3ofnOYCvJ",
+  "name": "Scaleblood Recovery (Scale Folk)",
+  "type": "feature",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "description": "<p>The first time you complete a Short Rest each day: regain 1 Hit-Die. Whenever you complete a Long Rest: regain 1 additional Hit-Die.</p>",
+    "source": "ToTT Players Guide",
+    "featureType": "folk",
+    "durationText": "Permanent"
+  },
+  "effects": [],
+  "folder": "TONtwf9jD0pyHS5n",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

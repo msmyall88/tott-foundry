@@ -1,0 +1,28 @@
+{
+  "_id": "tW4YpwcPyOcgN4oL",
+  "_key": "!items!tW4YpwcPyOcgN4oL",
+  "name": "Innate Pyromancy (Red Ilfelm)",
+  "type": "feature",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "description": "<p>You gain access to all Fire domain cantrips. You gain access to an additional number of spells equal to Luck score of the Fire domain, the chosen spells may be 1st, 2nd, or 3rd level.</p>",
+    "source": "ToTT Players Guide",
+    "featureType": "ethnic",
+    "durationText": "Permanent"
+  },
+  "effects": [],
+  "folder": "cSEhWw0LLuV9I9vY",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

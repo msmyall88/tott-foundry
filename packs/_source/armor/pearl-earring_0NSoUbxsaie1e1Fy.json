@@ -1,0 +1,42 @@
+{
+  "_id": "0NSoUbxsaie1e1Fy",
+  "_key": "!items!0NSoUbxsaie1e1Fy",
+  "name": "Pearl Earring",
+  "type": "armor",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "",
+    "source": "ToTT Players Guide",
+    "identifier": "pearl-earring",
+    "quantity": 1,
+    "weight": 0.1,
+    "value": 84,
+    "location": "carried",
+    "durability": 5,
+    "hp": {
+      "value": 7,
+      "max": 7
+    },
+    "slot": "ear",
+    "category": "accessory",
+    "ac": 0.003,
+    "dp": 0.005,
+    "dr": 0.003,
+    "cp": 0.005
+  },
+  "effects": [],
+  "folder": "3zCnTBOBDmec6mTw",
+  "sort": 11,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

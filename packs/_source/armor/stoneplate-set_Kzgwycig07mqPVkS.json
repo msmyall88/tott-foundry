@@ -1,0 +1,44 @@
+{
+  "_id": "Kzgwycig07mqPVkS",
+  "_key": "!items!Kzgwycig07mqPVkS",
+  "name": "Stoneplate Set",
+  "type": "armor",
+  "img": "icons/svg/statue.svg",
+  "system": {
+    "description": "",
+    "source": "ToTT Players Guide",
+    "identifier": "stoneplate-set",
+    "quantity": 1,
+    "weight": 71.0,
+    "value": 3880,
+    "location": "carried",
+    "hp": {
+      "value": 582,
+      "max": 582
+    },
+    "slot": "set",
+    "category": "heavy",
+    "pieces": 4,
+    "ac": 9.1,
+    "dp": 3.66,
+    "dr": 1.68,
+    "cp": 4.76,
+    "mac": 0,
+    "cover": 0
+  },
+  "effects": [],
+  "folder": "iLv2YCZOJ3PFLXBt",
+  "sort": 25,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

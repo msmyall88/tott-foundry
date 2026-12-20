@@ -1,0 +1,28 @@
+{
+  "_id": "RkIHNwjXXf1weWuW",
+  "_key": "!items!RkIHNwjXXf1weWuW",
+  "name": "Basking Recovery (Bixin Kaptle)",
+  "type": "feature",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "description": "<p>During a Short Rest beside an appropriate source of warmth, recover additional Fatigue equal to total HP recovered.</p>",
+    "source": "ToTT Players Guide",
+    "featureType": "ethnic",
+    "durationText": "Permanent"
+  },
+  "effects": [],
+  "folder": "cSEhWw0LLuV9I9vY",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

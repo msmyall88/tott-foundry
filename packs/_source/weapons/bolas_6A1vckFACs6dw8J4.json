@@ -1,0 +1,69 @@
+{
+  "_id": "6A1vckFACs6dw8J4",
+  "_key": "!items!6A1vckFACs6dw8J4",
+  "name": "Bolas",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "<p><em>Thrown Weapons</em></p>",
+    "source": "ToTT Players Guide",
+    "identifier": "bolas",
+    "quantity": 1,
+    "weight": 1.1,
+    "value": 49,
+    "location": "carried",
+    "craftLevel": "common",
+    "durability": 3,
+    "hp": {
+      "value": 3,
+      "max": 3
+    },
+    "slot": "none",
+    "category": "thrown",
+    "hands": "two",
+    "grip": "two",
+    "ranged": true,
+    "attackAttribute": "auto",
+    "critSuccess": 20,
+    "critFailure": 3,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d3",
+          "type": "bludgeon"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "1d6",
+          "type": "bludgeon"
+        }
+      ]
+    },
+    "keywords": [
+      "Ranged Two Handed",
+      "Disable",
+      "Grapple",
+      "Light",
+      "Thrown Medium",
+      "Non-Lethal"
+    ],
+    "notes": "",
+    "acTarget": "gac"
+  },
+  "effects": [],
+  "folder": "7jt0somQluhoX6sU",
+  "sort": 73,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

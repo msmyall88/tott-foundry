@@ -1,0 +1,64 @@
+{
+  "_id": "ZwtbYAseyB5xsR1q",
+  "_key": "!items!ZwtbYAseyB5xsR1q",
+  "name": "Club",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "<p><em>Cudgels</em></p>",
+    "source": "ToTT Players Guide",
+    "identifier": "club",
+    "quantity": 1,
+    "weight": 2.0,
+    "value": 59,
+    "location": "carried",
+    "craftLevel": "common",
+    "durability": 6,
+    "hp": {
+      "value": 8,
+      "max": 8
+    },
+    "slot": "none",
+    "category": "cudgel",
+    "hands": "half",
+    "grip": "one",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 20,
+    "critFailure": 1,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d4",
+          "type": "bludgeon"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "1d8",
+          "type": "bludgeon"
+        }
+      ]
+    },
+    "keywords": [
+      "Compound"
+    ],
+    "notes": "",
+    "acTarget": "gac"
+  },
+  "effects": [],
+  "folder": "7WGp36pmJlioL68n",
+  "sort": 16,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "_id": "EaCEXASA2jxX5R2x",
+  "_key": "!items!EaCEXASA2jxX5R2x",
+  "name": "Garter",
+  "type": "armor",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "",
+    "source": "ToTT Players Guide",
+    "identifier": "garter",
+    "quantity": 1,
+    "weight": 0.1,
+    "value": 12,
+    "location": "carried",
+    "durability": 4,
+    "hp": {
+      "value": 4,
+      "max": 4
+    },
+    "slot": "thigh",
+    "category": "accessory",
+    "ac": 0.004,
+    "dp": 0.008,
+    "dr": 0.005,
+    "cp": 0.005
+  },
+  "effects": [],
+  "folder": "3zCnTBOBDmec6mTw",
+  "sort": 52,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

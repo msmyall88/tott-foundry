@@ -1,0 +1,16 @@
+<fieldset class="physical">
+  <legend>{{localize "TOTT.Item.Physical"}}</legend>
+  <div class="form-grid">
+    <div class="form-group"><label>{{localize "TOTT.Item.Quantity"}}</label><input type="number" name="system.quantity" value="{{source.quantity}}" min="0"></div>
+    <div class="form-group"><label>{{localize "TOTT.Item.Weight"}}</label><input type="number" step="0.01" name="system.weight" value="{{source.weight}}" min="0"></div>
+    <div class="form-group"><label>{{localize "TOTT.Item.Value"}}</label><input type="number" name="system.value" value="{{source.value}}" min="0" data-tooltip="TOTT.Item.ValueHint"></div>
+    <div class="form-group"><label>{{localize "TOTT.Item.Location"}}</label><select name="system.location">{{selectOptions config.itemLocations selected=source.location}}</select></div>
+    <div class="form-group"><label>{{localize "TOTT.Item.CraftLevel"}}</label><select name="system.craftLevel">{{selectOptions craftLevels selected=source.craftLevel}}</select></div>
+    <div class="form-group"><label>{{localize "TOTT.Item.Material"}}</label><input type="text" name="system.material" value="{{source.material}}"></div>
+    <div class="form-group"><label>{{localize "TOTT.Item.Durability"}}</label><input type="number" name="system.durability" value="{{source.durability}}"></div>
+    <div class="form-group"><label>{{localize "TOTT.Item.ItemHP"}}</label><input type="number" name="system.hp.value" value="{{source.hp.value}}"> / <input type="number" name="system.hp.max" value="{{source.hp.max}}"></div>
+    <div class="form-group"><label>{{localize "TOTT.Item.Slot"}}</label><select name="system.slot">{{selectOptions config.equipSlots selected=source.slot}}</select></div>
+    <div class="form-group"><label>{{localize "TOTT.Item.Attuned"}}</label><input type="checkbox" name="system.attuned" {{checked source.attuned}}></div>
+    <div class="form-group"><label>{{localize "TOTT.Item.Identified"}}</label><input type="checkbox" name="system.identified" {{checked source.identified}}></div>
+  </div>
+</fieldset>

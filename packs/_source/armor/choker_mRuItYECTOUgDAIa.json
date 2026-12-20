@@ -1,0 +1,42 @@
+{
+  "_id": "mRuItYECTOUgDAIa",
+  "_key": "!items!mRuItYECTOUgDAIa",
+  "name": "Choker",
+  "type": "armor",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "",
+    "source": "ToTT Players Guide",
+    "identifier": "choker",
+    "quantity": 1,
+    "weight": 0.1,
+    "value": 16,
+    "location": "carried",
+    "durability": 5,
+    "hp": {
+      "value": 6,
+      "max": 6
+    },
+    "slot": "neck",
+    "category": "accessory",
+    "ac": 0.006,
+    "dp": 0.01,
+    "dr": 0.006,
+    "cp": 0.006
+  },
+  "effects": [],
+  "folder": "3zCnTBOBDmec6mTw",
+  "sort": 33,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

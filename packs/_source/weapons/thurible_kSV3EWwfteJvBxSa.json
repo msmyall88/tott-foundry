@@ -1,0 +1,65 @@
+{
+  "_id": "kSV3EWwfteJvBxSa",
+  "_key": "!items!kSV3EWwfteJvBxSa",
+  "name": "Thurible",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "<p><em>Divine Foci</em></p><p>+50% range to Aura spells</p>",
+    "source": "ToTT Players Guide",
+    "identifier": "thurible",
+    "quantity": 1,
+    "weight": 5.0,
+    "value": 1533,
+    "location": "carried",
+    "craftLevel": "common",
+    "durability": 9,
+    "hp": {
+      "value": 20,
+      "max": 20
+    },
+    "slot": "none",
+    "category": "divineFocus",
+    "hands": "two",
+    "grip": "two",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 20,
+    "critFailure": 3,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d4",
+          "type": "bludgeon"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "1d8",
+          "type": "bludgeon"
+        }
+      ]
+    },
+    "keywords": [
+      "Focus",
+      "Reach"
+    ],
+    "notes": "+50% range to Aura spells",
+    "acTarget": "gac"
+  },
+  "effects": [],
+  "folder": "RXzCYST5j8LiFt0D",
+  "sort": 36,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

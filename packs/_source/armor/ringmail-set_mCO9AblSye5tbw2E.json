@@ -1,0 +1,44 @@
+{
+  "_id": "mCO9AblSye5tbw2E",
+  "_key": "!items!mCO9AblSye5tbw2E",
+  "name": "Ringmail Set",
+  "type": "armor",
+  "img": "icons/svg/statue.svg",
+  "system": {
+    "description": "",
+    "source": "ToTT Players Guide",
+    "identifier": "ringmail-set",
+    "quantity": 1,
+    "weight": 37.0,
+    "value": 2259,
+    "location": "carried",
+    "hp": {
+      "value": 318,
+      "max": 318
+    },
+    "slot": "set",
+    "category": "heavy",
+    "pieces": 4,
+    "ac": 7.52,
+    "dp": 2.5,
+    "dr": 1.23,
+    "cp": 3.98,
+    "mac": 0,
+    "cover": 0
+  },
+  "effects": [],
+  "folder": "iLv2YCZOJ3PFLXBt",
+  "sort": 23,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

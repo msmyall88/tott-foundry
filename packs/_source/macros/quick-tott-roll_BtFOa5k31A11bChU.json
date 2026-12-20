@@ -1,0 +1,24 @@
+{
+  "_id": "BtFOa5k31A11bChU",
+  "_key": "!macros!BtFOa5k31A11bChU",
+  "name": "Quick ToTT Roll",
+  "type": "script",
+  "img": "icons/svg/d20-grey.svg",
+  "command": "const f = await foundry.applications.api.DialogV2.prompt({window:{title:'ToTT Roll'}, content:'<p>e.g. 1d20a1 + 1d6u1 + 3 vs dc15</p><input type=\"text\" name=\"f\" value=\"1d20\" autofocus>', ok:{callback:(e,b)=>b.form.elements.f.value}});\nif (f) game.tott.performRoll({actor: canvas.tokens.controlled[0]?.actor ?? game.user.character, parts:[f], rollType:'generic', title:f});",
+  "scope": "global",
+  "author": null,
+  "folder": null,
+  "sort": 4,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

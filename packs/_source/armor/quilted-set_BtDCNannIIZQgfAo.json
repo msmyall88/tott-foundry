@@ -1,0 +1,44 @@
+{
+  "_id": "BtDCNannIIZQgfAo",
+  "_key": "!items!BtDCNannIIZQgfAo",
+  "name": "Quilted Set",
+  "type": "armor",
+  "img": "icons/svg/statue.svg",
+  "system": {
+    "description": "",
+    "source": "ToTT Players Guide",
+    "identifier": "quilted-set",
+    "quantity": 1,
+    "weight": 10.1,
+    "value": 427,
+    "location": "carried",
+    "hp": {
+      "value": 101,
+      "max": 101
+    },
+    "slot": "set",
+    "category": "light",
+    "pieces": 5,
+    "ac": 2.29,
+    "dp": 1.1,
+    "dr": 0.495,
+    "cp": 1.1,
+    "mac": 0,
+    "cover": 0
+  },
+  "effects": [],
+  "folder": "iLv2YCZOJ3PFLXBt",
+  "sort": 5,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

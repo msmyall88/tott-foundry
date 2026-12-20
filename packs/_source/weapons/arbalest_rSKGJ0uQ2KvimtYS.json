@@ -1,0 +1,71 @@
+{
+  "_id": "rSKGJ0uQ2KvimtYS",
+  "_key": "!items!rSKGJ0uQ2KvimtYS",
+  "name": "Arbalest",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "<p><em>Crossbows</em></p>",
+    "source": "ToTT Players Guide",
+    "identifier": "arbalest",
+    "quantity": 1,
+    "weight": 16.0,
+    "value": 1475,
+    "location": "carried",
+    "craftLevel": "common",
+    "durability": 13,
+    "hp": {
+      "value": 80,
+      "max": 80
+    },
+    "slot": "none",
+    "category": "crossbow",
+    "hands": "two",
+    "grip": "two",
+    "ranged": true,
+    "attackAttribute": "auto",
+    "critSuccess": 18,
+    "critFailure": 3,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d10",
+          "type": "ammo"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "3d10",
+          "type": "ammo"
+        }
+      ]
+    },
+    "keywords": [
+      "Ranged Two Handed",
+      "Range Medium",
+      "Bolt",
+      "Heavy",
+      "Penetration",
+      "Reload",
+      "Round 1",
+      "Stagger"
+    ],
+    "notes": "",
+    "acTarget": "gac"
+  },
+  "effects": [],
+  "folder": "E3QN01yjKJyDSuPq",
+  "sort": 13,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

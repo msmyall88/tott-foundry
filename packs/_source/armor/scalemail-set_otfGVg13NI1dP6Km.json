@@ -1,0 +1,44 @@
+{
+  "_id": "otfGVg13NI1dP6Km",
+  "_key": "!items!otfGVg13NI1dP6Km",
+  "name": "Scalemail Set",
+  "type": "armor",
+  "img": "icons/svg/statue.svg",
+  "system": {
+    "description": "",
+    "source": "ToTT Players Guide",
+    "identifier": "scalemail-set",
+    "quantity": 1,
+    "weight": 41.5,
+    "value": 2820,
+    "location": "carried",
+    "hp": {
+      "value": 359,
+      "max": 359
+    },
+    "slot": "set",
+    "category": "heavy",
+    "pieces": 4,
+    "ac": 8.04,
+    "dp": 2.86,
+    "dr": 1.37,
+    "cp": 4.26,
+    "mac": 0,
+    "cover": 0
+  },
+  "effects": [],
+  "folder": "iLv2YCZOJ3PFLXBt",
+  "sort": 24,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

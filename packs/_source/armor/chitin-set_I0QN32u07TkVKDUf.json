@@ -1,0 +1,44 @@
+{
+  "_id": "I0QN32u07TkVKDUf",
+  "_key": "!items!I0QN32u07TkVKDUf",
+  "name": "Chitin Set",
+  "type": "armor",
+  "img": "icons/svg/statue.svg",
+  "system": {
+    "description": "",
+    "source": "ToTT Players Guide",
+    "identifier": "chitin-set",
+    "quantity": 1,
+    "weight": 27.6,
+    "value": 1207,
+    "location": "carried",
+    "hp": {
+      "value": 194,
+      "max": 194
+    },
+    "slot": "set",
+    "category": "medium",
+    "pieces": 4,
+    "ac": 5.09,
+    "dp": 1.88,
+    "dr": 1.0,
+    "cp": 3.72,
+    "mac": 0,
+    "cover": 0
+  },
+  "effects": [],
+  "folder": "iLv2YCZOJ3PFLXBt",
+  "sort": 13,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

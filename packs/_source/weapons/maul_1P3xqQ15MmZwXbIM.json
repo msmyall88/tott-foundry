@@ -1,0 +1,68 @@
+{
+  "_id": "1P3xqQ15MmZwXbIM",
+  "_key": "!items!1P3xqQ15MmZwXbIM",
+  "name": "Maul",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "<p><em>Cudgels</em></p>",
+    "source": "ToTT Players Guide",
+    "identifier": "maul",
+    "quantity": 1,
+    "weight": 10.0,
+    "value": 420,
+    "location": "carried",
+    "craftLevel": "common",
+    "durability": 22,
+    "hp": {
+      "value": 120,
+      "max": 120
+    },
+    "slot": "none",
+    "category": "cudgel",
+    "hands": "two",
+    "grip": "two",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 20,
+    "critFailure": 1,
+    "damage": {
+      "parts": [
+        {
+          "formula": "2d6",
+          "type": "bludgeon"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "2d10",
+          "type": "bludgeon"
+        }
+      ]
+    },
+    "keywords": [
+      "Compound",
+      "Heavy",
+      "Deadly",
+      "Stagger",
+      "Unwieldly"
+    ],
+    "notes": "",
+    "acTarget": "gac"
+  },
+  "effects": [],
+  "folder": "7WGp36pmJlioL68n",
+  "sort": 19,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

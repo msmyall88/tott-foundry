@@ -1,0 +1,571 @@
+{
+  "_id": "eAHXJnMojQprqNYU",
+  "_key": "!items!eAHXJnMojQprqNYU",
+  "name": "Human",
+  "type": "race",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "description": "<p>Humans are the most broadly adaptable Human Folk Race. Traditional Human societies place substantial weight upon surname, descent, inherited status, family reputation, title, and social mobility. At the same time, Humans are exceptionally willing to invent, borrow, reorganize, and discard institutions when circumstances demand it. Their strength as a Race lies less in one specific biological specialization than in the number of directions an individual Human can develop.</p><ul><li><strong>Resistances:</strong> Poison</li><li><strong>Immunities:</strong> Petrified Condition</li><li><strong>Weaknesses:</strong> Curses</li><li><strong>Vulnerability:</strong> None</li><li><strong>Damage Protection:</strong> None</li></ul>",
+    "source": "ToTT Players Guide",
+    "identifier": "human",
+    "folk": "Human Folk",
+    "playable": true,
+    "attributes": {
+      "str": {
+        "formula": "5d4",
+        "base": 13,
+        "max": null
+      },
+      "dex": {
+        "formula": "5d4",
+        "base": 13,
+        "max": null
+      },
+      "con": {
+        "formula": "5d4",
+        "base": 13,
+        "max": null
+      },
+      "int": {
+        "formula": "5d4",
+        "base": 13,
+        "max": null
+      },
+      "wis": {
+        "formula": "5d4",
+        "base": 13,
+        "max": null
+      },
+      "per": {
+        "formula": "5d4",
+        "base": 13,
+        "max": null
+      },
+      "cha": {
+        "formula": "5d4",
+        "base": 13,
+        "max": null
+      },
+      "dis": {
+        "formula": "5d4",
+        "base": 13,
+        "max": null
+      },
+      "luk": {
+        "formula": "5d4",
+        "base": 13,
+        "max": null
+      }
+    },
+    "compounds": {
+      "agi": {
+        "formula": "4d3",
+        "base": 8,
+        "max": null
+      },
+      "app": {
+        "formula": "4d3",
+        "base": 8,
+        "max": null
+      },
+      "end": {
+        "formula": "4d3",
+        "base": 8,
+        "max": null
+      },
+      "ent": {
+        "formula": "4d3",
+        "base": 8,
+        "max": null
+      },
+      "ini": {
+        "formula": "4d3",
+        "base": 8,
+        "max": null
+      },
+      "met": {
+        "formula": "4d3",
+        "base": 8,
+        "max": null
+      },
+      "poi": {
+        "formula": "4d3",
+        "base": 8,
+        "max": null
+      },
+      "psy": {
+        "formula": "4d3",
+        "base": 8,
+        "max": null
+      },
+      "spi": {
+        "formula": "4d3",
+        "base": 8,
+        "max": null
+      }
+    },
+    "lifespan": 80,
+    "stages": {
+      "baby": "0–1",
+      "toddler": "2-3",
+      "child": "4–10",
+      "preteen": "11-12",
+      "teenager": "13–19",
+      "youngAdult": "20–29",
+      "adult": "30–39",
+      "matureAdult": "40–59",
+      "senior": "60–79"
+    },
+    "size": "medium",
+    "heightWeight": "5'2\"–5'9\", 138–188 lb.; 5'0\"–5'7\", 120–168 lb.",
+    "movement": {
+      "land": 30,
+      "burrow": 0,
+      "climb": 0,
+      "jump": 0,
+      "swim": 0,
+      "fly": 0,
+      "glide": 0
+    },
+    "senses": {
+      "vision": 5,
+      "lowlight": 0,
+      "duskvision": 0,
+      "darkvision": 0,
+      "special": ""
+    },
+    "languages": "",
+    "drTypes": {
+      "poison": 1,
+      "curse": -1
+    },
+    "dpTypes": {},
+    "dp": 0,
+    "resourceAccess": {
+      "stamina": false,
+      "mana": false,
+      "favor": false,
+      "spellpower": false,
+      "ki": false,
+      "influence": false
+    },
+    "folkRacial": "<p>Folk Racial — Human Spirit At character creation, gain: one additional Feat for which you qualify. When using Hardcore Rules, you may instead choose to begin with: no mandatory Character Flaw.</p>",
+    "raceRacial": "<p>Gain: one additional Language. Increase: one chosen Primary Attribute by +1 and one chosen Compound Attribute by +2.</p>",
+    "ethnicities": [
+      {
+        "name": "Pureblood",
+        "bonuses": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "per": 0,
+          "cha": 0,
+          "dis": 0,
+          "luk": 0,
+          "agi": 0,
+          "app": 0,
+          "end": 0,
+          "ent": 0,
+          "ini": 0,
+          "met": 0,
+          "poi": 0,
+          "psy": 0,
+          "spi": 0
+        },
+        "trait": "Pureblooded Prestige: Choose an additional non-1st-Level-Only Feat, an additional Profession, an additional Background, or removal of the Character Flaw requirement.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.e9XH2CFfLlrWlIQl",
+            "name": "Pureblooded Prestige",
+            "level": 0,
+            "optional": false
+          }
+        ]
+      },
+      {
+        "name": "Mudblood",
+        "bonuses": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "per": 0,
+          "cha": 0,
+          "dis": 0,
+          "luk": 0,
+          "agi": 0,
+          "app": 0,
+          "end": 0,
+          "ent": 0,
+          "ini": 0,
+          "met": 0,
+          "poi": 0,
+          "psy": 0,
+          "spi": 0
+        },
+        "trait": "Patchwork Heritage: Choose +10 Climb, +10 Swim, +5 Land Movement, Lowlight Vision, one Language, two Skills, +8 Maximum HP, or +2 racial maximum to one Attribute.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.mvLsCMnSUpNipRaF",
+            "name": "Patchwork Heritage",
+            "level": 0,
+            "optional": false
+          }
+        ]
+      },
+      {
+        "name": "Half-Elf",
+        "bonuses": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "per": 0,
+          "cha": 0,
+          "dis": 0,
+          "luk": 2,
+          "agi": 0,
+          "app": 0,
+          "end": 0,
+          "ent": 0,
+          "ini": 0,
+          "met": 0,
+          "poi": 0,
+          "psy": 1,
+          "spi": 1
+        },
+        "trait": "Inherited Longevity: Increase Maximum Lifespan by 5 × Constitution Score and gain resistance to magical aging.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.0x7mB6y6WC4DNbF5",
+            "name": "Inherited Longevity",
+            "level": 0,
+            "optional": false
+          }
+        ]
+      },
+      {
+        "name": "Half-Green",
+        "bonuses": {
+          "str": 0,
+          "dex": 0,
+          "con": 2,
+          "int": 0,
+          "wis": 0,
+          "per": 0,
+          "cha": 0,
+          "dis": 0,
+          "luk": 0,
+          "agi": 0,
+          "app": 0,
+          "end": 0,
+          "ent": 0,
+          "ini": 1,
+          "met": 0,
+          "poi": 0,
+          "psy": 0,
+          "spi": 1
+        },
+        "trait": "Chlorophyll Skin: Daytime Short Rests restore 6 additional HP.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.2G14HAkvJEA8qLEd",
+            "name": "Chlorophyll Skin",
+            "level": 0,
+            "optional": false
+          }
+        ]
+      },
+      {
+        "name": "Half-Giant",
+        "bonuses": {
+          "str": 2,
+          "dex": 0,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "per": 0,
+          "cha": 0,
+          "dis": 0,
+          "luk": 0,
+          "agi": 0,
+          "app": 0,
+          "end": 0,
+          "ent": 0,
+          "ini": 0,
+          "met": 0,
+          "poi": 2,
+          "psy": 0,
+          "spi": 0
+        },
+        "trait": "Giant's Build: Size becomes Tall and gain one additional starting Hit-Die.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.2JtPZrMuCq7D0i3r",
+            "name": "Giant's Build",
+            "level": 0,
+            "optional": false
+          }
+        ]
+      },
+      {
+        "name": "Half-Fae",
+        "bonuses": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "per": 0,
+          "cha": 2,
+          "dis": 0,
+          "luk": 0,
+          "agi": 0,
+          "app": 1,
+          "end": 0,
+          "ent": 1,
+          "ini": 0,
+          "met": 0,
+          "poi": 0,
+          "psy": 0,
+          "spi": 0
+        },
+        "trait": "Fey Quirk: Social and Performance Checks critically succeed on natural 18–20.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.ulV2ve0b75bsPz16",
+            "name": "Fey Quirk",
+            "level": 0,
+            "optional": false
+          }
+        ]
+      },
+      {
+        "name": "Half-Monster",
+        "bonuses": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 0,
+          "wis": 2,
+          "per": 0,
+          "cha": 0,
+          "dis": 0,
+          "luk": 0,
+          "agi": 2,
+          "app": 0,
+          "end": 0,
+          "ent": 0,
+          "ini": 0,
+          "met": 0,
+          "poi": 0,
+          "psy": 0,
+          "spi": 0
+        },
+        "trait": "Monstrous Inheritance: Choose a Natural Weapon; one attack per round may be made with it as a Bonus Action.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.gDQUB4HqGL1HaRQJ",
+            "name": "Monstrous Inheritance",
+            "level": 0,
+            "optional": false
+          }
+        ]
+      },
+      {
+        "name": "Half-Paw",
+        "bonuses": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "per": 2,
+          "cha": 0,
+          "dis": 0,
+          "luk": 0,
+          "agi": 1,
+          "app": 0,
+          "end": 0,
+          "ent": 0,
+          "ini": 1,
+          "met": 0,
+          "poi": 0,
+          "psy": 0,
+          "spi": 0
+        },
+        "trait": "Inherited Senses: Scent 30 ft.; Advantage on smell- and hearing-related Sensory Checks.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.3Yh8hg7D9VC3cuDp",
+            "name": "Inherited Senses",
+            "level": 0,
+            "optional": false
+          }
+        ]
+      },
+      {
+        "name": "Half-Scale",
+        "bonuses": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "per": 0,
+          "cha": 0,
+          "dis": 2,
+          "luk": 0,
+          "agi": 0,
+          "app": 0,
+          "end": 0,
+          "ent": 0,
+          "ini": 0,
+          "met": 1,
+          "poi": 0,
+          "psy": 1,
+          "spi": 0
+        },
+        "trait": "Cold-Blooded Recovery: Short Rests recover +2 Fatigue and +1 Exhaustion; Long Rests recover +5 Fatigue and +2 Exhaustion.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.pbeHteEL4IZyXBcv",
+            "name": "Cold-Blooded Recovery",
+            "level": 0,
+            "optional": false
+          }
+        ]
+      },
+      {
+        "name": "Half-Fin",
+        "bonuses": {
+          "str": 0,
+          "dex": 2,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "per": 0,
+          "cha": 0,
+          "dis": 0,
+          "luk": 0,
+          "agi": 0,
+          "app": 0,
+          "end": 1,
+          "ent": 0,
+          "ini": 0,
+          "met": 0,
+          "poi": 1,
+          "psy": 0,
+          "spi": 0
+        },
+        "trait": "Amphibious Heritage: Swim 30 ft.; hold breath for rounds equal to 5 × Constitution Modifier.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.sFdfaTEDF8KVIZJv",
+            "name": "Amphibious Heritage",
+            "level": 0,
+            "optional": false
+          }
+        ]
+      },
+      {
+        "name": "Half-Strange",
+        "bonuses": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 2,
+          "wis": 0,
+          "per": 0,
+          "cha": 0,
+          "dis": 0,
+          "luk": 0,
+          "agi": 0,
+          "app": 1,
+          "end": 1,
+          "ent": 0,
+          "ini": 0,
+          "met": 0,
+          "poi": 0,
+          "psy": 0,
+          "spi": 0
+        },
+        "trait": "Normal Is Temporary: Resistant to unwilling Alteration School Spells.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.lNz54rCSLriqaCRk",
+            "name": "Normal Is Temporary",
+            "level": 0,
+            "optional": false
+          }
+        ]
+      },
+      {
+        "name": "Half-Life",
+        "bonuses": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "per": 2,
+          "cha": 0,
+          "dis": 0,
+          "luk": 0,
+          "agi": 0,
+          "app": 0,
+          "end": 0,
+          "ent": 0,
+          "ini": 0,
+          "met": 1,
+          "poi": 0,
+          "psy": 1,
+          "spi": 0
+        },
+        "trait": "Death-Touched Metabolism: Require food or water only every other day. While dying instead of your negative hit-points doubling, they go up 1.5 times.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.q03QLtIdl7inUTm5",
+            "name": "Death-Touched Metabolism",
+            "level": 0,
+            "optional": false
+          }
+        ]
+      }
+    ],
+    "ethnicity": -1,
+    "grants": [
+      {
+        "uuid": "Compendium.tott.races.Item.SDdc9X6wWTlvNsaX",
+        "name": "Human Spirit (Human Folk)",
+        "level": 0,
+        "optional": false
+      },
+      {
+        "uuid": "Compendium.tott.races.Item.nqg9aG2gLqb37ioY",
+        "name": "Cultural Absorption",
+        "level": 0,
+        "optional": false
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "EYkqsJOaVl0ItgfS",
+  "sort": 4,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

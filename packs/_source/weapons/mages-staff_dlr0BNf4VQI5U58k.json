@@ -1,0 +1,64 @@
+{
+  "_id": "dlr0BNf4VQI5U58k",
+  "_key": "!items!dlr0BNf4VQI5U58k",
+  "name": "Mages Staff",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "<p><em>Arcane Foci</em></p><p>Grants the caster +1 per die to spell Damage Rolls</p>",
+    "source": "ToTT Players Guide",
+    "identifier": "mages-staff",
+    "quantity": 1,
+    "weight": 5.0,
+    "value": 1972,
+    "location": "carried",
+    "craftLevel": "common",
+    "durability": 9,
+    "hp": {
+      "value": 20,
+      "max": 20
+    },
+    "slot": "none",
+    "category": "arcaneFocus",
+    "hands": "two",
+    "grip": "two",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 20,
+    "critFailure": 1,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d4",
+          "type": "bludgeon"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "1d6",
+          "type": "bludgeon"
+        }
+      ]
+    },
+    "keywords": [
+      "Focus"
+    ],
+    "notes": "Grants the caster +1 per die to spell Damage Rolls",
+    "acTarget": "gac"
+  },
+  "effects": [],
+  "folder": "w7gko8MkpWPNvCMz",
+  "sort": 2,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

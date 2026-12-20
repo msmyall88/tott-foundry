@@ -1,0 +1,46 @@
+<section class="tab mount {{tab.cssClass}}" data-group="primary" data-tab="mount">
+  <div class="npc-grid">
+    <div class="panel">
+      <h3>{{localize "TOTT.Mount.Details"}}</h3>
+      <div class="details-grid">
+        <div class="form-group"><label>{{localize "TOTT.Mount.Species"}}</label><input type="text" name="system.details.species" value="{{source.details.species}}"></div>
+        <div class="form-group"><label>{{localize "TOTT.Mount.Type"}}</label><select name="system.details.mountType">{{selectOptions config.mountTypes selected=source.details.mountType}}</select></div>
+        <div class="form-group"><label>{{localize "TOTT.Level"}}</label><input type="number" name="system.details.level" value="{{source.details.level}}"></div>
+        <div class="form-group"><label>{{localize "TOTT.Character.Age"}}</label><input type="number" name="system.details.age" value="{{source.details.age}}"></div>
+        <div class="form-group"><label>{{localize "TOTT.Character.Size"}}</label><select name="system.size">{{selectOptions config.sizes selected=source.size labelAttr="label"}}</select></div>
+        <div class="form-group"><label>{{localize "TOTT.Mount.Training"}}</label><input type="number" name="system.mount.training" value="{{source.mount.training}}" min="0" max="10"></div>
+        <div class="form-group"><label>{{localize "TOTT.Mount.Loyalty"}}</label><input type="number" name="system.mount.loyalty" value="{{source.mount.loyalty}}"></div>
+        <div class="form-group"><label>{{localize "TOTT.Mount.MaxRiders"}}</label><input type="number" name="system.mount.maxRiders" value="{{source.mount.maxRiders}}"></div>
+        <div class="form-group"><label>{{localize "TOTT.Mount.CarryMult"}}</label><input type="number" step="0.1" name="system.mount.carryMultiplier" value="{{source.mount.carryMultiplier}}"></div>
+        <div class="form-group"><label>{{localize "TOTT.Mount.Draft"}}</label><input type="number" name="system.mount.draftCapacity" value="{{source.mount.draftCapacity}}"></div>
+        <div class="form-group"><label>{{localize "TOTT.Mount.Value"}}</label><input type="number" name="system.mount.value" value="{{source.mount.value}}"></div>
+        <div class="form-group"><label>{{localize "TOTT.Mount.Controlled"}}</label><input type="checkbox" name="system.mount.controlled" {{checked source.mount.controlled}}></div>
+      </div>
+      <div class="form-group stacked"><label>{{localize "TOTT.Mount.Commands"}}</label><input type="text" name="system.mount.commands" value="{{source.mount.commands}}"></div>
+      <div class="form-group stacked"><label>{{localize "TOTT.Mount.Tack"}}</label><input type="text" name="system.mount.tack" value="{{source.mount.tack}}"></div>
+    </div>
+    <div class="panel">
+      <h3>{{localize "TOTT.Mount.Riders"}}</h3>
+      <ul class="linked-list">
+        {{#each riders}}<li><img src="{{img}}"><a data-action="openLinked" data-uuid="{{uuid}}">{{name}}</a><a class="item-control" data-action="unlink" data-path="mount.riders" data-uuid="{{uuid}}"><i class="fa-solid fa-link-slash"></i></a></li>
+        {{else}}<li class="empty drop-hint">{{localize "TOTT.Mount.DropRider"}}</li>{{/each}}
+      </ul>
+      <h3>{{localize "TOTT.Needs.Title"}}</h3>
+      <div class="form-row">
+        <div class="form-group"><label>{{localize "TOTT.Needs.Food"}}</label><input type="number" name="system.mount.food.value" value="{{source.mount.food.value}}"> / {{source.mount.food.max}}</div>
+        <div class="form-group"><label>{{localize "TOTT.Needs.Water"}}</label><input type="number" name="system.mount.water.value" value="{{source.mount.water.value}}"> / {{source.mount.water.max}}</div>
+      </div>
+      <div class="attr-strip">
+        {{#each attributes}}<div class="attr-box rollable" data-action="roll" data-roll-type="attribute" data-key="{{key}}"><label>{{abbr}}</label><span class="score">{{score}}</span><span class="mod">{{modLabel}}</span></div>{{/each}}
+      </div>
+    </div>
+    <div class="panel quick-actions wide">
+      <h3>{{localize "TOTT.Overview.Actions"}}</h3>
+      <ol class="item-list">{{#each usable}}{{> "systems/tott/templates/actor/parts/item-row.hbs"}}{{else}}<li class="empty">—</li>{{/each}}</ol>
+    </div>
+    <div class="panel wide">
+      <h3>{{localize "TOTT.Roleplay.Notes"}}</h3>
+      <prose-mirror name="system.details.notes" value="{{source.details.notes}}" toggled>{{{enriched.notes}}}</prose-mirror>
+    </div>
+  </div>
+</section>

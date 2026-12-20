@@ -1,0 +1,24 @@
+{
+  "_id": "mo45Ip5kkRfHyxLd",
+  "_key": "!macros!mo45Ip5kkRfHyxLd",
+  "name": "Award XP (Party)",
+  "type": "script",
+  "img": "icons/svg/upgrade.svg",
+  "command": "if (!game.user.isGM) return ui.notifications.warn('GM only');\nconst amount = await foundry.applications.api.DialogV2.prompt({window:{title:'Award XP'}, content:'<input type=\"number\" name=\"xp\" value=\"100\" autofocus>', ok:{callback:(e,b)=>Number(b.form.elements.xp.value)}});\nif (!amount) return;\nfor (const a of game.actors.filter(a => a.type === 'character' && a.hasPlayerOwner)) await a.awardXP(amount, {pending:true});\nChatMessage.create({content:`<p>The party earns <strong>${amount}</strong> pending XP.</p>`});",
+  "scope": "global",
+  "author": null,
+  "folder": null,
+  "sort": 3,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

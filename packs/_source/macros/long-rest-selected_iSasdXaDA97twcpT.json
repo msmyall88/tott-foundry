@@ -1,0 +1,24 @@
+{
+  "_id": "iSasdXaDA97twcpT",
+  "_key": "!macros!iSasdXaDA97twcpT",
+  "name": "Long Rest (Selected)",
+  "type": "script",
+  "img": "icons/svg/sleep.svg",
+  "command": "for (const t of canvas.tokens.controlled) await t.actor?.longRest();",
+  "scope": "global",
+  "author": null,
+  "folder": null,
+  "sort": 1,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

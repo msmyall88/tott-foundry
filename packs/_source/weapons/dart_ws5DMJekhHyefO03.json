@@ -1,0 +1,67 @@
+{
+  "_id": "ws5DMJekhHyefO03",
+  "_key": "!items!ws5DMJekhHyefO03",
+  "name": "Dart",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "<p><em>Thrown Weapons</em></p>",
+    "source": "ToTT Players Guide",
+    "identifier": "dart",
+    "quantity": 1,
+    "weight": 0.3,
+    "value": 21,
+    "location": "carried",
+    "craftLevel": "common",
+    "durability": 3,
+    "hp": {
+      "value": 3,
+      "max": 3
+    },
+    "slot": "none",
+    "category": "thrown",
+    "hands": "one",
+    "grip": "one",
+    "ranged": true,
+    "attackAttribute": "auto",
+    "critSuccess": 19,
+    "critFailure": 2,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d3",
+          "type": "piercing"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "1d6",
+          "type": "piercing"
+        }
+      ]
+    },
+    "keywords": [
+      "Ranged One Handed",
+      "Light",
+      "Precision",
+      "Thrown Medium"
+    ],
+    "notes": "",
+    "acTarget": "gac"
+  },
+  "effects": [],
+  "folder": "7jt0somQluhoX6sU",
+  "sort": 75,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

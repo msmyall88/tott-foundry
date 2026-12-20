@@ -1,0 +1,28 @@
+{
+  "_id": "nqg9aG2gLqb37ioY",
+  "_key": "!items!nqg9aG2gLqb37ioY",
+  "name": "Cultural Absorption (Human)",
+  "type": "feature",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "description": "<p>Gain: one additional Language. Increase: one chosen Primary Attribute by +1 and one chosen Compound Attribute by +2.</p>",
+    "source": "ToTT Players Guide",
+    "featureType": "racial",
+    "durationText": "Permanent"
+  },
+  "effects": [],
+  "folder": "TONtwf9jD0pyHS5n",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

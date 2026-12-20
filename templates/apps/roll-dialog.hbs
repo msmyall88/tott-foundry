@@ -1,0 +1,76 @@
+<div class="tott-roll-dialog-body">
+  {{#if partsSummary.length}}
+  <p class="roll-parts">{{#each partsSummary}}<span class="tag">{{this}}</span>{{/each}}</p>
+  {{/if}}
+
+  {{#if isD20}}
+  <fieldset class="advantage">
+    <legend>{{localize "TOTT.Roll.Advantage"}}</legend>
+    <div class="advantage-buttons">
+      {{#each advantageLevels}}
+      <button type="button" class="{{#if active}}active{{/if}}" data-action="setAdvantage" data-value="{{value}}" data-tooltip="{{label}}">{{#if (gt value 0)}}+{{/if}}{{value}}</button>
+      {{/each}}
+    </div>
+  </fieldset>
+  {{/if}}
+
+  <div class="form-row">
+    <div class="form-group"><label>{{localize "TOTT.Roll.Bonus"}}</label><input type="number" name="bonus" value="{{state.bonus}}"></div>
+    <div class="form-group"><label>{{localize "TOTT.Roll.Penalty"}}</label><input type="number" name="penalty" value="{{state.penalty}}" min="0"></div>
+    <div class="form-group"><label>{{localize "TOTT.Roll.ExtraDice"}}</label><input type="text" name="extraDice" value="{{state.extraDice}}" placeholder="1d4"></div>
+  </div>
+
+  {{#if state.modifiers.length}}
+  <fieldset class="auto-modifiers">
+    <legend>{{localize "TOTT.Roll.Modifiers"}}</legend>
+    <ul>
+      {{#each state.modifiers}}
+      <li>
+        {{#if optional}}<input type="checkbox" name="mod{{@index}}" {{checked enabled}}>{{else}}<i class="fa-solid fa-check"></i>{{/if}}
+        <span class="mod-label">{{label}}</span>
+        <span class="mod-value">{{type}} {{value}}</span>
+      </li>
+      {{/each}}
+    </ul>
+  </fieldset>
+  {{/if}}
+
+  <div class="form-row">
+    <div class="form-group">
+      <label>{{localize "TOTT.Roll.Target"}}</label>
+      <select name="targetType">{{selectOptions vsTypes selected=state.targetType}}</select>
+    </div>
+    <div class="form-group"><label>{{localize "TOTT.Roll.TargetValue"}}</label><input type="number" name="targetValue" value="{{state.targetValue}}"></div>
+    {{#if isD20}}
+    <div class="form-group"><label data-tooltip="TOTT.Roll.CritRangeHint">{{localize "TOTT.Roll.CritRange"}}</label><input type="number" name="critSuccess" value="{{state.critSuccess}}" min="2" max="20" placeholder="20"></div>
+    {{/if}}
+  </div>
+
+  <fieldset class="advanced collapsible {{#unless advancedOpen}}collapsed{{/unless}}">
+    <legend><a data-action="toggleSection"><i class="fa-solid fa-caret-{{#if advancedOpen}}down{{else}}right{{/if}}"></i> {{localize "TOTT.Roll.Advanced"}}</a></legend>
+    {{#if advancedOpen}}
+    <div class="form-row">
+      <div class="form-group"><label data-tooltip="TOTT.Roll.UpgradesHint">{{localize "TOTT.Roll.Upgrades"}}</label><input type="number" name="upgrades" value="{{state.upgrades}}"></div>
+      <div class="form-group"><label data-tooltip="TOTT.Roll.RerollHint">{{localize "TOTT.Roll.Reroll"}}</label><input type="number" name="reroll" value="{{state.reroll}}" min="0"></div>
+      <div class="form-group"><label data-tooltip="TOTT.Roll.TakeHint">{{localize "TOTT.Roll.Take"}}</label><input type="number" name="take" value="{{state.take}}" min="0"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label data-tooltip="TOTT.Roll.ProtectionHint">{{localize "TOTT.Roll.Protection"}}</label><input type="number" name="protection" value="{{state.protection}}" min="0"></div>
+      <div class="form-group"><label data-tooltip="TOTT.Roll.DoubtHint">{{localize "TOTT.Roll.Doubt"}}</label><input type="number" name="doubt" value="{{state.doubt}}" min="0"></div>
+      <div class="form-group checkbox"><label>{{localize "TOTT.Roll.Explode"}}</label><input type="checkbox" name="explode" {{checked state.explode}}></div>
+    </div>
+    {{/if}}
+  </fieldset>
+
+  <div class="form-group">
+    <label>{{localize "TOTT.Roll.Visibility"}}</label>
+    <select name="rollMode">{{#each rollModes}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+  </div>
+
+  <div class="formula-preview-wrap"><label>{{localize "TOTT.Roll.Formula"}}</label><code class="formula-preview">{{preview}}</code></div>
+
+  <footer class="form-footer">
+    <button type="submit" class="roll-button"><i class="fa-solid fa-dice-d20"></i> {{localize "TOTT.Roll.Roll"}}</button>
+    <button type="button" data-action="cancel"><i class="fa-solid fa-xmark"></i> {{localize "Cancel"}}</button>
+  </footer>
+</div>

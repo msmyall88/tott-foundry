@@ -1,0 +1,66 @@
+{
+  "_id": "tPsNDitj9l7UK5x3",
+  "_key": "!items!tPsNDitj9l7UK5x3",
+  "name": "Falx",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "<p><em>Curved Swords</em></p>",
+    "source": "ToTT Players Guide",
+    "identifier": "falx",
+    "quantity": 1,
+    "weight": 3.0,
+    "value": 465,
+    "location": "carried",
+    "craftLevel": "common",
+    "durability": 15,
+    "hp": {
+      "value": 36,
+      "max": 36
+    },
+    "slot": "none",
+    "category": "curvedSword",
+    "hands": "two",
+    "grip": "two",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 18,
+    "critFailure": 2,
+    "damage": {
+      "parts": [
+        {
+          "formula": "3d4",
+          "type": "slashing"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "3d8",
+          "type": "slashing"
+        }
+      ]
+    },
+    "keywords": [
+      "Deadly",
+      "Exotic",
+      "Lethal"
+    ],
+    "notes": "",
+    "acTarget": "gac"
+  },
+  "effects": [],
+  "folder": "KKR9xtGbgAvS2JOk",
+  "sort": 23,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

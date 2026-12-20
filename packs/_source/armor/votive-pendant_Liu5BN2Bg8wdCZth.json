@@ -1,0 +1,42 @@
+{
+  "_id": "Liu5BN2Bg8wdCZth",
+  "_key": "!items!Liu5BN2Bg8wdCZth",
+  "name": "Votive Pendant",
+  "type": "armor",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "",
+    "source": "ToTT Players Guide",
+    "identifier": "votive-pendant",
+    "quantity": 1,
+    "weight": 0.4,
+    "value": 61,
+    "location": "carried",
+    "durability": 6,
+    "hp": {
+      "value": 8,
+      "max": 8
+    },
+    "slot": "neck",
+    "category": "accessory",
+    "ac": 0.007,
+    "dp": 0.01,
+    "dr": 0.006,
+    "cp": 0.007
+  },
+  "effects": [],
+  "folder": "3zCnTBOBDmec6mTw",
+  "sort": 43,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

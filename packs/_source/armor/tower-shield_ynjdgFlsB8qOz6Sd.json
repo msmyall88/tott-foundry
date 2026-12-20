@@ -1,0 +1,51 @@
+{
+  "_id": "ynjdgFlsB8qOz6Sd",
+  "_key": "!items!ynjdgFlsB8qOz6Sd",
+  "name": "Tower Shield",
+  "type": "armor",
+  "img": "icons/svg/shield.svg",
+  "system": {
+    "description": "<p>Full-length rectangular wall of wood and iron providing exceptional frontal Cover.</p>",
+    "source": "ToTT Players Guide",
+    "identifier": "tower-shield",
+    "quantity": 1,
+    "weight": 18.0,
+    "value": 520,
+    "location": "carried",
+    "durability": 28,
+    "hp": {
+      "value": 106,
+      "max": 106
+    },
+    "slot": "shield",
+    "category": "shieldHeavy",
+    "ac": 2.49,
+    "dp": 1.22,
+    "dr": 0.64,
+    "cp": 2.05,
+    "cover": 50,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d2",
+          "type": "bludgeon"
+        }
+      ]
+    }
+  },
+  "effects": [],
+  "folder": "BHUPO41DdGZ9UH7P",
+  "sort": 10,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

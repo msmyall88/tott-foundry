@@ -1,0 +1,44 @@
+{
+  "_id": "zzOriNPehKxB9AcA",
+  "_key": "!items!zzOriNPehKxB9AcA",
+  "name": "Chain Set",
+  "type": "armor",
+  "img": "icons/svg/statue.svg",
+  "system": {
+    "description": "",
+    "source": "ToTT Players Guide",
+    "identifier": "chain-set",
+    "quantity": 1,
+    "weight": 23.9,
+    "value": 1227,
+    "location": "carried",
+    "hp": {
+      "value": 157,
+      "max": 157
+    },
+    "slot": "set",
+    "category": "medium",
+    "pieces": 3,
+    "ac": 3.65,
+    "dp": 1.22,
+    "dr": 0.72,
+    "cp": 2.88,
+    "mac": 0,
+    "cover": 0
+  },
+  "effects": [],
+  "folder": "iLv2YCZOJ3PFLXBt",
+  "sort": 12,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

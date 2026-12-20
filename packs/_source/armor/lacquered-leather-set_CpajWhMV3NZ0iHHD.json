@@ -1,0 +1,44 @@
+{
+  "_id": "CpajWhMV3NZ0iHHD",
+  "_key": "!items!CpajWhMV3NZ0iHHD",
+  "name": "Lacquered Leather Set",
+  "type": "armor",
+  "img": "icons/svg/statue.svg",
+  "system": {
+    "description": "",
+    "source": "ToTT Players Guide",
+    "identifier": "lacquered-leather-set",
+    "quantity": 1,
+    "weight": 9.5,
+    "value": 507,
+    "location": "carried",
+    "hp": {
+      "value": 91,
+      "max": 91
+    },
+    "slot": "set",
+    "category": "light",
+    "pieces": 3,
+    "ac": 2.06,
+    "dp": 1.05,
+    "dr": 0.43,
+    "cp": 1.88,
+    "mac": 0,
+    "cover": 0
+  },
+  "effects": [],
+  "folder": "iLv2YCZOJ3PFLXBt",
+  "sort": 3,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

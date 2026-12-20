@@ -1,0 +1,42 @@
+{
+  "_id": "Clo5ETJBNpkHk6M4",
+  "_key": "!items!Clo5ETJBNpkHk6M4",
+  "name": "Arm Ring",
+  "type": "armor",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "",
+    "source": "ToTT Players Guide",
+    "identifier": "arm-ring",
+    "quantity": 1,
+    "weight": 0.3,
+    "value": 48,
+    "location": "carried",
+    "durability": 6,
+    "hp": {
+      "value": 9,
+      "max": 9
+    },
+    "slot": "arm",
+    "category": "accessory",
+    "ac": 0.007,
+    "dp": 0.009,
+    "dr": 0.005,
+    "cp": 0.007
+  },
+  "effects": [],
+  "folder": "3zCnTBOBDmec6mTw",
+  "sort": 3,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

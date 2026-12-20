@@ -1,0 +1,45 @@
+<section class="tab npc {{tab.cssClass}}" data-group="primary" data-tab="npc">
+  <div class="npc-grid">
+    <div class="panel">
+      <h3>{{localize "TOTT.NPC.Details"}}</h3>
+      <div class="details-grid">
+        <div class="form-group"><label>{{localize "TOTT.Level"}}</label><input type="number" name="system.details.level" value="{{source.details.level}}"></div>
+        <div class="form-group"><label>{{localize "TOTT.NPC.CreatureType"}}</label><input type="text" name="system.details.creatureType" value="{{source.details.creatureType}}"></div>
+        <div class="form-group"><label>{{localize "TOTT.NPC.Folk"}}</label><input type="text" name="system.details.folk" value="{{source.details.folk}}"></div>
+        <div class="form-group"><label>{{localize "TOTT.NPC.Race"}}</label><input type="text" name="system.details.race" value="{{source.details.race}}"></div>
+        <div class="form-group"><label>{{localize "TOTT.NPC.CR"}}</label><input type="text" name="system.details.cr" value="{{source.details.cr}}"></div>
+        <div class="form-group"><label>{{localize "TOTT.NPC.XPValue"}}</label><input type="number" name="system.details.xpValue" value="{{source.details.xpValue}}"></div>
+        <div class="form-group"><label>{{localize "TOTT.NPC.Role"}}</label><input type="text" name="system.details.role" value="{{source.details.role}}"></div>
+        <div class="form-group"><label>{{localize "TOTT.Character.Size"}}</label><select name="system.size">{{selectOptions config.sizes selected=source.size labelAttr="label"}}</select></div>
+        <div class="form-group"><label>{{localize "TOTT.Character.Alignment"}}</label><input type="text" name="system.details.alignment" value="{{source.details.alignment}}"></div>
+        <div class="form-group"><label>{{localize "TOTT.NPC.Legendary"}}</label><input type="checkbox" name="system.details.legendary" {{checked source.details.legendary}}></div>
+      </div>
+      <div class="form-group stacked"><label>{{localize "TOTT.Character.Languages"}}</label><input type="text" name="system.languages" value="{{source.languages}}"></div>
+    </div>
+    <div class="panel attributes-compact">
+      <h3>{{localize "TOTT.Tab.Attributes"}}</h3>
+      <div class="attr-strip">
+        {{#each attributes}}<div class="attr-box rollable" data-action="roll" data-roll-type="attribute" data-key="{{key}}" data-tooltip="{{tooltip}}"><label>{{abbr}}</label><span class="score">{{score}}</span><span class="mod">{{modLabel}}</span></div>{{/each}}
+      </div>
+      <div class="attr-strip compounds">
+        {{#each compounds}}<div class="attr-box save rollable" data-action="roll" data-roll-type="save" data-key="{{key}}" data-tooltip="{{tooltip}}"><label>{{abbr}}</label><span class="score">{{score}}</span><span class="mod">{{modLabel}}</span></div>{{/each}}
+      </div>
+    </div>
+    <div class="panel quick-actions">
+      <h3>{{localize "TOTT.Overview.Actions"}}</h3>
+      <ol class="item-list">{{#each usable}}{{> "systems/tott/templates/actor/parts/item-row.hbs"}}{{else}}<li class="empty">—</li>{{/each}}</ol>
+    </div>
+    <div class="panel conditions">
+      <h3>{{localize "TOTT.Conditions"}}</h3>
+      <div class="condition-grid">
+        {{#each conditions}}<a class="condition {{#if active}}active{{/if}}" data-action="toggleCondition" data-condition="{{id}}" data-tooltip="<strong>{{name}}</strong><br>{{desc}}"><img src="{{img}}"><span>{{name}}</span></a>{{/each}}
+      </div>
+    </div>
+    <div class="panel wide">
+      <h3>{{localize "TOTT.Roleplay.Biography"}}</h3>
+      <prose-mirror name="system.details.biography" value="{{source.details.biography}}" toggled>{{{enriched.biography}}}</prose-mirror>
+      <h3>{{localize "TOTT.Roleplay.Notes"}}</h3>
+      <prose-mirror name="system.details.notes" value="{{source.details.notes}}" toggled>{{{enriched.notes}}}</prose-mirror>
+    </div>
+  </div>
+</section>

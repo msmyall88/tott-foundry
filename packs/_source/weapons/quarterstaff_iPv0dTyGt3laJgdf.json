@@ -1,0 +1,65 @@
+{
+  "_id": "iPv0dTyGt3laJgdf",
+  "_key": "!items!iPv0dTyGt3laJgdf",
+  "name": "Quarterstaff",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "<p><em>Staves</em></p>",
+    "source": "ToTT Players Guide",
+    "identifier": "quarterstaff",
+    "quantity": 1,
+    "weight": 3.9,
+    "value": 84,
+    "location": "carried",
+    "craftLevel": "common",
+    "durability": 10,
+    "hp": {
+      "value": 23,
+      "max": 23
+    },
+    "slot": "none",
+    "category": "stave",
+    "hands": "half",
+    "grip": "one",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 19,
+    "critFailure": 1,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d6",
+          "type": "bludgeon"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "1d12",
+          "type": "bludgeon"
+        }
+      ]
+    },
+    "keywords": [
+      "Reach",
+      "Stagger"
+    ],
+    "notes": "",
+    "acTarget": "gac"
+  },
+  "effects": [],
+  "folder": "D53tVlo9L4wxkoN6",
+  "sort": 64,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

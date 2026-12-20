@@ -1,0 +1,66 @@
+{
+  "_id": "BhNL6sUJmK0tF7Dx",
+  "_key": "!items!BhNL6sUJmK0tF7Dx",
+  "name": "Flail",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "<p><em>Cudgels</em></p>",
+    "source": "ToTT Players Guide",
+    "identifier": "flail",
+    "quantity": 1,
+    "weight": 3.0,
+    "value": 233,
+    "location": "carried",
+    "craftLevel": "common",
+    "durability": 11,
+    "hp": {
+      "value": 24,
+      "max": 24
+    },
+    "slot": "none",
+    "category": "cudgel",
+    "hands": "one",
+    "grip": "one",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 19,
+    "critFailure": 2,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d8",
+          "type": "bludgeon"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "2d6",
+          "type": "bludgeon"
+        }
+      ]
+    },
+    "keywords": [
+      "Awkward",
+      "Disarm",
+      "Flexible"
+    ],
+    "notes": "",
+    "acTarget": "gac"
+  },
+  "effects": [],
+  "folder": "7WGp36pmJlioL68n",
+  "sort": 17,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

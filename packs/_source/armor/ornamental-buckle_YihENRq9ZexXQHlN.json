@@ -1,0 +1,42 @@
+{
+  "_id": "YihENRq9ZexXQHlN",
+  "_key": "!items!YihENRq9ZexXQHlN",
+  "name": "Ornamental Buckle",
+  "type": "armor",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "",
+    "source": "ToTT Players Guide",
+    "identifier": "ornamental-buckle",
+    "quantity": 1,
+    "weight": 0.4,
+    "value": 66,
+    "location": "carried",
+    "durability": 7,
+    "hp": {
+      "value": 10,
+      "max": 10
+    },
+    "slot": "waist",
+    "category": "accessory",
+    "ac": 0.006,
+    "dp": 0.01,
+    "dr": 0.006,
+    "cp": 0.007
+  },
+  "effects": [],
+  "folder": "3zCnTBOBDmec6mTw",
+  "sort": 56,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

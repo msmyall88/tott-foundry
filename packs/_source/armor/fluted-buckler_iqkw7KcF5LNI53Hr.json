@@ -1,0 +1,51 @@
+{
+  "_id": "iqkw7KcF5LNI53Hr",
+  "_key": "!items!iqkw7KcF5LNI53Hr",
+  "name": "Fluted Buckler",
+  "type": "armor",
+  "img": "icons/svg/shield.svg",
+  "system": {
+    "description": "<p>Ridged or fluted face stiffens the dish; provides better deflection and Cover.</p>",
+    "source": "ToTT Players Guide",
+    "identifier": "fluted-buckler",
+    "quantity": 1,
+    "weight": 3.0,
+    "value": 180,
+    "location": "carried",
+    "durability": 16,
+    "hp": {
+      "value": 54,
+      "max": 54
+    },
+    "slot": "shield",
+    "category": "shieldLight",
+    "ac": 1.49,
+    "dp": 0.55,
+    "dr": 0.25,
+    "cp": 1.01,
+    "cover": 17,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d2",
+          "type": "bludgeon"
+        }
+      ]
+    }
+  },
+  "effects": [],
+  "folder": "BHUPO41DdGZ9UH7P",
+  "sort": 1,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

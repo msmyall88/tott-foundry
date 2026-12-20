@@ -1,0 +1,44 @@
+{
+  "_id": "haWvJjp9Q9tmGeth",
+  "_key": "!items!haWvJjp9Q9tmGeth",
+  "name": "Bonemail Set",
+  "type": "armor",
+  "img": "icons/svg/statue.svg",
+  "system": {
+    "description": "",
+    "source": "ToTT Players Guide",
+    "identifier": "bonemail-set",
+    "quantity": 1,
+    "weight": 30.8,
+    "value": 1210,
+    "location": "carried",
+    "hp": {
+      "value": 192,
+      "max": 192
+    },
+    "slot": "set",
+    "category": "medium",
+    "pieces": 4,
+    "ac": 4.98,
+    "dp": 1.8,
+    "dr": 0.92,
+    "cp": 3.66,
+    "mac": 0,
+    "cover": 0
+  },
+  "effects": [],
+  "folder": "iLv2YCZOJ3PFLXBt",
+  "sort": 10,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "_id": "oQ0NrR0AJ3c1v7sB",
+  "_key": "!items!oQ0NrR0AJ3c1v7sB",
+  "name": "Hairband",
+  "type": "armor",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "",
+    "source": "ToTT Players Guide",
+    "identifier": "hairband",
+    "quantity": 1,
+    "weight": 0.1,
+    "value": 10,
+    "location": "carried",
+    "durability": 3,
+    "hp": {
+      "value": 3,
+      "max": 3
+    },
+    "slot": "headband",
+    "category": "accessory",
+    "ac": 0.008,
+    "dp": 0.009,
+    "dr": 0.006,
+    "cp": 0.005
+  },
+  "effects": [],
+  "folder": "3zCnTBOBDmec6mTw",
+  "sort": 24,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

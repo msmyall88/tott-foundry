@@ -1,0 +1,28 @@
+{
+  "_id": "4RS1U5NXewdWT2R7",
+  "_key": "!items!4RS1U5NXewdWT2R7",
+  "name": "Pass the Hammer (Cuprungub Dwarf)",
+  "type": "feature",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "description": "<p>Forced marches and forced labor do not cause Fatigue Damage. Exhaustion from forced marches, forced labor, and lack of sleep is halved.</p>",
+    "source": "ToTT Players Guide",
+    "featureType": "ethnic",
+    "durationText": "Permanent"
+  },
+  "effects": [],
+  "folder": "cSEhWw0LLuV9I9vY",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

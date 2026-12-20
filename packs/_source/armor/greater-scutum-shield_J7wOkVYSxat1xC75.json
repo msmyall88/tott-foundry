@@ -1,0 +1,51 @@
+{
+  "_id": "J7wOkVYSxat1xC75",
+  "_key": "!items!J7wOkVYSxat1xC75",
+  "name": "Greater Scutum Shield",
+  "type": "armor",
+  "img": "icons/svg/shield.svg",
+  "system": {
+    "description": "<p>Reinforced and enlarged scutum providing greater protection and coverage.</p>",
+    "source": "ToTT Players Guide",
+    "identifier": "greater-scutum-shield",
+    "quantity": 1,
+    "weight": 16.0,
+    "value": 480,
+    "location": "carried",
+    "durability": 25,
+    "hp": {
+      "value": 102,
+      "max": 102
+    },
+    "slot": "shield",
+    "category": "shieldHeavy",
+    "ac": 1.92,
+    "dp": 1.15,
+    "dr": 0.61,
+    "cp": 1.92,
+    "cover": 48,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d2",
+          "type": "bludgeon"
+        }
+      ]
+    }
+  },
+  "effects": [],
+  "folder": "BHUPO41DdGZ9UH7P",
+  "sort": 8,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

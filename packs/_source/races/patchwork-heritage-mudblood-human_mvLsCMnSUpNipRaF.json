@@ -1,0 +1,28 @@
+{
+  "_id": "mvLsCMnSUpNipRaF",
+  "_key": "!items!mvLsCMnSUpNipRaF",
+  "name": "Patchwork Heritage (Mudblood Human)",
+  "type": "feature",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "description": "<p><strong>Attribute choice:</strong> +1 to two different Primary Attributes; +1 to two different Compound Attributes.</p><p>Choose +10 Climb, +10 Swim, +5 Land Movement, Lowlight Vision, one Language, two Skills, +8 Maximum HP, or +2 racial maximum to one Attribute.</p>",
+    "source": "ToTT Players Guide",
+    "featureType": "ethnic",
+    "durationText": "Permanent"
+  },
+  "effects": [],
+  "folder": "cSEhWw0LLuV9I9vY",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "_id": "pLClxzoXawqornOc",
+  "_key": "!items!pLClxzoXawqornOc",
+  "name": "Moss Plate Set",
+  "type": "armor",
+  "img": "icons/svg/statue.svg",
+  "system": {
+    "description": "",
+    "source": "ToTT Players Guide",
+    "identifier": "moss-plate-set",
+    "quantity": 1,
+    "weight": 6.8,
+    "value": 333,
+    "location": "carried",
+    "hp": {
+      "value": 59,
+      "max": 59
+    },
+    "slot": "set",
+    "category": "light",
+    "pieces": 4,
+    "ac": 1.43,
+    "dp": 0.59,
+    "dr": 0.255,
+    "cp": 1.44,
+    "mac": 0,
+    "cover": 0
+  },
+  "effects": [],
+  "folder": "iLv2YCZOJ3PFLXBt",
+  "sort": 4,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

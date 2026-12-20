@@ -1,0 +1,44 @@
+{
+  "_id": "YG0CESxLyBrpSulw",
+  "_key": "!items!YG0CESxLyBrpSulw",
+  "name": "Boiled Leather Set",
+  "type": "armor",
+  "img": "icons/svg/statue.svg",
+  "system": {
+    "description": "",
+    "source": "ToTT Players Guide",
+    "identifier": "boiled-leather-set",
+    "quantity": 1,
+    "weight": 18.2,
+    "value": 886,
+    "location": "carried",
+    "hp": {
+      "value": 188,
+      "max": 188
+    },
+    "slot": "set",
+    "category": "light",
+    "pieces": 7,
+    "ac": 4.54,
+    "dp": 2.31,
+    "dr": 0.9,
+    "cp": 4.18,
+    "mac": 0,
+    "cover": 0
+  },
+  "effects": [],
+  "folder": "iLv2YCZOJ3PFLXBt",
+  "sort": 2,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

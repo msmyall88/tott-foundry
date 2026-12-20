@@ -1,0 +1,44 @@
+{
+  "_id": "nZd0fJpEIgoyzPXv",
+  "_key": "!items!nZd0fJpEIgoyzPXv",
+  "name": "Studded Leather Set - Cap",
+  "type": "armor",
+  "img": "icons/svg/statue.svg",
+  "system": {
+    "description": "",
+    "source": "ToTT Players Guide",
+    "identifier": "studded-leather-set-cap",
+    "quantity": 1,
+    "weight": 19.5,
+    "value": 1095,
+    "location": "carried",
+    "hp": {
+      "value": 175,
+      "max": 175
+    },
+    "slot": "set",
+    "category": "light",
+    "pieces": 6,
+    "ac": 4.06,
+    "dp": 1.91,
+    "dr": 0.825,
+    "cp": 3.74,
+    "mac": 0,
+    "cover": 0
+  },
+  "effects": [],
+  "folder": "iLv2YCZOJ3PFLXBt",
+  "sort": 6,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

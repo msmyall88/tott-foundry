@@ -1,0 +1,44 @@
+{
+  "_id": "FQq3JclO00r6KVNa",
+  "_key": "!items!FQq3JclO00r6KVNa",
+  "name": "Banded Mail Set",
+  "type": "armor",
+  "img": "icons/svg/statue.svg",
+  "system": {
+    "description": "",
+    "source": "ToTT Players Guide",
+    "identifier": "banded-mail-set",
+    "quantity": 1,
+    "weight": 38.0,
+    "value": 2584,
+    "location": "carried",
+    "hp": {
+      "value": 295,
+      "max": 295
+    },
+    "slot": "set",
+    "category": "heavy",
+    "pieces": 3,
+    "ac": 6.1,
+    "dp": 2.18,
+    "dr": 0.99,
+    "cp": 3.18,
+    "mac": 0,
+    "cover": 0
+  },
+  "effects": [],
+  "folder": "iLv2YCZOJ3PFLXBt",
+  "sort": 18,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

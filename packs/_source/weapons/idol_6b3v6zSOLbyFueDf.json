@@ -1,0 +1,65 @@
+{
+  "_id": "6b3v6zSOLbyFueDf",
+  "_key": "!items!6b3v6zSOLbyFueDf",
+  "name": "Idol",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "<p><em>Divine Foci</em></p><p>Saving Throw DC 1d4 for spells of the deity's Domains</p>",
+    "source": "ToTT Players Guide",
+    "identifier": "idol",
+    "quantity": 1,
+    "weight": 9.6,
+    "value": 2118,
+    "location": "carried",
+    "craftLevel": "common",
+    "durability": 13,
+    "hp": {
+      "value": 38,
+      "max": 38
+    },
+    "slot": "none",
+    "category": "divineFocus",
+    "hands": "one",
+    "grip": "one",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 20,
+    "critFailure": 3,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d4",
+          "type": "bludgeon"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "1d6",
+          "type": "bludgeon"
+        }
+      ]
+    },
+    "keywords": [
+      "Focus",
+      "Heavy"
+    ],
+    "notes": "Saving Throw DC 1d4 for spells of the deity's Domains",
+    "acTarget": "gac"
+  },
+  "effects": [],
+  "folder": "RXzCYST5j8LiFt0D",
+  "sort": 33,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "_id": "BzhWBXSot0hc75OJ",
+  "_key": "!items!BzhWBXSot0hc75OJ",
+  "name": "Hoop Earring",
+  "type": "armor",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "",
+    "source": "ToTT Players Guide",
+    "identifier": "hoop-earring",
+    "quantity": 1,
+    "weight": 0.1,
+    "value": 39,
+    "location": "carried",
+    "durability": 6,
+    "hp": {
+      "value": 8,
+      "max": 8
+    },
+    "slot": "ear",
+    "category": "accessory",
+    "ac": 0.003,
+    "dp": 0.005,
+    "dr": 0.003,
+    "cp": 0.005
+  },
+  "effects": [],
+  "folder": "3zCnTBOBDmec6mTw",
+  "sort": 9,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

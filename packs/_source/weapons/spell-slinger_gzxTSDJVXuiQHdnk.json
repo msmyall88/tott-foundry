@@ -1,0 +1,65 @@
+{
+  "_id": "gzxTSDJVXuiQHdnk",
+  "_key": "!items!gzxTSDJVXuiQHdnk",
+  "name": "Spell Slinger",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "<p><em>Arcane Foci</em></p><p>Increases the range of Bolt/Ray spells by 50%</p>",
+    "source": "ToTT Players Guide",
+    "identifier": "spell-slinger",
+    "quantity": 1,
+    "weight": 1.0,
+    "value": 752,
+    "location": "carried",
+    "craftLevel": "common",
+    "durability": 2,
+    "hp": {
+      "value": 2,
+      "max": 2
+    },
+    "slot": "none",
+    "category": "arcaneFocus",
+    "hands": "one",
+    "grip": "one",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 20,
+    "critFailure": 4,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d2",
+          "type": "bludgeon"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "1d2",
+          "type": "bludgeon"
+        }
+      ]
+    },
+    "keywords": [
+      "Focus",
+      "Light"
+    ],
+    "notes": "Increases the range of Bolt/Ray spells by 50%",
+    "acTarget": "gac"
+  },
+  "effects": [],
+  "folder": "w7gko8MkpWPNvCMz",
+  "sort": 3,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

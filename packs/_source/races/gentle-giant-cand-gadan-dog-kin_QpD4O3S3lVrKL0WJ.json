@@ -1,0 +1,28 @@
+{
+  "_id": "QpD4O3S3lVrKL0WJ",
+  "_key": "!items!QpD4O3S3lVrKL0WJ",
+  "name": "Gentle Giant (Cand-Gadan Dog-Kin)",
+  "type": "feature",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "description": "<p>You are treated as one Size Category larger when determining Carry Weight, Push Weight, Drag Weight, and resisting Forced Movement. Your movement is increased by 5 feet.</p>",
+    "source": "ToTT Players Guide",
+    "featureType": "ethnic",
+    "durationText": "Permanent"
+  },
+  "effects": [],
+  "folder": "cSEhWw0LLuV9I9vY",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

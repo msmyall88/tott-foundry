@@ -1,0 +1,58 @@
+<header class="sheet-header tott-top-panel">
+  <img class="profile-img" src="{{actor.img}}" data-action="editImage" data-edit="img" alt="{{actor.name}}" data-tooltip="{{actor.name}}">
+  <div class="header-main">
+    <div class="header-row name-row">
+      <input class="actor-name" type="text" name="name" value="{{actor.name}}" placeholder="{{localize 'Name'}}" {{#unless editable}}disabled{{/unless}}>
+      <div class="header-controls">
+        {{#if isGM}}{{#if (tottEq actor.type "character")}}<a data-action="awardXP" data-tooltip="TOTT.XP.Award"><i class="fa-solid fa-star"></i></a>{{/if}}{{/if}}
+        {{#if editable}}<a data-action="toggleEdit" class="{{#if editMode}}active{{/if}}" data-tooltip="TOTT.Sheet.EditMode"><i class="fa-solid fa-{{#if editMode}}lock-open{{else}}lock{{/if}}"></i></a>{{/if}}
+      </div>
+    </div>
+    <div class="header-row summary-row">
+      {{#if system.race}}<span class="tag">{{system.race.name}}{{#if system.race.ethnicity}} ({{system.race.ethnicity}}){{/if}}</span>{{/if}}
+      {{#if system.classSummary}}<span class="tag">{{system.classSummary}}</span>{{/if}}
+      <span class="tag" data-tooltip="TOTT.Level">{{localize "TOTT.Level"}} {{system.level}}</span>
+      <span class="tag">{{system.sizeLabel}}</span>
+      {{#if ruleset}}<span class="tag ruleset">{{ruleset}}</span>{{/if}}
+      {{#if (tottEq actor.type "character")}}<span class="tag xp" data-tooltip="TOTT.XP.Tooltip">XP {{system.details.xp.available}} <small>(+{{system.details.xp.pending}})</small></span>{{/if}}
+    </div>
+    <div class="header-row resource-row">
+      {{#each resources}}
+      <div class="resource-bar {{cls}}" data-tooltip="{{tooltip}}">
+        <label>{{abbr}}{{#if die}} <span class="die">{{die}}</span>{{/if}}</label>
+        <div class="bar"><span class="fill" style="width: {{pct}}%"></span>
+          <div class="values">
+            <input type="number" name="system.resources.{{key}}.value" value="{{value}}" data-dtype="Number">
+            {{#if max}}<span class="sep">/</span><span class="max">{{max}}</span>{{/if}}
+            {{#if (tottEq key "favor")}}<span class="sep">min</span><span class="max">{{min}}</span>{{/if}}
+          </div>
+        </div>
+        {{#if temp}}<span class="temp" data-tooltip="TOTT.Resource.Temp">+{{temp}}</span>{{/if}}
+        {{#if state}}<span class="state">{{state}}</span>{{/if}}
+      </div>
+      {{/each}}
+    </div>
+  </div>
+  <div class="header-defenses">
+    <div class="defense" data-tooltip="{{system.breakdown.gac}}"><label>GAC</label><span>{{system.defenses.gac.value}}</span></div>
+    <div class="defense" data-tooltip="{{system.breakdown.fac}}"><label>FAC</label><span>{{system.defenses.fac.value}}</span></div>
+    <div class="defense" data-tooltip="{{system.breakdown.dac}}"><label>DAC</label><span>{{system.defenses.dac.value}}</span></div>
+    <div class="defense" data-tooltip="TOTT.Defense.MAC"><label>MAC</label><span>{{system.defenses.mac.value}}</span></div>
+    <div class="defense" data-tooltip="TOTT.Defense.CP"><label>CP</label><span>{{system.defenses.cp.value}}</span></div>
+    <div class="defense" data-tooltip="TOTT.Defense.DP"><label>DP</label><span>{{system.defenses.dp.value}}</span></div>
+    <div class="defense" data-tooltip="{{system.breakdown.movement}}"><label>{{localize "TOTT.Movement.Title"}}</label><span>{{system.movementFinal.land}}<small>ft</small></span></div>
+    <div class="defense rollable" data-action="roll" data-roll-type="initiative" data-tooltip="TOTT.Combat.RollInitiative"><label>INI</label><span>{{tottSigned system.compounds.ini.mod}}</span></div>
+  </div>
+  {{#if actions.length}}
+  <div class="action-economy">
+    {{#each actions}}
+    <div class="action-type" data-tooltip="{{label}}"><label>{{abbr}}</label>
+      {{#each pips}}<a class="pip {{#if filled}}filled{{/if}}" data-action="actionPip" data-key="{{../key}}" data-index="{{i}}"></a>{{/each}}
+    </div>
+    {{/each}}
+  </div>
+  {{/if}}
+  {{#if activeConditions.length}}
+  <div class="active-conditions">{{#each activeConditions}}<img src="{{img}}" data-tooltip="{{name}}: {{desc}}" data-action="toggleCondition" data-condition="{{id}}">{{/each}}</div>
+  {{/if}}
+</header>

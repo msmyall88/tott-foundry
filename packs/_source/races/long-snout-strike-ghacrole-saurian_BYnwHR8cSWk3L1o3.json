@@ -1,0 +1,28 @@
+{
+  "_id": "BYnwHR8cSWk3L1o3",
+  "_key": "!items!BYnwHR8cSWk3L1o3",
+  "name": "Long Snout Strike (Ghacrole Saurian)",
+  "type": "feature",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "description": "<p>Increase the reach of your bite attack by 5 feet. You gain a 20 foot swim speed. You are granted advantage on rolls made to catch or collect fish.</p>",
+    "source": "ToTT Players Guide",
+    "featureType": "ethnic",
+    "durationText": "Permanent"
+  },
+  "effects": [],
+  "folder": "cSEhWw0LLuV9I9vY",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

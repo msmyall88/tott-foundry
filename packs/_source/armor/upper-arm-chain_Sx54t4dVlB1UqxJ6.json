@@ -1,0 +1,42 @@
+{
+  "_id": "Sx54t4dVlB1UqxJ6",
+  "_key": "!items!Sx54t4dVlB1UqxJ6",
+  "name": "Upper-Arm Chain",
+  "type": "armor",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "",
+    "source": "ToTT Players Guide",
+    "identifier": "upper-arm-chain",
+    "quantity": 1,
+    "weight": 0.4,
+    "value": 58,
+    "location": "carried",
+    "durability": 5,
+    "hp": {
+      "value": 7,
+      "max": 7
+    },
+    "slot": "arm",
+    "category": "accessory",
+    "ac": 0.008,
+    "dp": 0.01,
+    "dr": 0.006,
+    "cp": 0.007
+  },
+  "effects": [],
+  "folder": "3zCnTBOBDmec6mTw",
+  "sort": 5,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

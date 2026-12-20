@@ -1,0 +1,446 @@
+{
+  "_id": "sq5ZocNNJWAAjqY7",
+  "_key": "!items!sq5ZocNNJWAAjqY7",
+  "name": "Kaptle",
+  "type": "race",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "description": "<p>Kaptle are long-lived, contemplative Scale Folk strongly associated with defensive settlements, familiarity, careful consideration, and resistance to rapid change. Their societies value follow-through and established practice. This produces dependable communities but also cultures that can remain committed to familiar assumptions long after those assumptions should have been reconsidered.</p><ul><li><strong>Vulnerability:</strong> Cold Weather</li><li><strong>Damage Protection:</strong> Slashing 2, Piercing 1</li></ul>",
+    "source": "ToTT Players Guide",
+    "identifier": "kaptle",
+    "folk": "Scale Folk",
+    "playable": true,
+    "attributes": {
+      "str": {
+        "formula": "4d4",
+        "base": 10,
+        "max": null
+      },
+      "dex": {
+        "formula": "3d4",
+        "base": 8,
+        "max": null
+      },
+      "con": {
+        "formula": "7d4",
+        "base": 18,
+        "max": null
+      },
+      "int": {
+        "formula": "3d4",
+        "base": 8,
+        "max": null
+      },
+      "wis": {
+        "formula": "7d4",
+        "base": 18,
+        "max": null
+      },
+      "per": {
+        "formula": "5d4",
+        "base": 13,
+        "max": null
+      },
+      "cha": {
+        "formula": "4d4",
+        "base": 10,
+        "max": null
+      },
+      "dis": {
+        "formula": "6d4",
+        "base": 15,
+        "max": null
+      },
+      "luk": {
+        "formula": "5d4",
+        "base": 13,
+        "max": null
+      }
+    },
+    "compounds": {
+      "agi": {
+        "formula": "3d3",
+        "base": 6,
+        "max": null
+      },
+      "app": {
+        "formula": "3d3",
+        "base": 6,
+        "max": null
+      },
+      "end": {
+        "formula": "4d3",
+        "base": 8,
+        "max": null
+      },
+      "ent": {
+        "formula": "3d3",
+        "base": 6,
+        "max": null
+      },
+      "ini": {
+        "formula": "4d3",
+        "base": 8,
+        "max": null
+      },
+      "met": {
+        "formula": "5d3",
+        "base": 10,
+        "max": null
+      },
+      "poi": {
+        "formula": "5d3",
+        "base": 10,
+        "max": null
+      },
+      "psy": {
+        "formula": "4d3",
+        "base": 8,
+        "max": null
+      },
+      "spi": {
+        "formula": "4d3",
+        "base": 8,
+        "max": null
+      }
+    },
+    "lifespan": 165,
+    "stages": {
+      "baby": "0-2",
+      "toddler": "3-7",
+      "child": "8-19",
+      "preteen": "20-26",
+      "teenager": "27-37",
+      "youngAdult": "38-60",
+      "adult": "61-95",
+      "matureAdult": "96-125",
+      "senior": "126-148",
+      "elder": "149-165"
+    },
+    "size": "short",
+    "heightWeight": "4'3\"–4'10\", 86–112 lb.; 4'2\"–4'9\", 80–108 lb.",
+    "movement": {
+      "land": 30,
+      "burrow": 0,
+      "climb": 0,
+      "jump": 0,
+      "swim": 0,
+      "fly": 0,
+      "glide": 0
+    },
+    "senses": {
+      "vision": 5,
+      "lowlight": 5.0,
+      "duskvision": 0,
+      "darkvision": 0,
+      "special": ""
+    },
+    "languages": "",
+    "drTypes": {
+      "cold": -2
+    },
+    "dpTypes": {
+      "slashing": 2,
+      "piercing": 1
+    },
+    "dp": 0,
+    "resourceAccess": {
+      "stamina": false,
+      "mana": false,
+      "favor": false,
+      "spellpower": false,
+      "ki": false,
+      "influence": false
+    },
+    "folkRacial": "<p>Folk Racial — Scaleblood Recovery The first time you complete a Short Rest each day: regain 1 Hit-Die. Whenever you complete a Long Rest: regain 1 additional Hit-Die.</p>",
+    "raceRacial": "<p>Gain an Armor Class bonus equal to your Constitution Modifier with a minimum of +0 Against ranged attacks, gain Cover equal to your Constitution Score. This benefit only applies while wearing no armor.</p>",
+    "ethnicities": [
+      {
+        "name": "Algara",
+        "bonuses": {
+          "str": 2,
+          "dex": 0,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "per": 0,
+          "cha": 0,
+          "dis": 0,
+          "luk": 0,
+          "agi": 0,
+          "app": 0,
+          "end": 0,
+          "ent": 1,
+          "ini": 0,
+          "met": 0,
+          "poi": 1,
+          "psy": 0,
+          "spi": 0
+        },
+        "trait": "Gator Shell: Gain +2 AC against attacks from behind or from your Flank. When creatures attempt to grapple, swallow, or make unarmed strikes against you they take damage equal to your Natural AC from Shell Body.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.v6UjR59wX8dFPKOz",
+            "name": "Gator Shell",
+            "level": 0,
+            "optional": false
+          }
+        ]
+      },
+      {
+        "name": "Bixin",
+        "bonuses": {
+          "str": 0,
+          "dex": 0,
+          "con": 2,
+          "int": 0,
+          "wis": 0,
+          "per": 0,
+          "cha": 0,
+          "dis": 0,
+          "luk": 0,
+          "agi": 0,
+          "app": 0,
+          "end": 1,
+          "ent": 0,
+          "ini": 0,
+          "met": 1,
+          "poi": 0,
+          "psy": 0,
+          "spi": 0
+        },
+        "trait": "Basking Recovery: During a Short Rest beside an appropriate source of warmth, recover additional Fatigue equal to total HP recovered.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.RkIHNwjXXf1weWuW",
+            "name": "Basking Recovery",
+            "level": 0,
+            "optional": false
+          }
+        ]
+      },
+      {
+        "name": "Clipjaw",
+        "bonuses": {
+          "str": 0,
+          "dex": 1,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "per": 1,
+          "cha": 0,
+          "dis": 0,
+          "luk": 0,
+          "agi": 2,
+          "app": 0,
+          "end": 0,
+          "ent": 0,
+          "ini": 0,
+          "met": 0,
+          "poi": 0,
+          "psy": 0,
+          "spi": 0
+        },
+        "trait": "Sudden Strike: Opportunity Attacks are made with Advantage, and may be made against creatures entering your threatened range.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.qhqsKw7QCDZwegCh",
+            "name": "Sudden Strike",
+            "level": 0,
+            "optional": false
+          }
+        ]
+      },
+      {
+        "name": "Terralta",
+        "bonuses": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 1,
+          "wis": 0,
+          "per": 0,
+          "cha": 0,
+          "dis": 0,
+          "luk": 1,
+          "agi": 0,
+          "app": 2,
+          "end": 0,
+          "ent": 0,
+          "ini": 0,
+          "met": 0,
+          "poi": 0,
+          "psy": 0,
+          "spi": 0
+        },
+        "trait": "Dead-Leaf Camouflage: While motionless among mud, swamps, leaf litter, submerged vegetation, roots, or foliage, automatically succeed applicable Covert Checks to hide.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.sJxndmhjXlTPKMT4",
+            "name": "Dead-Leaf Camouflage",
+            "level": 0,
+            "optional": false
+          }
+        ]
+      },
+      {
+        "name": "Litsle",
+        "bonuses": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 0,
+          "wis": 1,
+          "per": 0,
+          "cha": 1,
+          "dis": 0,
+          "luk": 0,
+          "agi": 0,
+          "app": 0,
+          "end": 0,
+          "ent": 0,
+          "ini": 0,
+          "met": 1,
+          "poi": 0,
+          "psy": 0,
+          "spi": 1
+        },
+        "trait": "Snorkel Rest: Gain a 40 foot swim speed. You may hold your breath up to 3 times longer. Ignore difficult terrain caused by water.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.bro3MkJCqWOYj7ER",
+            "name": "Snorkel Rest",
+            "level": 0,
+            "optional": false
+          }
+        ]
+      },
+      {
+        "name": "Tortung",
+        "bonuses": {
+          "str": 0,
+          "dex": 0,
+          "con": 2,
+          "int": 0,
+          "wis": 0,
+          "per": 0,
+          "cha": 0,
+          "dis": 0,
+          "luk": 0,
+          "agi": 0,
+          "app": 0,
+          "end": 0,
+          "ent": 0,
+          "ini": 0,
+          "met": 1,
+          "poi": 1,
+          "psy": 0,
+          "spi": 0
+        },
+        "trait": "Endure the Empty: Your movement speed is reduced by 5 feet. Hunger and thirst accumulate at half the rate.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.w9kzQjA54yhEp32r",
+            "name": "Endure the Empty",
+            "level": 0,
+            "optional": false
+          }
+        ]
+      },
+      {
+        "name": "Chelnaek",
+        "bonuses": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "per": 2,
+          "cha": 0,
+          "dis": 0,
+          "luk": 0,
+          "agi": 1,
+          "app": 0,
+          "end": 0,
+          "ent": 0,
+          "ini": 0,
+          "met": 0,
+          "poi": 0,
+          "psy": 1,
+          "spi": 0
+        },
+        "trait": "Serpentine Neck: Increase the range of your natural bite by 5 feet. Your vision range becomes duskvision 7.5.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.jStSU5oJEzfY8UVl",
+            "name": "Serpentine Neck",
+            "level": 0,
+            "optional": false
+          }
+        ]
+      },
+      {
+        "name": "Galpotung",
+        "bonuses": {
+          "str": 0,
+          "dex": 0,
+          "con": 2,
+          "int": 0,
+          "wis": 0,
+          "per": 0,
+          "cha": 0,
+          "dis": 0,
+          "luk": 0,
+          "agi": 0,
+          "app": 0,
+          "end": 2,
+          "ent": 0,
+          "ini": 0,
+          "met": 0,
+          "poi": 0,
+          "psy": 0,
+          "spi": 0
+        },
+        "trait": "Giant Tortoise Frame: Your size category becomes medium. Treat yourself as two sizes larger for carry weight, push weight, drag weight, and resisting forced movement. Your movement speed is reduced 10 feet. Saurian Saurians possess a much more openly confrontational culture than many other Scale Folk. Traditional Saurian communities respect strength, challenge, visible effort, and honor demonstrated through action. Formal challenges carry substantial social weight. Once committed to an important undertaking, Saurians tend to pursue it with full effort. Their pride, aggression, and directness can make them abrasive to outsiders, but established Saurian culture also places substantial weight upon conduct that can be publicly defended as honorable.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.KGorsFcoFJ2KaS9E",
+            "name": "Giant Tortoise Frame",
+            "level": 0,
+            "optional": false
+          }
+        ]
+      }
+    ],
+    "ethnicity": -1,
+    "grants": [
+      {
+        "uuid": "Compendium.tott.races.Item.MzTNb4P3ofnOYCvJ",
+        "name": "Scaleblood Recovery (Scale Folk)",
+        "level": 0,
+        "optional": false
+      },
+      {
+        "uuid": "Compendium.tott.races.Item.uC7HC2kcsxXSbgtK",
+        "name": "Shell Body",
+        "level": 0,
+        "optional": false
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "EYkqsJOaVl0ItgfS",
+  "sort": 7,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

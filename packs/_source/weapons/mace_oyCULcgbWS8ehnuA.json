@@ -1,0 +1,67 @@
+{
+  "_id": "oyCULcgbWS8ehnuA",
+  "_key": "!items!oyCULcgbWS8ehnuA",
+  "name": "Mace",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "<p><em>Cudgels</em></p>",
+    "source": "ToTT Players Guide",
+    "identifier": "mace",
+    "quantity": 1,
+    "weight": 2.7,
+    "value": 179,
+    "location": "carried",
+    "craftLevel": "common",
+    "durability": 8,
+    "hp": {
+      "value": 16,
+      "max": 16
+    },
+    "slot": "none",
+    "category": "cudgel",
+    "hands": "one",
+    "grip": "one",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 20,
+    "critFailure": 1,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d6",
+          "type": "bludgeon"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "2d6",
+          "type": "bludgeon"
+        }
+      ]
+    },
+    "keywords": [
+      "Compound",
+      "Deadly",
+      "Stagger",
+      "Sturdy"
+    ],
+    "notes": "",
+    "acTarget": "gac"
+  },
+  "effects": [],
+  "folder": "7WGp36pmJlioL68n",
+  "sort": 18,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

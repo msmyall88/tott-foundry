@@ -1,0 +1,42 @@
+{
+  "_id": "T0hh8k7QgW2VFqbI",
+  "_key": "!items!T0hh8k7QgW2VFqbI",
+  "name": "Armlet",
+  "type": "armor",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "",
+    "source": "ToTT Players Guide",
+    "identifier": "armlet",
+    "quantity": 1,
+    "weight": 0.6,
+    "value": 75,
+    "location": "carried",
+    "durability": 6,
+    "hp": {
+      "value": 10,
+      "max": 10
+    },
+    "slot": "arm",
+    "category": "accessory",
+    "ac": 0.01,
+    "dp": 0.012,
+    "dr": 0.007,
+    "cp": 0.008
+  },
+  "effects": [],
+  "folder": "3zCnTBOBDmec6mTw",
+  "sort": 4,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

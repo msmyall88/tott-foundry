@@ -1,0 +1,28 @@
+{
+  "_id": "vC2TXFf1bW1f8rYZ",
+  "_key": "!items!vC2TXFf1bW1f8rYZ",
+  "name": "Scent Imprint (Dog-Kin)",
+  "type": "feature",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "description": "<p>After smelling a creature or object, you can recognize it by scent alone within: 120 feet. Attempts to track that creature or object by scent are made with: Advantage After memorizing the scent of a creature or object, you may choose to memorize it and are capable of memorizing a number of scents equal to your wisdom score.</p>",
+    "source": "ToTT Players Guide",
+    "featureType": "racial",
+    "durationText": "Permanent"
+  },
+  "effects": [],
+  "folder": "TONtwf9jD0pyHS5n",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

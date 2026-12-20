@@ -1,0 +1,42 @@
+{
+  "_id": "V0MpwxhGwVw6dpGS",
+  "_key": "!items!V0MpwxhGwVw6dpGS",
+  "name": "Ankle Chain",
+  "type": "armor",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "",
+    "source": "ToTT Players Guide",
+    "identifier": "ankle-chain",
+    "quantity": 1,
+    "weight": 0.2,
+    "value": 38,
+    "location": "carried",
+    "durability": 5,
+    "hp": {
+      "value": 7,
+      "max": 7
+    },
+    "slot": "ankle",
+    "category": "accessory",
+    "ac": 0.005,
+    "dp": 0.008,
+    "dr": 0.004,
+    "cp": 0.006
+  },
+  "effects": [],
+  "folder": "3zCnTBOBDmec6mTw",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

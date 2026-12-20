@@ -1,0 +1,20 @@
+{
+  "_id": "kwrw09dZpK2wJDZk",
+  "_key": "!folders!kwrw09dZpK2wJDZk",
+  "name": "Straight Swords",
+  "type": "Item",
+  "folder": null,
+  "sorting": "a",
+  "sort": 17,
+  "color": "#3a2a1a",
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "_id": "X5gxy28qePXiPnZL",
+  "_key": "!items!X5gxy28qePXiPnZL",
+  "name": "Septic Bite (Komoamoa Saurian)",
+  "type": "feature",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "description": "<p>Gain a Bite Attack dealing Trauma Damage. A bitten creature must pass a Metabolism Save with DC 8 + Damage + Constitution Modifier or suffer 50% reduced Healing until a Long Rest is taken.</p>",
+    "source": "ToTT Players Guide",
+    "featureType": "ethnic",
+    "durationText": "Permanent"
+  },
+  "effects": [],
+  "folder": "cSEhWw0LLuV9I9vY",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

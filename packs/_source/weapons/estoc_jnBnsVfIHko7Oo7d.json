@@ -1,0 +1,65 @@
+{
+  "_id": "jnBnsVfIHko7Oo7d",
+  "_key": "!items!jnBnsVfIHko7Oo7d",
+  "name": "Estoc",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "<p><em>Straight Swords</em></p><p>Damage types: Slashing, Piercing (choose per attack).</p>",
+    "source": "ToTT Players Guide",
+    "identifier": "estoc",
+    "quantity": 1,
+    "weight": 4.0,
+    "value": 245,
+    "location": "carried",
+    "craftLevel": "common",
+    "durability": 10,
+    "hp": {
+      "value": 24,
+      "max": 24
+    },
+    "slot": "none",
+    "category": "straightSword",
+    "hands": "one",
+    "grip": "one",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 18,
+    "critFailure": 1,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d6",
+          "type": "slashing"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "2d6",
+          "type": "slashing"
+        }
+      ]
+    },
+    "keywords": [
+      "Sturdy",
+      "Versatile"
+    ],
+    "notes": "Damage types: Slashing, Piercing (choose per attack).",
+    "acTarget": "gac"
+  },
+  "effects": [],
+  "folder": "kwrw09dZpK2wJDZk",
+  "sort": 67,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

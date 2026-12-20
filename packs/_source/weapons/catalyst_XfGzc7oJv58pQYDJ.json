@@ -1,0 +1,65 @@
+{
+  "_id": "XfGzc7oJv58pQYDJ",
+  "_key": "!items!XfGzc7oJv58pQYDJ",
+  "name": "Catalyst",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "<p><em>Arcane Foci</em></p><p>Change the elemental damage type to that of the Catalyst</p>",
+    "source": "ToTT Players Guide",
+    "identifier": "catalyst",
+    "quantity": 1,
+    "weight": 1.0,
+    "value": 2789,
+    "location": "carried",
+    "craftLevel": "common",
+    "durability": 3,
+    "hp": {
+      "value": 2,
+      "max": 2
+    },
+    "slot": "none",
+    "category": "arcaneFocus",
+    "hands": "one",
+    "grip": "one",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 20,
+    "critFailure": 3,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d2",
+          "type": "bludgeon"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "1d3",
+          "type": "bludgeon"
+        }
+      ]
+    },
+    "keywords": [
+      "Focus",
+      "Light"
+    ],
+    "notes": "Change the elemental damage type to that of the Catalyst",
+    "acTarget": "gac"
+  },
+  "effects": [],
+  "folder": "w7gko8MkpWPNvCMz",
+  "sort": 1,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

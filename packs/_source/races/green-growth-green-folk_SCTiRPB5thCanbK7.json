@@ -1,0 +1,28 @@
+{
+  "_id": "SCTiRPB5thCanbK7",
+  "_key": "!items!SCTiRPB5thCanbK7",
+  "name": "Green Growth (Green Folk)",
+  "type": "feature",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "description": "<p>Benefits gained from Short or Long Rests taken in direct sunlight are increased by: 25%. While in direct sunlight, gain: +1 to Skill Checks.</p>",
+    "source": "ToTT Players Guide",
+    "featureType": "folk",
+    "durationText": "Permanent"
+  },
+  "effects": [],
+  "folder": "TONtwf9jD0pyHS5n",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

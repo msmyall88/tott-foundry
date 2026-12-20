@@ -1,0 +1,18 @@
+<header class="sheet-header item-header">
+  <img class="profile-img" src="{{item.img}}" data-action="editImage" data-edit="img" alt="{{item.name}}">
+  <div class="header-main">
+    <input class="item-name" type="text" name="name" value="{{item.name}}" placeholder="{{localize 'Name'}}" {{#unless editable}}disabled{{/unless}}>
+    <div class="header-row">
+      <span class="tag type">{{typeLabel}}</span>
+      {{#if system.summary}}<span class="tag">{{system.summary}}</span>{{/if}}
+      {{#if system.damageLabel}}<span class="tag">{{system.damageLabel}}</span>{{/if}}
+      {{#if system.levelLabel}}<span class="tag">{{system.levelLabel}}</span>{{/if}}
+      {{#if isPhysical}}<span class="tag craft craft-{{system.craftLevel}}">{{lookup craftLevels system.craftLevel}}</span>{{/if}}
+      {{#if item.actor}}{{#if (tottOr isPower (tottEq type "weapon"))}}<button type="button" class="mini-btn" data-action="use"><i class="fa-solid fa-dice-d20"></i> {{localize "TOTT.Item.Use"}}</button>{{/if}}{{/if}}
+    </div>
+    <div class="header-row">
+      <div class="form-group"><label>{{localize "TOTT.Item.Identifier"}}</label><input type="text" name="system.identifier" value="{{source.identifier}}" placeholder="slug"></div>
+      <div class="form-group"><label>{{localize "TOTT.Item.Source"}}</label><input type="text" name="system.source" value="{{source.source}}"></div>
+    </div>
+  </div>
+</header>

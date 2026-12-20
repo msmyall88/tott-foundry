@@ -1,0 +1,68 @@
+{
+  "_id": "hH9Oo1QpwRnNPXYf",
+  "_key": "!items!hH9Oo1QpwRnNPXYf",
+  "name": "War Hammer",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "<p><em>Cudgels</em></p>",
+    "source": "ToTT Players Guide",
+    "identifier": "war-hammer",
+    "quantity": 1,
+    "weight": 4.5,
+    "value": 244,
+    "location": "carried",
+    "craftLevel": "common",
+    "durability": 12,
+    "hp": {
+      "value": 36,
+      "max": 36
+    },
+    "slot": "none",
+    "category": "cudgel",
+    "hands": "half",
+    "grip": "one",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 20,
+    "critFailure": 1,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d8",
+          "type": "bludgeon"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "2d6",
+          "type": "bludgeon"
+        }
+      ]
+    },
+    "keywords": [
+      "Compound",
+      "Heavy",
+      "Reliable",
+      "Sunder",
+      "Stagger"
+    ],
+    "notes": "",
+    "acTarget": "gac"
+  },
+  "effects": [],
+  "folder": "7WGp36pmJlioL68n",
+  "sort": 20,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

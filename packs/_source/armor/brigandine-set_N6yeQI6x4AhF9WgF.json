@@ -1,0 +1,44 @@
+{
+  "_id": "N6yeQI6x4AhF9WgF",
+  "_key": "!items!N6yeQI6x4AhF9WgF",
+  "name": "Brigandine Set",
+  "type": "armor",
+  "img": "icons/svg/statue.svg",
+  "system": {
+    "description": "",
+    "source": "ToTT Players Guide",
+    "identifier": "brigandine-set",
+    "quantity": 1,
+    "weight": 29.8,
+    "value": 1445,
+    "location": "carried",
+    "hp": {
+      "value": 181,
+      "max": 181
+    },
+    "slot": "set",
+    "category": "medium",
+    "pieces": 3,
+    "ac": 3.88,
+    "dp": 1.4,
+    "dr": 0.78,
+    "cp": 2.94,
+    "mac": 0,
+    "cover": 0
+  },
+  "effects": [],
+  "folder": "iLv2YCZOJ3PFLXBt",
+  "sort": 11,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

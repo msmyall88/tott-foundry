@@ -1,0 +1,51 @@
+{
+  "_id": "pn1jioM9Pjo8mIjg",
+  "_key": "!items!pn1jioM9Pjo8mIjg",
+  "name": "Buckler",
+  "type": "armor",
+  "img": "icons/svg/shield.svg",
+  "system": {
+    "description": "<p>Small round hand-shield; quick parries and minimal arm coverage.</p>",
+    "source": "ToTT Players Guide",
+    "identifier": "buckler",
+    "quantity": 1,
+    "weight": 2.8,
+    "value": 140,
+    "location": "carried",
+    "durability": 14,
+    "hp": {
+      "value": 49,
+      "max": 49
+    },
+    "slot": "shield",
+    "category": "shieldLight",
+    "ac": 1.08,
+    "dp": 0.5,
+    "dr": 0.23,
+    "cp": 0.92,
+    "cover": 15,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d2",
+          "type": "bludgeon"
+        }
+      ]
+    }
+  },
+  "effects": [],
+  "folder": "BHUPO41DdGZ9UH7P",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

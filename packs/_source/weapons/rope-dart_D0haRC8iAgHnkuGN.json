@@ -1,0 +1,67 @@
+{
+  "_id": "D0haRC8iAgHnkuGN",
+  "_key": "!items!D0haRC8iAgHnkuGN",
+  "name": "Rope Dart",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "<p><em>Flexible Weapons</em></p>",
+    "source": "ToTT Players Guide",
+    "identifier": "rope-dart",
+    "quantity": 1,
+    "weight": 2.5,
+    "value": 125,
+    "location": "carried",
+    "craftLevel": "common",
+    "durability": 6,
+    "hp": {
+      "value": 10,
+      "max": 10
+    },
+    "slot": "none",
+    "category": "flexible",
+    "hands": "two",
+    "grip": "two",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 19,
+    "critFailure": 3,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d4",
+          "type": "piercing"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "2d4",
+          "type": "piercing"
+        }
+      ]
+    },
+    "keywords": [
+      "Flexible",
+      "Grapple",
+      "Precision",
+      "Reach Far"
+    ],
+    "notes": "",
+    "acTarget": "gac"
+  },
+  "effects": [],
+  "folder": "tq5kGhzFnz3WPPJq",
+  "sort": 46,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "_id": "NnMF2u8rTJlZMvzq",
+  "_key": "!items!NnMF2u8rTJlZMvzq",
+  "name": "Scimitar",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "<p><em>Curved Swords</em></p>",
+    "source": "ToTT Players Guide",
+    "identifier": "scimitar",
+    "quantity": 1,
+    "weight": 3.8,
+    "value": 279,
+    "location": "carried",
+    "craftLevel": "common",
+    "durability": 12,
+    "hp": {
+      "value": 30,
+      "max": 30
+    },
+    "slot": "none",
+    "category": "curvedSword",
+    "hands": "one",
+    "grip": "one",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 20,
+    "critFailure": 1,
+    "damage": {
+      "parts": [
+        {
+          "formula": "2d4",
+          "type": "slashing"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "3d6",
+          "type": "slashing"
+        }
+      ]
+    },
+    "keywords": [
+      "Lethal"
+    ],
+    "notes": "",
+    "acTarget": "gac"
+  },
+  "effects": [],
+  "folder": "KKR9xtGbgAvS2JOk",
+  "sort": 26,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

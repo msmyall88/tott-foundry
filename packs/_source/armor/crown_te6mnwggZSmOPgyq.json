@@ -1,0 +1,42 @@
+{
+  "_id": "te6mnwggZSmOPgyq",
+  "_key": "!items!te6mnwggZSmOPgyq",
+  "name": "Crown",
+  "type": "armor",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "",
+    "source": "ToTT Players Guide",
+    "identifier": "crown",
+    "quantity": 1,
+    "weight": 2.5,
+    "value": 650,
+    "location": "carried",
+    "durability": 7,
+    "hp": {
+      "value": 10,
+      "max": 10
+    },
+    "slot": "helmet",
+    "category": "accessory",
+    "ac": 0.025,
+    "dp": 0.028,
+    "dr": 0.017,
+    "cp": 0.01
+  },
+  "effects": [],
+  "folder": "3zCnTBOBDmec6mTw",
+  "sort": 26,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

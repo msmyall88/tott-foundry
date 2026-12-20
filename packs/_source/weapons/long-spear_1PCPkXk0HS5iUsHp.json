@@ -1,0 +1,65 @@
+{
+  "_id": "1PCPkXk0HS5iUsHp",
+  "_key": "!items!1PCPkXk0HS5iUsHp",
+  "name": "Long Spear",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "<p><em>Spears</em></p>",
+    "source": "ToTT Players Guide",
+    "identifier": "long-spear",
+    "quantity": 1,
+    "weight": 5.5,
+    "value": 178,
+    "location": "carried",
+    "craftLevel": "common",
+    "durability": 13,
+    "hp": {
+      "value": 44,
+      "max": 44
+    },
+    "slot": "none",
+    "category": "spear",
+    "hands": "half",
+    "grip": "one",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 18,
+    "critFailure": 1,
+    "damage": {
+      "parts": [
+        {
+          "formula": "2d4",
+          "type": "piercing"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "4d4",
+          "type": "piercing"
+        }
+      ]
+    },
+    "keywords": [
+      "Deadly",
+      "Lethal"
+    ],
+    "notes": "",
+    "acTarget": "gac"
+  },
+  "effects": [],
+  "folder": "n69NVyxr7bfQyyJ2",
+  "sort": 61,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

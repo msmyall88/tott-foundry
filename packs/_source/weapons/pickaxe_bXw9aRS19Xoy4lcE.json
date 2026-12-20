@@ -1,0 +1,66 @@
+{
+  "_id": "bXw9aRS19Xoy4lcE",
+  "_key": "!items!bXw9aRS19Xoy4lcE",
+  "name": "Pickaxe",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "<p><em>Axes</em></p>",
+    "source": "ToTT Players Guide",
+    "identifier": "pickaxe",
+    "quantity": 1,
+    "weight": 2.5,
+    "value": 117,
+    "location": "carried",
+    "craftLevel": "common",
+    "durability": 8,
+    "hp": {
+      "value": 15,
+      "max": 15
+    },
+    "slot": "none",
+    "category": "axe",
+    "hands": "one",
+    "grip": "one",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 18,
+    "critFailure": 2,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d6",
+          "type": "piercing"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "3d6",
+          "type": "piercing"
+        }
+      ]
+    },
+    "keywords": [
+      "Lethal",
+      "Penetration",
+      "Sunder"
+    ],
+    "notes": "",
+    "acTarget": "gac"
+  },
+  "effects": [],
+  "folder": "R4y3UFHvPFnVzEv2",
+  "sort": 9,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

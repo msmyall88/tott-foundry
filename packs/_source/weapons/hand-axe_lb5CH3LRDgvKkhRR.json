@@ -1,0 +1,66 @@
+{
+  "_id": "lb5CH3LRDgvKkhRR",
+  "_key": "!items!lb5CH3LRDgvKkhRR",
+  "name": "Hand Axe",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "<p><em>Axes</em></p><p>Damage types: Bludgeon, Slashing (choose per attack).</p>",
+    "source": "ToTT Players Guide",
+    "identifier": "hand-axe",
+    "quantity": 1,
+    "weight": 3.0,
+    "value": 135,
+    "location": "carried",
+    "craftLevel": "common",
+    "durability": 9,
+    "hp": {
+      "value": 18,
+      "max": 18
+    },
+    "slot": "none",
+    "category": "axe",
+    "hands": "one",
+    "grip": "one",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 18,
+    "critFailure": 2,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d6",
+          "type": "bludgeon"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "2d6",
+          "type": "bludgeon"
+        }
+      ]
+    },
+    "keywords": [
+      "Dual Damage",
+      "Reliable",
+      "Sturdy"
+    ],
+    "notes": "Damage types: Bludgeon, Slashing (choose per attack).",
+    "acTarget": "gac"
+  },
+  "effects": [],
+  "folder": "R4y3UFHvPFnVzEv2",
+  "sort": 8,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

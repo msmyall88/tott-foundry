@@ -1,0 +1,42 @@
+{
+  "_id": "HhHR9AhlXqsvJ7J8",
+  "_key": "!items!HhHR9AhlXqsvJ7J8",
+  "name": "Prayer Bracelet",
+  "type": "armor",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "",
+    "source": "ToTT Players Guide",
+    "identifier": "prayer-bracelet",
+    "quantity": 1,
+    "weight": 0.2,
+    "value": 29,
+    "location": "carried",
+    "durability": 5,
+    "hp": {
+      "value": 7,
+      "max": 7
+    },
+    "slot": "wrist",
+    "category": "accessory",
+    "ac": 0.005,
+    "dp": 0.007,
+    "dr": 0.004,
+    "cp": 0.005
+  },
+  "effects": [],
+  "folder": "3zCnTBOBDmec6mTw",
+  "sort": 59,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

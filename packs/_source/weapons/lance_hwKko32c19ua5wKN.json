@@ -1,0 +1,66 @@
+{
+  "_id": "hwKko32c19ua5wKN",
+  "_key": "!items!hwKko32c19ua5wKN",
+  "name": "Lance",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "<p><em>Polearms</em></p>",
+    "source": "ToTT Players Guide",
+    "identifier": "lance",
+    "quantity": 1,
+    "weight": 6.6,
+    "value": 349,
+    "location": "carried",
+    "craftLevel": "common",
+    "durability": 15,
+    "hp": {
+      "value": 53,
+      "max": 53
+    },
+    "slot": "none",
+    "category": "polearm",
+    "hands": "half",
+    "grip": "one",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 18,
+    "critFailure": 2,
+    "damage": {
+      "parts": [
+        {
+          "formula": "2d4",
+          "type": "piercing"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "3d6",
+          "type": "piercing"
+        }
+      ]
+    },
+    "keywords": [
+      "Heavy",
+      "Horse Slayer",
+      "Reach"
+    ],
+    "notes": "",
+    "acTarget": "gac"
+  },
+  "effects": [],
+  "folder": "Vwa18wixnwxoW6TW",
+  "sort": 54,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

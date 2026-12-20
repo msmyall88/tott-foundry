@@ -1,0 +1,42 @@
+{
+  "_id": "luoyjEW0ieGVTP2r",
+  "_key": "!items!luoyjEW0ieGVTP2r",
+  "name": "Drop Earring",
+  "type": "armor",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "",
+    "source": "ToTT Players Guide",
+    "identifier": "drop-earring",
+    "quantity": 1,
+    "weight": 0.1,
+    "value": 58,
+    "location": "carried",
+    "durability": 5,
+    "hp": {
+      "value": 7,
+      "max": 7
+    },
+    "slot": "ear",
+    "category": "accessory",
+    "ac": 0.004,
+    "dp": 0.005,
+    "dr": 0.003,
+    "cp": 0.005
+  },
+  "effects": [],
+  "folder": "3zCnTBOBDmec6mTw",
+  "sort": 6,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

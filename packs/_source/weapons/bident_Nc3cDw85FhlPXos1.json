@@ -1,0 +1,66 @@
+{
+  "_id": "Nc3cDw85FhlPXos1",
+  "_key": "!items!Nc3cDw85FhlPXos1",
+  "name": "Bident",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "<p><em>Spears</em></p><p>Damage types: Piercing, Slashing (choose per attack).</p>",
+    "source": "ToTT Players Guide",
+    "identifier": "bident",
+    "quantity": 1,
+    "weight": 3.2,
+    "value": 163,
+    "location": "carried",
+    "craftLevel": "common",
+    "durability": 11,
+    "hp": {
+      "value": 26,
+      "max": 26
+    },
+    "slot": "none",
+    "category": "spear",
+    "hands": "half",
+    "grip": "one",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 19,
+    "critFailure": 1,
+    "damage": {
+      "parts": [
+        {
+          "formula": "2d4",
+          "type": "piercing"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "2d8",
+          "type": "piercing"
+        }
+      ]
+    },
+    "keywords": [
+      "Disarm",
+      "Lethal",
+      "Versatile"
+    ],
+    "notes": "Damage types: Piercing, Slashing (choose per attack).",
+    "acTarget": "gac"
+  },
+  "effects": [],
+  "folder": "n69NVyxr7bfQyyJ2",
+  "sort": 59,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

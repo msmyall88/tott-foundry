@@ -1,0 +1,64 @@
+{
+  "_id": "8CvGy3n0NNUS0GwH",
+  "_key": "!items!8CvGy3n0NNUS0GwH",
+  "name": "Runestone",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "<p><em>Mystic Foci</em></p><p>All Spell Save DCs are increased by +1</p>",
+    "source": "ToTT Players Guide",
+    "identifier": "runestone",
+    "quantity": 1,
+    "weight": 1.0,
+    "value": 816,
+    "location": "carried",
+    "craftLevel": "common",
+    "durability": 2,
+    "hp": {
+      "value": 3,
+      "max": 3
+    },
+    "slot": "none",
+    "category": "mysticFocus",
+    "hands": "one",
+    "grip": "one",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 20,
+    "critFailure": 2,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d2",
+          "type": "bludgeon"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "1d3",
+          "type": "bludgeon"
+        }
+      ]
+    },
+    "keywords": [
+      "Focus"
+    ],
+    "notes": "All Spell Save DCs are increased by +1",
+    "acTarget": "gac"
+  },
+  "effects": [],
+  "folder": "FSNVE7F1rCAcxfys",
+  "sort": 51,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

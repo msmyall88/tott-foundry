@@ -1,0 +1,51 @@
+{
+  "_id": "Q9RL4on1OstHXSzn",
+  "_key": "!items!Q9RL4on1OstHXSzn",
+  "name": "Great Pavise Shield",
+  "type": "armor",
+  "img": "icons/svg/shield.svg",
+  "system": {
+    "description": "<p>Oversized pavise with central ribbing; may be deployed against volleys.</p>",
+    "source": "ToTT Players Guide",
+    "identifier": "great-pavise-shield",
+    "quantity": 1,
+    "weight": 20.0,
+    "value": 540,
+    "location": "carried",
+    "durability": 27,
+    "hp": {
+      "value": 103,
+      "max": 103
+    },
+    "slot": "shield",
+    "category": "shieldHeavy",
+    "ac": 2.25,
+    "dp": 1.23,
+    "dr": 0.66,
+    "cp": 2.05,
+    "cover": 58,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d2",
+          "type": "bludgeon"
+        }
+      ]
+    }
+  },
+  "effects": [],
+  "folder": "BHUPO41DdGZ9UH7P",
+  "sort": 7,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

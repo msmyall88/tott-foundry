@@ -1,0 +1,70 @@
+{
+  "_id": "TvSI8Cvthii10A5Q",
+  "_key": "!items!TvSI8Cvthii10A5Q",
+  "name": "Scythe",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "description": "<p><em>Sickles</em></p>",
+    "source": "ToTT Players Guide",
+    "identifier": "scythe",
+    "quantity": 1,
+    "weight": 6.5,
+    "value": 279,
+    "location": "carried",
+    "craftLevel": "common",
+    "durability": 19,
+    "hp": {
+      "value": 78,
+      "max": 78
+    },
+    "slot": "none",
+    "category": "sickle",
+    "hands": "two",
+    "grip": "two",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 18,
+    "critFailure": 3,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d12",
+          "type": "slashing"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "2d12",
+          "type": "slashing"
+        }
+      ]
+    },
+    "keywords": [
+      "Awkward",
+      "Deadly",
+      "Heavy",
+      "Sweep",
+      "Lethal",
+      "Trip",
+      "Unwieldly"
+    ],
+    "notes": "",
+    "acTarget": "gac"
+  },
+  "effects": [],
+  "folder": "qIY7IrWHv4isO5Db",
+  "sort": 58,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}
