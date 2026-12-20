@@ -5,7 +5,8 @@
   "description": "Tomes of Tales & Treasures system for Foundry VTT v14",
   "scripts": {
     "build:packs": "node tools/build-packs.mjs",
-    "extract:packs": "node tools/build-packs.mjs --extract"
+    "extract:packs": "node tools/build-packs.mjs --extract",
+    "package": "python3 tools/package.py"
   },
   "devDependencies": {
     "@foundryvtt/foundryvtt-cli": "^3.0.5"

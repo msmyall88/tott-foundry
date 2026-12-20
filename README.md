@@ -6,12 +6,38 @@ A game system for playing **Tomes of Tales & Treasures (ToTT)** in Foundry Virtu
 
 ## Installation
 
-1. Copy the `tott` folder into your Foundry data folder at `Data/systems/tott`. The folder name must be `tott`.
-2. Restart Foundry. Create a world and choose **Tomes of Tales & Treasures** as its game system.
-3. In the world, open **Settings → System Settings** and pick the **Campaign Ruleset**.
-4. Open the **ToTT System Guide** journal in the *Rules* compendium. It explains how every automated feature works.
+The ready-to-install package is `dist/tott-v0.1.0.zip`. It contains a single `tott/` folder.
 
-To host the system for players from a manifest URL, fill in `url`, `manifest` and `download` in `system.json`.
+**Manual install**
+1. Close Foundry.
+2. Unzip `tott-v0.1.0.zip` into your Foundry **Data** folder's `systems` directory, so you end up with `Data/systems/tott/system.json`. The folder name must be exactly `tott`, matching the `id` in `system.json`.
+   - Windows: `%localappdata%/FoundryVTT/Data/systems/`
+   - macOS: `~/Library/Application Support/FoundryVTT/Data/systems/`
+   - Linux: `~/.local/share/FoundryVTT/Data/systems/`
+   - On a hosted server, upload the `tott` folder to `Data/systems/`.
+3. Start Foundry. **Tomes of Tales & Treasures** now appears under *Game Systems*. Create a world with it.
+4. In the world, open **Settings → System Settings** and pick the **Campaign Ruleset**.
+5. Open the **ToTT System Guide** journal in the *ToTT Rules Reference* compendium.
+
+**Install from a manifest URL (optional)**
+
+To let Foundry install and update the system by itself, upload `dist/system.json` and the zip to a public host, such as a GitHub release. Then set these fields in `system.json` and rebuild:
+- `manifest`: the public URL of `system.json`;
+- `download`: the public URL of the zip.
+
+Players and other GMs can then paste the manifest URL into *Install System*.
+
+**Folder layout inside the package**
+```
+tott/
+├── system.json        manifest
+├── tott.mjs           entry script
+├── module/            system code
+├── templates/         sheet and chat HTML
+├── styles/tott.css
+├── lang/en.json
+└── packs/             compiled compendiums (weapons, armor, races, rules, macros)
+```
 
 ## What's included
 
@@ -66,9 +92,12 @@ These are places where the rules were ambiguous or needed a mechanical interpret
 - **Racial trait text** was transcribed from the rulebook. Most traits are descriptive features to read at the table. Their numeric effects, such as speed bonuses, extra resistances and attribute choices, are not all encoded as Active Effects yet. Add effects to the trait features in the Races pack as your group needs them.
 - Ethnicity choices like "+2 to any one Primary Attribute" are shown as text; apply them by hand.
 
-## Editing the compendiums
+## Building from source
 
-The packs are compiled from JSON files in `packs/_source/<pack>/`. To change the shipped content outside Foundry, close Foundry and run:
+The source repository holds dev-only files that are not shipped: `packs/_source/` (pack contents as JSON), `tools/` and `package.json`.
+
+1. Edit the code, or the pack JSON in `packs/_source/<pack>/`.
+2. If you changed packs, compile them (close Foundry first):
 
 ```bash
 npm install
@@ -78,7 +107,13 @@ npm install
 npm run build:packs
 ```
 
-To write changes you made inside Foundry back to JSON (unlock the pack first, close Foundry afterwards):
+3. Assemble the installable folder and zip in `dist/`:
+
+```bash
+python3 tools/package.py
+```
+
+To write changes made to the compendiums inside Foundry back to JSON (unlock the pack first, close Foundry afterwards):
 
 ```bash
 npm run extract:packs
