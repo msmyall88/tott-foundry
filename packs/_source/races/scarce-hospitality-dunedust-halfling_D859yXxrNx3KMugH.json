@@ -1,0 +1,36 @@
+{
+  "_id": "D859yXxrNx3KMugH",
+  "_key": "!items!D859yXxrNx3KMugH",
+  "name": "Scarce Hospitality (Dunedust Halfling)",
+  "type": "feature",
+  "img": "systems/tott/assets/folk/human.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "scarce-hospitality-dunedust-halfling",
+    "quickNotes": "Sharing food, water, shade, or shelter with a hostile or unfriendly Animal or Beast makes it Neutral toward y…",
+    "description": "<p>Sharing food, water, shade, or shelter with a hostile or unfriendly Animal or Beast makes it Neutral toward you.</p>",
+    "featureType": "ethnic",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "SWBPSTBgpCO2wbQ4",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

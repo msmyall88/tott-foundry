@@ -1,0 +1,42 @@
+{
+  "_id": "bbRSRcpzEn4gcODn",
+  "_key": "!items!bbRSRcpzEn4gcODn",
+  "name": "Slaves Endurance",
+  "type": "feature",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "slaves-endurance",
+    "quickNotes": "When performing forced labor, forced marches, etc.",
+    "description": "<p>When performing forced labor, forced marches, etc. you may treat fatigue or exhaustion as if it were 0. Usable a number of times per day equal to your Strength modifier, minimum of one.</p>",
+    "featureType": "background",
+    "category": "Escaped Slave",
+    "durationText": "Permanent",
+    "activationMode": "limited",
+    "uses": {
+      "value": 1,
+      "max": "max(1, @str)",
+      "per": "day"
+    },
+    "activation": {
+      "type": "special",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "eJgvnfsxV7bfSdvK",
+  "sort": 15,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

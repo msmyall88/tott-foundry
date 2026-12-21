@@ -1,0 +1,49 @@
+{
+  "_id": "dH5crWO4TEGlC70a",
+  "_key": "!items!dH5crWO4TEGlC70a",
+  "name": "Divine Recall II",
+  "type": "feature",
+  "img": "icons/svg/holy-shield.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "divine-recall-ii",
+    "quickNotes": "If a granted Spell is Countered, refund half its Favor cost. (Countered granted Spells refund full Favor cost)",
+    "description": "<p>Countered granted Spells refund full Favor cost.</p><p><em>Upgrades Divine Recall I:</em> If a granted Spell is Countered, refund half its Favor cost.</p>",
+    "featureType": "class",
+    "category": "Cleric",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Cleric 6",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Cleric: 6"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "0z9LBFQznXBUOAys",
+  "sort": 61,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

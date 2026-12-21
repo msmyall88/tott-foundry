@@ -1,0 +1,45 @@
+{
+  "_id": "lPQozdzkXKH0563V",
+  "_key": "!items!lPQozdzkXKH0563V",
+  "name": "Iron Will",
+  "type": "feature",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "iron-will",
+    "quickNotes": "Critically succeeding a psyche, enthusiasm, or spirit saving throw on an ability/spell grants on an ongoing e…",
+    "description": "<p>Critically succeeding a psyche, enthusiasm, or spirit saving throw on an ability/spell grants on an ongoing effect, ends the ongoing effect and no further saving throws are needed.</p>",
+    "featureType": "feat",
+    "category": "General, Magical, Combat",
+    "xpCost": 700,
+    "requirements": {
+      "text": "",
+      "mode": "any",
+      "enforce": false,
+      "list": []
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "QeVysAZZvq19Zr3N",
+  "sort": 78,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

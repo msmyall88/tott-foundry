@@ -1,0 +1,49 @@
+{
+  "_id": "54bZSfeZ9Hhofc3z",
+  "_key": "!items!54bZSfeZ9Hhofc3z",
+  "name": "Dreadmark Curse",
+  "type": "feature",
+  "img": "systems/tott/assets/conditions/cursed.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "dreadmark-curse",
+    "quickNotes": "Automatically fail Saving Throws against fear and fear-like effects.",
+    "description": "<p><strong>Domains:</strong> Courage, Curses, Darkness, Defeat, Despair, Dreams, Emotion, Failure, Fear, Madness, Night, Nightmares, Pain, Paranoia, Suffering, Surrender, Survival, Weakness</p><h3>Positive</h3><p>Movement increases by 10 ft. while Frightened.</p><h3>Negative</h3><p>Automatically fail Saving Throws against fear and fear-like effects. Witnessing a critical strike by yourself or an ally makes you afraid for the remainder of the Round. Fear effects against you are doubled. Each Round spent afraid causes 1d6 Fatigue Damage.</p>",
+    "featureType": "curse",
+    "category": "Courage, Curses, Darkness, Defeat, Despair, Dreams, Emotion, Failure, Fear, Madness, Night, Nightmares, Pain, Paranoia, Suffering, Surrender, Survival, Weakness",
+    "positive": "Movement increases by 10 ft. while Frightened.",
+    "negative": "Automatically fail Saving Throws against fear and fear-like effects. Witnessing a critical strike by yourself or an ally makes you afraid for the remainder of the Round. Fear effects against you are doubled. Each Round spent afraid causes 1d6 Fatigue Damage.",
+    "durationText": "Permanent",
+    "modifiers": [
+      {
+        "label": "Dreadmark (while Frightened)",
+        "target": "stat.move.all",
+        "type": "bonus",
+        "value": "10",
+        "optional": false,
+        "enabled": false
+      }
+    ],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "HLtYcOPXaIf1GCPN",
+  "sort": 9,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

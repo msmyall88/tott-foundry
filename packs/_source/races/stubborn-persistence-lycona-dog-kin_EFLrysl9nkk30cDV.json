@@ -1,0 +1,36 @@
+{
+  "_id": "EFLrysl9nkk30cDV",
+  "_key": "!items!EFLrysl9nkk30cDV",
+  "name": "Stubborn Persistence (Lycona Dog-Kin)",
+  "type": "feature",
+  "img": "systems/tott/assets/folk/paw.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "stubborn-persistence-lycona-dog-kin",
+    "quickNotes": "Whenever you fail a continued saving throw, the next time you make that saving throw do so with a level of ad…",
+    "description": "<p>Whenever you fail a continued saving throw, the next time you make that saving throw do so with a level of advantage.</p>",
+    "featureType": "ethnic",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "SWBPSTBgpCO2wbQ4",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

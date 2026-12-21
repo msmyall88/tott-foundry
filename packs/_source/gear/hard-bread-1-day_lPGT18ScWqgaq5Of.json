@@ -1,0 +1,40 @@
+{
+  "_id": "lPGT18ScWqgaq5Of",
+  "_key": "!items!lPGT18ScWqgaq5Of",
+  "name": "Hard Bread, 1 day",
+  "type": "equipment",
+  "img": "icons/svg/regen.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "hard-bread-1-day",
+    "quickNotes": "Durable staple suitable for long journeys.",
+    "description": "<p>Durable staple suitable for long journeys.</p><p><em>Survival Supplies</em> · Listed price: ~6 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 6.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "consumable",
+    "consumable": true,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "soUMYCF9CmaJ6g8f",
+  "sort": 136,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

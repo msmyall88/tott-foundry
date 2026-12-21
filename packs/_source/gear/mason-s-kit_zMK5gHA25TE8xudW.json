@@ -1,0 +1,40 @@
+{
+  "_id": "zMK5gHA25TE8xudW",
+  "_key": "!items!zMK5gHA25TE8xudW",
+  "name": "Mason's Kit",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "mason-s-kit",
+    "quickNotes": "Stone, mortar, masonry, and structural repair tools.",
+    "description": "<p>Stone, mortar, masonry, and structural repair tools.</p><p><em>Field Kits</em> · Listed price: 83 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 83.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "plXoR8SrisIPlKWq",
+  "sort": 74,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

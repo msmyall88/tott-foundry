@@ -1,0 +1,40 @@
+{
+  "_id": "falqLtRQLyuqVQIN",
+  "_key": "!items!falqLtRQLyuqVQIN",
+  "name": "Bastion’s Blessing",
+  "type": "feature",
+  "img": "icons/svg/angel.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "bastion-s-blessing",
+    "quickNotes": "If combat begins at Maximum Hit-Points, gain Temporary Hit-Points equal to Constitution.",
+    "description": "<p><strong>Domains:</strong> Armor, Blessings, Body, Courage, Law, Metal, Order, Protection, Resilience, Safety, Strength, War</p><h3>Positive</h3><p>If combat begins at Maximum Hit-Points, gain Temporary Hit-Points equal to Constitution. When worn armor or a shield is Sundered, roll 1d10; on 7+, the attempt fails.</p>",
+    "featureType": "blessing",
+    "category": "Armor, Blessings, Body, Courage, Law, Metal, Order, Protection, Resilience, Safety, Strength, War",
+    "positive": "If combat begins at Maximum Hit-Points, gain Temporary Hit-Points equal to Constitution. When worn armor or a shield is Sundered, roll 1d10; on 7+, the attempt fails.",
+    "negative": "",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "PwlmRld1dmPoSQO7",
+  "sort": 1,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

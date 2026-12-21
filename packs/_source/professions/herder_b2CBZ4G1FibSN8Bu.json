@@ -1,0 +1,55 @@
+{
+  "_id": "b2CBZ4G1FibSN8Bu",
+  "_key": "!items!b2CBZ4G1FibSN8Bu",
+  "name": "Herder",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "herder",
+    "quickNotes": "Watches, moves, feeds, and protects livestock such as sheep, goats, cattle, pigs, or geese.",
+    "description": "<p>Watches, moves, feeds, and protects livestock such as sheep, goats, cattle, pigs, or geese.</p><p><strong>Attribute:</strong> Wisdom · <strong>Skills:</strong> Animal Handling (Survival), Animal Husbandry (Crafting), Awareness (Sensory)</p><p><strong>Wages:</strong> N 10.92 / B 14 / E 18.2 / M 23.8 IP/day</p><p><strong>Tools:</strong> A: Lead rope, grooming brush, whistle; B: Feed pouch, salve kit, halter</p>",
+    "attribute": "wis",
+    "subSkills": [
+      {
+        "category": "survival",
+        "name": "Animal Handling"
+      },
+      {
+        "category": "crafting",
+        "name": "Animal Husbandry"
+      },
+      {
+        "category": "sensory",
+        "name": "Awareness"
+      }
+    ],
+    "skills": "Animal Handling (Survival), Animal Husbandry (Crafting), Awareness (Sensory)",
+    "competency": "base",
+    "wages": {
+      "novice": 10.92,
+      "base": 14.0,
+      "expert": 18.2,
+      "master": 23.8
+    },
+    "toolsA": "Lead rope, grooming brush, whistle",
+    "toolsB": "Feed pouch, salve kit, halter",
+    "toolChoice": "a",
+    "wage": "N 10.92 / B 14 / E 18.2 / M 23.8 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 46,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "_id": "h7Cmn2N37Td2LREO",
+  "_key": "!items!h7Cmn2N37Td2LREO",
+  "name": "Sabre",
+  "type": "weapon",
+  "img": "systems/tott/assets/equipment/katana.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "sabre",
+    "quickNotes": "1d6 Slashing",
+    "description": "<p><em>Curved Swords</em></p>",
+    "quantity": 1,
+    "weight": 2.3,
+    "value": 238,
+    "location": "carried",
+    "craftLevel": "common",
+    "identified": true,
+    "durability": 8,
+    "hp": {
+      "value": 14,
+      "max": 14
+    },
+    "slot": "none",
+    "category": "curvedSword",
+    "hands": "one",
+    "grip": "one",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 19,
+    "critFailure": 1,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d6",
+          "type": "slashing"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "2d6",
+          "type": "slashing"
+        }
+      ]
+    },
+    "keywords": [],
+    "notes": "",
+    "range": {
+      "normal": 0,
+      "long": 0,
+      "reach": 5
+    }
+  },
+  "effects": [],
+  "folder": "3eFnz0vxm9BeRV25",
+  "sort": 25,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

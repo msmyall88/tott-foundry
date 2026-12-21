@@ -1,0 +1,20 @@
+{
+  "_id": "QXqZt5r39pJUBt50",
+  "_key": "!folders!QXqZt5r39pJUBt50",
+  "name": "Courtier",
+  "type": "Item",
+  "folder": "cJmylwrZxtJpjPaR",
+  "sorting": "a",
+  "sort": 7,
+  "color": "#3a2a1a",
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

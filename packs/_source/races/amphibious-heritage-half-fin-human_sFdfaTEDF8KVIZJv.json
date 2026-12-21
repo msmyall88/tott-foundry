@@ -1,0 +1,36 @@
+{
+  "_id": "sFdfaTEDF8KVIZJv",
+  "_key": "!items!sFdfaTEDF8KVIZJv",
+  "name": "Amphibious Heritage (Half-Fin Human)",
+  "type": "feature",
+  "img": "systems/tott/assets/folk/human.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "amphibious-heritage-half-fin-human",
+    "quickNotes": "Swim 30 ft.; hold breath for rounds equal to 5 × Constitution Modifier.",
+    "description": "<p>Swim 30 ft.; hold breath for rounds equal to 5 × Constitution Modifier.</p>",
+    "featureType": "ethnic",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "SWBPSTBgpCO2wbQ4",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

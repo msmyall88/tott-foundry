@@ -1,0 +1,11 @@
+{{!-- expects: path (e.g. system.damage.parts), list --}}
+<table class="damage-table">
+  {{#each list}}
+  <tr>
+    <td><input type="text" name="{{../path}}.{{@index}}.formula" value="{{formula}}" placeholder="1d8 + @str"></td>
+    <td><select name="{{../path}}.{{@index}}.type">{{selectOptions @root.damageTypes selected=type}}</select></td>
+    <td><a data-action="arrayRemove" data-path="{{../path}}" data-index="{{@index}}"><i class="fa-solid fa-trash"></i></a></td>
+  </tr>
+  {{/each}}
+</table>
+<a class="add-row" data-action="arrayAdd" data-path="{{path}}" data-default='{"formula":"","type":"slashing"}'><i class="fa-solid fa-plus"></i> {{localize "TOTT.Damage.AddPart"}}</a>

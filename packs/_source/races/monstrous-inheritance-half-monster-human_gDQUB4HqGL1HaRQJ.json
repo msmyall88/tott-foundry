@@ -1,0 +1,36 @@
+{
+  "_id": "gDQUB4HqGL1HaRQJ",
+  "_key": "!items!gDQUB4HqGL1HaRQJ",
+  "name": "Monstrous Inheritance (Half-Monster Human)",
+  "type": "feature",
+  "img": "systems/tott/assets/folk/human.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "monstrous-inheritance-half-monster-human",
+    "quickNotes": "Choose a Natural Weapon; one attack per round may be made with it as a Bonus Action.",
+    "description": "<p>Choose a Natural Weapon; one attack per round may be made with it as a Bonus Action.</p>",
+    "featureType": "ethnic",
+    "durationText": "Permanent",
+    "activationMode": "activated",
+    "activation": {
+      "type": "bonus",
+      "cost": 1,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "SWBPSTBgpCO2wbQ4",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

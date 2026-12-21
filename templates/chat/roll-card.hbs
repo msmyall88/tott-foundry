@@ -1,0 +1,76 @@
+<div class="tott-card">
+  <header class="card-header">
+    {{#if actor}}<img class="actor-img" src="{{actor.img}}" alt="{{actor.name}}" data-tooltip="{{actor.name}}">{{/if}}
+    <div class="card-title">
+      <h3>{{title}}</h3>
+      {{#if subtitle}}<span class="subtitle">{{subtitle}}</span>{{/if}}
+    </div>
+    {{#if item}}<img class="item-img" src="{{item.img}}" alt="{{item.name}}">{{/if}}
+  </header>
+
+  {{#if flavor}}<div class="card-flavor">{{flavor}}</div>{{/if}}
+  {{#if tags.length}}<div class="card-tags">{{#each tags}}<span class="tag">{{this}}</span>{{/each}}</div>{{/if}}
+  {{#if description}}<div class="card-description">{{{description}}}</div>{{/if}}
+  {{#if cardNotes.length}}<ul class="card-notes">{{#each cardNotes}}<li>{{{this}}}</li>{{/each}}</ul>{{/if}}
+
+  {{#each rolls}}
+  <div class="dice-roll tott-roll {{#if critical}}critical{{/if}} {{#if fumble}}fumble{{/if}}">
+    {{#if label}}<div class="roll-label">{{label}}{{#if damageType}} <span class="damage-type">({{damageType}})</span>{{/if}}</div>{{/if}}
+    <div class="dice-result">
+      <div class="dice-formula">{{formula}}</div>
+      {{{tooltip}}}
+      <h4 class="dice-total {{#if critical}}critical{{/if}}{{#if fumble}} fumble{{/if}}">{{total}}</h4>
+    </div>
+    <div class="roll-flags">
+      {{#if taken}}<span class="flag taken">{{localize "TOTT.Chat.Taken"}}</span>{{/if}}
+      {{#if critical}}<span class="flag critical">{{localize "TOTT.Chat.Critical"}}</span>{{/if}}
+      {{#if fumble}}<span class="flag fumble">{{localize "TOTT.Chat.Fumble"}}</span>{{/if}}
+      {{#if critProtected}}<span class="flag protected">{{localize "TOTT.Chat.CritProtected"}}</span>{{/if}}
+      {{#if outcomeLabel}}<span class="flag outcome outcome-{{outcome}}">{{outcomeLabel}}{{#if target}} <span class="target-ac">({{target}})</span>{{/if}}</span>{{/if}}
+    </div>
+    {{#if notes.length}}<ul class="roll-notes">{{#each notes}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
+  </div>
+  {{/each}}
+
+  {{#if targets.length}}
+  <ul class="tott-target-list">
+    {{#each targets}}
+    <li class="outcome-{{result}}"><img src="{{img}}" width="24" height="24"> <strong>{{name}}</strong>: {{label}}{{#unless ../hideAC}} <span class="target-ac">(AC {{ac}})</span>{{/unless}}</li>
+    {{/each}}
+  </ul>
+  {{/if}}
+
+  {{#if modifiers.length}}
+  <details class="card-modifiers"><summary>{{localize "TOTT.Roll.Modifiers"}}</summary><ul>{{#each modifiers}}<li>{{this}}</li>{{/each}}</ul></details>
+  {{/if}}
+
+  {{#if damage}}
+  <div class="card-damage">
+    {{#each damage.parts}}<span class="tag damage-part">{{total}} {{label}}</span>{{/each}}
+    {{#if damage.glancing}}<span class="tag">{{localize "TOTT.Outcome.Glancing"}} (½)</span>{{/if}}
+  </div>
+  {{/if}}
+
+  {{#if buttons.length}}
+  <div class="card-buttons">
+    {{#each buttons}}
+    <button type="button" data-tott-action="{{action}}" {{#each data}}data-{{@key}}="{{this}}" {{/each}}{{#if gmOnly}}data-gm-only{{/if}}>{{#if icon}}<i class="{{icon}}"></i> {{/if}}{{label}}</button>
+    {{/each}}
+  </div>
+  {{/if}}
+
+  {{#if applyButtons}}
+  <div class="card-buttons apply-buttons">
+    <button type="button" data-tott-action="apply" data-mode="full" data-to="selected" data-tooltip="TOTT.Chat.ApplySelected"><i class="fa-solid fa-user-check"></i> {{localize "TOTT.Chat.Selected"}}</button>
+    <button type="button" data-tott-action="apply" data-mode="full" data-to="targets" data-tooltip="TOTT.Chat.ApplyTargets"><i class="fa-solid fa-crosshairs"></i> {{localize "TOTT.Chat.Targets"}}</button>
+    <button type="button" data-tott-action="apply" data-mode="full" data-to="me" data-tooltip="TOTT.Chat.ApplyMe"><i class="fa-solid fa-user"></i> {{localize "TOTT.Chat.Me"}}</button>
+    <button type="button" data-tott-action="apply" data-mode="half" data-to="selected" data-tooltip="TOTT.Chat.ApplyHalf"><i class="fa-solid fa-star-half-stroke"></i> ½</button>
+    <button type="button" data-tott-action="apply" data-mode="heal" data-to="selected" data-tooltip="TOTT.Chat.ApplyHeal"><i class="fa-solid fa-heart"></i></button>
+    <button type="button" data-tott-action="apply" data-mode="raw" data-to="selected" data-gm-only data-tooltip="TOTT.Chat.ApplyRaw"><i class="fa-solid fa-skull"></i> {{localize "TOTT.Chat.Raw"}}</button>
+    <button type="button" data-tott-action="undo" data-gm-only data-tooltip="TOTT.Chat.Undo"><i class="fa-solid fa-rotate-left"></i></button>
+  </div>
+  <ul class="tott-receipts"></ul>
+  {{/if}}
+
+  {{#if footer}}<footer class="card-footer">{{{footer}}}</footer>{{/if}}
+</div>

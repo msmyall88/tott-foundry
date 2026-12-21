@@ -1,0 +1,40 @@
+{
+  "_id": "V5bn4n65GrmAcfAl",
+  "_key": "!items!V5bn4n65GrmAcfAl",
+  "name": "Grappling Hook",
+  "type": "equipment",
+  "img": "icons/svg/net.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "grappling-hook",
+    "quickNotes": "Anchors rope to battlements, branches, ledges, walls, or other structures.",
+    "description": "<p>Anchors rope to battlements, branches, ledges, walls, or other structures.</p><p><em>Climbing &amp; Rigging</em> · Listed price: ~28 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 28.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "2UPMfHGBVnl0GDgp",
+  "sort": 23,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "_id": "H1SSljfRpovyF8AW",
+  "_key": "!items!H1SSljfRpovyF8AW",
+  "name": "Mess Kit",
+  "type": "equipment",
+  "img": "icons/svg/tankard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "mess-kit",
+    "quickNotes": "Compact plate, bowl, cup, and utensils for one traveler.",
+    "description": "<p>Compact plate, bowl, cup, and utensils for one traveler.</p><p><em>Cooking &amp; Mess</em> · Listed price: ~24 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 24.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "pVbMq6hSzBhF3sDU",
+  "sort": 41,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

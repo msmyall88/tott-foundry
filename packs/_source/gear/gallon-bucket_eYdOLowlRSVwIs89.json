@@ -1,0 +1,40 @@
+{
+  "_id": "eYdOLowlRSVwIs89",
+  "_key": "!items!eYdOLowlRSVwIs89",
+  "name": "Gallon Bucket",
+  "type": "equipment",
+  "img": "icons/svg/barrel.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "gallon-bucket",
+    "quickNotes": "Carries water or loose material; camp cleaning and utility.",
+    "description": "<p>Carries water or loose material; camp cleaning and utility.</p><p><em>Water &amp; Liquids</em> · Listed price: 15 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 15.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "container",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "EreONTU1t9Ibry0T",
+  "sort": 142,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

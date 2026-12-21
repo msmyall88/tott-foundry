@@ -1,0 +1,51 @@
+{
+  "_id": "Eqg6PXJC1qnx2UpA",
+  "_key": "!items!Eqg6PXJC1qnx2UpA",
+  "name": "Light Sleeper",
+  "type": "feature",
+  "img": "icons/svg/combat.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "light-sleeper",
+    "quickNotes": "Surprise attacks or events while sleeping no longer cause you to make saving throws or checks with disadvanta…",
+    "description": "<p>Surprise attacks or events while sleeping no longer cause you to make saving throws or checks with disadvantage, instead you make them with a -2 penalty.</p>",
+    "featureType": "feat",
+    "category": "General, Combat",
+    "xpCost": 300,
+    "requirements": {
+      "text": "Perception 16+",
+      "mode": "any",
+      "enforce": true,
+      "list": [
+        {
+          "type": "attr",
+          "key": "per",
+          "value": "16"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "pzOzJdnc9J0bHQoE",
+  "sort": 80,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

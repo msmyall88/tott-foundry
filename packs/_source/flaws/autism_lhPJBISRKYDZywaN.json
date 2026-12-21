@@ -1,0 +1,39 @@
+{
+  "_id": "lhPJBISRKYDZywaN",
+  "_key": "!items!lhPJBISRKYDZywaN",
+  "name": "Autism",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "autism",
+    "quickNotes": "You are incapable of making Social, or Mercantile skill checks.",
+    "description": "<p><strong>Category:</strong> Developmental Disorder</p><h3>Negative</h3><ul><li>You are incapable of making Social, or Mercantile skill checks.</li><li>You are only capable of interacting with your party members without disadvantage.</li><li>Any skill checks made with members outside your party or relatives are made with disadvantage.</li><li>Whenever you make a skill check for a skill you do not possess, it takes twice as long to complete if someone is not helping you.</li></ul><h3>Positive / Recovery</h3><p>You are granted an additional skill per skill category.</p>",
+    "featureType": "flaw",
+    "category": "Developmental Disorder",
+    "positive": "You are granted an additional skill per skill category.",
+    "negative": "• You are incapable of making Social, or Mercantile skill checks. • You are only capable of interacting with your party members without disadvantage. • Any skill checks made with members outside your party or relatives are made with disadvantage. • Whenever you make a skill check for a skill you do not possess, it takes twice as long to complete if someone is not helping you.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "vnXjUhYsiA5KvtS5",
+  "sort": 7,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

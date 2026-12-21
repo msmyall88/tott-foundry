@@ -1,0 +1,44 @@
+{
+  "_id": "kJtIHRJ1XhNBfIBI",
+  "_key": "!items!kJtIHRJ1XhNBfIBI",
+  "name": "Chain of Office",
+  "type": "armor",
+  "img": "systems/tott/assets/equipment/accessory.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "chain-of-office",
+    "quickNotes": "Neck accessory",
+    "description": "",
+    "quantity": 1,
+    "weight": 1.4,
+    "value": 320,
+    "location": "carried",
+    "identified": true,
+    "durability": 7,
+    "hp": {
+      "value": 10,
+      "max": 10
+    },
+    "slot": "neck",
+    "category": "accessory",
+    "ac": 0.016,
+    "dp": 0.02,
+    "dr": 0.012,
+    "cp": 0.009
+  },
+  "effects": [],
+  "folder": "vZ4xEtrNaKRJcnjT",
+  "sort": 32,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

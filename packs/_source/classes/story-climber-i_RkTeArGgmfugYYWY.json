@@ -1,0 +1,49 @@
+{
+  "_id": "RkTeArGgmfugYYWY",
+  "_key": "!items!RkTeArGgmfugYYWY",
+  "name": "Story Climber I",
+  "type": "feature",
+  "img": "icons/svg/padlock.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "story-climber-i",
+    "quickNotes": "+10 ft.",
+    "description": "<p>+10 ft. Climb Speed.</p>",
+    "featureType": "class",
+    "category": "Thief",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Thief 1",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Thief: 1"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "bXaE4JviBjHldi9s",
+  "sort": 12,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

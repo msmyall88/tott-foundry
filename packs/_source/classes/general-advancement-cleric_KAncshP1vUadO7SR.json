@@ -1,0 +1,49 @@
+{
+  "_id": "KAncshP1vUadO7SR",
+  "_key": "!items!KAncshP1vUadO7SR",
+  "name": "General Advancement (Cleric)",
+  "type": "feature",
+  "img": "icons/svg/holy-shield.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "general-advancement-cleric",
+    "quickNotes": "Choose +2 to a Secondary Attribute; +6 Minimum Favor; +12 Hit-Points; or one free General Feat.",
+    "description": "<p><strong>Choose one:</strong> Choose +2 to a Secondary Attribute; +6 Minimum Favor; +12 Hit-Points; or one free General Feat.</p>",
+    "featureType": "class",
+    "category": "Cleric",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Cleric 7",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Cleric: 7"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "0z9LBFQznXBUOAys",
+  "sort": 70,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

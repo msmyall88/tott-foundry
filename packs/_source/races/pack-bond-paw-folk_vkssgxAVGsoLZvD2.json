@@ -1,0 +1,36 @@
+{
+  "_id": "vkssgxAVGsoLZvD2",
+  "_key": "!items!vkssgxAVGsoLZvD2",
+  "name": "Pack Bond (Paw Folk)",
+  "type": "feature",
+  "img": "systems/tott/assets/folk/paw.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "pack-bond-paw-folk",
+    "quickNotes": "While within: 10 feet of an ally gain +1 Attack Rolls and +1 Saving Throws.",
+    "description": "<p>While within: 10 feet of an ally gain +1 Attack Rolls and +1 Saving Throws. You also gain the benefits of Flanking whenever another ally is within 10 feet of the target of your melee attack.</p>",
+    "featureType": "folk",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "CdrAK967gyUWFLa5",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

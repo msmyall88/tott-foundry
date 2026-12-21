@@ -1,0 +1,36 @@
+{
+  "_id": "AX4pZ8VdPFTykRZ3",
+  "_key": "!items!AX4pZ8VdPFTykRZ3",
+  "name": "Territorial Chuff (Tiijin Cat-Kin)",
+  "type": "feature",
+  "img": "systems/tott/assets/folk/paw.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "territorial-chuff-tiijin-cat-kin",
+    "quickNotes": "Creatures inside your threatened area make attacks against you with Disadvantage.",
+    "description": "<p>Creatures inside your threatened area make attacks against you with Disadvantage. Dog-Kin Dog-Kin society traditionally emphasizes pack hierarchy, defined authority, loyalty, affirmation, and clearly understood social roles. Obedience is frequently interpreted as trust rather than humiliation. Their loyalty can make Dog-Kin extraordinarily dependable companions, although that same instinct can be exploited by poor leaders.</p>",
+    "featureType": "ethnic",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "SWBPSTBgpCO2wbQ4",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

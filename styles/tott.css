@@ -1,0 +1,501 @@
+/* ==========================================================================
+   Tomes of Tales & Treasures — Foundry VTT v14 system styles
+   Parchment theme, compact spacing.
+   ========================================================================== */
+
+:root {
+  --tott-parchment: #f3ead6;
+  --tott-parchment-dark: #e4d5b4;
+  --tott-ink: #2b1d0e;
+  --tott-ink-light: #5c4a33;
+  --tott-accent: #7a1f1f;
+  --tott-accent-light: #a8452e;
+  --tott-gold: #b08a2e;
+  --tott-border: #a08560;
+  --tott-hp: #9b1c1c;
+  --tott-stamina: #2f7d32;
+  --tott-mana: #1f4fa0;
+  --tott-favor: #c39a1c;
+  --tott-spellpower: #6a2c91;
+  --tott-ki: #c2571a;
+  --tott-influence: #8e3b6e;
+  --tott-fatigue: #6d6d6d;
+  --tott-exhaustion: #3d3d3d;
+  --tott-success: #2e7d32;
+  --tott-failure: #b71c1c;
+  --tott-crit: #1b6e1b;
+  --tott-fumble: #8b0000;
+  --tott-font: "Signika", "Palatino Linotype", serif;
+}
+
+/* ---------- Application shell ---------- */
+.tott.sheet .window-content,
+.tott.tott-roll-dialog .window-content,
+.tott.tott-attribute-generator .window-content {
+  background: var(--tott-parchment) linear-gradient(180deg, #f6eedc 0%, #efe2c4 100%);
+  color: var(--tott-ink);
+  font-family: var(--tott-font);
+  font-size: 13px;
+  padding: 6px 8px;
+}
+.tott.sheet .window-content { display: flex; flex-direction: column; overflow: hidden; }
+.tott input[type="text"], .tott input[type="number"], .tott select {
+  height: 24px; padding: 0 4px; background: rgba(255, 255, 255, 0.55); border: 1px solid var(--tott-border); color: var(--tott-ink); border-radius: 3px;
+}
+.tott input[type="number"] { width: 52px; text-align: center; }
+.tott input:disabled { background: transparent; border-color: transparent; }
+.tott label { color: var(--tott-ink-light); font-weight: 600; }
+.tott h3 { font-size: 14px; margin: 4px 0; padding-bottom: 2px; border-bottom: 1px solid var(--tott-border); color: var(--tott-accent); display: flex; align-items: center; gap: 6px; }
+.tott h3 a { font-size: 12px; margin-left: auto; }
+.tott h4 { font-size: 13px; margin: 6px 0 2px; color: var(--tott-ink-light); }
+.tott h5 { font-size: 12px; margin: 4px 0 2px; color: var(--tott-ink-light); font-style: italic; }
+.tott .hint { font-size: 11px; color: var(--tott-ink-light); font-style: italic; margin: 2px 0 6px; }
+.tott .warning { color: var(--tott-failure); font-weight: 600; }
+.tott .empty { color: var(--tott-ink-light); font-style: italic; opacity: 0.8; padding: 4px; }
+.tott .drop-hint { border: 1px dashed var(--tott-border); border-radius: 4px; text-align: center; }
+.tott .tag { display: inline-block; padding: 1px 6px; margin: 1px 2px; font-size: 11px; border: 1px solid var(--tott-border); border-radius: 10px; background: rgba(255, 255, 255, 0.4); white-space: nowrap; }
+.tott .rollable { cursor: pointer; }
+.tott .rollable:hover { color: var(--tott-accent); text-shadow: 0 0 4px rgba(168, 69, 46, 0.4); }
+.tott button { background: rgba(255, 255, 255, 0.4); border: 1px solid var(--tott-border); color: var(--tott-ink); font-family: var(--tott-font); line-height: 22px; }
+.tott button:hover { background: rgba(176, 138, 46, 0.25); }
+.tott button.active, .tott a.active { color: var(--tott-accent); font-weight: 700; }
+.tott .mini-btn { line-height: 18px; font-size: 11px; padding: 0 6px; flex: 0 0 auto; width: auto; }
+.tott table { width: 100%; border-collapse: collapse; margin: 0; background: transparent; border: none; }
+.tott table th { font-size: 11px; text-align: left; color: var(--tott-ink-light); background: transparent; }
+.tott table td, .tott table th { padding: 2px 4px; border-bottom: 1px solid rgba(160, 133, 96, 0.3); }
+.tott table tr:nth-child(even) { background: rgba(255, 255, 255, 0.15); }
+.tott table tr.dim { opacity: 0.55; }
+.tott fieldset { border: 1px solid var(--tott-border); border-radius: 4px; margin: 6px 0; padding: 4px 8px; }
+.tott legend { font-weight: 700; color: var(--tott-accent); padding: 0 4px; }
+.tott .form-group { display: flex; align-items: center; gap: 4px; margin: 2px 0; }
+.tott .form-group label { flex: 0 0 auto; font-size: 11px; }
+.tott .form-group.stacked { flex-direction: column; align-items: stretch; }
+.tott .form-group.wide { grid-column: 1 / -1; }
+.tott .form-group.wide input { flex: 1; }
+.tott .form-row { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+.tott .form-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 2px 10px; }
+.tott .panel { background: rgba(255, 255, 255, 0.28); border: 1px solid var(--tott-border); border-radius: 5px; padding: 4px 8px; margin-bottom: 6px; }
+.tott .panel.wide { grid-column: 1 / -1; }
+.tott .big { font-size: 18px; font-weight: 700; }
+
+/* ---------- Sheet header / top panel ---------- */
+.tott .sheet-header { display: grid; grid-template-columns: 130px 1fr auto; gap: 4px 10px; align-items: start; padding-bottom: 4px; border-bottom: 2px solid var(--tott-accent); flex: 0 0 auto; }
+.tott .sheet-header .profile-img { width: 130px; height: 130px; object-fit: cover; border: 2px solid var(--tott-border); border-radius: 6px; cursor: pointer; background: rgba(0, 0, 0, 0.05); }
+.tott .header-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.tott .header-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.tott .name-row { flex-wrap: nowrap; }
+.tott .actor-name, .tott .item-name[type="text"] { font-size: 22px; height: 32px; font-weight: 700; border: none; border-bottom: 1px solid var(--tott-border); background: transparent; flex: 1; font-family: var(--tott-font); }
+.tott .header-controls { display: flex; gap: 8px; font-size: 14px; }
+.tott .header-defenses { display: grid; grid-template-columns: repeat(4, 54px); gap: 3px; }
+.tott .defense { display: flex; flex-direction: column; align-items: center; border: 1px solid var(--tott-border); border-radius: 4px; background: rgba(255, 255, 255, 0.45); padding: 1px 0; }
+.tott .defense label { font-size: 9px; text-transform: uppercase; }
+.tott .defense span { font-size: 16px; font-weight: 700; line-height: 18px; }
+.tott .defense small { font-size: 9px; }
+.tott .action-economy, .tott .active-conditions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.tott .action-type { display: flex; align-items: center; gap: 2px; }
+.tott .action-type label { font-size: 10px; margin-right: 2px; }
+.tott .pip { width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--tott-accent); display: inline-block; }
+.tott .pip.filled { background: var(--tott-accent); }
+.tott .active-conditions img { width: 22px; height: 22px; border: none; cursor: pointer; filter: drop-shadow(0 0 1px #000); }
+
+/* Resource bars */
+.tott .resource-row { gap: 6px; }
+.tott .resource-bar { display: flex; flex-direction: column; min-width: 96px; flex: 1 1 96px; position: relative; }
+.tott .resource-bar label { font-size: 10px; display: flex; justify-content: space-between; }
+.tott .resource-bar .die { color: var(--tott-influence); }
+.tott .resource-bar .bar { position: relative; height: 22px; border: 1px solid var(--tott-border); border-radius: 4px; background: rgba(0, 0, 0, 0.08); overflow: hidden; }
+.tott .resource-bar .fill { position: absolute; inset: 0 auto 0 0; opacity: 0.6; transition: width 0.25s; }
+.tott .resource-bar .values { position: relative; display: flex; align-items: center; justify-content: center; height: 100%; gap: 2px; font-weight: 700; }
+.tott .resource-bar .values input { width: 42px; height: 18px; border: none; background: transparent; font-weight: 700; }
+.tott .resource-bar .temp { position: absolute; right: 2px; top: 0; font-size: 10px; color: var(--tott-mana); font-weight: 700; }
+.tott .resource-bar .state { font-size: 10px; font-style: italic; text-align: center; }
+.tott .resource-bar.hp .fill { background: var(--tott-hp); }
+.tott .resource-bar.stamina .fill { background: var(--tott-stamina); }
+.tott .resource-bar.mana .fill { background: var(--tott-mana); }
+.tott .resource-bar.favor .fill { background: var(--tott-favor); }
+.tott .resource-bar.spellpower .fill { background: var(--tott-spellpower); }
+.tott .resource-bar.ki .fill { background: var(--tott-ki); }
+.tott .resource-bar.influence .fill { background: var(--tott-influence); }
+.tott .resource-bar.fatigue .fill { background: var(--tott-fatigue); }
+.tott .resource-bar.exhaustion .fill { background: var(--tott-exhaustion); }
+
+/* ---------- Tabs ---------- */
+.tott .sheet-tabs { display: flex; flex: 0 0 auto; gap: 0; border-bottom: 1px solid var(--tott-border); margin: 4px 0; }
+.tott .sheet-tabs .item { flex: 1; text-align: center; padding: 3px 2px; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-radius: 4px 4px 0 0; }
+.tott .sheet-tabs .item.active { background: rgba(122, 31, 31, 0.12); border: 1px solid var(--tott-border); border-bottom: none; color: var(--tott-accent); font-weight: 700; }
+.tott .tab { display: none; flex: 1; overflow-y: auto; padding: 2px 2px 8px; }
+.tott .tab.active { display: block; }
+
+/* ---------- Attributes ---------- */
+.tott .attr-strip { display: grid; grid-template-columns: repeat(9, 1fr); gap: 3px; margin-bottom: 4px; }
+.tott .attr-box { display: flex; flex-direction: column; align-items: center; border: 1px solid var(--tott-border); border-radius: 5px; background: rgba(255, 255, 255, 0.5); padding: 2px 0; }
+.tott .attr-box label { font-size: 10px; cursor: inherit; }
+.tott .attr-box .score { font-size: 18px; font-weight: 700; line-height: 20px; }
+.tott .attr-box .mod { font-size: 11px; border-top: 1px solid var(--tott-border); width: 70%; text-align: center; }
+.tott .attr-box.save { background: rgba(176, 138, 46, 0.12); }
+.tott .attribute-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.tott .attribute-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 2px 0; border-bottom: 1px dotted var(--tott-border); }
+.tott .attribute-row .attr-name { flex: 1; font-weight: 700; }
+.tott .attribute-row .attr-score { font-size: 16px; font-weight: 700; width: 26px; text-align: center; }
+.tott .attribute-row .attr-mod { width: 26px; text-align: center; }
+.tott .attribute-row .attr-max { font-size: 10px; color: var(--tott-ink-light); }
+.tott .attribute-row .attr-damage { color: var(--tott-failure); font-size: 11px; }
+.tott .attribute-row .mini { font-size: 9px; }
+.tott .attribute-row input { width: 38px; }
+.tott .compound-table .score { font-weight: 700; font-size: 14px; }
+
+/* ---------- Overview ---------- */
+.tott .overview-grid, .tott .combat-grid, .tott .character-grid, .tott .roleplay-grid, .tott .advancement-grid, .tott .npc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.tott .overview-grid .attributes-compact { grid-column: 1 / -1; }
+.tott .button-row { display: flex; gap: 4px; flex-wrap: wrap; }
+.tott .button-row button { flex: 1 1 45%; }
+.tott .hit-dice { margin-top: 4px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.tott .hd-pool { border: 1px solid var(--tott-border); border-radius: 3px; padding: 0 4px; }
+.tott .condition-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 2px; }
+.tott .condition { display: flex; align-items: center; gap: 3px; font-size: 11px; opacity: 0.5; padding: 1px 2px; border-radius: 3px; }
+.tott .condition img { width: 18px; height: 18px; border: none; }
+.tott .condition.active { opacity: 1; background: rgba(122, 31, 31, 0.15); font-weight: 700; }
+.tott .condition-picker { display: flex; flex-wrap: wrap; gap: 2px; }
+.tott .condition-picker .condition img { width: 24px; height: 24px; }
+
+/* ---------- Item lists ---------- */
+.tott .item-list, .tott .effect-list, .tott .subskill-list, .tott .linked-list, .tott .dr-list, .tott .senses { list-style: none; margin: 0; padding: 0; }
+.tott .item-row, .tott .effect-row { display: flex; align-items: center; gap: 5px; padding: 2px 2px; border-bottom: 1px solid rgba(160, 133, 96, 0.35); }
+.tott .item-row:hover, .tott .effect-row:hover { background: rgba(176, 138, 46, 0.12); }
+.tott .item-row.equipped { border-left: 3px solid var(--tott-gold); }
+.tott .item-row .item-img, .tott .effect-row img, .tott .linked-list img { width: 26px; height: 26px; border: 1px solid var(--tott-border); border-radius: 3px; flex: 0 0 26px; object-fit: cover; }
+.tott .item-row .item-name { flex: 1; display: flex; flex-direction: column; cursor: pointer; min-width: 0; }
+.tott .item-row .item-name .name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tott .item-row .item-name .subtitle { font-size: 10px; color: var(--tott-ink-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tott .item-row .granted { font-size: 10px; color: var(--tott-gold); }
+.tott .item-row .item-qty { width: 40px; height: 20px; }
+.tott .item-row .item-uses, .tott .item-row .durability { font-size: 11px; color: var(--tott-ink-light); }
+.tott .item-control { flex: 0 0 auto; color: var(--tott-ink-light); }
+.tott .item-control:hover { color: var(--tott-accent); }
+.tott .item-control.location.loc-equipped { color: var(--tott-gold); }
+.tott .item-control.location.loc-stored { opacity: 0.5; }
+.tott .effect-row .name { flex: 1; }
+.tott .effect-row .source { font-size: 10px; color: var(--tott-ink-light); }
+.tott .linked-list li { display: flex; align-items: center; gap: 6px; padding: 2px 0; }
+.tott .linked-list li a:not(.item-control) { flex: 1; }
+
+/* ---------- Skills ---------- */
+.tott .skill-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 6px; }
+.tott .skill-category { margin: 0; }
+.tott .skill-header { display: flex; align-items: center; gap: 5px; border-bottom: 1px solid var(--tott-border); }
+.tott .skill-header .skill-name { flex: 1; font-weight: 700; color: var(--tott-accent); }
+.tott .skill-header .skill-die { font-weight: 700; padding: 0 4px; border: 1px solid var(--tott-border); border-radius: 3px; background: rgba(255, 255, 255, 0.5); }
+.tott .skill-header .skill-rank { font-size: 10px; color: var(--tott-ink-light); }
+.tott .collapsible.collapsed .subskill-list, .tott .collapsible.collapsed > .form-group, .tott .collapsible.collapsed .skill-mods, .tott .collapsible.collapsed .skill-mod-edit { display: none; }
+.tott .collapsible.collapsed .collapse-toggle i { transform: rotate(-90deg); }
+.tott .subskill { display: flex; gap: 4px; padding: 1px 0 1px 14px; font-size: 12px; }
+.tott .subskill a.rollable { flex: 1; }
+.tott .subskill .attr { font-size: 10px; color: var(--tott-ink-light); }
+
+/* ---------- Combat ---------- */
+.tott .defense-table .score { font-weight: 700; font-size: 14px; }
+.tott .dr-list li { padding: 1px 0; }
+.tott .dr-list .dr-2 { color: var(--tott-success); }
+.tott .dr-list .dr-1 { color: #4e7d32; }
+.tott .dr-list .dr--1 { color: #b75a1c; }
+.tott .dr-list .dr--2 { color: var(--tott-failure); }
+.tott .dr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 2px 8px; }
+.tott .dr-grid .form-group label { flex: 1; }
+.tott .dr-grid input { width: 40px; }
+.tott .meter { margin: 3px 0; }
+.tott .meter .bar { position: relative; height: 18px; border: 1px solid var(--tott-border); border-radius: 3px; background: rgba(0, 0, 0, 0.06); overflow: hidden; }
+.tott .meter .fill { position: absolute; inset: 0 auto 0 0; background: var(--tott-stamina); opacity: 0.5; }
+.tott .meter .fill.over { background: var(--tott-failure); }
+.tott .meter .values { position: relative; display: block; text-align: center; font-size: 11px; font-weight: 700; line-height: 18px; }
+.tott .prof-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tott .weapon-row button { flex: 0 0 auto; width: 26px; padding: 0; }
+
+/* ---------- Equipment ---------- */
+.tott .currency-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.tott .currency-row input { width: 70px; }
+.tott .weight-summary { display: flex; gap: 16px; font-size: 12px; }
+
+/* ---------- Advancement ---------- */
+.tott .xp-row { display: flex; gap: 20px; }
+.tott .adv-table td:last-child { text-align: right; }
+.tott .tiers { display: flex; gap: 2px; }
+.tott .tier { width: 10px; height: 10px; border: 1px solid var(--tott-border); border-radius: 2px; display: inline-block; }
+.tott .tier.owned { background: var(--tott-gold); }
+.tott .history-table tr.reversed { text-decoration: line-through; opacity: 0.5; }
+
+/* ---------- Roleplay ---------- */
+.tott prose-mirror { min-height: 80px; display: block; }
+.tott .relationship-table input[type="text"] { width: 100%; }
+.tott .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; }
+.tott .details-grid .form-group input[type="text"], .tott .details-grid select { flex: 1; min-width: 0; }
+
+/* ---------- Item sheet ---------- */
+.tott.item .sheet-header { grid-template-columns: 97px 1fr; }
+.tott.item .sheet-header .profile-img { width: 97px; height: 97px; }
+.tott.item .header-row .form-group input { width: 140px; }
+.tott .modifier-table input[type="text"] { width: 100%; }
+.tott .damage-table input[type="text"] { width: 100%; }
+.tott .add-row { font-size: 11px; }
+.tott .keyword-picker { display: flex; flex-wrap: wrap; gap: 3px; }
+.tott .keyword { font-size: 11px; padding: 0 6px; border: 1px solid var(--tott-border); border-radius: 10px; opacity: 0.55; }
+.tott .keyword.active { opacity: 1; background: rgba(176, 138, 46, 0.3); font-weight: 700; }
+.tott .ethnicity { border: 1px dashed var(--tott-border); border-radius: 4px; padding: 3px; margin: 3px 0; }
+.tott .ethnicity.selected { border-style: solid; background: rgba(176, 138, 46, 0.12); }
+.tott .bonus-grid, .tott .hp-rolls { display: flex; flex-wrap: wrap; gap: 4px; }
+.tott .form-group.mini input { width: 40px; }
+.tott .drop-zone { min-height: 40px; }
+.tott .race-table tr.compound { background: rgba(176, 138, 46, 0.1); }
+
+/* ---------- Structure sheet ---------- */
+.tott.structure .structure-body { overflow-y: auto; flex: 1; }
+.tott .structure-table input[type="text"] { width: 100%; }
+
+/* ---------- Roll dialog ---------- */
+.tott-roll-dialog .window-content { padding: 8px; }
+.tott-roll-dialog-body { display: flex; flex-direction: column; gap: 6px; }
+.tott-roll-dialog .advantage-buttons { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.tott-roll-dialog .advantage-buttons button { line-height: 20px; padding: 0; }
+.tott-roll-dialog .advantage-buttons button.active { background: var(--tott-accent); color: #fff; }
+.tott-roll-dialog .auto-modifiers ul { list-style: none; margin: 0; padding: 0; }
+.tott-roll-dialog .auto-modifiers li { display: flex; gap: 6px; align-items: center; font-size: 12px; }
+.tott-roll-dialog .auto-modifiers .mod-label { flex: 1; }
+.tott-roll-dialog .auto-modifiers .mod-value { color: var(--tott-ink-light); }
+.tott-roll-dialog .collapsible.collapsed { padding-bottom: 0; }
+.tott-roll-dialog .formula-preview-wrap { display: flex; flex-direction: column; }
+.tott-roll-dialog .formula-preview { display: block; padding: 4px 6px; background: rgba(0, 0, 0, 0.07); border: 1px solid var(--tott-border); border-radius: 3px; font-size: 12px; word-break: break-all; }
+.tott-roll-dialog .form-footer { display: flex; gap: 6px; }
+.tott-roll-dialog .roll-button { flex: 2; font-weight: 700; }
+.tott-roll-dialog .roll-parts .tag { font-size: 10px; }
+
+/* ---------- Attribute generator ---------- */
+.tott-attribute-generator .method-row { display: flex; gap: 3px; }
+.tott-attribute-generator .generator-table td, .tott-attribute-generator .generator-table th { text-align: center; }
+.tott-attribute-generator tr.chosen { background: rgba(176, 138, 46, 0.25); }
+.tott-attribute-generator td.picked { background: rgba(46, 125, 50, 0.25); font-weight: 700; }
+.tott-attribute-generator .form-footer { display: flex; gap: 6px; margin-top: 6px; }
+
+/* ---------- Chat cards ---------- */
+.tott-card { font-family: var(--tott-font); font-size: 13px; }
+.tott-card .card-header { display: flex; align-items: center; gap: 6px; border-bottom: 2px solid var(--tott-accent); padding-bottom: 3px; margin-bottom: 4px; }
+.tott-card .card-header img { width: 36px; height: 36px; border: 1px solid var(--tott-border); border-radius: 4px; object-fit: cover; flex: 0 0 36px; }
+.tott-card .card-title { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.tott-card .card-title h3 { margin: 0; font-size: 15px; border: none; color: var(--tott-accent); }
+.tott-card .subtitle { font-size: 11px; color: var(--tott-ink-light); }
+.tott-card .card-tags { margin: 2px 0; }
+.tott-card .card-tags .tag { font-size: 10px; padding: 0 5px; border: 1px solid var(--tott-border); border-radius: 8px; margin: 1px; display: inline-block; }
+.tott-card .card-description { font-size: 12px; max-height: 200px; overflow-y: auto; margin: 4px 0; }
+.tott-card .tott-roll { margin: 4px 0; }
+.tott-card .roll-label { font-weight: 700; font-size: 12px; }
+.tott-card .dice-total.critical { color: var(--tott-crit); border-color: var(--tott-crit); }
+.tott-card .dice-total.fumble { color: var(--tott-fumble); border-color: var(--tott-fumble); }
+.tott-card .dice-tooltip { display: none; }
+.tott-card .dice-tooltip.expanded { display: block; }
+.tott-card .roll-flags { display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; margin-top: 2px; }
+.tott-card .flag { font-size: 11px; padding: 0 6px; border-radius: 8px; border: 1px solid var(--tott-border); }
+.tott-card .flag.critical { background: var(--tott-crit); color: #fff; }
+.tott-card .flag.fumble { background: var(--tott-fumble); color: #fff; }
+.tott-card .flag.taken { background: #5d4a8a; color: #fff; }
+.tott-card .flag.protected { background: #4a6a8a; color: #fff; }
+.tott-card .outcome-success, .tott-card .outcome-hit, .tott-card .outcome-critical { color: var(--tott-success); font-weight: 700; }
+.tott-card .outcome-failure, .tott-card .outcome-miss, .tott-card .outcome-dodge { color: var(--tott-failure); font-weight: 700; }
+.tott-card .outcome-glancing { color: #b07a1c; font-weight: 700; }
+.tott-card .roll-notes { font-size: 10px; color: var(--tott-ink-light); margin: 2px 0; padding-left: 14px; }
+.tott-card .tott-target-list { list-style: none; padding: 0; margin: 4px 0; }
+.tott-card .tott-target-list li { display: flex; align-items: center; gap: 4px; }
+.tott-card .tott-target-list img { border: none; }
+.tott-card .card-modifiers { font-size: 11px; }
+.tott-card .card-damage { margin: 4px 0; text-align: center; }
+.tott-card .card-damage .damage-part { font-weight: 700; }
+.tott-card .card-buttons { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 4px; }
+.tott-card .card-buttons button { flex: 1 1 auto; font-size: 11px; line-height: 20px; padding: 0 4px; min-width: 0; }
+.tott-card .apply-buttons button { flex: 1 1 0; }
+.tott-card .tott-receipts { list-style: none; padding: 0; margin: 2px 0 0; font-size: 11px; color: var(--tott-ink-light); }
+
+/* Dice tooltip states */
+.dice-tooltip .roll.tott-protected, .dice-tooltip .roll.tott-doubted { text-decoration: line-through; opacity: 0.6; }
+.dice-tooltip .roll.tott-protected { color: #4a6a8a; }
+.dice-tooltip .roll.tott-doubted { color: #8a4a4a; }
+.dice-tooltip .roll.tott-taken { color: #5d4a8a; font-style: italic; }
+
+/* Combat tracker social toggle */
+.tott-social-toggle.active { color: var(--tott-gold); }
+
+/* ==========================================================================
+   v0.2 additions: edit mode, item tables, craft colours, damaged / broken,
+   white condition icons, resistances, misc box, languages, crafting tab.
+   ========================================================================== */
+
+/* Edit-mode toggle in the window title bar */
+.tott .window-header .tott-edit-toggle { font-size: 14px; }
+.tott .window-header .tott-edit-toggle.active { color: #ffd27a; text-shadow: 0 0 4px rgba(255, 210, 122, 0.8); }
+.tott.play-mode .actor-name[readonly], .tott.play-mode .item-name[readonly] { border-bottom-color: transparent; cursor: default; }
+.tott.edit-mode .sheet-header { border-bottom-color: var(--tott-gold); }
+
+/* Header extras */
+.tott .header-controls .generate-btn { line-height: 20px; font-size: 11px; padding: 0 6px; white-space: nowrap; }
+.tott .header-controls .generate-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.tott .header-controls .gen-reopen { font-size: 10px; display: flex; align-items: center; gap: 2px; white-space: nowrap; }
+.tott .resource-bar .res-icon { width: 14px; height: 14px; border: none; vertical-align: middle; margin-right: 2px; }
+.tott .active-conditions .cond-chip { position: relative; display: inline-flex; }
+.tott .active-conditions .cond-chip .stacks { position: absolute; right: -4px; bottom: -4px; font-size: 9px; font-weight: 700; background: var(--tott-accent); color: #fff; border-radius: 6px; padding: 0 3px; }
+
+/* Condition icons are white silhouettes: give them a dark disc on parchment */
+.tott .condition img, .tott .active-conditions img, .tott img.cond-icon, .tott .condition-picker img {
+  background: radial-gradient(circle, #4a3420 0%, #2b1d0e 100%); border-radius: 50%; padding: 2px; box-sizing: border-box;
+}
+.tott .condition { flex-wrap: wrap; }
+.tott .condition > a { display: flex; align-items: center; gap: 3px; flex: 1; min-width: 0; }
+.tott .condition .stack-controls { display: inline-flex; align-items: center; gap: 2px; font-size: 10px; }
+.tott .condition .stack-controls .stacks { min-width: 12px; text-align: center; font-weight: 700; }
+.tott .condition-picker .condition { opacity: 0.4; }
+.tott .condition-picker .condition.active { opacity: 1; }
+
+/* Item tables (powers, inventory, weapons) */
+.tott .panel.compact { padding: 2px 6px; }
+.tott .item-table { margin-bottom: 4px; table-layout: auto; }
+.tott .item-table thead th { font-size: 10px; text-transform: uppercase; letter-spacing: 0.02em; white-space: nowrap; border-bottom: 1px solid var(--tott-border); }
+.tott .item-table thead th.col-name { font-size: 13px; text-transform: none; color: var(--tott-accent); font-weight: 700; }
+.tott .item-table thead th.col-name a { margin-left: 4px; font-size: 11px; }
+.tott .item-table td { padding: 1px 3px; vertical-align: middle; font-size: 12px; }
+.tott .item-table td.col-img { width: 26px; padding: 1px; }
+.tott .item-table td.col-img img { width: 24px; height: 24px; border: 1px solid var(--tott-border); border-radius: 3px; object-fit: cover; display: block; }
+.tott .item-table td.col-name { cursor: pointer; font-weight: 600; min-width: 120px; }
+.tott .item-table td.col-name .granted { font-size: 10px; color: var(--tott-gold); margin-left: 3px; }
+.tott .item-table td.col-extra { white-space: nowrap; font-size: 11px; }
+.tott .item-table td.num { text-align: center; }
+.tott .item-table td.col-note { font-size: 11px; color: var(--tott-ink-light); font-style: italic; max-width: 220px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tott .item-table td.col-uses { text-align: center; white-space: nowrap; }
+.tott .item-table td.col-uses .uses { font-weight: 700; padding: 0 4px; border: 1px solid var(--tott-border); border-radius: 3px; }
+.tott .item-table td.col-controls { white-space: nowrap; text-align: right; width: 1%; }
+.tott .item-table td.col-controls .item-control { margin-left: 3px; }
+.tott .item-table tr.item-row { display: table-row; }
+.tott .item-table tr.item-row:hover { background: rgba(176, 138, 46, 0.14); }
+.tott .item-table tr.item-row.equipped td.col-img { box-shadow: inset 3px 0 0 var(--tott-gold); }
+.tott .item-table tr.item-row.disabled { opacity: 0.5; }
+.tott .item-table .item-qty { width: 40px; height: 20px; }
+.tott .item-table img.cell-icon, .tott img.cell-icon { width: 16px; height: 16px; border: none; vertical-align: middle; }
+.tott .item-row .item-name .note { font-size: 10px; font-style: italic; color: var(--tott-ink-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Damaged (red outline) / Broken (red strike-through) */
+.tott tr.item-damaged td.col-name .name, .tott li.item-damaged .name, .tott .item-name.item-damaged { outline: 2px solid #c0392b; outline-offset: 1px; border-radius: 3px; }
+.tott tr.item-broken td.col-name .name, .tott li.item-broken .name, .tott .item-name.item-broken { text-decoration: line-through; text-decoration-color: #c0392b; text-decoration-thickness: 2px; }
+.tott .tag.damaged-tag { border-color: #c0392b; color: #c0392b; }
+.tott .tag.broken-tag { border-color: #c0392b; background: #c0392b; color: #fff; }
+
+/* Craft level select & tag */
+.tott .tag.craft { font-weight: 700; background: rgba(255, 255, 255, 0.7); }
+.tott select.craft-select { font-weight: 700; }
+.tott .final { font-size: 11px; color: var(--tott-accent); font-weight: 700; margin-left: 3px; }
+
+/* Overview: Misc box */
+.tott .misc-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1px 10px; }
+.tott .misc-stat { display: flex; justify-content: space-between; gap: 4px; padding: 1px 2px; border-bottom: 1px dotted var(--tott-border); font-size: 12px; }
+.tott .misc-stat .misc-value { font-weight: 700; }
+.tott .misc-stat .misc-value.tbd { font-style: italic; font-weight: 400; color: var(--tott-ink-light); }
+
+/* Attributes tab */
+.tott img.attr-icon { width: 18px; height: 18px; border: none; vertical-align: middle; }
+.tott .attribute-row .attr-mod { font-weight: 700; }
+.tott .resources-panel .resource-table input { width: 52px; }
+.tott .resources-panel .extra span { margin-left: 4px; font-size: 11px; }
+
+/* Combat: actions, senses, resistances */
+.tott .actions-table input, .tott .adjust-table input[type="number"] { width: 44px; }
+.tott .adjust-table input[type="text"] { width: 100%; }
+.tott .senses-list { list-style: none; padding: 0; margin: 0; }
+.tott .senses-list li { display: flex; justify-content: space-between; padding: 1px 0; border-bottom: 1px dotted var(--tott-border); }
+.tott .senses-list .score { font-weight: 700; }
+.tott .sense-edit { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 1px 8px; }
+.tott .sense-edit .form-group label { flex: 1; }
+.tott .sense-edit input { width: 46px; }
+.tott .dr-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tott .dr-column { max-height: 420px; overflow-y: auto; }
+.tott .dr-table select { width: 110px; }
+.tott .dr-table input { width: 40px; }
+.tott .dr-table td.state-2, .tott .dr-table td.state-1 { color: var(--tott-success); font-weight: 600; }
+.tott .dr-table td.state--1, .tott .dr-table td.state--2 { color: var(--tott-failure); font-weight: 600; }
+.tott .dr-grid select { width: 100px; }
+
+/* Skills */
+.tott .skill-mods { display: flex; flex-wrap: wrap; gap: 2px; padding: 1px 0; }
+.tott .tag.good { border-color: var(--tott-success); color: var(--tott-success); }
+.tott .tag.bad { border-color: var(--tott-failure); color: var(--tott-failure); }
+.tott .skill-mod-edit { display: grid; grid-template-columns: 1fr 1fr; gap: 0 6px; border-top: 1px dotted var(--tott-border); margin-top: 2px; }
+.tott .skill-mod-edit input { width: 40px; }
+
+/* Equipment */
+.tott .currency-row .form-group label { display: flex; align-items: center; gap: 2px; }
+.tott .coin-icon { width: 18px; height: 18px; border: none; }
+.tott .linked-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+
+/* Character */
+.tott .details-grid .unit, .tott .unit { font-size: 11px; color: var(--tott-ink-light); }
+.tott .height-group input { width: 44px; }
+.tott .age-group .life-stage { font-size: 12px; color: var(--tott-ink-light); }
+.tott .age-group .life-stage.dead { color: var(--tott-failure); font-weight: 700; }
+.tott .drop-zone .drop-hint { padding: 6px; }
+
+/* Roleplay: languages, relationships */
+.tott .language-table td { font-size: 12px; }
+.tott .language-table tr.unknown { opacity: 0.6; }
+.tott .language-table tr.native td:first-child { font-weight: 700; }
+.tott .language-table td.speakers { font-size: 10px; font-style: italic; color: var(--tott-ink-light); }
+.tott .language-table a.buy { font-size: 10px; border: 1px solid var(--tott-border); border-radius: 8px; padding: 0 4px; }
+.tott .relationship-table img.rel-img { width: 26px; height: 26px; border: 1px solid var(--tott-border); border-radius: 3px; object-fit: cover; cursor: pointer; }
+.tott .relationship-table input[type="number"] { width: 44px; }
+.tott .relationship-table select { max-width: 120px; }
+.tott .fame .form-group label { flex: 1; }
+
+/* Item sheet */
+.tott .quick-notes input { width: 100%; font-style: italic; }
+.tott .effect-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tott .checkbox-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 1px 8px; }
+.tott .checkbox-grid label.checkbox { display: flex; align-items: center; gap: 3px; font-weight: 400; font-size: 12px; color: var(--tott-ink); }
+.tott .tag-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px; }
+.tott .tag-list .tag .cat { font-size: 9px; color: var(--tott-ink-light); }
+.tott .hw-table input { width: 60px; }
+.tott .wage-table tr.active { background: rgba(176, 138, 46, 0.2); font-weight: 700; }
+.tott .wage-table input { width: 70px; }
+.tott .requirement-table input[type="text"] { width: 100%; }
+.tott .extra-action { border: 1px dashed var(--tott-border); border-radius: 4px; padding: 3px 5px; margin: 3px 0; }
+.tott .extra-action .form-row input[type="text"] { flex: 1; font-weight: 700; }
+.tott .grant-table input[type="text"] { width: 100%; }
+.tott multi-select { flex: 1; }
+
+/* Crafting tab */
+.tott .material-table input { width: 54px; }
+.tott .material-table tfoot td.over { color: var(--tott-gold); font-weight: 700; }
+.tott .final-table td.changed { color: var(--tott-accent); font-weight: 700; }
+
+/* ERP tab placeholder */
+.tott .tab.erp .empty-tab { text-align: center; padding: 20px; }
+
+/* Compendium browser */
+.tott-compendium-browser .window-content { background: var(--tott-parchment); color: var(--tott-ink); font-family: var(--tott-font); font-size: 13px; display: flex; flex-direction: column; overflow: hidden; padding: 6px; }
+.tott-compendium-browser .browser-layout { display: grid; grid-template-columns: 260px 1fr; gap: 8px; flex: 1; min-height: 0; }
+.tott-compendium-browser .browser-filters { overflow-y: auto; border-right: 1px solid var(--tott-border); padding-right: 6px; }
+.tott-compendium-browser .browser-results { overflow-y: auto; min-height: 0; }
+.tott-compendium-browser .criterion { border-bottom: 1px dotted var(--tott-border); padding: 2px 0; }
+.tott-compendium-browser .criterion select { width: 100%; }
+.tott-compendium-browser .criterion-row { display: grid; grid-template-columns: 70px 1fr 16px; gap: 2px; margin-top: 2px; align-items: center; }
+.tott-compendium-browser .criterion-row input { width: 100%; }
+.tott-compendium-browser .results-header { display: flex; justify-content: space-between; padding: 2px 4px; border-bottom: 1px solid var(--tott-border); }
+.tott-compendium-browser tr.result { cursor: grab; }
+.tott-compendium-browser tr.result img { border: 1px solid var(--tott-border); border-radius: 3px; object-fit: cover; }
+.tott-compendium-browser tr.result.unmet { opacity: 0.55; }
+.tott-compendium-browser tr.result.owned { background: rgba(46, 125, 50, 0.12); }
+.tott-compendium-browser .result-name { font-weight: 700; }
+.tott-compendium-browser .quick-notes { font-size: 11px; font-style: italic; color: var(--tott-ink-light); }
+.tott-compendium-browser .pack-label { font-size: 9px; color: var(--tott-ink-light); }
+.tott-compendium-browser td.req { font-size: 11px; }
+.tott-compendium-browser .browser-buttons { display: flex; gap: 4px; margin-top: 6px; }
+.tott-compendium-browser .pack-list label { display: flex; gap: 3px; align-items: center; font-weight: 400; font-size: 12px; }
+
+/* Card notes */
+.tott-card .card-notes { font-size: 11px; margin: 3px 0; padding-left: 16px; color: var(--tott-ink-light); }
+
+/* Class "Any N of choice" sub-skill picker */
+.tott-choice-list { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px; max-height: 320px; overflow-y: auto; padding: 4px; }
+.tott-choice-list label.checkbox { display: flex; align-items: center; gap: 4px; font-size: var(--font-size-13, 13px); }
+.tott.item .skill-choice select { flex: 2; }
+.tott.item .skill-choice input[type="number"] { flex: 0 0 60px; }

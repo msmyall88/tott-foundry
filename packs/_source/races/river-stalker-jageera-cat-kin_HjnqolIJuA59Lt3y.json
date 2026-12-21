@@ -1,0 +1,36 @@
+{
+  "_id": "HjnqolIJuA59Lt3y",
+  "_key": "!items!HjnqolIJuA59Lt3y",
+  "name": "River Stalker (Jageera Cat-Kin)",
+  "type": "feature",
+  "img": "systems/tott/assets/folk/paw.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "river-stalker-jageera-cat-kin",
+    "quickNotes": "You gain 15 feet of swim speed.",
+    "description": "<p>You gain 15 feet of swim speed. Shallow water is not Difficult Terrain; deal +2 Damage per die during Ambush Rounds.</p>",
+    "featureType": "ethnic",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "SWBPSTBgpCO2wbQ4",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

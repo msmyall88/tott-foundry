@@ -1,0 +1,42 @@
+{
+  "_id": "BUBrbIeraCJdtSHe",
+  "_key": "!items!BUBrbIeraCJdtSHe",
+  "name": "Destined Revelation",
+  "type": "feature",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "destined-revelation",
+    "quickNotes": "You may add a +1d4 bonus on any failed d20 roll.",
+    "description": "<p>You may add a +1d4 bonus on any failed d20 roll. Usable a number of times per day equal to your Luck modifier, minimum of one.</p>",
+    "featureType": "background",
+    "category": "Personal Discovery (Destiny)",
+    "durationText": "Permanent",
+    "activationMode": "limited",
+    "uses": {
+      "value": 1,
+      "max": "max(1, @luk)",
+      "per": "day"
+    },
+    "activation": {
+      "type": "special",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "eJgvnfsxV7bfSdvK",
+  "sort": 44,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

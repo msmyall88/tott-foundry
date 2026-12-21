@@ -1,0 +1,40 @@
+{
+  "_id": "nn0iMk1LLW2Y4Nht",
+  "_key": "!items!nn0iMk1LLW2Y4Nht",
+  "name": "Keyhold Blessing",
+  "type": "feature",
+  "img": "icons/svg/angel.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "keyhold-blessing",
+    "quickNotes": "Touching a door, window, lever, or chest tells you whether it is locked and what its key looks like.",
+    "description": "<p><strong>Domains:</strong> Blessings, Clarity, Crime, Ignorance, Law, Memory, Obscurity, Order, Protection, Safety, Stealth, Theft, Trade, Travel, Treasure, Truth, Wealth</p><h3>Positive</h3><p>Touching a door, window, lever, or chest tells you whether it is locked and what its key looks like. Touching a key tells you the location of the lock it opens.</p>",
+    "featureType": "blessing",
+    "category": "Blessings, Clarity, Crime, Ignorance, Law, Memory, Obscurity, Order, Protection, Safety, Stealth, Theft, Trade, Travel, Treasure, Truth, Wealth",
+    "positive": "Touching a door, window, lever, or chest tells you whether it is locked and what its key looks like. Touching a key tells you the location of the lock it opens.",
+    "negative": "",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "PwlmRld1dmPoSQO7",
+  "sort": 19,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

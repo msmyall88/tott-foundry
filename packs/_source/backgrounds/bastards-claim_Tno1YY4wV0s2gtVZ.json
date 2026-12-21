@@ -1,0 +1,42 @@
+{
+  "_id": "Tno1YY4wV0s2gtVZ",
+  "_key": "!items!Tno1YY4wV0s2gtVZ",
+  "name": "Bastards Claim",
+  "type": "feature",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "bastards-claim",
+    "quickNotes": "When facing a challenge from a non-noble you may throw your name into the mix, granting you a +1d4 bonus on S…",
+    "description": "<p>When facing a challenge from a non-noble you may throw your name into the mix, granting you a +1d4 bonus on Social Checks. Usable a number of times per day equal to your Charisma modifier, minimum of one.</p>",
+    "featureType": "background",
+    "category": "Birth (Bastard)",
+    "durationText": "Permanent",
+    "activationMode": "limited",
+    "uses": {
+      "value": 1,
+      "max": "max(1, @cha)",
+      "per": "day"
+    },
+    "activation": {
+      "type": "special",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "eJgvnfsxV7bfSdvK",
+  "sort": 7,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

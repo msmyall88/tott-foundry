@@ -1,0 +1,73 @@
+{
+  "_id": "oyCULcgbWS8ehnuA",
+  "_key": "!items!oyCULcgbWS8ehnuA",
+  "name": "Mace",
+  "type": "weapon",
+  "img": "systems/tott/assets/equipment/club.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "mace",
+    "quickNotes": "1d6 Bludgeon · Compound, Deadly, Stagger, Sturdy",
+    "description": "<p><em>Cudgels</em></p>",
+    "quantity": 1,
+    "weight": 2.7,
+    "value": 179,
+    "location": "carried",
+    "craftLevel": "common",
+    "identified": true,
+    "durability": 8,
+    "hp": {
+      "value": 16,
+      "max": 16
+    },
+    "slot": "none",
+    "category": "cudgel",
+    "hands": "one",
+    "grip": "one",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 20,
+    "critFailure": 1,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d6",
+          "type": "bludgeon"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "2d6",
+          "type": "bludgeon"
+        }
+      ]
+    },
+    "keywords": [
+      "Compound",
+      "Deadly",
+      "Stagger",
+      "Sturdy"
+    ],
+    "notes": "",
+    "range": {
+      "normal": 0,
+      "long": 0,
+      "reach": 5
+    }
+  },
+  "effects": [],
+  "folder": "IJEn2NjilmZ5e0UL",
+  "sort": 18,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

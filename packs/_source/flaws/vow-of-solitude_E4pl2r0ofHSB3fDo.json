@@ -1,0 +1,39 @@
+{
+  "_id": "E4pl2r0ofHSB3fDo",
+  "_key": "!items!E4pl2r0ofHSB3fDo",
+  "name": "Vow of Solitude",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "vow-of-solitude",
+    "quickNotes": "You can no longer take short or long rests within 300ft or eye sight of another person.",
+    "description": "<p><strong>Category:</strong> Vow</p><h3>Negative</h3><ul><li>You can no longer take short or long rests within 300ft or eye sight of another person.</li><li>You can no longer accept aid (magical or physical) from another person.</li><li>You can no longer go out of your way to seek companionship or friendship from other creatures.</li><li>You can no longer eat meals with a party or partake in festivities.</li><li>If you break this vow, take 3d6 points of exhaustion damage for each offense.</li><li>If you break this vow one attribute is permanently reduced by 1 at random each offense.</li></ul><h3>Positive / Recovery</h3><p>Whenever you take a rest alone and at least 300ft from another person, they are 25% more effective.</p>",
+    "featureType": "flaw",
+    "category": "Vow",
+    "positive": "Whenever you take a rest alone and at least 300ft from another person, they are 25% more effective.",
+    "negative": "• You can no longer take short or long rests within 300ft or eye sight of another person. • You can no longer accept aid (magical or physical) from another person. • You can no longer go out of your way to seek companionship or friendship from other creatures. • You can no longer eat meals with a party or partake in festivities. • If you break this vow, take 3d6 points of exhaustion damage for each offense. • If you break this vow one attribute is permanently reduced by 1 at random each offense.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "SJupsjPNuCBOqck7",
+  "sort": 76,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

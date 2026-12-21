@@ -1,0 +1,65 @@
+{
+  "_id": "SuuYScXdVsD7TqFa",
+  "_key": "!items!SuuYScXdVsD7TqFa",
+  "name": "Injury Resistance",
+  "type": "feature",
+  "img": "icons/svg/combat.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "injury-resistance",
+    "quickNotes": "When rolling a saving throw to prevent an wound/injury from occurring, you are granted a +3 bonus as long as…",
+    "description": "<p>When rolling a saving throw to prevent an wound/injury from occurring, you are granted a +3 bonus as long as you already have a wound or injury.</p>",
+    "featureType": "feat",
+    "category": "General, Combat",
+    "xpCost": 400,
+    "requirements": {
+      "text": "Constitution 16+ or Metabolism 16+",
+      "mode": "any",
+      "enforce": true,
+      "list": [
+        {
+          "type": "attr",
+          "key": "con",
+          "value": "16"
+        },
+        {
+          "type": "comp",
+          "key": "met",
+          "value": "16"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [
+      {
+        "label": "Injury Resistance (already wounded)",
+        "target": "save",
+        "type": "bonus",
+        "value": "3",
+        "optional": true,
+        "enabled": true
+      }
+    ],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "pzOzJdnc9J0bHQoE",
+  "sort": 75,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

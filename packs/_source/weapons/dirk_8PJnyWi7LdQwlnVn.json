@@ -1,0 +1,71 @@
+{
+  "_id": "8PJnyWi7LdQwlnVn",
+  "_key": "!items!8PJnyWi7LdQwlnVn",
+  "name": "Dirk",
+  "type": "weapon",
+  "img": "systems/tott/assets/equipment/dagger.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "dirk",
+    "quickNotes": "1d4 Piercing · Deadly, Light",
+    "description": "<p><em>Daggers</em></p>",
+    "quantity": 1,
+    "weight": 1.0,
+    "value": 99,
+    "location": "carried",
+    "craftLevel": "common",
+    "identified": true,
+    "durability": 5,
+    "hp": {
+      "value": 4,
+      "max": 4
+    },
+    "slot": "none",
+    "category": "dagger",
+    "hands": "one",
+    "grip": "one",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 19,
+    "critFailure": 1,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d4",
+          "type": "piercing"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "2d4",
+          "type": "piercing"
+        }
+      ]
+    },
+    "keywords": [
+      "Deadly",
+      "Light"
+    ],
+    "notes": "",
+    "range": {
+      "normal": 0,
+      "long": 0,
+      "reach": 5
+    }
+  },
+  "effects": [],
+  "folder": "nznIrKWOe1rgcgVM",
+  "sort": 29,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "_id": "hR2o078jZrbOe4SW",
+  "_key": "!items!hR2o078jZrbOe4SW",
+  "name": "Nightmare Curse",
+  "type": "feature",
+  "img": "systems/tott/assets/conditions/cursed.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "nightmare-curse",
+    "quickNotes": "Gain only half the benefits of Short and Long Rests.",
+    "description": "<p><strong>Domains:</strong> Curses, Darkness, Despair, Dreams, Fear, Illusion, Madness, Memory, Night, Nightmares, Obscurity, Sorrow, Spirits</p><h3>Negative</h3><p>Gain only half the benefits of Short and Long Rests. During sleep, roll 1d10 every hour; on 1, awaken from a nightmare. Roll again; another 1 causes the nightmare to manifest as a hostile creature.</p>",
+    "featureType": "curse",
+    "category": "Curses, Darkness, Despair, Dreams, Fear, Illusion, Madness, Memory, Night, Nightmares, Obscurity, Sorrow, Spirits",
+    "positive": "",
+    "negative": "Gain only half the benefits of Short and Long Rests. During sleep, roll 1d10 every hour; on 1, awaken from a nightmare. Roll again; another 1 causes the nightmare to manifest as a hostile creature.",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "HLtYcOPXaIf1GCPN",
+  "sort": 21,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

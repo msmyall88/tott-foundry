@@ -1,0 +1,40 @@
+{
+  "_id": "nLRPhYJO7grrWAJu",
+  "_key": "!items!nLRPhYJO7grrWAJu",
+  "name": "Battlefield Curse",
+  "type": "feature",
+  "img": "systems/tott/assets/conditions/cursed.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "battlefield-curse",
+    "quickNotes": "Each day without combat permanently reduces Maximum Hit-Points by 1.",
+    "description": "<p><strong>Domains:</strong> Armor, Barbarism, Blood, Courage, Curses, Death, Defeat, Destruction, Injury, Leadership, Pain, Rage, Sacrifice, Strength, Suffering, Victory, War, Weapon, Weapons</p><h3>Positive</h3><p>You may expend Hit-Dice during combat as a Bonus Action.</p><h3>Negative</h3><p>Each day without combat permanently reduces Maximum Hit-Points by 1. After five or more days without combat, permanently lose 1 Strength, Dexterity, or Constitution. Retreating from any battle permanently costs 1d6 Maximum Hit-Points.</p>",
+    "featureType": "curse",
+    "category": "Armor, Barbarism, Blood, Courage, Curses, Death, Defeat, Destruction, Injury, Leadership, Pain, Rage, Sacrifice, Strength, Suffering, Victory, War, Weapon, Weapons",
+    "positive": "You may expend Hit-Dice during combat as a Bonus Action.",
+    "negative": "Each day without combat permanently reduces Maximum Hit-Points by 1. After five or more days without combat, permanently lose 1 Strength, Dexterity, or Constitution. Retreating from any battle permanently costs 1d6 Maximum Hit-Points.",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "activated",
+    "activation": {
+      "type": "bonus",
+      "cost": 1,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "HLtYcOPXaIf1GCPN",
+  "sort": 4,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

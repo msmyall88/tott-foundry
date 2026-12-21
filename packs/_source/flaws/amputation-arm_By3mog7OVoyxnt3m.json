@@ -1,0 +1,39 @@
+{
+  "_id": "By3mog7OVoyxnt3m",
+  "_key": "!items!By3mog7OVoyxnt3m",
+  "name": "Amputation (Arm)",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "amputation-arm",
+    "quickNotes": "You cannot wield two handed weapons without the aid of additional features.",
+    "description": "<p><strong>Category:</strong> Disability</p><h3>Negative</h3><ul><li>You cannot wield two handed weapons without the aid of additional features.</li><li>Whenever you make a skill check that would normally require two hands you make those checks with disadvantage.</li><li>Attacks made against the side where an arm was amputated are made with flanking bonuses.</li></ul><h3>Positive / Recovery</h3><p>You are granted a +2 bonus to strength (this counts towards your racial maximum).</p>",
+    "featureType": "flaw",
+    "category": "Disability",
+    "positive": "You are granted a +2 bonus to strength (this counts towards your racial maximum).",
+    "negative": "• You cannot wield two handed weapons without the aid of additional features. • Whenever you make a skill check that would normally require two hands you make those checks with disadvantage. • Attacks made against the side where an arm was amputated are made with flanking bonuses.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "UYiYiOARbKPu5fJl",
+  "sort": 10,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

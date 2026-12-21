@@ -1,0 +1,36 @@
+{
+  "_id": "WiMn5nytOYZtt1wg",
+  "_key": "!items!WiMn5nytOYZtt1wg",
+  "name": "Bog Medicine (Bogle Halfling)",
+  "type": "feature",
+  "img": "systems/tott/assets/folk/human.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "bog-medicine-bogle-halfling",
+    "quickNotes": "Raw plants may be used medicinally without first processing them through Herbalism where the plant's normal r…",
+    "description": "<p>Raw plants may be used medicinally without first processing them through Herbalism where the plant's normal rule allows such treatment.</p>",
+    "featureType": "ethnic",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "SWBPSTBgpCO2wbQ4",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

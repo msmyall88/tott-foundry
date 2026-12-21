@@ -1,0 +1,56 @@
+{
+  "_id": "N1iqAGoKCJlrud8f",
+  "_key": "!items!N1iqAGoKCJlrud8f",
+  "name": "Pack Animal Handler",
+  "type": "feature",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "pack-animal-handler",
+    "quickNotes": "Mounts and pack animals under your care no longer make saving throws at disadvantage if you fail them, instea…",
+    "description": "<p>Mounts and pack animals under your care no longer make saving throws at disadvantage if you fail them, instead they make them with a -2 penalty.</p>",
+    "featureType": "feat",
+    "category": "Skill, General, Roleplay",
+    "xpCost": 200,
+    "requirements": {
+      "text": "Charisma 16+ or Wisdom 16+",
+      "mode": "any",
+      "enforce": true,
+      "list": [
+        {
+          "type": "attr",
+          "key": "cha",
+          "value": "16"
+        },
+        {
+          "type": "attr",
+          "key": "wis",
+          "value": "16"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "91KGrekwHy0nJtda",
+  "sort": 94,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

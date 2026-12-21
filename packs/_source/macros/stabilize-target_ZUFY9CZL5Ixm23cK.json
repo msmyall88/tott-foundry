@@ -1,0 +1,24 @@
+{
+  "_id": "ZUFY9CZL5Ixm23cK",
+  "_key": "!macros!ZUFY9CZL5Ixm23cK",
+  "name": "Stabilize Target",
+  "type": "script",
+  "img": "icons/svg/heal.svg",
+  "command": "const me = canvas.tokens.controlled[0]?.actor ?? game.user.character;\nconst target = Array.from(game.user.targets)[0]?.actor;\nif (!me || !target) return ui.notifications.warn('Select yourself and target the dying creature.');\nawait me.rollStabilize(target);",
+  "scope": "global",
+  "author": null,
+  "folder": null,
+  "sort": 7,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

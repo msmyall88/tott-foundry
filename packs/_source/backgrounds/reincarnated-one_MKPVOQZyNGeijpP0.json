@@ -1,0 +1,56 @@
+{
+  "_id": "MKPVOQZyNGeijpP0",
+  "_key": "!items!MKPVOQZyNGeijpP0",
+  "name": "Reincarnated One",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "reincarnated-one",
+    "quickNotes": "Reincarnated Memories: Once per day you may recall information related to your previous self, that may or may no…",
+    "description": "<p>You possess memories, instincts, dreams, or knowledge belonging to a life that ended before your present one began. Pieces of that former existence occasionally surface, bringing unfinished relationships and obligations with them.</p><p><strong>Skills:</strong> Memory (Personal), Hindsight (Sensory), Ancient History (Knowledge)</p><p><strong>Reincarnated Memories:</strong> Once per day you may recall information related to your previous self, that may or may not be relevant to the situation at hand.</p><p><strong>Uses Attribute:</strong> Constitution</p>",
+    "category": "Supernatural & Forbidden Origins",
+    "subSkills": [
+      {
+        "category": "personal",
+        "name": "Memory"
+      },
+      {
+        "category": "sensory",
+        "name": "Hindsight"
+      },
+      {
+        "category": "knowledge",
+        "name": "Ancient History"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Memory (Personal), Hindsight (Sensory), Ancient History (Knowledge)",
+    "feature": "Reincarnated Memories: Once per day you may recall information related to your previous self, that may or may not be relevant to the situation at hand.",
+    "attribute": "con",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.zT9Tb82XmqmHITeC",
+        "name": "Reincarnated Memories",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "h2TkMuezBPJzjDZv",
+  "sort": 50,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

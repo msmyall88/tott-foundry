@@ -1,0 +1,36 @@
+{
+  "_id": "q03QLtIdl7inUTm5",
+  "_key": "!items!q03QLtIdl7inUTm5",
+  "name": "Death-Touched Metabolism (Half-Life Human)",
+  "type": "feature",
+  "img": "systems/tott/assets/folk/human.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "death-touched-metabolism-half-life-human",
+    "quickNotes": "Require food or water only every other day.",
+    "description": "<p>Require food or water only every other day. While dying instead of your negative hit-points doubling, they go up 1.5 times.</p>",
+    "featureType": "ethnic",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "SWBPSTBgpCO2wbQ4",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "_id": "X05ikK12jpbK2fHY",
+  "_key": "!items!X05ikK12jpbK2fHY",
+  "name": "Woodcutter",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "woodcutter",
+    "quickNotes": "Fells trees, chops firewood, trims branches, and hauls logs or billets.",
+    "description": "<p>Fells trees, chops firewood, trims branches, and hauls logs or billets.</p><p><strong>Attribute:</strong> Strength · <strong>Skills:</strong> Lumbering (Gathering), Wood Gathering (Gathering), Fitness (Athletics)</p><p><strong>Wages:</strong> N 12.48 / B 16 / E 20.8 / M 27.2 IP/day</p><p><strong>Tools:</strong> A: Felling axe, wedges, rope; B: Hatchet, saw, whetstone</p>",
+    "attribute": "str",
+    "subSkills": [
+      {
+        "category": "gathering",
+        "name": "Lumbering"
+      },
+      {
+        "category": "gathering",
+        "name": "Wood Gathering"
+      },
+      {
+        "category": "athletics",
+        "name": "Fitness"
+      }
+    ],
+    "skills": "Lumbering (Gathering), Wood Gathering (Gathering), Fitness (Athletics)",
+    "competency": "base",
+    "wages": {
+      "novice": 12.48,
+      "base": 16.0,
+      "expert": 20.8,
+      "master": 27.2
+    },
+    "toolsA": "Felling axe, wedges, rope",
+    "toolsB": "Hatchet, saw, whetstone",
+    "toolChoice": "a",
+    "wage": "N 12.48 / B 16 / E 20.8 / M 27.2 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 99,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

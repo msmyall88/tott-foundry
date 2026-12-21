@@ -1,0 +1,44 @@
+{
+  "_id": "uLCWw3wwNyxtQS91",
+  "_key": "!items!uLCWw3wwNyxtQS91",
+  "name": "Pectoral Cross",
+  "type": "armor",
+  "img": "systems/tott/assets/equipment/accessory.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "pectoral-cross",
+    "quickNotes": "Neck accessory",
+    "description": "",
+    "quantity": 1,
+    "weight": 0.7,
+    "value": 126,
+    "location": "carried",
+    "identified": true,
+    "durability": 7,
+    "hp": {
+      "value": 10,
+      "max": 10
+    },
+    "slot": "neck",
+    "category": "accessory",
+    "ac": 0.01,
+    "dp": 0.014,
+    "dr": 0.008,
+    "cp": 0.008
+  },
+  "effects": [],
+  "folder": "vZ4xEtrNaKRJcnjT",
+  "sort": 38,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

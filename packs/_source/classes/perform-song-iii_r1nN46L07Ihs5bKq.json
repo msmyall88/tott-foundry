@@ -1,0 +1,49 @@
+{
+  "_id": "r1nN46L07Ihs5bKq",
+  "_key": "!items!r1nN46L07Ihs5bKq",
+  "name": "Perform Song III",
+  "type": "feature",
+  "img": "icons/svg/sound.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "perform-song-iii",
+    "quickNotes": "Spend 1, 2, or 3 Influence for 1st-, 2nd-, or 3rd-Level Song Domain Spells respectively, upcast by Influence…",
+    "description": "<p>Spend 1, 2, or 3 Influence for 1st-, 2nd-, or 3rd-Level Song Domain Spells respectively, upcast by Influence Die result.</p><p><em>Upgrades Perform Song II:</em> Spend 1 Influence to cast a 1st-Level Song Domain Spell, upcast by Influence Die result. Spend 1 Influence for 1st-Level Song Spell or 2 Influence for 2nd-Level.</p>",
+    "featureType": "class",
+    "category": "Minstrel",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Minstrel 10",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Minstrel: 10"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "KoehgfaLvk6IEfzr",
+  "sort": 102,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

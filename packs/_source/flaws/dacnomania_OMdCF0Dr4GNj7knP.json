@@ -1,0 +1,39 @@
+{
+  "_id": "OMdCF0Dr4GNj7knP",
+  "_key": "!items!OMdCF0Dr4GNj7knP",
+  "name": "Dacnomania",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "dacnomania",
+    "quickNotes": "You are incapable of dealing non-lethal damage, or making non-lethal attacks.",
+    "description": "<p><strong>Category:</strong> Mania</p><h3>Negative</h3><ul><li>You are incapable of dealing non-lethal damage, or making non-lethal attacks.</li><li>You are incapable of fleeing from combat, regardless of the odds.</li><li>Whenever you miss an attack roll, you take 1 point of untyped damage.</li><li>When making checks to capture, interrogate, negotiate, or peacefully release creatures which have damaged you, you take 2d6 points of untyped damage.</li><li>Against hostile or unfriendly targets you make Social and Mercantile checks with disadvantage.</li></ul><h3>Positive / Recovery</h3><p>• You always make damage rolls with advantage. • Whenever you critically strike a target, you roll an additional damage die.</p>",
+    "featureType": "flaw",
+    "category": "Mania",
+    "positive": "• You always make damage rolls with advantage. • Whenever you critically strike a target, you roll an additional damage die.",
+    "negative": "• You are incapable of dealing non-lethal damage, or making non-lethal attacks. • You are incapable of fleeing from combat, regardless of the odds. • Whenever you miss an attack roll, you take 1 point of untyped damage. • When making checks to capture, interrogate, negotiate, or peacefully release creatures which have damaged you, you take 2d6 points of untyped damage. • Against hostile or unfriendly targets you make Social and Mercantile checks with disadvantage.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "yltS5hd1qGyQKtbv",
+  "sort": 26,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

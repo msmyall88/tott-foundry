@@ -1,0 +1,49 @@
+{
+  "_id": "RcHIvE809vQv3EcM",
+  "_key": "!items!RcHIvE809vQv3EcM",
+  "name": "Battle Rhythm II",
+  "type": "feature",
+  "img": "systems/tott/assets/equipment/sword.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "battle-rhythm-ii",
+    "quickNotes": "Each Round of combat gain stacking +1 Combat Initiative, maximum +2. (Maximum stacking Initiative bonus becomes +4)",
+    "description": "<p>Maximum stacking Initiative bonus becomes +4.</p><p><em>Upgrades Battle Rhythm I:</em> Each Round of combat gain stacking +1 Combat Initiative, maximum +2.</p>",
+    "featureType": "class",
+    "category": "Warrior",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Warrior 6",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Warrior: 6"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "qvbK9nGYwwiFhYOP",
+  "sort": 60,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

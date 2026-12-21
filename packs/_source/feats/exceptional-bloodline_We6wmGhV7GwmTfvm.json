@@ -1,0 +1,51 @@
+{
+  "_id": "We6wmGhV7GwmTfvm",
+  "_key": "!items!We6wmGhV7GwmTfvm",
+  "name": "Exceptional Bloodline",
+  "type": "feature",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "exceptional-bloodline",
+    "quickNotes": "You are granted a +1 bonus to any chosen primary attribute, and a +2 bonus to any chosen secondary attribute.",
+    "description": "<p>You are granted a +1 bonus to any chosen primary attribute, and a +2 bonus to any chosen secondary attribute. However this bonus may not exceed your racial maximum.</p>",
+    "featureType": "feat",
+    "category": "Attribute, General",
+    "xpCost": 1100,
+    "requirements": {
+      "text": "1st Level Only",
+      "mode": "any",
+      "enforce": true,
+      "list": [
+        {
+          "type": "firstLevel",
+          "key": "",
+          "value": ""
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "PJFp4raTdpg7n1cO",
+  "sort": 40,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

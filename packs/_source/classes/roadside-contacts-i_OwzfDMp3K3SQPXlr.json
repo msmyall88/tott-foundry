@@ -1,0 +1,49 @@
+{
+  "_id": "OwzfDMp3K3SQPXlr",
+  "_key": "!items!OwzfDMp3K3SQPXlr",
+  "name": "Roadside Contacts I",
+  "type": "feature",
+  "img": "icons/svg/sound.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "roadside-contacts-i",
+    "quickNotes": "+2 Social Checks to locate lodging, places, or people in settlements containing an inn, tavern, theater, fair…",
+    "description": "<p>+2 Social Checks to locate lodging, places, or people in settlements containing an inn, tavern, theater, fair, or public gathering hall.</p>",
+    "featureType": "class",
+    "category": "Minstrel",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Minstrel 3",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Minstrel: 3"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "KoehgfaLvk6IEfzr",
+  "sort": 30,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

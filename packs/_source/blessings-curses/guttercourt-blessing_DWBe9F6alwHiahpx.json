@@ -1,0 +1,40 @@
+{
+  "_id": "DWBe9F6alwHiahpx",
+  "_key": "!items!DWBe9F6alwHiahpx",
+  "name": "Guttercourt Blessing",
+  "type": "feature",
+  "img": "icons/svg/angel.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "guttercourt-blessing",
+    "quickNotes": "Gain Advantage when communicating with homeless or sewer-dwelling people.",
+    "description": "<p><strong>Domains:</strong> Blessings, Civilization, Cleansing, Community, Crime, Disease, Exile, Filth, Fungi, Health, Mud, Obscurity, Poison, Poverty, Resilience, Safety, Sickness, Spores, Stealth, Survival, Swamp, Technology, Travel, Vermin, Water</p><h3>Positive</h3><p>Gain Advantage when communicating with homeless or sewer-dwelling people. Immune to environmental diseases. Walk across sewer water, refuse, and slimes. Ooze and Slime creatures do not attack unless provoked. Gain +15 ft. Movement in sewer environments.</p>",
+    "featureType": "blessing",
+    "category": "Blessings, Civilization, Cleansing, Community, Crime, Disease, Exile, Filth, Fungi, Health, Mud, Obscurity, Poison, Poverty, Resilience, Safety, Sickness, Spores, Stealth, Survival, Swamp, Technology, Travel, Vermin, Water",
+    "positive": "Gain Advantage when communicating with homeless or sewer-dwelling people. Immune to environmental diseases. Walk across sewer water, refuse, and slimes. Ooze and Slime creatures do not attack unless provoked. Gain +15 ft. Movement in sewer environments.",
+    "negative": "",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "PwlmRld1dmPoSQO7",
+  "sort": 17,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

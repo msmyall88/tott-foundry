@@ -1,0 +1,49 @@
+{
+  "_id": "EOt61nBWa3qsg615",
+  "_key": "!items!EOt61nBWa3qsg615",
+  "name": "Bloodied Fury III",
+  "type": "feature",
+  "img": "systems/tott/assets/equipment/axe.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "bloodied-fury-iii",
+    "quickNotes": "Gain three additional Disadvantaged Attack Actions at 25% HP or below.",
+    "description": "<p>Gain three additional Disadvantaged Attack Actions at 25% HP or below.</p><p><em>Upgrades Bloodied Fury II:</em> At or below 25% Maximum HP, gain one additional Attack Action made with Disadvantage. Gain two additional Disadvantaged Attack Actions at 25% HP or below.</p>",
+    "featureType": "class",
+    "category": "Berserker",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Berserker 9",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Berserker: 9"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "Y4nw9eOoKrTPTpI0",
+  "sort": 90,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "_id": "hjvp0L7FbLu4T3DV",
+  "_key": "!items!hjvp0L7FbLu4T3DV",
+  "name": "Savagery I",
+  "type": "feature",
+  "img": "systems/tott/assets/equipment/axe.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "savagery-i",
+    "quickNotes": "A natural 20 causes the next Attack Roll to gain Advantage; once per Round.",
+    "description": "<p>A natural 20 causes the next Attack Roll to gain Advantage; once per Round.</p>",
+    "featureType": "class",
+    "category": "Berserker",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Berserker 3",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Berserker: 3"
+        }
+      ]
+    },
+    "activationMode": "limited",
+    "uses": {
+      "value": 1,
+      "max": "1",
+      "per": "round"
+    },
+    "activation": {
+      "type": "special",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "Y4nw9eOoKrTPTpI0",
+  "sort": 31,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

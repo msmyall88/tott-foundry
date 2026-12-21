@@ -1,0 +1,55 @@
+{
+  "_id": "Gxj7XAoqEZ4Q75RX",
+  "_key": "!items!Gxj7XAoqEZ4Q75RX",
+  "name": "Merchant",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "merchant",
+    "quickNotes": "Buys and sells goods across markets, towns, ports, and kingdoms by judging supply, demand, credit, risk, and…",
+    "description": "<p>Buys and sells goods across markets, towns, ports, and kingdoms by judging supply, demand, credit, risk, and timing.</p><p><strong>Attribute:</strong> Charisma · <strong>Skills:</strong> Merchanting (Mercantile), Appraise (Mercantile), Negotiation (Social)</p><p><strong>Wages:</strong> N 45.5 / B 70 / E 126 / M 224 IP/day</p><p><strong>Tools:</strong> A: Scale, weights, ledger; B: Strongbox, seals, measuring rod</p>",
+    "attribute": "cha",
+    "subSkills": [
+      {
+        "category": "mercantile",
+        "name": "Merchanting"
+      },
+      {
+        "category": "mercantile",
+        "name": "Appraise"
+      },
+      {
+        "category": "social",
+        "name": "Negotiation"
+      }
+    ],
+    "skills": "Merchanting (Mercantile), Appraise (Mercantile), Negotiation (Social)",
+    "competency": "base",
+    "wages": {
+      "novice": 45.5,
+      "base": 70.0,
+      "expert": 126.0,
+      "master": 224.0
+    },
+    "toolsA": "Scale, weights, ledger",
+    "toolsB": "Strongbox, seals, measuring rod",
+    "toolChoice": "a",
+    "wage": "N 45.5 / B 70 / E 126 / M 224 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 59,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

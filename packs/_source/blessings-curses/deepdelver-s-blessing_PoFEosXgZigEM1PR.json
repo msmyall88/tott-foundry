@@ -1,0 +1,49 @@
+{
+  "_id": "PoFEosXgZigEM1PR",
+  "_key": "!items!PoFEosXgZigEM1PR",
+  "name": "Deepdelver’s Blessing",
+  "type": "feature",
+  "img": "icons/svg/angel.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "deepdelver-s-blessing",
+    "quickNotes": "Ignore Difficult Terrain caused by rubble, loose stone, uneven ground, narrow tunnels, or slopes.",
+    "description": "<p><strong>Domains:</strong> Blessings, Caves, Caverns, Earth, Gravity, Land, Mountain, Mountains, Safety, Stone, Survival, Travel</p><h3>Positive</h3><p>Ignore Difficult Terrain caused by rubble, loose stone, uneven ground, narrow tunnels, or slopes. While touching natural stone or earth, sense the nearest exit within 300 ft. Gain Tremorsense 30 ft. and Advantage on Survival Checks underground.</p>",
+    "featureType": "blessing",
+    "category": "Blessings, Caves, Caverns, Earth, Gravity, Land, Mountain, Mountains, Safety, Stone, Survival, Travel",
+    "positive": "Ignore Difficult Terrain caused by rubble, loose stone, uneven ground, narrow tunnels, or slopes. While touching natural stone or earth, sense the nearest exit within 300 ft. Gain Tremorsense 30 ft. and Advantage on Survival Checks underground.",
+    "negative": "",
+    "durationText": "Permanent",
+    "modifiers": [
+      {
+        "label": "Deepdelver",
+        "target": "stat.sense.tremorsense",
+        "type": "bonus",
+        "value": "30",
+        "optional": false,
+        "enabled": true
+      }
+    ],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "PwlmRld1dmPoSQO7",
+  "sort": 8,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

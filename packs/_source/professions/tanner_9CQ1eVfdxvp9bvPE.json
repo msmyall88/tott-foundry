@@ -1,0 +1,55 @@
+{
+  "_id": "9CQ1eVfdxvp9bvPE",
+  "_key": "!items!9CQ1eVfdxvp9bvPE",
+  "name": "Tanner",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "tanner",
+    "quickNotes": "Turns raw hides into leather through soaking, scraping, liming, tanning, drying, and finishing.",
+    "description": "<p>Turns raw hides into leather through soaking, scraping, liming, tanning, drying, and finishing.</p><p><strong>Attribute:</strong> Constitution · <strong>Skills:</strong> Tanning (Crafting), Leather Working (Crafting), Hygiene (Personal)</p><p><strong>Wages:</strong> N 21.32 / B 26 / E 35.1 / M 46.8 IP/day</p><p><strong>Tools:</strong> A: Fleshing knife, scraper, tanning vat; B: Stretching frame, awl, oiling tools</p>",
+    "attribute": "con",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Tanning"
+      },
+      {
+        "category": "crafting",
+        "name": "Leather Working"
+      },
+      {
+        "category": "personal",
+        "name": "Hygiene"
+      }
+    ],
+    "skills": "Tanning (Crafting), Leather Working (Crafting), Hygiene (Personal)",
+    "competency": "base",
+    "wages": {
+      "novice": 21.32,
+      "base": 26.0,
+      "expert": 35.1,
+      "master": 46.8
+    },
+    "toolsA": "Fleshing knife, scraper, tanning vat",
+    "toolsB": "Stretching frame, awl, oiling tools",
+    "toolChoice": "a",
+    "wage": "N 21.32 / B 26 / E 35.1 / M 46.8 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 91,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "_id": "mcyKt46pQqfgo1kc",
+  "_key": "!items!mcyKt46pQqfgo1kc",
+  "name": "Cheese-Maker",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "cheese-maker",
+    "quickNotes": "Turns milk into cheese through curdling, pressing, salting, aging, and careful storage.",
+    "description": "<p>Turns milk into cheese through curdling, pressing, salting, aging, and careful storage.</p><p><strong>Attribute:</strong> Wisdom · <strong>Skills:</strong> Cheesemaking (Crafting), Animal Husbandry (Crafting), Taste (Sensory)</p><p><strong>Wages:</strong> N 14 / B 20 / E 29 / M 41 IP/day</p><p><strong>Tools:</strong> A: Curd knife, cheesecloth, press; B: Brining tub, aging boards, milk pail</p>",
+    "attribute": "wis",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Cheesemaking"
+      },
+      {
+        "category": "crafting",
+        "name": "Animal Husbandry"
+      },
+      {
+        "category": "sensory",
+        "name": "Taste"
+      }
+    ],
+    "skills": "Cheesemaking (Crafting), Animal Husbandry (Crafting), Taste (Sensory)",
+    "competency": "base",
+    "wages": {
+      "novice": 14.0,
+      "base": 20.0,
+      "expert": 29.0,
+      "master": 41.0
+    },
+    "toolsA": "Curd knife, cheesecloth, press",
+    "toolsB": "Brining tub, aging boards, milk pail",
+    "toolChoice": "a",
+    "wage": "N 14 / B 20 / E 29 / M 41 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 23,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "_id": "n0b6MRRXIn9aQVv0",
+  "_key": "!items!n0b6MRRXIn9aQVv0",
+  "name": "Old Ones Taint",
+  "type": "feature",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "old-ones-taint",
+    "quickNotes": "When you become the target of a spell or spell like ability you may roll 1d4 if the level of the spell or abi…",
+    "description": "<p>When you become the target of a spell or spell like ability you may roll 1d4 if the level of the spell or ability is equal to or below the result you negate/counter it. Usable a number of times per day equal to your Perception modifier, minimum of one.</p>",
+    "featureType": "background",
+    "category": "Forbidden Child (Old God)",
+    "durationText": "Permanent",
+    "activationMode": "limited",
+    "uses": {
+      "value": 1,
+      "max": "max(1, @per)",
+      "per": "day"
+    },
+    "activation": {
+      "type": "special",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "eJgvnfsxV7bfSdvK",
+  "sort": 49,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

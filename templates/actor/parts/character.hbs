@@ -1,0 +1,41 @@
+<section class="tab character {{tab.cssClass}}" data-group="primary" data-tab="character">
+  <div class="character-grid">
+    <div class="panel origins">
+      <h3>{{localize "TOTT.Character.Origins"}}</h3>
+      <h4>{{localize "TYPES.Item.race"}}</h4>
+      <ol class="item-list drop-zone">{{#if race}}{{#with race}}{{> "systems/tott/templates/actor/parts/item-row.hbs"}}{{/with}}{{else}}<li class="empty drop-hint">{{localize "TOTT.Character.DropRace"}}</li>{{/if}}</ol>
+      <h4>{{localize "TYPES.Item.class"}}</h4>
+      <ol class="item-list drop-zone">{{#each classes}}{{> "systems/tott/templates/actor/parts/item-row.hbs"}}{{else}}<li class="empty drop-hint">{{localize "TOTT.Character.DropClass"}}</li>{{/each}}</ol>
+      <h4>{{localize "TYPES.Item.background"}}</h4>
+      <ol class="item-list drop-zone">{{#each backgrounds}}{{> "systems/tott/templates/actor/parts/item-row.hbs"}}{{else}}<li class="empty drop-hint">{{localize "TOTT.Character.DropBackground"}}</li>{{/each}}</ol>
+      <h4>{{localize "TYPES.Item.profession"}}</h4>
+      <ol class="item-list drop-zone">{{#each professions}}{{> "systems/tott/templates/actor/parts/item-row.hbs"}}{{else}}<li class="empty drop-hint">{{localize "TOTT.Character.DropProfession"}}</li>{{/each}}</ol>
+    </div>
+
+    <div class="panel details">
+      <h3>{{localize "TOTT.Character.Details"}}</h3>
+      <div class="details-grid">
+        <div class="form-group"><label>{{localize "TOTT.Character.Epithet"}}</label><input type="text" name="system.details.title" value="{{source.details.title}}"></div>
+        <div class="form-group age-group">
+          <label data-tooltip="{{system.breakdown.lifespan}}">{{localize "TOTT.Character.Age"}}</label>
+          <input type="number" name="system.details.age" value="{{source.details.age}}" min="0">
+          {{#if lifeStageLabel}}<em class="life-stage {{#if lifeStageDead}}dead{{/if}}" data-tooltip="{{localize 'TOTT.Character.LifespanLabel'}}: {{system.lifespan}}">{{lifeStageLabel}}</em>{{/if}}
+        </div>
+        <div class="form-group"><label data-tooltip="{{#if sexRulesOn}}TOTT.Character.SexHint{{/if}}">{{localize "TOTT.Character.Sex"}}</label>
+          <select name="system.details.sex"><option value=""></option>{{selectOptions sexes selected=source.details.sex}}</select></div>
+        <div class="form-group"><label>{{localize "TOTT.Character.Sexuality"}}</label>
+          <select name="system.details.sexuality"><option value=""></option>{{selectOptions sexualities selected=source.details.sexuality}}</select></div>
+        <div class="form-group height-group"><label>{{localize "TOTT.Character.Height"}}</label>
+          <input type="number" name="system.details.height.ft" value="{{source.details.height.ft}}" min="0"><span class="unit">ft</span>
+          <input type="number" name="system.details.height.in" value="{{source.details.height.in}}" min="0" max="11.99" step="0.5"><span class="unit">in</span></div>
+        <div class="form-group"><label>{{localize "TOTT.Character.Weight"}}</label><input type="number" name="system.details.weight" value="{{source.details.weight}}" min="0"><span class="unit">lb</span></div>
+        <div class="form-group"><label>{{localize "TOTT.Character.Size"}}</label><select name="system.size">{{selectOptions config.sizes selected=source.size labelAttr="label"}}</select></div>
+        <div class="form-group"><label>{{localize "TOTT.Character.Alignment"}}</label><select name="system.details.alignment"><option value=""></option>{{selectOptions alignments selected=source.details.alignment}}</select></div>
+        <div class="form-group"><label>{{localize "TOTT.Character.Deity"}}</label><input type="text" name="system.details.deity" value="{{source.details.deity}}"></div>
+        <div class="form-group"><label>{{localize "TOTT.Character.Homeland"}}</label><input type="text" name="system.details.homeland" value="{{source.details.homeland}}"></div>
+        <div class="form-group"><label>{{localize "TOTT.Character.BirthPlace"}}</label><input type="text" name="system.details.birthPlace" value="{{source.details.birthPlace}}"></div>
+        <div class="form-group"><label>{{localize "TOTT.Character.Birthday"}}</label><input type="text" name="system.details.birthday" value="{{source.details.birthday}}"></div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,136 @@
+{
+  "_id": "VYbImI2uM168APdc",
+  "_key": "!items!VYbImI2uM168APdc",
+  "name": "Cross-Training",
+  "type": "feature",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "cross-training",
+    "quickNotes": "If you reach your normal racial maximum for up to three attributes, you are granted a +1 bonus to all attribu…",
+    "description": "<p>If you reach your normal racial maximum for up to three attributes, you are granted a +1 bonus to all attributes.</p>",
+    "featureType": "feat",
+    "category": "Attribute, General",
+    "xpCost": 1500,
+    "requirements": {
+      "text": "All Attributes 10+",
+      "mode": "all",
+      "enforce": true,
+      "list": [
+        {
+          "type": "attr",
+          "key": "str",
+          "value": "10"
+        },
+        {
+          "type": "attr",
+          "key": "dex",
+          "value": "10"
+        },
+        {
+          "type": "attr",
+          "key": "con",
+          "value": "10"
+        },
+        {
+          "type": "attr",
+          "key": "int",
+          "value": "10"
+        },
+        {
+          "type": "attr",
+          "key": "wis",
+          "value": "10"
+        },
+        {
+          "type": "attr",
+          "key": "per",
+          "value": "10"
+        },
+        {
+          "type": "attr",
+          "key": "cha",
+          "value": "10"
+        },
+        {
+          "type": "attr",
+          "key": "dis",
+          "value": "10"
+        },
+        {
+          "type": "attr",
+          "key": "luk",
+          "value": "10"
+        },
+        {
+          "type": "comp",
+          "key": "agi",
+          "value": "10"
+        },
+        {
+          "type": "comp",
+          "key": "app",
+          "value": "10"
+        },
+        {
+          "type": "comp",
+          "key": "end",
+          "value": "10"
+        },
+        {
+          "type": "comp",
+          "key": "ent",
+          "value": "10"
+        },
+        {
+          "type": "comp",
+          "key": "ini",
+          "value": "10"
+        },
+        {
+          "type": "comp",
+          "key": "met",
+          "value": "10"
+        },
+        {
+          "type": "comp",
+          "key": "poi",
+          "value": "10"
+        },
+        {
+          "type": "comp",
+          "key": "psy",
+          "value": "10"
+        },
+        {
+          "type": "comp",
+          "key": "spi",
+          "value": "10"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "PJFp4raTdpg7n1cO",
+  "sort": 29,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

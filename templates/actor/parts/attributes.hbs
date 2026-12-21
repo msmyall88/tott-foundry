@@ -1,0 +1,98 @@
+<section class="tab attributes {{tab.cssClass}}" data-group="primary" data-tab="attributes">
+  <div class="attribute-groups">
+    {{#each attributeGroups}}
+    <div class="panel attr-group">
+      <h3>{{label}}</h3>
+      {{#each attributes}}
+      <div class="attribute-row">
+        <img class="attr-icon" src="{{img}}" alt="">
+        <a class="attr-name rollable" data-action="roll" data-roll-type="attribute" data-key="{{key}}" data-tooltip="<strong>{{label}}</strong>: 1d20 {{modLabel}}<br>{{tooltip}}">{{label}}</a>
+        <span class="attr-score">{{score}}</span>
+        <a class="attr-mod rollable" data-action="roll" data-roll-type="attribute" data-key="{{key}}">{{modLabel}}</a>
+        <a class="rollable under" data-action="roll" data-roll-type="under" data-key="{{key}}" data-tooltip="TOTT.Roll.RollUnderHint"><i class="fa-solid fa-arrow-down-short-wide"></i></a>
+        {{#if @root.editMode}}
+        <label class="mini">{{localize "TOTT.Attr.Base"}}</label><input type="number" name="system.attributes.{{key}}.base" value="{{base}}">
+        <label class="mini">{{localize "TOTT.Attr.Bonus"}}</label><input type="number" name="system.attributes.{{key}}.bonus" value="{{bonus}}">
+        <label class="mini">{{localize "TOTT.Attr.Damage"}}</label><input type="number" name="system.attributes.{{key}}.damage" value="{{damage}}" min="0">
+        <label class="mini">{{localize "TOTT.Attr.Max"}}</label><input type="number" name="system.attributes.{{key}}.max" value="{{max}}" placeholder="{{racialMax}}">
+        {{#if @root.isGM}}<label class="mini">{{localize "TOTT.Attr.Override"}}</label><input type="number" name="system.attributes.{{key}}.override" value="{{override}}">{{/if}}
+        {{else}}
+        <span class="attr-max" data-tooltip="TOTT.Attr.RacialMax">/ {{racialMax}}</span>
+        {{#if damage}}<span class="attr-damage" data-tooltip="TOTT.Attr.Damage">−{{damage}}</span>{{/if}}
+        {{/if}}
+      </div>
+      {{/each}}
+    </div>
+    {{/each}}
+  </div>
+
+  <div class="panel compounds">
+    <h3>{{localize "TOTT.Attr.Compound"}}</h3>
+    <table class="compound-table">
+      <thead><tr><th></th><th>{{localize "TOTT.Attr.Score"}}</th><th>{{localize "TOTT.Attr.Mod"}}</th><th>{{localize "TOTT.Attr.Racial"}}</th><th>{{localize "TOTT.Attr.Bonus"}}</th><th>{{localize "TOTT.Attr.Damage"}}</th><th></th></tr></thead>
+      <tbody>
+        {{#each compounds}}
+        <tr data-tooltip="{{tooltip}}">
+          <td><img class="attr-icon" src="{{img}}" alt=""> <a class="rollable" data-action="roll" data-roll-type="save" data-key="{{key}}">{{label}}</a></td>
+          <td class="score">{{score}}</td><td class="mod">{{modLabel}}</td>
+          <td>{{#if @root.editMode}}<input type="number" name="system.compounds.{{key}}.base" value="{{base}}">{{else}}{{base}}{{/if}}</td>
+          <td>{{#if @root.editMode}}<input type="number" name="system.compounds.{{key}}.bonus" value="{{bonus}}">{{else}}{{bonus}}{{/if}}</td>
+          <td><input type="number" name="system.compounds.{{key}}.damage" value="{{damage}}" min="0"></td>
+          <td><a class="rollable under" data-action="roll" data-roll-type="under" data-key="{{key}}" data-tooltip="TOTT.Roll.RollUnderHint"><i class="fa-solid fa-arrow-down-short-wide"></i></a></td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="panel resources-panel">
+    <h3>{{localize "TOTT.Resource.Title"}}</h3>
+    <table class="resource-table">
+      <thead><tr><th></th><th>{{localize "TOTT.Resource.Current"}}</th><th>{{localize "TOTT.Attr.Max"}}</th><th></th></tr></thead>
+      <tbody>
+        {{#each resources}}
+        <tr data-tooltip="{{tooltip}}">
+          <td>{{#if img}}<img class="attr-icon" src="{{img}}" alt="">{{/if}} {{label}}</td>
+          <td><input type="number" name="system.resources.{{key}}.value" value="{{value}}"></td>
+          <td class="score">{{#if max}}{{max}}{{else if (tottEq key "favor")}}min {{min}}{{else}}—{{/if}}</td>
+          <td class="extra">{{#if die}}<a class="rollable" data-action="roll" data-roll-type="influence">{{die}}</a>{{/if}}{{#if burn}}<span data-tooltip="TOTT.Resource.ManaBurn">🔥{{burn}}</span>{{/if}}{{#if committed}}<span data-tooltip="TOTT.Resource.Committed">{{committed}} {{localize "TOTT.Resource.CommittedShort"}}</span>{{/if}}{{#if temp}}<span data-tooltip="TOTT.Resource.Temp">+{{temp}}</span>{{/if}}</td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+    <div class="hit-dice">
+      <label>{{localize "TOTT.Resource.HitDice"}}</label>
+      {{#each system.resources.hitDice.pools}}<a class="hd-pool rollable" data-action="roll" data-roll-type="hitDie" data-key="{{faces}}" data-tooltip="TOTT.Roll.SpendHitDie">{{available}}/{{total}}{{die}}</a>{{else}}<span class="empty">—</span>{{/each}}
+    </div>
+  </div>
+
+  <div class="panel success">
+    <h3>{{localize "TOTT.Roll.SuccessRoll"}}</h3>
+    <p class="hint">{{localize "TOTT.Success.Hint"}}</p>
+    <button type="button" data-action="successDialog"><i class="fa-solid fa-circle-half-stroke"></i> {{localize "TOTT.Roll.SuccessRoll"}}</button>
+  </div>
+
+  {{#if editMode}}
+  <div class="panel resource-config wide">
+    <h3>{{localize "TOTT.Resource.Config"}}</h3>
+    <div class="form-row">
+      <div class="form-group"><label>{{localize "TOTT.Resource.HPBonus"}}</label><input type="number" name="system.resources.hp.bonus" value="{{source.resources.hp.bonus}}"></div>
+      <div class="form-group"><label>{{localize "TOTT.Resource.TempHP"}}</label><input type="number" name="system.resources.hp.temp" value="{{source.resources.hp.temp}}"></div>
+      <div class="form-group"><label>{{localize "TOTT.Resource.Fatigue"}}</label><input type="number" name="system.resources.fatigue.value" value="{{source.resources.fatigue.value}}"></div>
+      <div class="form-group"><label>{{localize "TOTT.Resource.Exhaustion"}}</label><input type="number" name="system.resources.exhaustion.value" value="{{source.resources.exhaustion.value}}"></div>
+    </div>
+    <table class="resource-table">
+      <thead><tr><th></th><th>{{localize "TOTT.Resource.Access"}}</th><th>{{localize "TOTT.Attr.Bonus"}}</th>{{#if isGM}}<th>{{localize "TOTT.Attr.Override"}}</th>{{/if}}</tr></thead>
+      <tbody>
+        {{#each config.accessResources as |r|}}
+        <tr><td>{{lookup (lookup @root.config.resources r) "label"}}</td>
+          <td><input type="checkbox" name="system.resources.{{r}}.access" {{checked (lookup (lookup @root.source.resources r) "access")}}></td>
+          <td><input type="number" name="system.resources.{{r}}.bonus" value="{{lookup (lookup @root.source.resources r) 'bonus'}}"></td>
+          {{#if @root.isGM}}<td><input type="number" name="system.resources.{{r}}.override" value="{{lookup (lookup @root.source.resources r) 'override'}}"></td>{{/if}}
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+  {{/if}}
+</section>

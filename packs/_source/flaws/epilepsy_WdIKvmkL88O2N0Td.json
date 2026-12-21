@@ -1,0 +1,39 @@
+{
+  "_id": "WdIKvmkL88O2N0Td",
+  "_key": "!items!WdIKvmkL88O2N0Td",
+  "name": "Epilepsy",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "epilepsy",
+    "quickNotes": "When exposed to sudden light or flashes roll a 1d10, if the result is 1 you begin having a seizure for 1d6 ro…",
+    "description": "<p><strong>Category:</strong> Health Disorder</p><h3>Negative</h3><ul><li>When exposed to sudden light or flashes roll a 1d10, if the result is 1 you begin having a seizure for 1d6 rounds. Each round during the seizure you take 1d6 fatigue damage. (during a seizure you fall prone, and are unable to act)</li><li>Whenever you make a saving throw against a light or fire based effect that deals damage roll a 1d10, if the result is 1 you begin having a seizure for 1d6 rounds. Each round during the seizure you take 1d6 fatigue damage.</li><li>If your hit-points are below half, or your fatigue damage is greater than half your current hit-points then you have a seizure on a result of 2 or less.</li></ul>",
+    "featureType": "flaw",
+    "category": "Health Disorder",
+    "positive": "",
+    "negative": "• When exposed to sudden light or flashes roll a 1d10, if the result is 1 you begin having a seizure for 1d6 rounds. Each round during the seizure you take 1d6 fatigue damage. (during a seizure you fall prone, and are unable to act) • Whenever you make a saving throw against a light or fire based effect that deals damage roll a 1d10, if the result is 1 you begin having a seizure for 1d6 rounds. Each round during the seizure you take 1d6 fatigue damage. • If your hit-points are below half, or your fatigue damage is greater than half your current hit-points then you have a seizure on a result of 2 or less.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "e4LbJzU1Lz2V8PT2",
+  "sort": 24,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

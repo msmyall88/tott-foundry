@@ -1,0 +1,55 @@
+{
+  "_id": "p87dXHQNEzIWd0gU",
+  "_key": "!items!p87dXHQNEzIWd0gU",
+  "name": "Basketmaker",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "basketmaker",
+    "quickNotes": "Weaves baskets, hampers, panniers, traps, and containers from reeds, willow, cane, or split wood.",
+    "description": "<p>Weaves baskets, hampers, panniers, traps, and containers from reeds, willow, cane, or split wood.</p><p><strong>Attribute:</strong> Dexterity · <strong>Skills:</strong> Wicker Work (Crafting), Rope Making (Crafting), Wood Gathering (Gathering)</p><p><strong>Wages:</strong> N 14 / B 20 / E 29 / M 41 IP/day</p><p><strong>Tools:</strong> A: Basket knife, bodkin, reed splitter; B: Soaking tub, awl, binding cord</p>",
+    "attribute": "dex",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Wicker Work"
+      },
+      {
+        "category": "crafting",
+        "name": "Rope Making"
+      },
+      {
+        "category": "gathering",
+        "name": "Wood Gathering"
+      }
+    ],
+    "skills": "Wicker Work (Crafting), Rope Making (Crafting), Wood Gathering (Gathering)",
+    "competency": "base",
+    "wages": {
+      "novice": 14.0,
+      "base": 20.0,
+      "expert": 29.0,
+      "master": 41.0
+    },
+    "toolsA": "Basket knife, bodkin, reed splitter",
+    "toolsB": "Soaking tub, awl, binding cord",
+    "toolChoice": "a",
+    "wage": "N 14 / B 20 / E 29 / M 41 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 9,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

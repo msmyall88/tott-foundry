@@ -1,0 +1,72 @@
+{
+  "_id": "v2OWS87AIyz8oDEg",
+  "_key": "!items!v2OWS87AIyz8oDEg",
+  "name": "Brass Knuckles",
+  "type": "weapon",
+  "img": "systems/tott/assets/equipment/fist.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "brass-knuckles",
+    "quickNotes": "1d6 Bludgeon · Compound, Concealed, Light",
+    "description": "<p><em>Fist Weapons</em></p>",
+    "quantity": 1,
+    "weight": 1.0,
+    "value": 64,
+    "location": "carried",
+    "craftLevel": "common",
+    "identified": true,
+    "durability": 7,
+    "hp": {
+      "value": 6,
+      "max": 6
+    },
+    "slot": "none",
+    "category": "fist",
+    "hands": "one",
+    "grip": "one",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 20,
+    "critFailure": 0,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d6",
+          "type": "bludgeon"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "1d8",
+          "type": "bludgeon"
+        }
+      ]
+    },
+    "keywords": [
+      "Compound",
+      "Concealed",
+      "Light"
+    ],
+    "notes": "",
+    "range": {
+      "normal": 0,
+      "long": 0,
+      "reach": 5
+    }
+  },
+  "effects": [],
+  "folder": "FKDGrAxtZkO0rhaU",
+  "sort": 41,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "_id": "eQqvxUuTAX4gMIVd",
+  "_key": "!items!eQqvxUuTAX4gMIVd",
+  "name": "Bloodlust Curse",
+  "type": "feature",
+  "img": "systems/tott/assets/conditions/cursed.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "bloodlust-curse",
+    "quickNotes": "Within 5 ft.",
+    "description": "<p><strong>Domains:</strong> Barbarism, Blood, Body, Crime, Cruelty, Curses, Death, Destruction, Evil, Flesh, Hate, Injury, Pain, Rage, Revenge, Sin, Suffering, War, Weapons</p><h3>Positive</h3><p>Gain one additional Attack Action each Round.</p><h3>Negative</h3><p>Within 5 ft. of a creature below half Hit-Points, roll 1d10 for each Action; on 2 or less, it becomes an attack against that creature. You cannot make non-lethal attacks. Each unused Attack Action at the end of a Round causes 1d4 Fatigue Damage.</p>",
+    "featureType": "curse",
+    "category": "Barbarism, Blood, Body, Crime, Cruelty, Curses, Death, Destruction, Evil, Flesh, Hate, Injury, Pain, Rage, Revenge, Sin, Suffering, War, Weapons",
+    "positive": "Gain one additional Attack Action each Round.",
+    "negative": "Within 5 ft. of a creature below half Hit-Points, roll 1d10 for each Action; on 2 or less, it becomes an attack against that creature. You cannot make non-lethal attacks. Each unused Attack Action at the end of a Round causes 1d4 Fatigue Damage.",
+    "durationText": "Permanent",
+    "modifiers": [
+      {
+        "label": "Bloodlust",
+        "target": "stat.action.attack",
+        "type": "bonus",
+        "value": "1",
+        "optional": false,
+        "enabled": true
+      }
+    ],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "HLtYcOPXaIf1GCPN",
+  "sort": 6,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

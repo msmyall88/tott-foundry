@@ -1,0 +1,51 @@
+{
+  "_id": "d8F2Al0JQfkafcP7",
+  "_key": "!items!d8F2Al0JQfkafcP7",
+  "name": "Untapped Potential",
+  "type": "feature",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "untapped-potential",
+    "quickNotes": "If you increase any attribute to its racial maximum, that attribute is granted a +2 bonus that does not count…",
+    "description": "<p>If you increase any attribute to its racial maximum, that attribute is granted a +2 bonus that does not count towards the racial maximum.</p>",
+    "featureType": "feat",
+    "category": "Attribute, General",
+    "xpCost": 1500,
+    "requirements": {
+      "text": "1st Level Only",
+      "mode": "any",
+      "enforce": true,
+      "list": [
+        {
+          "type": "firstLevel",
+          "key": "",
+          "value": ""
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "PJFp4raTdpg7n1cO",
+  "sort": 125,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "_id": "xrfViGrtzmoiqWxP",
+  "_key": "!items!xrfViGrtzmoiqWxP",
+  "name": "Fallen Nobility",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "fallen-nobility",
+    "quickNotes": "Lesser Nobility: When dealing with a noble whom you are attempting to subvert consequences with, you are g…",
+    "description": "<p>Your family once possessed recognized noble standing, but disgrace, debt, political defeat, or scandal stripped that status away. You still know the customs of high society even if polite society would rather forget your name.</p><p><strong>Skills:</strong> Heraldry (Knowledge), Placating (Social), Philosophy (Academics)</p><p><strong>Lesser Nobility:</strong> When dealing with a noble whom you are attempting to subvert consequences with, you are granted a +1d4 bonus towards skill checks. Usable a number of times per day equal to your Charisma modifier, minimum of one.</p><p><strong>Uses Attribute:</strong> Charisma</p>",
+    "category": "Nobility, Royalty & Inheritance",
+    "subSkills": [
+      {
+        "category": "knowledge",
+        "name": "Heraldry"
+      },
+      {
+        "category": "social",
+        "name": "Placating"
+      },
+      {
+        "category": "academics",
+        "name": "Philosophy"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Heraldry (Knowledge), Placating (Social), Philosophy (Academics)",
+    "feature": "Lesser Nobility: When dealing with a noble whom you are attempting to subvert consequences with, you are granted a +1d4 bonus towards skill checks. Usable a number of times per day equal to your Charisma modifier, minimum of one.",
+    "attribute": "cha",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.P3pVy66CCfo0AcFm",
+        "name": "Lesser Nobility",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "Yp3YWnwb6QlqWrOX",
+  "sort": 28,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "_id": "rU0A7ojFXnynErty",
+  "_key": "!items!rU0A7ojFXnynErty",
+  "name": "Scribe & The Black Elf",
+  "type": "faction",
+  "img": "icons/svg/temple.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "scribe-the-black-elf",
+    "quickNotes": "Darkness, Memory, Obscurity, Truth, Wisdom",
+    "description": "<p><strong>Chosen Skills:</strong> Academics — Archivist, Cryptography; Covert — Cyphering; Knowledge — History; Sensory — Investigation.</p><p><strong>Chosen Weapons:</strong> Sword Breaker; Handbow.</p><p><strong>Holy Symbol:</strong> A quill laid over a padlock.</p><p><strong>Domains:</strong> Darkness, Memory, Obscurity, Truth, Wisdom.</p><p><strong>Dogma:</strong> Truth is worth the darkness required to find it. Followers must preserve memory, pursue wisdom, protect dangerous knowledge from fools, and understand that secrecy may shelter truth as often as it conceals lies.</p>",
+    "factionType": "religious",
+    "deity": "Scribe & The Black Elf",
+    "domains": "Darkness, Memory, Obscurity, Truth, Wisdom",
+    "headquarters": "",
+    "leader": "Scribe & The Black Elf",
+    "member": false
+  },
+  "effects": [],
+  "folder": "1Ar6FTJQvMzRstPO",
+  "sort": 9,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

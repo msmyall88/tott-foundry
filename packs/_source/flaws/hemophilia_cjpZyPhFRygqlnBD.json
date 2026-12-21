@@ -1,0 +1,39 @@
+{
+  "_id": "cjpZyPhFRygqlnBD",
+  "_key": "!items!cjpZyPhFRygqlnBD",
+  "name": "Hemophilia",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "hemophilia",
+    "quickNotes": "Whenever you take slashing or piercing damage you also take an equal amount of bleed damage.",
+    "description": "<p><strong>Category:</strong> Health Disorder</p><h3>Negative</h3><ul><li>Whenever you take slashing or piercing damage you also take an equal amount of bleed damage.</li><li>Bleed effects do not naturally resolve themselves unless an aid check is made to do so.</li><li>Each round you take bleed damage take 1 point of temporary constitution damage.</li></ul>",
+    "featureType": "flaw",
+    "category": "Health Disorder",
+    "positive": "",
+    "negative": "• Whenever you take slashing or piercing damage you also take an equal amount of bleed damage. • Bleed effects do not naturally resolve themselves unless an aid check is made to do so. • Each round you take bleed damage take 1 point of temporary constitution damage.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "e4LbJzU1Lz2V8PT2",
+  "sort": 25,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

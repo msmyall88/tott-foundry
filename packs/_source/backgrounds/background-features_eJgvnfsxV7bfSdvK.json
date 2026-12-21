@@ -1,0 +1,20 @@
+{
+  "_id": "eJgvnfsxV7bfSdvK",
+  "_key": "!folders!eJgvnfsxV7bfSdvK",
+  "name": "Background Features",
+  "type": "Item",
+  "folder": null,
+  "sorting": "a",
+  "sort": 99,
+  "color": "#3a2a1a",
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

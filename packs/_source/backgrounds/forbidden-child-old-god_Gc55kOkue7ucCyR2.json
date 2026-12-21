@@ -1,0 +1,56 @@
+{
+  "_id": "Gc55kOkue7ucCyR2",
+  "_key": "!items!Gc55kOkue7ucCyR2",
+  "name": "Forbidden Child (Old God)",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "forbidden-child-old-god",
+    "quickNotes": "Old Ones Taint: When you become the target of a spell or spell like ability you may roll 1d4 if the level…",
+    "description": "<p>Your birth is somehow connected to an ancient deity whose worship has faded, been forbidden, or deliberately forgotten. Dreams, omens, strange recognition, and old symbols suggest that whatever touched your bloodline has not disappeared.</p><p><strong>Skills:</strong> Ancient Religion (Knowledge), Pact Ritual (Magical), Apophenia (Sensory)</p><p><strong>Old Ones Taint:</strong> When you become the target of a spell or spell like ability you may roll 1d4 if the level of the spell or ability is equal to or below the result you negate/counter it. Usable a number of times per day equal to your Perception modifier, minimum of one.</p><p><strong>Uses Attribute:</strong> Perception</p>",
+    "category": "Supernatural & Forbidden Origins",
+    "subSkills": [
+      {
+        "category": "knowledge",
+        "name": "Ancient Religion"
+      },
+      {
+        "category": "magical",
+        "name": "Pact Ritual"
+      },
+      {
+        "category": "sensory",
+        "name": "Apophenia"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Ancient Religion (Knowledge), Pact Ritual (Magical), Apophenia (Sensory)",
+    "feature": "Old Ones Taint: When you become the target of a spell or spell like ability you may roll 1d4 if the level of the spell or ability is equal to or below the result you negate/counter it. Usable a number of times per day equal to your Perception modifier, minimum of one.",
+    "attribute": "per",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.n0b6MRRXIn9aQVv0",
+        "name": "Old Ones Taint",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "h2TkMuezBPJzjDZv",
+  "sort": 49,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

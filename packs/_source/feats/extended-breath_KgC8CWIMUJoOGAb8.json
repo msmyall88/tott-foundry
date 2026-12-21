@@ -1,0 +1,45 @@
+{
+  "_id": "KgC8CWIMUJoOGAb8",
+  "_key": "!items!KgC8CWIMUJoOGAb8",
+  "name": "Extended Breath",
+  "type": "feature",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "extended-breath",
+    "quickNotes": "Allows you to hold your breath twice as long.",
+    "description": "<p>Allows you to hold your breath twice as long.</p>",
+    "featureType": "feat",
+    "category": "General, Ability",
+    "xpCost": 200,
+    "requirements": {
+      "text": "",
+      "mode": "any",
+      "enforce": false,
+      "list": []
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "taDgLd4BsUnjEhMe",
+  "sort": 51,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

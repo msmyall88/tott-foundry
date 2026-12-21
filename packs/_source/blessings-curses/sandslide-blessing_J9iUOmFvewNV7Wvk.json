@@ -1,0 +1,49 @@
+{
+  "_id": "J9iUOmFvewNV7Wvk",
+  "_key": "!items!J9iUOmFvewNV7Wvk",
+  "name": "Sandslide Blessing",
+  "type": "feature",
+  "img": "icons/svg/angel.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "sandslide-blessing",
+    "quickNotes": "Gain +10 ft.",
+    "description": "<p><strong>Domains:</strong> Adventure, Blessings, Desert, Earth, Freedom, Heat, Land, Sand, Sky, Survival, Travel, Weather, Wind</p><h3>Positive</h3><p>Gain +10 ft. Movement across sand, dunes, loose soil, and dry stone. Quicksand does not reduce Movement. Gain Advantage on Survival Checks in deserts. You do not need to drink water while traveling through arid, hot, or dry regions.</p>",
+    "featureType": "blessing",
+    "category": "Adventure, Blessings, Desert, Earth, Freedom, Heat, Land, Sand, Sky, Survival, Travel, Weather, Wind",
+    "positive": "Gain +10 ft. Movement across sand, dunes, loose soil, and dry stone. Quicksand does not reduce Movement. Gain Advantage on Survival Checks in deserts. You do not need to drink water while traveling through arid, hot, or dry regions.",
+    "negative": "",
+    "durationText": "Permanent",
+    "modifiers": [
+      {
+        "label": "Sandslide (sand, dunes, loose soil, dry stone)",
+        "target": "stat.move.land",
+        "type": "bonus",
+        "value": "10",
+        "optional": false,
+        "enabled": false
+      }
+    ],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "PwlmRld1dmPoSQO7",
+  "sort": 30,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

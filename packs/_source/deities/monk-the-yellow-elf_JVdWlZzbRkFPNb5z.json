@@ -1,0 +1,34 @@
+{
+  "_id": "JVdWlZzbRkFPNb5z",
+  "_key": "!items!JVdWlZzbRkFPNb5z",
+  "name": "Monk & The Yellow Elf",
+  "type": "faction",
+  "img": "icons/svg/temple.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "monk-the-yellow-elf",
+    "quickNotes": "Balance, Electricity, Humility, Magnetism, Serenity",
+    "description": "<p><strong>Chosen Skills:</strong> Academics — Archivist, Cryptography; Covert — Cyphering; Knowledge — History; Sensory — Investigation.</p><p><strong>Chosen Weapons:</strong> Sword Breaker; Handbow.</p><p><strong>Holy Symbol:</strong> A man inside of a wheel.</p><p><strong>Domains:</strong> Balance, Electricity, Humility, Magnetism, Serenity.</p><p><strong>Dogma:</strong> All turmoil begins within and all harmony begins by mastering it. Followers seek balance, humility, serenity, and connection, learning that opposites may be drawn together without needing to destroy one another.</p>",
+    "factionType": "religious",
+    "deity": "Monk & The Yellow Elf",
+    "domains": "Balance, Electricity, Humility, Magnetism, Serenity",
+    "headquarters": "",
+    "leader": "Monk & The Yellow Elf",
+    "member": false
+  },
+  "effects": [],
+  "folder": "1Ar6FTJQvMzRstPO",
+  "sort": 8,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

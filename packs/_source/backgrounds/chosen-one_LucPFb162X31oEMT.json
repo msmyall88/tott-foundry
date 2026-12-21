@@ -1,0 +1,56 @@
+{
+  "_id": "LucPFb162X31oEMT",
+  "_key": "!items!LucPFb162X31oEMT",
+  "name": "Chosen One",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "chosen-one",
+    "quickNotes": "The Chosen One: You may add a number of advantages to a single d20 roll equal to your Luck modifier.",
+    "description": "<p>Some supernatural power, prophecy, religious authority, or ancient tradition has identified you as important to events yet to come. Whether you accept that role or reject it, others may already have plans for you.</p><p><strong>Skills:</strong> Occultism (Knowledge), Sense Magic (Magical), Insight (Sensory)</p><p><strong>The Chosen One:</strong> You may add a number of advantages to a single d20 roll equal to your Luck modifier. Once per day.</p><p><strong>Uses Attribute:</strong> Luck</p>",
+    "category": "Supernatural & Forbidden Origins",
+    "subSkills": [
+      {
+        "category": "knowledge",
+        "name": "Occultism"
+      },
+      {
+        "category": "magical",
+        "name": "Sense Magic"
+      },
+      {
+        "category": "sensory",
+        "name": "Insight"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Occultism (Knowledge), Sense Magic (Magical), Insight (Sensory)",
+    "feature": "The Chosen One: You may add a number of advantages to a single d20 roll equal to your Luck modifier. Once per day.",
+    "attribute": "luk",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.R9Q0hiZzw8hQ3Syp",
+        "name": "The Chosen One",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "h2TkMuezBPJzjDZv",
+  "sort": 46,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

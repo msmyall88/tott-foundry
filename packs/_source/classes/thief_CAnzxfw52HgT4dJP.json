@@ -1,0 +1,300 @@
+{
+  "_id": "CAnzxfw52HgT4dJP",
+  "_key": "!items!CAnzxfw52HgT4dJP",
+  "name": "Thief",
+  "type": "class",
+  "img": "icons/svg/padlock.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "thief",
+    "quickNotes": "Stealth class · d4 Hit-Die · Stamina",
+    "description": "<p>Thieves specialize in unauthorized entry, acquisition, concealment, security bypass, and escape. Where the Rogue becomes stronger when plans collapse, the Thief becomes stronger when the target has been properly studied beforehand.</p><h3>Statistics</h3><ul><li><strong>Hit-Die:</strong> d4</li><li><strong>Resources:</strong> Stamina</li><li><strong>Armor Proficiencies:</strong> 2</li><li><strong>Weapon Proficiencies:</strong> 1</li></ul><h3>Class Skills</h3><ul><li>Athletics: Climbing, High Jump</li><li>Covert: Burglary, Lockpicking, Pickpocketing, Sleight of Hand</li><li>Crafting: Locksmith</li><li>Mercantile: Fencing</li><li>Sensory: Listen, Search</li><li>Social: Bluffing</li><li>Survival: City Navigation, Sewer Navigation</li></ul><h3>Action Progression</h3><ul><li>Attack Action: 1 + 1 at 6th Level</li><li>Bonus Action: 1 + 1 at 6th Level</li><li>Reaction: 1 + 1 at 3rd Level</li><li>Move Action: 1 + 1 at 3rd Level</li></ul>",
+    "classType": "stealth",
+    "levels": 1,
+    "maxLevel": 10,
+    "hitDie": "d4",
+    "hpRolls": [],
+    "primary": false,
+    "resources": {
+      "stamina": {
+        "access": true,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "mana": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "favor": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "spellpower": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "ki": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "influence": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      }
+    },
+    "resourcesText": "Stamina",
+    "armorProficiencies": 2,
+    "weaponProficiencies": 1,
+    "subSkills": [
+      {
+        "category": "athletics",
+        "name": "Climbing"
+      },
+      {
+        "category": "athletics",
+        "name": "High Jump"
+      },
+      {
+        "category": "covert",
+        "name": "Burglary"
+      },
+      {
+        "category": "covert",
+        "name": "Lockpicking"
+      },
+      {
+        "category": "covert",
+        "name": "Pickpocketing"
+      },
+      {
+        "category": "covert",
+        "name": "Sleight of Hand"
+      },
+      {
+        "category": "crafting",
+        "name": "Locksmith"
+      },
+      {
+        "category": "mercantile",
+        "name": "Fencing"
+      },
+      {
+        "category": "sensory",
+        "name": "Listen"
+      },
+      {
+        "category": "sensory",
+        "name": "Search"
+      },
+      {
+        "category": "social",
+        "name": "Bluffing"
+      },
+      {
+        "category": "survival",
+        "name": "City Navigation"
+      },
+      {
+        "category": "survival",
+        "name": "Sewer Navigation"
+      }
+    ],
+    "skillChoices": [],
+    "classSkills": "Athletics: Climbing, High Jump; Covert: Burglary, Lockpicking, Pickpocketing, Sleight of Hand; Crafting: Locksmith; Mercantile: Fencing; Sensory: Listen, Search; Social: Bluffing; Survival: City Navigation, Sewer Navigation",
+    "startingEquipment": "",
+    "progression": "<table><thead><tr><th>Level</th><th>Features</th></tr></thead><tbody><tr><td>1</td><td>@UUID[Compendium.tott.classes.Item.cI5EfdU0F8FHgTSe]{Trapwise I}, @UUID[Compendium.tott.classes.Item.D3JN4tIodg8GD9nD]{Patrol Watcher I}, @UUID[Compendium.tott.classes.Item.RkTeArGgmfugYYWY]{Story Climber I}</td></tr><tr><td>2</td><td>@UUID[Compendium.tott.classes.Item.TY4aNY0Hfjy0w1x6]{Martial Training I}</td></tr><tr><td>3</td><td>@UUID[Compendium.tott.classes.Item.1hnDO3GjGtlb2K3h]{Quick Snatch I}, @UUID[Compendium.tott.classes.Item.gcC4jLgevyLIVSMa]{Cutpurse's Patience I}</td></tr><tr><td>4</td><td>@UUID[Compendium.tott.classes.Item.CkLCw2eZ7yBPTIBD]{Martial Training II}</td></tr><tr><td>5</td><td>@UUID[Compendium.tott.classes.Item.QofGgZRWMLgFu6O1]{Trapwise II}, @UUID[Compendium.tott.classes.Item.LQHuRo195LRrWT2b]{Patrol Watcher II}, @UUID[Compendium.tott.classes.Item.S1iUo9LfsECehgoq]{Story Climber II}</td></tr><tr><td>6</td><td>@UUID[Compendium.tott.classes.Item.W0n0CocJaV5EkQgd]{Quick Snatch II}, @UUID[Compendium.tott.classes.Item.m4PiYaizsP7iUztW]{Cutpurse's Patience II}</td></tr><tr><td>7</td><td>@UUID[Compendium.tott.classes.Item.k7oXNcDSiwbODS1u]{General Advancement (Thief)}</td></tr><tr><td>8</td><td>@UUID[Compendium.tott.classes.Item.suDAPy5b363uM2Mo]{Martial Training III}</td></tr><tr><td>9</td><td>@UUID[Compendium.tott.classes.Item.hZtlg5HGSCjjHvzV]{Quick Snatch III}, @UUID[Compendium.tott.classes.Item.e8F8g4sDkQUUCmgj]{Cutpurse's Patience III}</td></tr><tr><td>10</td><td>@UUID[Compendium.tott.classes.Item.mO0uaao6FCCDQex4]{Trapwise III}, @UUID[Compendium.tott.classes.Item.XsUNl7Gj0qa7VYGU]{Patrol Watcher III}, @UUID[Compendium.tott.classes.Item.F2oLZyBMb7iJT1xB]{Story Climber III}</td></tr></tbody></table>",
+    "actions": {
+      "attack": {
+        "base": 0,
+        "per": 0,
+        "at": 6
+      },
+      "bonus": {
+        "base": 0,
+        "per": 0,
+        "at": 6
+      },
+      "move": {
+        "base": 0,
+        "per": 0,
+        "at": 3
+      },
+      "reaction": {
+        "base": 0,
+        "per": 0,
+        "at": 3
+      },
+      "free": {
+        "base": 0,
+        "per": 0,
+        "at": 0
+      },
+      "legendary": {
+        "base": 0,
+        "per": 0,
+        "at": 0
+      },
+      "legendaryReaction": {
+        "base": 0,
+        "per": 0,
+        "at": 0
+      }
+    },
+    "focus": false,
+    "grants": [
+      {
+        "uuid": "Compendium.tott.classes.Item.cI5EfdU0F8FHgTSe",
+        "name": "Trapwise I",
+        "level": 1,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.D3JN4tIodg8GD9nD",
+        "name": "Patrol Watcher I",
+        "level": 1,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.RkTeArGgmfugYYWY",
+        "name": "Story Climber I",
+        "level": 1,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.TY4aNY0Hfjy0w1x6",
+        "name": "Martial Training I",
+        "level": 2,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.1hnDO3GjGtlb2K3h",
+        "name": "Quick Snatch I",
+        "level": 3,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.gcC4jLgevyLIVSMa",
+        "name": "Cutpurse's Patience I",
+        "level": 3,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.CkLCw2eZ7yBPTIBD",
+        "name": "Martial Training II",
+        "level": 4,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.QofGgZRWMLgFu6O1",
+        "name": "Trapwise II",
+        "level": 5,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.LQHuRo195LRrWT2b",
+        "name": "Patrol Watcher II",
+        "level": 5,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.S1iUo9LfsECehgoq",
+        "name": "Story Climber II",
+        "level": 5,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.W0n0CocJaV5EkQgd",
+        "name": "Quick Snatch II",
+        "level": 6,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.m4PiYaizsP7iUztW",
+        "name": "Cutpurse's Patience II",
+        "level": 6,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.k7oXNcDSiwbODS1u",
+        "name": "General Advancement (Thief)",
+        "level": 7,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.suDAPy5b363uM2Mo",
+        "name": "Martial Training III",
+        "level": 8,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.hZtlg5HGSCjjHvzV",
+        "name": "Quick Snatch III",
+        "level": 9,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.e8F8g4sDkQUUCmgj",
+        "name": "Cutpurse's Patience III",
+        "level": 9,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.mO0uaao6FCCDQex4",
+        "name": "Trapwise III",
+        "level": 10,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.XsUNl7Gj0qa7VYGU",
+        "name": "Patrol Watcher III",
+        "level": 10,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.F2oLZyBMb7iJT1xB",
+        "name": "Story Climber III",
+        "level": 10,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "TAH2RmWp1hv30tIl",
+  "sort": 10,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

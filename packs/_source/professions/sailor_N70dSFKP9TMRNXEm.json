@@ -1,0 +1,55 @@
+{
+  "_id": "N70dSFKP9TMRNXEm",
+  "_key": "!items!N70dSFKP9TMRNXEm",
+  "name": "Sailor",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "sailor",
+    "quickNotes": "Works rigging, sails, anchors, cargo, watches, and ordinary shipboard repairs during voyages.",
+    "description": "<p>Works rigging, sails, anchors, cargo, watches, and ordinary shipboard repairs during voyages.</p><p><strong>Attribute:</strong> Constitution · <strong>Skills:</strong> Seamanship (Personal), Sailing (Personal), Knot Tying (Survival)</p><p><strong>Wages:</strong> N 18.2 / B 26 / E 40.3 / M 62.4 IP/day</p><p><strong>Tools:</strong> A: Marlinspike, rope, sailor's knife; B: Belaying pin, lantern, sounding line</p>",
+    "attribute": "con",
+    "subSkills": [
+      {
+        "category": "personal",
+        "name": "Seamanship"
+      },
+      {
+        "category": "personal",
+        "name": "Sailing"
+      },
+      {
+        "category": "survival",
+        "name": "Knot Tying"
+      }
+    ],
+    "skills": "Seamanship (Personal), Sailing (Personal), Knot Tying (Survival)",
+    "competency": "base",
+    "wages": {
+      "novice": 18.2,
+      "base": 26.0,
+      "expert": 40.3,
+      "master": 62.4
+    },
+    "toolsA": "Marlinspike, rope, sailor's knife",
+    "toolsB": "Belaying pin, lantern, sounding line",
+    "toolChoice": "a",
+    "wage": "N 18.2 / B 26 / E 40.3 / M 62.4 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 79,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

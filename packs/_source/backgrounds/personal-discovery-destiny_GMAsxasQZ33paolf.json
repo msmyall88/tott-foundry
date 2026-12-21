@@ -1,0 +1,56 @@
+{
+  "_id": "GMAsxasQZ33paolf",
+  "_key": "!items!GMAsxasQZ33paolf",
+  "name": "Personal Discovery (Destiny)",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "personal-discovery-destiny",
+    "quickNotes": "Destined Revelation: You may add a +1d4 bonus on any failed d20 roll.",
+    "description": "<p>You experienced a revelation, vision, or realization that convinced you your life is moving toward a particular purpose. Whether that destiny is real or merely believed, it now shapes the choices you make.</p><p><strong>Skills:</strong> Omen Reading (Magical), Detect Hidden (Sensory), Mysticism (Knowledge)</p><p><strong>Destined Revelation:</strong> You may add a +1d4 bonus on any failed d20 roll. Usable a number of times per day equal to your Luck modifier, minimum of one.</p><p><strong>Uses Attribute:</strong> Luck</p>",
+    "category": "Scholarship, Discovery & Invention",
+    "subSkills": [
+      {
+        "category": "magical",
+        "name": "Omen Reading"
+      },
+      {
+        "category": "sensory",
+        "name": "Detect Hidden"
+      },
+      {
+        "category": "knowledge",
+        "name": "Mysticism"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Omen Reading (Magical), Detect Hidden (Sensory), Mysticism (Knowledge)",
+    "feature": "Destined Revelation: You may add a +1d4 bonus on any failed d20 roll. Usable a number of times per day equal to your Luck modifier, minimum of one.",
+    "attribute": "luk",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.BUBrbIeraCJdtSHe",
+        "name": "Destined Revelation",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "3CZRZgJLsACzhCx4",
+  "sort": 44,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

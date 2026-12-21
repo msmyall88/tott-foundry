@@ -1,0 +1,49 @@
+{
+  "_id": "EVNlFt3dHAfl87Vm",
+  "_key": "!items!EVNlFt3dHAfl87Vm",
+  "name": "Unshaken Faith I",
+  "type": "feature",
+  "img": "systems/tott/assets/equipment/divine-focus.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "unshaken-faith-i",
+    "quickNotes": "When making a Saving Throw against an Ability, spend a Reaction and up to 1 Favor for +1 to the roll.",
+    "description": "<p>When making a Saving Throw against an Ability, spend a Reaction and up to 1 Favor for +1 to the roll.</p>",
+    "featureType": "class",
+    "category": "Crusader",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Crusader 2",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Crusader: 2"
+        }
+      ]
+    },
+    "activationMode": "activated",
+    "activation": {
+      "type": "reaction",
+      "cost": 1,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "TV5EFLAgwkb7C8U9",
+  "sort": 20,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "_id": "XL093tGFgZTRJRdB",
+  "_key": "!items!XL093tGFgZTRJRdB",
+  "name": "Barkplate Set",
+  "type": "armor",
+  "img": "systems/tott/assets/equipment/heavy-armor.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "barkplate-set",
+    "quickNotes": "Heavy Armor · AC 9.17, DP 2.06, CP 4.92",
+    "description": "<p>Heavy Armor set of 5 pieces.</p>",
+    "quantity": 1,
+    "weight": 39.5,
+    "value": 1674,
+    "location": "carried",
+    "identified": true,
+    "hp": {
+      "value": 363,
+      "max": 363
+    },
+    "slot": "set",
+    "category": "heavy",
+    "pieces": 5,
+    "ac": 9.17,
+    "dp": 2.06,
+    "dr": 1.5,
+    "cp": 4.92,
+    "mac": 0,
+    "cover": 0
+  },
+  "effects": [],
+  "folder": "8rT0oAER8oBLToMb",
+  "sort": 19,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

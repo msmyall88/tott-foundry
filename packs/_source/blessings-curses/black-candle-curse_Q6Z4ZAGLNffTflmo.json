@@ -1,0 +1,40 @@
+{
+  "_id": "Q6Z4ZAGLNffTflmo",
+  "_key": "!items!Q6Z4ZAGLNffTflmo",
+  "name": "Black Candle Curse",
+  "type": "feature",
+  "img": "systems/tott/assets/conditions/cursed.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "black-candle-curse",
+    "quickNotes": "Lose Duskvision, Darkvision, and Blindsight and can see only in daylight.",
+    "description": "<p><strong>Domains:</strong> Ash, Cessation, Curses, Darkness, Day, Despair, Fear, Fire, Light, Night, Obscurity, Smoke, Sun, Weakness</p><h3>Negative</h3><p>Lose Duskvision, Darkvision, and Blindsight and can see only in daylight. Cannot see in Dim Light. Light sources you create produce 50% less illumination and have Duration reduced by 75%. Every hour in darkness permanently costs 1 Hit-Point.</p>",
+    "featureType": "curse",
+    "category": "Ash, Cessation, Curses, Darkness, Day, Despair, Fear, Fire, Light, Night, Obscurity, Smoke, Sun, Weakness",
+    "positive": "",
+    "negative": "Lose Duskvision, Darkvision, and Blindsight and can see only in daylight. Cannot see in Dim Light. Light sources you create produce 50% less illumination and have Duration reduced by 75%. Every hour in darkness permanently costs 1 Hit-Point.",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "HLtYcOPXaIf1GCPN",
+  "sort": 5,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

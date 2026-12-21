@@ -1,0 +1,46 @@
+{
+  "_id": "Mneh1OHFmZb1vDuF",
+  "_key": "!items!Mneh1OHFmZb1vDuF",
+  "name": "Studded Leather Set - Bascinet",
+  "type": "armor",
+  "img": "systems/tott/assets/equipment/light-armor.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "studded-leather-set-bascinet",
+    "quickNotes": "Light Armor · AC 4.1, DP 1.95, CP 3.78",
+    "description": "<p>Light Armor set of 6 pieces.</p>",
+    "quantity": 1,
+    "weight": 20.7,
+    "value": 1174,
+    "location": "carried",
+    "identified": true,
+    "hp": {
+      "value": 182,
+      "max": 182
+    },
+    "slot": "set",
+    "category": "light",
+    "pieces": 6,
+    "ac": 4.1,
+    "dp": 1.95,
+    "dr": 0.835,
+    "cp": 3.78,
+    "mac": 0,
+    "cover": 0
+  },
+  "effects": [],
+  "folder": "LUOWmbTovpKGYjHw",
+  "sort": 7,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

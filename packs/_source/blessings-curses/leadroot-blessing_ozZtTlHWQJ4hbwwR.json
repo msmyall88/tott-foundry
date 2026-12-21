@@ -1,0 +1,57 @@
+{
+  "_id": "ozZtTlHWQJ4hbwwR",
+  "_key": "!items!ozZtTlHWQJ4hbwwR",
+  "name": "Leadroot Blessing",
+  "type": "feature",
+  "img": "icons/svg/angel.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "leadroot-blessing",
+    "quickNotes": "Maximum Carry Weight increases by 50%.",
+    "description": "<p><strong>Domains:</strong> Armor, Balance, Blessings, Body, Earth, Gravity, Labor, Metal, Plant, Protection, Resilience, Safety, Stone, Strength, Survival</p><h3>Positive</h3><p>Maximum Carry Weight increases by 50%. Saving Throws against forced movement, being knocked Prone, or being Restrained are made with Advantage. If you act last in Initiative, gain +2 AC.</p><h3>Negative</h3><p>Plant-based Items you carry weigh 25% more.</p>",
+    "featureType": "blessing",
+    "category": "Armor, Balance, Blessings, Body, Earth, Gravity, Labor, Metal, Plant, Protection, Resilience, Safety, Stone, Strength, Survival",
+    "positive": "Maximum Carry Weight increases by 50%. Saving Throws against forced movement, being knocked Prone, or being Restrained are made with Advantage. If you act last in Initiative, gain +2 AC.",
+    "negative": "Plant-based Items you carry weigh 25% more.",
+    "durationText": "Permanent",
+    "modifiers": [
+      {
+        "label": "Leadroot",
+        "target": "stat.carryMax",
+        "type": "percent",
+        "value": "50",
+        "optional": false,
+        "enabled": true
+      },
+      {
+        "label": "Leadroot (acting last in Initiative)",
+        "target": "stat.gac",
+        "type": "bonus",
+        "value": "2",
+        "optional": false,
+        "enabled": false
+      }
+    ],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "PwlmRld1dmPoSQO7",
+  "sort": 22,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

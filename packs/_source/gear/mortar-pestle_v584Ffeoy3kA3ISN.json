@@ -1,0 +1,40 @@
+{
+  "_id": "v584Ffeoy3kA3ISN",
+  "_key": "!items!v584Ffeoy3kA3ISN",
+  "name": "Mortar & Pestle",
+  "type": "equipment",
+  "img": "icons/svg/tankard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "mortar-pestle",
+    "quickNotes": "Crushes herbs, spices, medicines, minerals, and alchemical ingredients.",
+    "description": "<p>Crushes herbs, spices, medicines, minerals, and alchemical ingredients.</p><p><em>Cooking &amp; Mess</em> · Listed price: 34 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 34.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "pVbMq6hSzBhF3sDU",
+  "sort": 42,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

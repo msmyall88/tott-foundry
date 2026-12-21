@@ -1,0 +1,36 @@
+{
+  "_id": "ulV2ve0b75bsPz16",
+  "_key": "!items!ulV2ve0b75bsPz16",
+  "name": "Fey Quirk (Half-Fae Human)",
+  "type": "feature",
+  "img": "systems/tott/assets/folk/human.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "fey-quirk-half-fae-human",
+    "quickNotes": "Social and Performance Checks critically succeed on natural 18–20.",
+    "description": "<p>Social and Performance Checks critically succeed on natural 18–20.</p>",
+    "featureType": "ethnic",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "SWBPSTBgpCO2wbQ4",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

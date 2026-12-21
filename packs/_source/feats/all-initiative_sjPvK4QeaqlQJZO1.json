@@ -1,0 +1,51 @@
+{
+  "_id": "sjPvK4QeaqlQJZO1",
+  "_key": "!items!sjPvK4QeaqlQJZO1",
+  "name": "All Initiative",
+  "type": "feature",
+  "img": "icons/svg/combat.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "all-initiative",
+    "quickNotes": "Initiative rolls critically succeed on a 19 or 20.",
+    "description": "<p>Initiative rolls critically succeed on a 19 or 20.</p>",
+    "featureType": "feat",
+    "category": "General, Combat, Skill",
+    "xpCost": 800,
+    "requirements": {
+      "text": "Initiative 16+",
+      "mode": "any",
+      "enforce": true,
+      "list": [
+        {
+          "type": "comp",
+          "key": "ini",
+          "value": "16"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "pzOzJdnc9J0bHQoE",
+  "sort": 6,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

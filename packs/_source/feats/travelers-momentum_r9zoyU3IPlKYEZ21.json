@@ -1,0 +1,45 @@
+{
+  "_id": "r9zoyU3IPlKYEZ21",
+  "_key": "!items!r9zoyU3IPlKYEZ21",
+  "name": "Travelers Momentum",
+  "type": "feature",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "travelers-momentum",
+    "quickNotes": "While traveling uninterrupted for 1 hour, grants you and your party a +10ft movement speed until you rest or…",
+    "description": "<p>While traveling uninterrupted for 1 hour, grants you and your party a +10ft movement speed until you rest or are interrupted.</p>",
+    "featureType": "feat",
+    "category": "General",
+    "xpCost": 600,
+    "requirements": {
+      "text": "",
+      "mode": "any",
+      "enforce": false,
+      "list": []
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "VBl2yunYtNZMbA9Q",
+  "sort": 123,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

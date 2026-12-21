@@ -1,0 +1,36 @@
+{
+  "_id": "Ajp8uPyABY3W7g7K",
+  "_key": "!items!Ajp8uPyABY3W7g7K",
+  "name": "Snowborn (Leopost Cat-Kin)",
+  "type": "feature",
+  "img": "systems/tott/assets/folk/paw.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "snowborn-leopost-cat-kin",
+    "quickNotes": "Gain Resistance to Cold Damage and immunity to negative effects caused by Cold Weather.",
+    "description": "<p>Gain Resistance to Cold Damage and immunity to negative effects caused by Cold Weather. Snow and ice do not count as Difficult Terrain for you.</p>",
+    "featureType": "ethnic",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "SWBPSTBgpCO2wbQ4",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

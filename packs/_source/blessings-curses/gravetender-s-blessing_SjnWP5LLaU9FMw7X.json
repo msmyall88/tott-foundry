@@ -1,0 +1,40 @@
+{
+  "_id": "SjnWP5LLaU9FMw7X",
+  "_key": "!items!SjnWP5LLaU9FMw7X",
+  "name": "Gravetender’s Blessing",
+  "type": "feature",
+  "img": "icons/svg/angel.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "gravetender-s-blessing",
+    "quickNotes": "Know when a creature within 60 ft.",
+    "description": "<p><strong>Domains:</strong> Ancient, Blessings, Death, Forgiveness, Healing, Life, Mercy, Mourning, Protection, Safety, Spirits, Stone, Undeath</p><h3>Positive</h3><p>Know when a creature within 60 ft. is Dying, Unconscious, or at 0 Hit-Points. Hostile Undead target you last unless you are their only viable target. Sense disturbed graves, crypts, or mausoleums within 60 ft.</p>",
+    "featureType": "blessing",
+    "category": "Ancient, Blessings, Death, Forgiveness, Healing, Life, Mercy, Mourning, Protection, Safety, Spirits, Stone, Undeath",
+    "positive": "Know when a creature within 60 ft. is Dying, Unconscious, or at 0 Hit-Points. Hostile Undead target you last unless you are their only viable target. Sense disturbed graves, crypts, or mausoleums within 60 ft.",
+    "negative": "",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "PwlmRld1dmPoSQO7",
+  "sort": 15,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

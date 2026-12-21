@@ -1,0 +1,40 @@
+{
+  "_id": "Ka0sJOKmcfH2yfg9",
+  "_key": "!items!Ka0sJOKmcfH2yfg9",
+  "name": "Obsidian Heart Curse",
+  "type": "feature",
+  "img": "systems/tott/assets/conditions/cursed.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "obsidian-heart-curse",
+    "quickNotes": "Healing magic and effects instead Damage you.",
+    "description": "<p><strong>Domains:</strong> Body, Corruption, Cruelty, Curses, Destruction, Evil, Fear, Hate, Health, Pain, Sin, Suffering, Treachery, Ugliness, Weakness</p><h3>Positive</h3><p>Necrotic Damage heals you instead of damaging you.</p><h3>Negative</h3><p>Healing magic and effects instead Damage you. Beneficial Spell effects produce opposite harmful effects. Magical equipment providing positive effects instead produces negative effects of equal power. Whenever you give another creature a beneficial Spell or Ability effect, take 2d6 Damage.</p>",
+    "featureType": "curse",
+    "category": "Body, Corruption, Cruelty, Curses, Destruction, Evil, Fear, Hate, Health, Pain, Sin, Suffering, Treachery, Ugliness, Weakness",
+    "positive": "Necrotic Damage heals you instead of damaging you.",
+    "negative": "Healing magic and effects instead Damage you. Beneficial Spell effects produce opposite harmful effects. Magical equipment providing positive effects instead produces negative effects of equal power. Whenever you give another creature a beneficial Spell or Ability effect, take 2d6 Damage.",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "HLtYcOPXaIf1GCPN",
+  "sort": 23,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

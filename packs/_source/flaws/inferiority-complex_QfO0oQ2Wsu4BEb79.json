@@ -1,0 +1,39 @@
+{
+  "_id": "QfO0oQ2Wsu4BEb79",
+  "_key": "!items!QfO0oQ2Wsu4BEb79",
+  "name": "Inferiority Complex",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "inferiority-complex",
+    "quickNotes": "Whenever you fail a saving throw that other creatures pass, take 1 fatigue damage for each creature that pass…",
+    "description": "<p><strong>Category:</strong> Mental Disorder</p><h3>Negative</h3><ul><li>Whenever you fail a saving throw that other creatures pass, take 1 fatigue damage for each creature that passed. If the failure was critical, double the fatigue damage taken.</li><li>Whenever you fail a skill check and an ally passes that same check you take 1d4 fatigue damage.</li></ul><h3>Positive / Recovery</h3><p>Whenever you make a skill check or saving throw with disadvantage, you are granted a +1 bonus..</p>",
+    "featureType": "flaw",
+    "category": "Mental Disorder",
+    "positive": "Whenever you make a skill check or saving throw with disadvantage, you are granted a +1 bonus..",
+    "negative": "• Whenever you fail a saving throw that other creatures pass, take 1 fatigue damage for each creature that passed. If the failure was critical, double the fatigue damage taken. • Whenever you fail a skill check and an ally passes that same check you take 1d4 fatigue damage.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "3csIzqhLPgtKiiS3",
+  "sort": 34,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "_id": "ILKVhu1AgeV0vcWY",
+  "_key": "!items!ILKVhu1AgeV0vcWY",
+  "name": "Inherited Trinket",
+  "type": "feature",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "inherited-trinket",
+    "quickNotes": "You are granted a low level magical item whose spell level equivalent is equal to no more than half your Luck…",
+    "description": "<p>You are granted a low level magical item whose spell level equivalent is equal to no more than half your Luck modifier, minimum of one.</p>",
+    "featureType": "background",
+    "category": "Inheritance (Item)",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "eJgvnfsxV7bfSdvK",
+  "sort": 29,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "_id": "5ddUWwqdIIfdC7RD",
+  "_key": "!items!5ddUWwqdIIfdC7RD",
+  "name": "War Adverse",
+  "type": "feature",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "war-adverse",
+    "quickNotes": "Whenever you are in an area of war, in fighting, or faction wars, you may get an innate sense as to which sid…",
+    "description": "<p>Whenever you are in an area of war, in fighting, or faction wars, you may get an innate sense as to which side someone aligns with. Usable a number of times per day equal to your Perception modifier, minimum of one.</p>",
+    "featureType": "background",
+    "category": "War (Refugee)",
+    "durationText": "Permanent",
+    "activationMode": "limited",
+    "uses": {
+      "value": 1,
+      "max": "max(1, @per)",
+      "per": "day"
+    },
+    "activation": {
+      "type": "special",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "eJgvnfsxV7bfSdvK",
+  "sort": 61,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "_id": "tkgHcgorLNNcdKNC",
+  "_key": "!items!tkgHcgorLNNcdKNC",
+  "name": "Scavenger's Opportunity (Jyakal Dog-Kin)",
+  "type": "feature",
+  "img": "systems/tott/assets/folk/paw.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "scavenger-s-opportunity-jyakal-dog-kin",
+    "quickNotes": "When a creature within 20 ft.",
+    "description": "<p>When a creature within 20 ft. fails an Attack Roll, Saving Throw, or Skill Check, move up to your Movement toward it and make an Attack of Opportunity.</p>",
+    "featureType": "ethnic",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "SWBPSTBgpCO2wbQ4",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

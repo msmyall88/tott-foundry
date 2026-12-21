@@ -1,0 +1,40 @@
+{
+  "_id": "QGpDrHiRJJEJgz8w",
+  "_key": "!items!QGpDrHiRJJEJgz8w",
+  "name": "Prayer Beads",
+  "type": "equipment",
+  "img": "icons/svg/holy-shield.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "prayer-beads",
+    "quickNotes": "Prayer, meditation, counting devotions, or ritual focus.",
+    "description": "<p>Prayer, meditation, counting devotions, or ritual focus.</p><p><em>Religious &amp; Ritual</em> · Listed price: ~18 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 18.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "object",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "D91n3Cos4ZiP5r7g",
+  "sort": 111,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

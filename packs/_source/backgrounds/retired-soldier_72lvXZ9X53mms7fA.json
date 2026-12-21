@@ -1,0 +1,56 @@
+{
+  "_id": "72lvXZ9X53mms7fA",
+  "_key": "!items!72lvXZ9X53mms7fA",
+  "name": "Retired Soldier",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "retired-soldier",
+    "quickNotes": "Old Soldiers Will: When addressing an active member of a military, guard, or knight hood you may shift their…",
+    "description": "<p>You completed a life of military service and attempted to leave warfare behind. Old habits, former comrades, injuries, enemies, and memories ensure that soldiering is never entirely in the past.</p><p><strong>Skills:</strong> History (Knowledge), Parry (Combat), Hindsight (Sensory)</p><p><strong>Old Soldiers Will:</strong> When addressing an active member of a military, guard, or knight hood you may shift their standing towards friendly from as low as adversarial. Usable a number of times per day equal to your Discipline modifier, minimum of one.</p><p><strong>Uses Attribute:</strong> Discipline</p>",
+    "category": "War, Soldiering & Conflict",
+    "subSkills": [
+      {
+        "category": "knowledge",
+        "name": "History"
+      },
+      {
+        "category": "combat",
+        "name": "Parry"
+      },
+      {
+        "category": "sensory",
+        "name": "Hindsight"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "History (Knowledge), Parry (Combat), Hindsight (Sensory)",
+    "feature": "Old Soldiers Will: When addressing an active member of a military, guard, or knight hood you may shift their standing towards friendly from as low as adversarial. Usable a number of times per day equal to your Discipline modifier, minimum of one.",
+    "attribute": "dis",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.IXyRDJCCqqI6u6Ht",
+        "name": "Old Soldiers Will",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "RfSjrCCohrdGUjwV",
+  "sort": 60,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

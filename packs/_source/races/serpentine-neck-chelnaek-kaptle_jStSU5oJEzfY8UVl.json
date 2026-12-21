@@ -1,0 +1,36 @@
+{
+  "_id": "jStSU5oJEzfY8UVl",
+  "_key": "!items!jStSU5oJEzfY8UVl",
+  "name": "Serpentine Neck (Chelnaek Kaptle)",
+  "type": "feature",
+  "img": "systems/tott/assets/folk/scale.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "serpentine-neck-chelnaek-kaptle",
+    "quickNotes": "Increase the range of your natural bite by 5 feet.",
+    "description": "<p>Increase the range of your natural bite by 5 feet. Your vision range becomes duskvision 7.5.</p>",
+    "featureType": "ethnic",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "SWBPSTBgpCO2wbQ4",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

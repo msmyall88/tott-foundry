@@ -1,0 +1,40 @@
+{
+  "_id": "YO66LI1HMWGibyde",
+  "_key": "!items!YO66LI1HMWGibyde",
+  "name": "Trail Rations, 1 day",
+  "type": "equipment",
+  "img": "icons/svg/regen.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "trail-rations-1-day",
+    "quickNotes": "Mixed preserved food sufficient for one traveler for a day.",
+    "description": "<p>Mixed preserved food sufficient for one traveler for a day.</p><p><em>Survival Supplies</em> · Listed price: ~12 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 12.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "consumable",
+    "consumable": true,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "soUMYCF9CmaJ6g8f",
+  "sort": 138,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

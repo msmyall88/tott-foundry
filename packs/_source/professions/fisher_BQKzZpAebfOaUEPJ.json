@@ -1,0 +1,55 @@
+{
+  "_id": "BQKzZpAebfOaUEPJ",
+  "_key": "!items!BQKzZpAebfOaUEPJ",
+  "name": "Fisher",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "fisher",
+    "quickNotes": "Catches fish with nets, lines, traps, boats, or weirs for sale or household food.",
+    "description": "<p>Catches fish with nets, lines, traps, boats, or weirs for sale or household food.</p><p><strong>Attribute:</strong> Perception · <strong>Skills:</strong> Fishing (Gathering), Net Fishing (Gathering), Sailing (Personal)</p><p><strong>Wages:</strong> N 14.04 / B 18 / E 23.4 / M 30.6 IP/day</p><p><strong>Tools:</strong> A: Line, hooks, bait box, creel; B: Fishing net, fish knife, float line</p>",
+    "attribute": "per",
+    "subSkills": [
+      {
+        "category": "gathering",
+        "name": "Fishing"
+      },
+      {
+        "category": "gathering",
+        "name": "Net Fishing"
+      },
+      {
+        "category": "personal",
+        "name": "Sailing"
+      }
+    ],
+    "skills": "Fishing (Gathering), Net Fishing (Gathering), Sailing (Personal)",
+    "competency": "base",
+    "wages": {
+      "novice": 14.04,
+      "base": 18.0,
+      "expert": 23.4,
+      "master": 30.6
+    },
+    "toolsA": "Line, hooks, bait box, creel",
+    "toolsB": "Fishing net, fish knife, float line",
+    "toolChoice": "a",
+    "wage": "N 14.04 / B 18 / E 23.4 / M 30.6 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 36,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

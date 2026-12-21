@@ -1,0 +1,284 @@
+{
+  "_id": "59iGpuaoxZeRrny4",
+  "_key": "!items!59iGpuaoxZeRrny4",
+  "name": "Elementalist",
+  "type": "class",
+  "img": "systems/tott/assets/schools/evocation.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "elementalist",
+    "quickNotes": "Arcane class · d4 Hit-Die · Mana equal to Luck Score",
+    "description": "<p>Elementalists are versatile magical practitioners who refuse to restrict themselves to a single elemental discipline.</p><p>They weave: Fire, Water, Earth, Ice, Wind, and Lightning according to circumstance, using one element where another would be ineffective and combining several disciplines over the course of an encounter.</p><h3>Statistics</h3><ul><li><strong>Hit-Die:</strong> d4</li><li><strong>Resources:</strong> Mana equal to Luck Score</li><li><strong>Armor Proficiencies:</strong> 1</li><li><strong>Weapon Proficiencies:</strong> 1</li></ul><h3>Class Skills</h3><ul><li>Academics: Physics</li><li>Knowledge: Geology, Meteorology</li><li>Magical: Focus Magic</li><li>Survival: Weather Sense, Fire Making, Wind Navigation</li><li>Athletics: Swimming</li><li>Sensory: Observation</li></ul><h3>Starting Equipment</h3><p>A. Wand, Robe, Hose, Twisted Silk Sleeves, Skull Cap, Cincture, Rucksack, Hooded Lantern, Flask of Oil, Small Waterskin, Small Tent, Silk Rope (50 ft.), Flask, Inkwell, Parchment (10), Rations (3).</p><p>B. Elemental Flask, Tunic, Trousers, Leather Belt, Leather Turnshoes, Boiled Leather Armor Set, Rucksack, Hooded Lantern, Flask of Oil, Flint and Steel, Large Waterskin, Silk Rope, Small Tent, Shovel, Flask.</p><h3>Action Progression</h3><ul><li>Attack Action: 1 + 1 per 3rd Level</li><li>Bonus Action: 1 + 1 per 6th Level</li><li>Reaction: 1 + 1 per 4th Level</li><li>Move Action: 1 + 1 per 6th Level</li></ul>",
+    "classType": "arcane",
+    "levels": 1,
+    "maxLevel": 10,
+    "hitDie": "d4",
+    "hpRolls": [],
+    "primary": false,
+    "resources": {
+      "stamina": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "mana": {
+        "access": true,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "favor": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "spellpower": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "ki": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "influence": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      }
+    },
+    "resourcesText": "Mana equal to Luck Score",
+    "armorProficiencies": 1,
+    "weaponProficiencies": 1,
+    "subSkills": [
+      {
+        "category": "academics",
+        "name": "Physics"
+      },
+      {
+        "category": "knowledge",
+        "name": "Geology"
+      },
+      {
+        "category": "knowledge",
+        "name": "Meteorology"
+      },
+      {
+        "category": "magical",
+        "name": "Focus Magic"
+      },
+      {
+        "category": "survival",
+        "name": "Weather Sense"
+      },
+      {
+        "category": "survival",
+        "name": "Fire Making"
+      },
+      {
+        "category": "survival",
+        "name": "Wind Navigation"
+      },
+      {
+        "category": "athletics",
+        "name": "Swimming"
+      },
+      {
+        "category": "sensory",
+        "name": "Observation"
+      }
+    ],
+    "skillChoices": [],
+    "classSkills": "Academics: Physics; Knowledge: Geology, Meteorology; Magical: Focus Magic; Survival: Weather Sense, Fire Making, Wind Navigation; Athletics: Swimming; Sensory: Observation",
+    "startingEquipment": "A: Wand, Robe, Hose, Twisted Silk Sleeves, Skull Cap, Cincture, Rucksack, Hooded Lantern, Flask of Oil, Small Waterskin, Small Tent, Silk Rope (50 ft.), Flask, Inkwell, Parchment (10), Rations (3). | B: Elemental Flask, Tunic, Trousers, Leather Belt, Leather Turnshoes, Boiled Leather Armor Set, Rucksack, Hooded Lantern, Flask of Oil, Flint and Steel, Large Waterskin, Silk Rope, Small Tent, Shovel, Flask.",
+    "progression": "<table><thead><tr><th>Level</th><th>Features</th></tr></thead><tbody><tr><td>1</td><td>@UUID[Compendium.tott.classes.Item.mrgu2GWtX0Nvn5TR]{Elementalism I}, @UUID[Compendium.tott.classes.Item.XjodAtkVvB13DnY4]{Elemental Confluence I}, @UUID[Compendium.tott.classes.Item.zmipVhdUffFthEBN]{Elemental Cascade I}</td></tr><tr><td>2</td><td>@UUID[Compendium.tott.classes.Item.8iOsannVH4bbDvrq]{Elemental Conduit I}</td></tr><tr><td>3</td><td>@UUID[Compendium.tott.classes.Item.tbhpV5INW51zTgLO]{Elemental Attunement I}, @UUID[Compendium.tott.classes.Item.pX4j5NMEEWS1TbM6]{Elemental Generalist I}</td></tr><tr><td>4</td><td>@UUID[Compendium.tott.classes.Item.YIdnsvKCAbZmW97g]{Elemental Conduit II}</td></tr><tr><td>5</td><td>@UUID[Compendium.tott.classes.Item.IsBfChAUy4kUAN3o]{Elementalism II}, @UUID[Compendium.tott.classes.Item.9SzoQ4dGKdIRhcSa]{Elemental Confluence II}, @UUID[Compendium.tott.classes.Item.rpEExFtUqjq6qgjU]{Elemental Cascade II}</td></tr><tr><td>6</td><td>@UUID[Compendium.tott.classes.Item.zTqZX3m6Uysw31zU]{Elemental Attunement II}, @UUID[Compendium.tott.classes.Item.LnPZpnhKAM1n4dQY]{Elemental Generalist II}</td></tr><tr><td>7</td><td>@UUID[Compendium.tott.classes.Item.1YRyecZrTbM7gmSd]{General Advancement (Elementalist)}</td></tr><tr><td>8</td><td>@UUID[Compendium.tott.classes.Item.GcdhEX4EYCo3y6k1]{Elemental Conduit III}</td></tr><tr><td>9</td><td>@UUID[Compendium.tott.classes.Item.1rwl4GNA8VGskxzP]{Elemental Attunement III}, @UUID[Compendium.tott.classes.Item.krhwq1rlWZQ3oezP]{Elemental Generalist III}</td></tr><tr><td>10</td><td>@UUID[Compendium.tott.classes.Item.M6e1Ik9wvCPazxex]{Elementalism III}, @UUID[Compendium.tott.classes.Item.a7jqbuPUQWgWWqha]{Elemental Confluence III}, @UUID[Compendium.tott.classes.Item.M8FAvaXAsrc1nBVm]{Elemental Cascade III}</td></tr></tbody></table>",
+    "actions": {
+      "attack": {
+        "base": 0,
+        "per": 3,
+        "at": 0
+      },
+      "bonus": {
+        "base": 0,
+        "per": 6,
+        "at": 0
+      },
+      "move": {
+        "base": 0,
+        "per": 6,
+        "at": 0
+      },
+      "reaction": {
+        "base": 0,
+        "per": 4,
+        "at": 0
+      },
+      "free": {
+        "base": 0,
+        "per": 0,
+        "at": 0
+      },
+      "legendary": {
+        "base": 0,
+        "per": 0,
+        "at": 0
+      },
+      "legendaryReaction": {
+        "base": 0,
+        "per": 0,
+        "at": 0
+      }
+    },
+    "focus": false,
+    "grants": [
+      {
+        "uuid": "Compendium.tott.classes.Item.mrgu2GWtX0Nvn5TR",
+        "name": "Elementalism I",
+        "level": 1,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.XjodAtkVvB13DnY4",
+        "name": "Elemental Confluence I",
+        "level": 1,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.zmipVhdUffFthEBN",
+        "name": "Elemental Cascade I",
+        "level": 1,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.8iOsannVH4bbDvrq",
+        "name": "Elemental Conduit I",
+        "level": 2,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.tbhpV5INW51zTgLO",
+        "name": "Elemental Attunement I",
+        "level": 3,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.pX4j5NMEEWS1TbM6",
+        "name": "Elemental Generalist I",
+        "level": 3,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.YIdnsvKCAbZmW97g",
+        "name": "Elemental Conduit II",
+        "level": 4,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.IsBfChAUy4kUAN3o",
+        "name": "Elementalism II",
+        "level": 5,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.9SzoQ4dGKdIRhcSa",
+        "name": "Elemental Confluence II",
+        "level": 5,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.rpEExFtUqjq6qgjU",
+        "name": "Elemental Cascade II",
+        "level": 5,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.zTqZX3m6Uysw31zU",
+        "name": "Elemental Attunement II",
+        "level": 6,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.LnPZpnhKAM1n4dQY",
+        "name": "Elemental Generalist II",
+        "level": 6,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.1YRyecZrTbM7gmSd",
+        "name": "General Advancement (Elementalist)",
+        "level": 7,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.GcdhEX4EYCo3y6k1",
+        "name": "Elemental Conduit III",
+        "level": 8,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.1rwl4GNA8VGskxzP",
+        "name": "Elemental Attunement III",
+        "level": 9,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.krhwq1rlWZQ3oezP",
+        "name": "Elemental Generalist III",
+        "level": 9,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.M6e1Ik9wvCPazxex",
+        "name": "Elementalism III",
+        "level": 10,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.a7jqbuPUQWgWWqha",
+        "name": "Elemental Confluence III",
+        "level": 10,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.M8FAvaXAsrc1nBVm",
+        "name": "Elemental Cascade III",
+        "level": 10,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "TAH2RmWp1hv30tIl",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

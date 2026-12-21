@@ -1,0 +1,55 @@
+{
+  "_id": "mUMAd3J8sbq2rXP6",
+  "_key": "!items!mUMAd3J8sbq2rXP6",
+  "name": "Adventurer",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "adventurer",
+    "quickNotes": "Takes dangerous paid work such as exploration, ruin-delving, monster hunting, caravan protection, and unusual…",
+    "description": "<p>Takes dangerous paid work such as exploration, ruin-delving, monster hunting, caravan protection, and unusual errands.</p><p><strong>Attribute:</strong> Luck · <strong>Skills:</strong> Scouting (Covert), Bushcraft (Survival), Search (Sensory)</p><p><strong>Wages:</strong> N 24.75 / B 55 / E 121 / M 247.5 IP/day</p><p><strong>Tools:</strong> A: Backpack, rope, lantern; B: Bedroll, field tools, first-aid kit</p>",
+    "attribute": "luk",
+    "subSkills": [
+      {
+        "category": "covert",
+        "name": "Scouting"
+      },
+      {
+        "category": "survival",
+        "name": "Bushcraft"
+      },
+      {
+        "category": "sensory",
+        "name": "Search"
+      }
+    ],
+    "skills": "Scouting (Covert), Bushcraft (Survival), Search (Sensory)",
+    "competency": "base",
+    "wages": {
+      "novice": 24.75,
+      "base": 55.0,
+      "expert": 121.0,
+      "master": 247.5
+    },
+    "toolsA": "Backpack, rope, lantern",
+    "toolsB": "Bedroll, field tools, first-aid kit",
+    "toolChoice": "a",
+    "wage": "N 24.75 / B 55 / E 121 / M 247.5 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

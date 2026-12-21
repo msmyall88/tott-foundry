@@ -1,0 +1,51 @@
+{
+  "_id": "W4BpyVQkTjDhVDpb",
+  "_key": "!items!W4BpyVQkTjDhVDpb",
+  "name": "Eagles Sight",
+  "type": "feature",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "eagles-sight",
+    "quickNotes": "Your vision distance is treated as if your perception score is 3 points higher.",
+    "description": "<p>Your vision distance is treated as if your perception score is 3 points higher.</p>",
+    "featureType": "feat",
+    "category": "General, Skill, Combat",
+    "xpCost": 300,
+    "requirements": {
+      "text": "Perception 16+",
+      "mode": "any",
+      "enforce": true,
+      "list": [
+        {
+          "type": "attr",
+          "key": "per",
+          "value": "16"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "91KGrekwHy0nJtda",
+  "sort": 35,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

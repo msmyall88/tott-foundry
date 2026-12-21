@@ -1,0 +1,40 @@
+{
+  "_id": "2J46gr3XwHHhECp8",
+  "_key": "!items!2J46gr3XwHHhECp8",
+  "name": "Spider Silk Rope",
+  "type": "equipment",
+  "img": "icons/svg/net.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "spider-silk-rope",
+    "quickNotes": "Exceptional rope for particularly demanding applications.",
+    "description": "<p>Exceptional rope for particularly demanding applications.</p><p><em>Climbing &amp; Rigging</em> · Listed price: 237 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 237.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "2UPMfHGBVnl0GDgp",
+  "sort": 31,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

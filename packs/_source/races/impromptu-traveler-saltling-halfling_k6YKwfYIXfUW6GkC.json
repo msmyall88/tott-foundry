@@ -1,0 +1,36 @@
+{
+  "_id": "k6YKwfYIXfUW6GkC",
+  "_key": "!items!k6YKwfYIXfUW6GkC",
+  "name": "Impromptu Traveler (Saltling Halfling)",
+  "type": "feature",
+  "img": "systems/tott/assets/folk/human.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "impromptu-traveler-saltling-halfling",
+    "quickNotes": "Spend 1 hour building a temporary craft for two Medium, three Short, or four Small creatures.",
+    "description": "<p>Spend 1 hour building a temporary craft for two Medium, three Short, or four Small creatures. Each additional hour doubles capacity, to a maximum of 3 hours of construction. It lasts for the journey and moves across land or water at your Movement rate.</p>",
+    "featureType": "ethnic",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "SWBPSTBgpCO2wbQ4",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

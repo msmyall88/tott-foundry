@@ -1,0 +1,49 @@
+{
+  "_id": "dX92729mtXvBWMDZ",
+  "_key": "!items!dX92729mtXvBWMDZ",
+  "name": "Divine Armor III",
+  "type": "feature",
+  "img": "systems/tott/assets/equipment/divine-focus.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "divine-armor-iii",
+    "quickNotes": "Gain Damage Protection 2 to all of your deity's Domains. (DP 6 and Immunity to all deity Domains)",
+    "description": "<p>DP 6 and Immunity to all deity Domains.</p><p><em>Upgrades Divine Armor II:</em> Gain Damage Protection 2 to all of your deity's Domains. DP 4 and Resistance to all deity Domains.</p>",
+    "featureType": "class",
+    "category": "Crusader",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Crusader 10",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Crusader: 10"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "TV5EFLAgwkb7C8U9",
+  "sort": 101,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

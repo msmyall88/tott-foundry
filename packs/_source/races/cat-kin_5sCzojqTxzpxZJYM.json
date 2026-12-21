@@ -1,0 +1,440 @@
+{
+  "_id": "5sCzojqTxzpxZJYM",
+  "_key": "!items!5sCzojqTxzpxZJYM",
+  "name": "Cat-Kin",
+  "type": "race",
+  "img": "systems/tott/assets/folk/paw.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "cat-kin",
+    "quickNotes": "Paw Folk · Medium · Lifespan 58",
+    "description": "<p>Cat-Kin communities favor independence, visible displays, social influence, skepticism, and personal judgment. Their city-states commonly use public ceremony and spectacle as tools of status while retaining strong individualistic tendencies beneath those displays. Cat-Kin value grace and independence and are often difficult to impress.</p><ul><li><strong>Vulnerability:</strong> None</li></ul>",
+    "folk": "paw",
+    "playable": true,
+    "attributes": {
+      "str": {
+        "formula": "4d4",
+        "base": 10,
+        "max": null
+      },
+      "dex": {
+        "formula": "7d4",
+        "base": 18,
+        "max": null
+      },
+      "con": {
+        "formula": "4d4",
+        "base": 10,
+        "max": null
+      },
+      "int": {
+        "formula": "5d4",
+        "base": 13,
+        "max": null
+      },
+      "wis": {
+        "formula": "4d4",
+        "base": 10,
+        "max": null
+      },
+      "per": {
+        "formula": "6d4",
+        "base": 15,
+        "max": null
+      },
+      "cha": {
+        "formula": "7d4",
+        "base": 18,
+        "max": null
+      },
+      "dis": {
+        "formula": "4d4",
+        "base": 10,
+        "max": null
+      },
+      "luk": {
+        "formula": "4d4",
+        "base": 10,
+        "max": null
+      }
+    },
+    "compounds": {
+      "agi": {
+        "formula": "5d3",
+        "base": 10,
+        "max": null
+      },
+      "app": {
+        "formula": "5d3",
+        "base": 10,
+        "max": null
+      },
+      "end": {
+        "formula": "3d3",
+        "base": 6,
+        "max": null
+      },
+      "ent": {
+        "formula": "3d3",
+        "base": 6,
+        "max": null
+      },
+      "ini": {
+        "formula": "4d3",
+        "base": 8,
+        "max": null
+      },
+      "met": {
+        "formula": "3d3",
+        "base": 6,
+        "max": null
+      },
+      "poi": {
+        "formula": "5d3",
+        "base": 10,
+        "max": null
+      },
+      "psy": {
+        "formula": "4d3",
+        "base": 8,
+        "max": null
+      },
+      "spi": {
+        "formula": "4d3",
+        "base": 8,
+        "max": null
+      }
+    },
+    "lifespan": 58,
+    "stages": {
+      "toddler": "1-2",
+      "child": "3-5",
+      "preteen": "6-7",
+      "teenager": "8-10",
+      "youngAdult": "11-18",
+      "adult": "19-32",
+      "matureAdult": "33-41",
+      "senior": "42-51",
+      "elder": "52-58"
+    },
+    "size": "medium",
+    "heightWeight": "",
+    "height": {
+      "male": {
+        "min": 0,
+        "max": 0
+      },
+      "female": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "bodyWeight": {
+      "male": {
+        "min": 0,
+        "max": 0
+      },
+      "female": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "movement": {
+      "land": 35,
+      "burrow": 0,
+      "climb": 0,
+      "jump": 0,
+      "swim": 0,
+      "fly": 0,
+      "glide": 0
+    },
+    "senses": {
+      "vision": 5,
+      "lowlight": 7.5,
+      "special": ""
+    },
+    "languages": "Common, Yowlry",
+    "languageKeys": [
+      "yowlry"
+    ],
+    "drTypes": {},
+    "dpTypes": {},
+    "dp": 0,
+    "conditionDefenses": {},
+    "resourceAccess": {
+      "stamina": false,
+      "mana": false,
+      "favor": false,
+      "spellpower": false,
+      "ki": false,
+      "influence": false
+    },
+    "folkRacial": "<p>Folk Racial — Paw Pack Bond While within: 10 feet of an ally gain +1 Attack Rolls and +1 Saving Throws. You also gain the benefits of Flanking whenever another ally is within 10 feet of the target of your melee attack.</p>",
+    "raceRacial": "<p>Your movement across surfaces produces no traceable tremors and cannot trigger traps or alarms through pressure or vibration. You may fall: twice the normal distance before taking Fall Damage.</p>",
+    "ethnicities": [
+      {
+        "name": "Chethrin",
+        "bonuses": {
+          "str": 0,
+          "dex": 1,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "per": 0,
+          "cha": 0,
+          "dis": 1,
+          "luk": 0,
+          "agi": 2,
+          "app": 0,
+          "end": 0,
+          "ent": 0,
+          "ini": 0,
+          "met": 0,
+          "poi": 0,
+          "psy": 0,
+          "spi": 0
+        },
+        "trait": "Sprint Burst: +20 ft. Movement; Hustling causes no Fatigue Damage. You may agility saving throws with advantage.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.MLJvqvQHKSFq9yJN",
+            "name": "Sprint Burst",
+            "level": 0,
+            "optional": false,
+            "replaces": ""
+          }
+        ]
+      },
+      {
+        "name": "Jageera",
+        "bonuses": {
+          "str": 0,
+          "dex": 1,
+          "con": 1,
+          "int": 0,
+          "wis": 0,
+          "per": 0,
+          "cha": 0,
+          "dis": 0,
+          "luk": 0,
+          "agi": 0,
+          "app": 0,
+          "end": 1,
+          "ent": 0,
+          "ini": 0,
+          "met": 0,
+          "poi": 1,
+          "psy": 0,
+          "spi": 0
+        },
+        "trait": "River Stalker: You gain 15 feet of swim speed. Shallow water is not Difficult Terrain; deal +2 Damage per die during Ambush Rounds.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.HjnqolIJuA59Lt3y",
+            "name": "River Stalker",
+            "level": 0,
+            "optional": false,
+            "replaces": ""
+          }
+        ]
+      },
+      {
+        "name": "Leopost",
+        "bonuses": {
+          "str": 0,
+          "dex": 0,
+          "con": 1,
+          "int": 0,
+          "wis": 0,
+          "per": 0,
+          "cha": 1,
+          "dis": 0,
+          "luk": 0,
+          "agi": 0,
+          "app": 0,
+          "end": 0,
+          "ent": 0,
+          "ini": 2,
+          "met": 0,
+          "poi": 0,
+          "psy": 0,
+          "spi": 0
+        },
+        "trait": "Snowborn: Gain Resistance to Cold Damage and immunity to negative effects caused by Cold Weather. Snow and ice do not count as Difficult Terrain for you.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.Ajp8uPyABY3W7g7K",
+            "name": "Snowborn",
+            "level": 0,
+            "optional": false,
+            "replaces": ""
+          }
+        ]
+      },
+      {
+        "name": "Leoren",
+        "bonuses": {
+          "str": 1,
+          "dex": 0,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "per": 0,
+          "cha": 1,
+          "dis": 0,
+          "luk": 0,
+          "agi": 0,
+          "app": 0,
+          "end": 0,
+          "ent": 2,
+          "ini": 0,
+          "met": 0,
+          "poi": 0,
+          "psy": 0,
+          "spi": 0
+        },
+        "trait": "Challenge the Greatest: Your first attack against a target at or above their maximum hit-points makes the attack and damage rolls with double advantage.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.6h8d5kx2NFUSX3Ts",
+            "name": "Challenge the Greatest",
+            "level": 0,
+            "optional": false,
+            "replaces": ""
+          }
+        ]
+      },
+      {
+        "name": "Leothara",
+        "bonuses": {
+          "str": 2,
+          "dex": 0,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "per": 0,
+          "cha": 0,
+          "dis": 0,
+          "luk": 0,
+          "agi": 0,
+          "app": 0,
+          "end": 1,
+          "ent": 0,
+          "ini": 0,
+          "met": 0,
+          "poi": 1,
+          "psy": 0,
+          "spi": 0
+        },
+        "trait": "Tree-Hauler: Gain 20 feet of climb speed. As long as your equip weight would not reduce your movement to 0, your climb speed cannot be reduced.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.BqU58tBLC61Qq8YO",
+            "name": "Tree-Hauler",
+            "level": 0,
+            "optional": false,
+            "replaces": ""
+          }
+        ]
+      },
+      {
+        "name": "Pumagron",
+        "bonuses": {
+          "str": 0,
+          "dex": 2,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "per": 0,
+          "cha": 0,
+          "dis": 0,
+          "luk": 0,
+          "agi": 0,
+          "app": 0,
+          "end": 0,
+          "ent": 0,
+          "ini": 0,
+          "met": 0,
+          "poi": 0,
+          "psy": 1,
+          "spi": 1
+        },
+        "trait": "Silent Pounce: You gain 15 feet of climb speed, and 10 foot jump speed. A standing start is considered a running start for purposes of jumping.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.klLKbJOENzFmxY8T",
+            "name": "Silent Pounce",
+            "level": 0,
+            "optional": false,
+            "replaces": ""
+          }
+        ]
+      },
+      {
+        "name": "Tiijin",
+        "bonuses": {
+          "str": 1,
+          "dex": 0,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "per": 0,
+          "cha": 0,
+          "dis": 1,
+          "luk": 0,
+          "agi": 0,
+          "app": 0,
+          "end": 0,
+          "ent": 0,
+          "ini": 0,
+          "met": 0,
+          "poi": 0,
+          "psy": 0,
+          "spi": 2
+        },
+        "trait": "Territorial Chuff: Creatures inside your threatened area make attacks against you with Disadvantage. Dog-Kin Dog-Kin society traditionally emphasizes pack hierarchy, defined authority, loyalty, affirmation, and clearly understood social roles. Obedience is frequently interpreted as trust rather than humiliation. Their loyalty can make Dog-Kin extraordinarily dependable companions, although that same instinct can be exploited by poor leaders.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.AX4pZ8VdPFTykRZ3",
+            "name": "Territorial Chuff",
+            "level": 0,
+            "optional": false,
+            "replaces": ""
+          }
+        ]
+      }
+    ],
+    "ethnicity": -1,
+    "grants": [
+      {
+        "uuid": "Compendium.tott.races.Item.vkssgxAVGsoLZvD2",
+        "name": "Pack Bond (Paw Folk)",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.races.Item.QMeCWV5z8YMiOuVO",
+        "name": "Feline Grace",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "LWQryQ2viZuW5HxZ",
+  "sort": 5,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "_id": "OPmcHMauqZWqom6v",
+  "_key": "!items!OPmcHMauqZWqom6v",
+  "name": "Half-Plate Set",
+  "type": "armor",
+  "img": "systems/tott/assets/equipment/heavy-armor.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "half-plate-set",
+    "quickNotes": "Heavy Armor · AC 8.38, DP 3.06, CP 4.38",
+    "description": "<p>Heavy Armor set of 4 pieces.</p>",
+    "quantity": 1,
+    "weight": 41.5,
+    "value": 3314,
+    "location": "carried",
+    "identified": true,
+    "hp": {
+      "value": 387,
+      "max": 387
+    },
+    "slot": "set",
+    "category": "heavy",
+    "pieces": 4,
+    "ac": 8.38,
+    "dp": 3.06,
+    "dr": 1.42,
+    "cp": 4.38,
+    "mac": 0,
+    "cover": 0
+  },
+  "effects": [],
+  "folder": "8rT0oAER8oBLToMb",
+  "sort": 21,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

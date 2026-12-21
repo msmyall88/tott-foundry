@@ -1,0 +1,24 @@
+{
+  "_id": "bmEwGKXsXK1tilrg",
+  "_key": "!macros!bmEwGKXsXK1tilrg",
+  "name": "Extended Rest (Party)",
+  "type": "script",
+  "img": "icons/svg/house.svg",
+  "command": "if (!game.user.isGM) return ui.notifications.warn('GM only');\nfor (const a of game.actors.filter(a => a.type === 'character' && a.hasPlayerOwner)) await a.extendedRest();",
+  "scope": "global",
+  "author": null,
+  "folder": null,
+  "sort": 2,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

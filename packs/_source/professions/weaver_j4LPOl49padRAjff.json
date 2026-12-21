@@ -1,0 +1,55 @@
+{
+  "_id": "j4LPOl49padRAjff",
+  "_key": "!items!j4LPOl49padRAjff",
+  "name": "Weaver",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "weaver",
+    "quickNotes": "Turns yarn or thread into cloth on a loom for clothing, linens, sacks, and other textile goods.",
+    "description": "<p>Turns yarn or thread into cloth on a loom for clothing, linens, sacks, and other textile goods.</p><p><strong>Attribute:</strong> Dexterity · <strong>Skills:</strong> Weaving (Crafting), Sewing (Crafting), Appraise (Mercantile)</p><p><strong>Wages:</strong> N 17.5 / B 25 / E 36.25 / M 51.25 IP/day</p><p><strong>Tools:</strong> A: Loom, shuttle, heddle hook; B: Spindle, bobbins, cloth shears</p>",
+    "attribute": "dex",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Weaving"
+      },
+      {
+        "category": "crafting",
+        "name": "Sewing"
+      },
+      {
+        "category": "mercantile",
+        "name": "Appraise"
+      }
+    ],
+    "skills": "Weaving (Crafting), Sewing (Crafting), Appraise (Mercantile)",
+    "competency": "base",
+    "wages": {
+      "novice": 17.5,
+      "base": 25.0,
+      "expert": 36.25,
+      "master": 51.25
+    },
+    "toolsA": "Loom, shuttle, heddle hook",
+    "toolsB": "Spindle, bobbins, cloth shears",
+    "toolChoice": "a",
+    "wage": "N 17.5 / B 25 / E 36.25 / M 51.25 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 96,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

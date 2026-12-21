@@ -1,0 +1,49 @@
+{
+  "_id": "tDjj7XYPZ7c1JEvD",
+  "_key": "!items!tDjj7XYPZ7c1JEvD",
+  "name": "Campfire Tale I",
+  "type": "feature",
+  "img": "icons/svg/sound.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "campfire-tale-i",
+    "quickNotes": "During a Short Rest, make a Performance Check; grant Temporary HP equal to (Performance Result - 10) / 2.",
+    "description": "<p>During a Short Rest, make a Performance Check; grant Temporary HP equal to (Performance Result - 10) / 2.</p>",
+    "featureType": "class",
+    "category": "Minstrel",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Minstrel 2",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Minstrel: 2"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "KoehgfaLvk6IEfzr",
+  "sort": 20,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "_id": "uD8nwKhaw3t82Two",
+  "_key": "!items!uD8nwKhaw3t82Two",
+  "name": "Master Linguist",
+  "type": "feature",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "master-linguist",
+    "quickNotes": "Grants you access to an additional two languages.",
+    "description": "<p>Grants you access to an additional two languages.</p>",
+    "featureType": "feat",
+    "category": "General, Ability, Roleplay",
+    "xpCost": 200,
+    "requirements": {
+      "text": "Languages 5+",
+      "mode": "any",
+      "enforce": false,
+      "list": [
+        {
+          "type": "custom",
+          "key": "",
+          "value": "Languages 5+"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "taDgLd4BsUnjEhMe",
+  "sort": 87,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

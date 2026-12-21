@@ -1,0 +1,56 @@
+{
+  "_id": "odhGP0buI51XPKaF",
+  "_key": "!items!odhGP0buI51XPKaF",
+  "name": "Birth (Hybrid)",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "birth-hybrid",
+    "quickNotes": "Merged Bloodlines: Gain the ethnic racial of both parents.",
+    "description": "<p>You were born from parents belonging to two different folk types or races. You carry traits and traditions from both, though neither side may entirely consider you one of their own.</p><p><strong>Skills:</strong> Culture (Knowledge), Empathy (Sensory), Translation (Academics)</p><p><strong>Merged Bloodlines:</strong> Gain the ethnic racial of both parents.</p><p><strong>Uses Attribute:</strong> Luck</p>",
+    "category": "Childhood, Birth & Family",
+    "subSkills": [
+      {
+        "category": "knowledge",
+        "name": "Culture"
+      },
+      {
+        "category": "sensory",
+        "name": "Empathy"
+      },
+      {
+        "category": "academics",
+        "name": "Translation"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Culture (Knowledge), Empathy (Sensory), Translation (Academics)",
+    "feature": "Merged Bloodlines: Gain the ethnic racial of both parents.",
+    "attribute": "luk",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.6Obscl9XKG9qdaEI",
+        "name": "Merged Bloodlines",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "qAZSRN9ySuXl0iwz",
+  "sort": 8,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

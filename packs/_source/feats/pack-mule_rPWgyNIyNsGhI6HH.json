@@ -1,0 +1,51 @@
+{
+  "_id": "rPWgyNIyNsGhI6HH",
+  "_key": "!items!rPWgyNIyNsGhI6HH",
+  "name": "Pack Mule",
+  "type": "feature",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "pack-mule",
+    "quickNotes": "Increases your carry weight as if your strength were 4 points higher.",
+    "description": "<p>Increases your carry weight as if your strength were 4 points higher.</p>",
+    "featureType": "feat",
+    "category": "General",
+    "xpCost": 400,
+    "requirements": {
+      "text": "Endurance 16+",
+      "mode": "any",
+      "enforce": true,
+      "list": [
+        {
+          "type": "comp",
+          "key": "end",
+          "value": "16"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "VBl2yunYtNZMbA9Q",
+  "sort": 95,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

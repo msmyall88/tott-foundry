@@ -1,0 +1,40 @@
+{
+  "_id": "4VcSXBIEKaJXcNnz",
+  "_key": "!items!4VcSXBIEKaJXcNnz",
+  "name": "Tideborn Blessing",
+  "type": "feature",
+  "img": "icons/svg/angel.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "tideborn-blessing",
+    "quickNotes": "Gain a Swim Speed equal to normal Movement; if you already possess one, increase it by 10 ft.",
+    "description": "<p><strong>Domains:</strong> Animal, Blessings, Oceans, Safety, Survival, Travel, Water, Weather</p><h3>Positive</h3><p>Gain a Swim Speed equal to normal Movement; if you already possess one, increase it by 10 ft. Hold your breath three times as long. Saltwater may be consumed as fresh water. Aquatic creatures prefer other viable targets over you.</p>",
+    "featureType": "blessing",
+    "category": "Animal, Blessings, Oceans, Safety, Survival, Travel, Water, Weather",
+    "positive": "Gain a Swim Speed equal to normal Movement; if you already possess one, increase it by 10 ft. Hold your breath three times as long. Saltwater may be consumed as fresh water. Aquatic creatures prefer other viable targets over you.",
+    "negative": "",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "PwlmRld1dmPoSQO7",
+  "sort": 33,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

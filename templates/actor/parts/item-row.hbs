@@ -1,0 +1,15 @@
+<li class="item-row {{rowClass}}" data-item-id="{{id}}" data-document-class="Item" draggable="true">
+  <img class="item-img rollable" src="{{img}}" data-action="itemUse" data-tooltip="TOTT.Item.Use" alt="">
+  <div class="item-name" data-action="itemEdit" data-tooltip="{{tooltip}}">
+    <span class="name" style="{{nameStyle}}">{{name}}</span>
+    {{#if subtitle}}<span class="subtitle">{{subtitle}}</span>{{/if}}
+    {{#if note}}<span class="note">{{note}}</span>{{/if}}
+    {{#if granted}}<span class="granted" data-tooltip="{{sourceName}}"><i class="fa-solid fa-link"></i></span>{{/if}}
+  </div>
+  {{#if uses}}<a class="item-uses" data-action="itemUses" data-tooltip="TOTT.Item.UsesHint">{{uses.value}}/{{uses.max}}</a>{{/if}}
+  {{#if (tottEq type "weapon")}}
+  <a class="item-control" data-action="itemDamage" data-tooltip="TOTT.Chat.RollDamage"><i class="fa-solid fa-burst"></i></a>
+  {{/if}}
+  <a class="item-control" data-action="itemChat" data-tooltip="TOTT.Item.Chat"><i class="fa-solid fa-comment"></i></a>
+  {{#if @root.editMode}}<a class="item-control" data-action="itemDelete" data-tooltip="TOTT.Item.Delete"><i class="fa-solid fa-trash"></i></a>{{/if}}
+</li>

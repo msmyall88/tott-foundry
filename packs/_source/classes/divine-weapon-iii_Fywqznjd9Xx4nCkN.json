@@ -1,0 +1,49 @@
+{
+  "_id": "Fywqznjd9Xx4nCkN",
+  "_key": "!items!Fywqznjd9Xx4nCkN",
+  "name": "Divine Weapon III",
+  "type": "feature",
+  "img": "systems/tott/assets/equipment/divine-focus.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "divine-weapon-iii",
+    "quickNotes": "Deity's chosen weapon uses Crusader Level as Proficiency if higher, counts as magical, and deals +1d6 Divine…",
+    "description": "<p>Deity's chosen weapon uses Crusader Level as Proficiency if higher, counts as magical, and deals +1d6 Divine Damage.</p><p><em>Upgrades Divine Weapon II:</em> Your deity's chosen weapon is magical for overcoming Damage Reduction. With your deity's chosen weapon, use Crusader Level as Proficiency Level if higher; weapon counts as magical.</p>",
+    "featureType": "class",
+    "category": "Crusader",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Crusader 10",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Crusader: 10"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "TV5EFLAgwkb7C8U9",
+  "sort": 100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

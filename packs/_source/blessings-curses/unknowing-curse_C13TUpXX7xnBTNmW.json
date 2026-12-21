@@ -1,0 +1,40 @@
+{
+  "_id": "C13TUpXX7xnBTNmW",
+  "_key": "!items!C13TUpXX7xnBTNmW",
+  "name": "Unknowing Curse",
+  "type": "feature",
+  "img": "systems/tott/assets/conditions/cursed.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "unknowing-curse",
+    "quickNotes": "You no longer gain benefits from Reputation, Notoriety, or Fame.",
+    "description": "<p><strong>Domains:</strong> Cessation, Community, Curses, Exile, Fame, Friendship, Indifference, Memory, Mind, Oblivion, Obscurity, Silence, Solitude</p><h3>Negative</h3><p>You no longer gain benefits from Reputation, Notoriety, or Fame. Anyone you go one day without speaking to forgets you. Party members forget you after a week without speaking. You forget characters with whom you have not interacted for a week.</p>",
+    "featureType": "curse",
+    "category": "Cessation, Community, Curses, Exile, Fame, Friendship, Indifference, Memory, Mind, Oblivion, Obscurity, Silence, Solitude",
+    "positive": "",
+    "negative": "You no longer gain benefits from Reputation, Notoriety, or Fame. Anyone you go one day without speaking to forgets you. Party members forget you after a week without speaking. You forget characters with whom you have not interacted for a week.",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "HLtYcOPXaIf1GCPN",
+  "sort": 31,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

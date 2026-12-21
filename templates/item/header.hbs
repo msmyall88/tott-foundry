@@ -1,0 +1,22 @@
+<header class="sheet-header item-header">
+  <img class="profile-img" src="{{item.img}}" {{#if editable}}data-action="editImage" data-edit="img"{{/if}} alt="{{item.name}}">
+  <div class="header-main">
+    <input class="item-name {{#if system.broken}}item-broken{{else if system.damaged}}item-damaged{{/if}}" type="text" name="name" value="{{item.name}}" style="{{nameStyle}}" placeholder="{{localize 'TOTT.Sheet.Name'}}" {{#unless editMode}}readonly{{/unless}}>
+    <div class="header-row">
+      <span class="tag type">{{typeLabel}}</span>
+      {{#if system.summary}}<span class="tag">{{system.summary}}</span>{{/if}}
+      {{#if system.damageLabel}}<span class="tag">{{system.damageLabel}}</span>{{/if}}
+      {{#if system.levelLabel}}<span class="tag">{{system.levelLabel}}</span>{{/if}}
+      {{#if system.schoolLabel}}<span class="tag">{{system.schoolLabel}}{{#if system.subschoolLabel}} · {{system.subschoolLabel}}{{/if}}</span>{{/if}}
+      {{#if isPhysical}}{{#if system.craftLabel}}<span class="tag craft" style="border-color: {{system.craftColor}}; color: {{system.craftColor}}">{{system.craftLabel}}</span>{{/if}}{{/if}}
+      {{#if system.broken}}<span class="tag broken-tag">{{localize "TOTT.Item.Broken"}}</span>{{else if system.damaged}}<span class="tag damaged-tag">{{localize "TOTT.Item.Damaged"}} (−{{system.damagePenalty}})</span>{{/if}}
+      {{#if item.actor}}{{#if (tottOr isPower (tottEq type "weapon") (tottEq type "profession"))}}<button type="button" class="mini-btn" data-action="use"><i class="fa-solid fa-dice-d20"></i> {{localize "TOTT.Item.Use"}}</button>{{/if}}{{/if}}
+    </div>
+    {{#if editMode}}
+    <div class="header-row">
+      <div class="form-group"><label>{{localize "TOTT.Item.Identifier"}}</label><input type="text" name="system.identifier" value="{{source.identifier}}" placeholder="slug"></div>
+      <div class="form-group"><label>{{localize "TOTT.Item.Source"}}</label><input type="text" name="system.source" value="{{source.source}}"></div>
+    </div>
+    {{else if source.source}}<div class="header-row"><span class="hint">{{source.source}}</span></div>{{/if}}
+  </div>
+</header>

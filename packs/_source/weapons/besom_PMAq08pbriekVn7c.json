@@ -1,0 +1,71 @@
+{
+  "_id": "PMAq08pbriekVn7c",
+  "_key": "!items!PMAq08pbriekVn7c",
+  "name": "Besom",
+  "type": "weapon",
+  "img": "systems/tott/assets/equipment/eldritch-focus.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "besom",
+    "quickNotes": "1d4 Bludgeon · Focus, Reach",
+    "description": "<p><em>Eldritch Foci</em></p><p>May use a Move Action to ride and hover/glide up to 20 ft.</p>",
+    "quantity": 1,
+    "weight": 3.0,
+    "value": 227,
+    "location": "carried",
+    "craftLevel": "common",
+    "identified": true,
+    "durability": 7,
+    "hp": {
+      "value": 12,
+      "max": 12
+    },
+    "slot": "none",
+    "category": "eldritchFocus",
+    "hands": "half",
+    "grip": "one",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 20,
+    "critFailure": 2,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d4",
+          "type": "bludgeon"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "2d4",
+          "type": "bludgeon"
+        }
+      ]
+    },
+    "keywords": [
+      "Focus",
+      "Reach"
+    ],
+    "notes": "May use a Move Action to ride and hover/glide up to 20 ft.",
+    "range": {
+      "normal": 0,
+      "long": 0,
+      "reach": 5
+    }
+  },
+  "effects": [],
+  "folder": "2imvGgg7BFY8F47Y",
+  "sort": 37,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

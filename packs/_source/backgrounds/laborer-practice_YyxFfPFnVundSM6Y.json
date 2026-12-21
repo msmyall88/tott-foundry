@@ -1,0 +1,37 @@
+{
+  "_id": "YyxFfPFnVundSM6Y",
+  "_key": "!items!YyxFfPFnVundSM6Y",
+  "name": "Laborer Practice",
+  "type": "feature",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "laborer-practice",
+    "quickNotes": "When performing long days worth of labor, you may perform additional work equal to your Strength modifier in…",
+    "description": "<p>When performing long days worth of labor, you may perform additional work equal to your Strength modifier in hours within the same time frame.</p>",
+    "featureType": "background",
+    "category": "Laborer",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "eJgvnfsxV7bfSdvK",
+  "sort": 19,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

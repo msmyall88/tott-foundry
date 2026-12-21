@@ -1,0 +1,40 @@
+{
+  "_id": "weU5uZQasxGs6WGb",
+  "_key": "!items!weU5uZQasxGs6WGb",
+  "name": "Cutlery",
+  "type": "equipment",
+  "img": "icons/svg/tankard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "cutlery",
+    "quickNotes": "Eating and food preparation utensils.",
+    "description": "<p>Eating and food preparation utensils.</p><p><em>Cooking &amp; Mess</em> · Listed price: 27 IP/set</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 27.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "pVbMq6hSzBhF3sDU",
+  "sort": 36,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "_id": "PkqQEs5kCoOjFw8w",
+  "_key": "!items!PkqQEs5kCoOjFw8w",
+  "name": "Favor Ledger II",
+  "type": "feature",
+  "img": "systems/tott/assets/attributes/influence.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "favor-ledger-ii",
+    "quickNotes": "Spend Influence to force a reasonable favor from a Friendly person or mildly unreasonable favor from an Allie…",
+    "description": "<p>Spend Influence to force a reasonable favor from a Friendly person or mildly unreasonable favor from an Allied person.</p><p><em>Upgrades Favor Ledger I:</em> When convincing someone to perform a favor, expend Influence.</p>",
+    "featureType": "class",
+    "category": "Courtier",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Courtier 5",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Courtier: 5"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "QXqZt5r39pJUBt50",
+  "sort": 51,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

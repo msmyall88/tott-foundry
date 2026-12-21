@@ -1,0 +1,51 @@
+{
+  "_id": "NvQ9UyloMCaphivr",
+  "_key": "!items!NvQ9UyloMCaphivr",
+  "name": "Great Promise",
+  "type": "feature",
+  "img": "icons/svg/cowled.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "great-promise",
+    "quickNotes": "Rolling natural 20’s grants you a +3 bonus to whatever d20 roll you were making.",
+    "description": "<p>Rolling natural 20’s grants you a +3 bonus to whatever d20 roll you were making.</p>",
+    "featureType": "feat",
+    "category": "General, Roleplay",
+    "xpCost": 300,
+    "requirements": {
+      "text": "1st Level Only",
+      "mode": "any",
+      "enforce": true,
+      "list": [
+        {
+          "type": "firstLevel",
+          "key": "",
+          "value": ""
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "Z5811sxrqiyhSxsx",
+  "sort": 60,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

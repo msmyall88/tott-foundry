@@ -1,0 +1,46 @@
+{
+  "_id": "YG0CESxLyBrpSulw",
+  "_key": "!items!YG0CESxLyBrpSulw",
+  "name": "Boiled Leather Set",
+  "type": "armor",
+  "img": "systems/tott/assets/equipment/light-armor.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "boiled-leather-set",
+    "quickNotes": "Light Armor · AC 4.54, DP 2.31, CP 4.18",
+    "description": "<p>Light Armor set of 7 pieces.</p>",
+    "quantity": 1,
+    "weight": 18.2,
+    "value": 886,
+    "location": "carried",
+    "identified": true,
+    "hp": {
+      "value": 188,
+      "max": 188
+    },
+    "slot": "set",
+    "category": "light",
+    "pieces": 7,
+    "ac": 4.54,
+    "dp": 2.31,
+    "dr": 0.9,
+    "cp": 4.18,
+    "mac": 0,
+    "cover": 0
+  },
+  "effects": [],
+  "folder": "LUOWmbTovpKGYjHw",
+  "sort": 2,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

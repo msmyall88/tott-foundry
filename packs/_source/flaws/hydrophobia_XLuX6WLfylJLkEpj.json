@@ -1,0 +1,39 @@
+{
+  "_id": "XLuX6WLfylJLkEpj",
+  "_key": "!items!XLuX6WLfylJLkEpj",
+  "name": "Hydrophobia",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "hydrophobia",
+    "quickNotes": "Whenever you are within 30ft of a body of water, you make attack rolls and saving throws with a -1 penalty.",
+    "description": "<p><strong>Category:</strong> Phobia</p><h3>Negative</h3><ul><li>Whenever you are within 30ft of a body of water, you make attack rolls and saving throws with a -1 penalty.</li><li>Whenever you are in ankle deep water, you make attack rolls and saving throws with a -3 penalty.</li><li>Whenever you are in knee deep water, you make attack rolls and saving throws with disadvantage.</li><li>Whenever you are in waist deep water, you cannot make attack rolls or saving throws and automatically fail them.</li></ul><h3>Positive / Recovery</h3><p>• You are granted an additional 5ft of movement, to move away from bodies of water within 60ft. • You are granted an additional 10ft of movement to exit bodies of water you are actively in.</p>",
+    "featureType": "flaw",
+    "category": "Phobia",
+    "positive": "• You are granted an additional 5ft of movement, to move away from bodies of water within 60ft. • You are granted an additional 10ft of movement to exit bodies of water you are actively in.",
+    "negative": "• Whenever you are within 30ft of a body of water, you make attack rolls and saving throws with a -1 penalty. • Whenever you are in ankle deep water, you make attack rolls and saving throws with a -3 penalty. • Whenever you are in knee deep water, you make attack rolls and saving throws with disadvantage. • Whenever you are in waist deep water, you cannot make attack rolls or saving throws and automatically fail them.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "jbdBnpfVqlNZzOkG",
+  "sort": 52,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

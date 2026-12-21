@@ -1,0 +1,56 @@
+{
+  "_id": "56PLPxeQV63TAJkw",
+  "_key": "!items!56PLPxeQV63TAJkw",
+  "name": "Disease Tolerance",
+  "type": "feature",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "disease-tolerance",
+    "quickNotes": "Diseases you are infected with have their duration reduced by a number of days equal to your constitution mod…",
+    "description": "<p>Diseases you are infected with have their duration reduced by a number of days equal to your constitution modifier.</p>",
+    "featureType": "feat",
+    "category": "General",
+    "xpCost": 300,
+    "requirements": {
+      "text": "Endurance 16+ or Metabolism 16+",
+      "mode": "any",
+      "enforce": true,
+      "list": [
+        {
+          "type": "comp",
+          "key": "end",
+          "value": "16"
+        },
+        {
+          "type": "comp",
+          "key": "met",
+          "value": "16"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "VBl2yunYtNZMbA9Q",
+  "sort": 33,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "_id": "vRG2YZy8hxkBjFhF",
+  "_key": "!items!vRG2YZy8hxkBjFhF",
+  "name": "Bricklayer",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "bricklayer",
+    "quickNotes": "Builds walls, ovens, chimneys, floors, and structures from brick and mortar.",
+    "description": "<p>Builds walls, ovens, chimneys, floors, and structures from brick and mortar.</p><p><strong>Attribute:</strong> Strength · <strong>Skills:</strong> Masonry (Crafting), Stone Quarrying (Gathering), Construction (Crafting)</p><p><strong>Wages:</strong> N 21.6 / B 30 / E 46.5 / M 69 IP/day</p><p><strong>Tools:</strong> A: Trowel, chisel, mallet; B: Plumb bob, line, level</p>",
+    "attribute": "str",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Masonry"
+      },
+      {
+        "category": "gathering",
+        "name": "Stone Quarrying"
+      },
+      {
+        "category": "crafting",
+        "name": "Construction"
+      }
+    ],
+    "skills": "Masonry (Crafting), Stone Quarrying (Gathering), Construction (Crafting)",
+    "competency": "base",
+    "wages": {
+      "novice": 21.6,
+      "base": 30.0,
+      "expert": 46.5,
+      "master": 69.0
+    },
+    "toolsA": "Trowel, chisel, mallet",
+    "toolsB": "Plumb bob, line, level",
+    "toolChoice": "a",
+    "wage": "N 21.6 / B 30 / E 46.5 / M 69 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 15,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

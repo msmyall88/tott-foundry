@@ -1,0 +1,413 @@
+{
+  "_id": "gHbKhmDL9XQUVD9d",
+  "_key": "!items!gHbKhmDL9XQUVD9d",
+  "name": "Dwarf",
+  "type": "race",
+  "img": "systems/tott/assets/folk/human.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "dwarf",
+    "quickNotes": "Human Folk · Short · Lifespan 200",
+    "description": "<p>Dwarven society is strongly concerned with craft, clan, responsibility, and standards. Traditional communities are matriarchal, with women commonly occupying leadership roles while men are culturally encouraged toward physically demanding, competitive, and highly demonstrative roles. Craft is not regarded merely as employment. Mastery itself carries social weight. A Dwarf is often expected to leave something stronger, better built, or more refined than they received it.</p><ul><li><strong>Resistances:</strong> Poison</li><li><strong>Immunities:</strong> Petrified Condition</li><li><strong>Weaknesses:</strong> Curses</li><li><strong>Vulnerability:</strong> None</li><li><strong>Damage Protection:</strong> None</li></ul>",
+    "folk": "human",
+    "playable": true,
+    "attributes": {
+      "str": {
+        "formula": "6d4",
+        "base": 15,
+        "max": null
+      },
+      "dex": {
+        "formula": "4d4",
+        "base": 10,
+        "max": null
+      },
+      "con": {
+        "formula": "6d4",
+        "base": 15,
+        "max": null
+      },
+      "int": {
+        "formula": "5d4",
+        "base": 13,
+        "max": null
+      },
+      "wis": {
+        "formula": "4d4",
+        "base": 10,
+        "max": null
+      },
+      "per": {
+        "formula": "4d4",
+        "base": 10,
+        "max": null
+      },
+      "cha": {
+        "formula": "4d4",
+        "base": 10,
+        "max": null
+      },
+      "dis": {
+        "formula": "6d4",
+        "base": 15,
+        "max": null
+      },
+      "luk": {
+        "formula": "5d4",
+        "base": 13,
+        "max": null
+      }
+    },
+    "compounds": {
+      "agi": {
+        "formula": "3d3",
+        "base": 6,
+        "max": null
+      },
+      "app": {
+        "formula": "4d3",
+        "base": 8,
+        "max": null
+      },
+      "end": {
+        "formula": "5d3",
+        "base": 10,
+        "max": null
+      },
+      "ent": {
+        "formula": "4d3",
+        "base": 8,
+        "max": null
+      },
+      "ini": {
+        "formula": "4d3",
+        "base": 8,
+        "max": null
+      },
+      "met": {
+        "formula": "4d3",
+        "base": 8,
+        "max": null
+      },
+      "poi": {
+        "formula": "4d3",
+        "base": 8,
+        "max": null
+      },
+      "psy": {
+        "formula": "4d3",
+        "base": 8,
+        "max": null
+      },
+      "spi": {
+        "formula": "3d3",
+        "base": 6,
+        "max": null
+      }
+    },
+    "lifespan": 200,
+    "stages": {
+      "baby": "0–2",
+      "toddler": "3–8",
+      "child": "9–23",
+      "preteen": "24–31",
+      "teenager": "32–45",
+      "youngAdult": "46–73",
+      "adult": "74–115",
+      "matureAdult": "116–151",
+      "senior": "152–179",
+      "elder": "180–200"
+    },
+    "size": "short",
+    "heightWeight": "4'3\"–4'10\", 85–112 lb.; 4'2\"–4'9\", 80–108 lb.",
+    "height": {
+      "male": {
+        "min": 51,
+        "max": 58
+      },
+      "female": {
+        "min": 50,
+        "max": 57
+      }
+    },
+    "bodyWeight": {
+      "male": {
+        "min": 85.0,
+        "max": 112.0
+      },
+      "female": {
+        "min": 80.0,
+        "max": 108.0
+      }
+    },
+    "movement": {
+      "land": 25,
+      "burrow": 0,
+      "climb": 0,
+      "jump": 0,
+      "swim": 0,
+      "fly": 0,
+      "glide": 0
+    },
+    "senses": {
+      "vision": 5,
+      "special": ""
+    },
+    "languages": "Common, Anglish, Dwarngr",
+    "languageKeys": [
+      "anglish",
+      "dwarngr"
+    ],
+    "drTypes": {
+      "poison": 1,
+      "curse": -1
+    },
+    "dpTypes": {},
+    "dp": 0,
+    "conditionDefenses": {
+      "petrified": 2
+    },
+    "resourceAccess": {
+      "stamina": false,
+      "mana": false,
+      "favor": false,
+      "spellpower": false,
+      "ki": false,
+      "influence": false
+    },
+    "folkRacial": "<p>Folk Racial — Human Spirit At character creation, gain: one additional Feat for which you qualify. When using Hardcore Rules, you may instead choose to begin with: no mandatory Character Flaw.</p>",
+    "raceRacial": "<p>As long as your Equip Weight would not reduce your Movement Speed to 0, you suffer no Movement-Speed reduction from Equip Weight. If your Equip Weight would reduce Movement to 0: your Movement becomes 0.</p>",
+    "ethnicities": [
+      {
+        "name": "Argung",
+        "bonuses": {
+          "str": 0,
+          "dex": 0,
+          "con": 1,
+          "int": 0,
+          "wis": 0,
+          "per": 0,
+          "cha": 0,
+          "dis": 0,
+          "luk": 1,
+          "agi": 0,
+          "app": 1,
+          "end": 0,
+          "ent": 0,
+          "ini": 0,
+          "met": 1,
+          "poi": 0,
+          "psy": 0,
+          "spi": 0
+        },
+        "trait": "Silvered Blood: Your natural weapons and unarmed strikes are treated as silver for purposes of determining weakness, resistance, immunity, or vulnerability. Creatures weak or vulnerable to those materials take 2d6 damage when ingesting your blood.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.SbJqEEygsFJuq19W",
+            "name": "Silvered Blood",
+            "level": 0,
+            "optional": false,
+            "replaces": ""
+          }
+        ]
+      },
+      {
+        "name": "Aurung",
+        "bonuses": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "per": 0,
+          "cha": 2,
+          "dis": 0,
+          "luk": 0,
+          "agi": 0,
+          "app": 2,
+          "end": 0,
+          "ent": 0,
+          "ini": 0,
+          "met": 0,
+          "poi": 0,
+          "psy": 0,
+          "spi": 0
+        },
+        "trait": "Display of Prosperity: Gain +3 to Appearance and Social rolls against a creature when the wealth visibly carried on your person exceeds three times what they carry.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.NPh4sRP02x7OUxzT",
+            "name": "Display of Prosperity",
+            "level": 0,
+            "optional": false,
+            "replaces": ""
+          }
+        ]
+      },
+      {
+        "name": "Crystunfb",
+        "bonuses": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 2,
+          "wis": 0,
+          "per": 0,
+          "cha": 0,
+          "dis": 0,
+          "luk": 0,
+          "agi": 0,
+          "app": 0,
+          "end": 0,
+          "ent": 0,
+          "ini": 0,
+          "met": 0,
+          "poi": 0,
+          "psy": 0,
+          "spi": 2
+        },
+        "trait": "Crystal Clear Thoughts: You are immune to the effects of spells which read minds, thoughts, alignment, or intentions.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.k0ABFFDoVby5tpiX",
+            "name": "Crystal Clear Thoughts",
+            "level": 0,
+            "optional": false,
+            "replaces": ""
+          }
+        ]
+      },
+      {
+        "name": "Cuprungub",
+        "bonuses": {
+          "str": 0,
+          "dex": 0,
+          "con": 1,
+          "int": 0,
+          "wis": 0,
+          "per": 0,
+          "cha": 0,
+          "dis": 1,
+          "luk": 0,
+          "agi": 0,
+          "app": 0,
+          "end": 2,
+          "ent": 0,
+          "ini": 0,
+          "met": 0,
+          "poi": 0,
+          "psy": 0,
+          "spi": 0
+        },
+        "trait": "Pass the Hammer: Forced marches and forced labor do not cause Fatigue Damage. Exhaustion from forced marches, forced labor, and lack of sleep is halved.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.4RS1U5NXewdWT2R7",
+            "name": "Pass the Hammer",
+            "level": 0,
+            "optional": false,
+            "replaces": ""
+          }
+        ]
+      },
+      {
+        "name": "Ferrung",
+        "bonuses": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "per": 0,
+          "cha": 0,
+          "dis": 2,
+          "luk": 0,
+          "agi": 0,
+          "app": 0,
+          "end": 0,
+          "ent": 1,
+          "ini": 0,
+          "met": 0,
+          "poi": 0,
+          "psy": 1,
+          "spi": 0
+        },
+        "trait": "Tempered by Repetition: Repeating a failed Skill Check, Crafting Check, Saving Throw, or Attack Roll grants a stacking +2 bonus, maximum +10. Reset after success.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.EPAWExDhxvrjFKXv",
+            "name": "Tempered by Repetition",
+            "level": 0,
+            "optional": false,
+            "replaces": ""
+          }
+        ]
+      },
+      {
+        "name": "Langob",
+        "bonuses": {
+          "str": 0,
+          "dex": 1,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "per": 1,
+          "cha": 0,
+          "dis": 0,
+          "luk": 0,
+          "agi": 0,
+          "app": 0,
+          "end": 0,
+          "ent": 2,
+          "ini": 0,
+          "met": 0,
+          "poi": 0,
+          "psy": 0,
+          "spi": 0
+        },
+        "trait": "Guard the Treasury: You innately know when possessions of yours within 120 feet are touched, tampered with, or threatened with theft or similar interference, even while asleep. The innate feeling is enough to wake you up, even out of a sleep, or magical sleep. Halfling Halfling culture centers heavily upon family and household identity. Traditional households are jointly governed by parents, while older living relatives commonly possess significant authority. Their communities favor smaller settlements over large cities and often build expansive homes beneath hills or heavy vegetation. Halflings may appear emotionally reserved toward strangers while possessing extraordinarily strong family loyalties.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.SMSk6IsM0i9aYDip",
+            "name": "Guard the Treasury",
+            "level": 0,
+            "optional": false,
+            "replaces": ""
+          }
+        ]
+      }
+    ],
+    "ethnicity": -1,
+    "grants": [
+      {
+        "uuid": "Compendium.tott.races.Item.SDdc9X6wWTlvNsaX",
+        "name": "Human Spirit (Human Folk)",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.races.Item.qMbmnhjgsMvxrKeg",
+        "name": "Dwarven Frame",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "LWQryQ2viZuW5HxZ",
+  "sort": 2,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

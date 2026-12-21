@@ -1,0 +1,40 @@
+{
+  "_id": "poabEDnQEf4qu2cw",
+  "_key": "!items!poabEDnQEf4qu2cw",
+  "name": "Quill Pen",
+  "type": "equipment",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "quill-pen",
+    "quickNotes": "Ordinary writing implement.",
+    "description": "<p>Ordinary writing implement.</p><p><em>Writing &amp; Records</em> · Listed price: ~4 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 4.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "object",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "R1olfBoaZdiiUKBb",
+  "sort": 155,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "_id": "wb08RNdq0u3roleE",
+  "_key": "!items!wb08RNdq0u3roleE",
+  "name": "Sacred Ritualist II",
+  "type": "feature",
+  "img": "icons/svg/holy-shield.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "sacred-ritualist-ii",
+    "quickNotes": "Granted Rituals take 25% less time. (Rituals take 50% less time)",
+    "description": "<p>Rituals take 50% less time.</p><p><em>Upgrades Sacred Ritualist I:</em> Granted Rituals take 25% less time.</p>",
+    "featureType": "class",
+    "category": "Cleric",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Cleric 5",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Cleric: 5"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "0z9LBFQznXBUOAys",
+  "sort": 52,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

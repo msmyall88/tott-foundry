@@ -1,0 +1,51 @@
+{
+  "_id": "E44y313r9HKg0Y0b",
+  "_key": "!items!E44y313r9HKg0Y0b",
+  "name": "Spell Smattering",
+  "type": "feature",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "spell-smattering",
+    "quickNotes": "Allows you to learn your choice of up to seven 0th level spells.",
+    "description": "<p>Allows you to learn your choice of up to seven 0th level spells. Which you may cast even if you possess no mana.</p>",
+    "featureType": "feat",
+    "category": "Ability, Combat, General",
+    "xpCost": 1000,
+    "requirements": {
+      "text": "1st Level Only",
+      "mode": "any",
+      "enforce": true,
+      "list": [
+        {
+          "type": "firstLevel",
+          "key": "",
+          "value": ""
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "taDgLd4BsUnjEhMe",
+  "sort": 116,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

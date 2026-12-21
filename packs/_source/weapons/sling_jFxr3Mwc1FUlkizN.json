@@ -1,0 +1,73 @@
+{
+  "_id": "jFxr3Mwc1FUlkizN",
+  "_key": "!items!jFxr3Mwc1FUlkizN",
+  "name": "Sling",
+  "type": "weapon",
+  "img": "systems/tott/assets/equipment/ranged.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "sling",
+    "quickNotes": "1d3 by ammunition · Ranged One Handed, Stone, Range Medium, Precision",
+    "description": "<p><em>Ranged Weapons</em></p>",
+    "quantity": 1,
+    "weight": 0.2,
+    "value": 29,
+    "location": "carried",
+    "craftLevel": "common",
+    "identified": true,
+    "durability": 3,
+    "hp": {
+      "value": 3,
+      "max": 3
+    },
+    "slot": "none",
+    "category": "ranged",
+    "hands": "one",
+    "grip": "one",
+    "ranged": true,
+    "attackAttribute": "auto",
+    "critSuccess": 19,
+    "critFailure": 1,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d3",
+          "type": "ammo"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "1d6",
+          "type": "ammo"
+        }
+      ]
+    },
+    "keywords": [
+      "Ranged One Handed",
+      "Stone",
+      "Range Medium",
+      "Precision"
+    ],
+    "notes": "",
+    "range": {
+      "normal": 0,
+      "long": 0,
+      "reach": 5
+    }
+  },
+  "effects": [],
+  "folder": "lnzhzGA6ItYHM6GU",
+  "sort": 56,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

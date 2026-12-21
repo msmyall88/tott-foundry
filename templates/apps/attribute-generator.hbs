@@ -1,0 +1,32 @@
+<div class="attribute-generator">
+  {{#unless hasRace}}<p class="warning">{{localize "TOTT.Generation.NoRace"}}</p>{{/unless}}
+  {{#if race}}<p><strong>{{race}}</strong></p>{{/if}}
+  <div class="method-row">
+    {{#each methods}}<button type="button" class="{{#if active}}active{{/if}}" data-action="setMethod" data-method="{{key}}" {{#unless ../isGM}}disabled{{/unless}}>{{label}}</button>{{/each}}
+  </div>
+  <p class="hint">{{hint}}</p>
+  {{#if sexNote}}<p class="hint"><i class="fa-solid fa-venus-mars"></i> {{sexNote}}</p>{{/if}}
+  {{#unless canGenerate}}<p class="hint"><i class="fa-solid fa-lock"></i> {{localize "TOTT.Generation.Once"}}</p>{{/unless}}
+  <table class="generator-table">
+    <thead><tr><th></th>{{#each keys}}<th data-tooltip="{{formula}}">{{label}}</th>{{/each}}</tr></thead>
+    <tbody>
+      {{#each sets}}
+      <tr class="{{#if chosen}}chosen{{/if}}">
+        <td>{{#if ../canChoose}}<input type="radio" name="choice" {{checked chosen}} data-action="choose" data-index="{{index}}">{{else}}#{{tottAdd index 1}}{{/if}}</td>
+        {{#each values}}
+        <td class="{{#if picked}}picked{{/if}}">
+          {{#if ../../canPick}}<a data-action="pick" data-key="{{key}}" data-index="{{../index}}">{{value}}</a>
+          {{else if ../../canReroll}}<a data-action="reroll" data-group="{{group}}" data-key="{{key}}" data-tooltip="TOTT.Generation.Reroll">{{value}}</a>
+          {{else}}{{value}}{{/if}}
+        </td>
+        {{/each}}
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+  {{#if canReroll}}<p class="hint">{{localize "TOTT.Generation.RerollsLeft"}}: {{rerolls}}</p>{{/if}}
+  <footer class="form-footer">
+    <button type="button" data-action="generate" {{#unless hasRace}}disabled{{/unless}} {{#unless canGenerate}}disabled{{/unless}}><i class="fa-solid fa-dice"></i> {{localize "TOTT.Generation.Roll"}}</button>
+    <button type="button" data-action="apply" {{#unless sets.length}}disabled{{/unless}}><i class="fa-solid fa-check"></i> {{localize "TOTT.Generation.Apply"}}</button>
+  </footer>
+</div>

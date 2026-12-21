@@ -1,0 +1,77 @@
+{
+  "_id": "2HWb3D4ElJps7TWM",
+  "_key": "!items!2HWb3D4ElJps7TWM",
+  "name": "Greatbow",
+  "type": "weapon",
+  "img": "systems/tott/assets/equipment/bow.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "greatbow",
+    "quickNotes": "2d6 by ammunition · Ranged Two Handed, Range Medium, Arrow, Deadly, Compound, Lethal, Recoil, Stagger",
+    "description": "<p><em>Bows</em></p>",
+    "quantity": 1,
+    "weight": 6.0,
+    "value": 813,
+    "location": "carried",
+    "craftLevel": "common",
+    "identified": true,
+    "durability": 18,
+    "hp": {
+      "value": 36,
+      "max": 36
+    },
+    "slot": "none",
+    "category": "bow",
+    "hands": "two",
+    "grip": "two",
+    "ranged": true,
+    "attackAttribute": "auto",
+    "critSuccess": 20,
+    "critFailure": 2,
+    "damage": {
+      "parts": [
+        {
+          "formula": "2d6",
+          "type": "ammo"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "3d10",
+          "type": "ammo"
+        }
+      ]
+    },
+    "keywords": [
+      "Ranged Two Handed",
+      "Range Medium",
+      "Arrow",
+      "Deadly",
+      "Compound",
+      "Lethal",
+      "Recoil",
+      "Stagger"
+    ],
+    "notes": "",
+    "range": {
+      "normal": 0,
+      "long": 0,
+      "reach": 5
+    }
+  },
+  "effects": [],
+  "folder": "nsaYeFtl0T6oc1NK",
+  "sort": 10,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

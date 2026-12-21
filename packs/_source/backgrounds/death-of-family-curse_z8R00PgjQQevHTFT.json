@@ -1,0 +1,56 @@
+{
+  "_id": "z8R00PgjQQevHTFT",
+  "_key": "!items!z8R00PgjQQevHTFT",
+  "name": "Death of Family (Curse)",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "death-of-family-curse",
+    "quickNotes": "Dark Bloodline: You innately know when you are under the effects of or about to succumb to the effects of…",
+    "description": "<p>A supernatural curse has claimed members of your family across generations. You escaped its effects so far, but understanding the curse may be the only way to ensure it does not claim you or those who remain.</p><p><strong>Skills:</strong> Occultism (Knowledge), Exorcism (Magical), Clear Mind (Personal)</p><p><strong>Dark Bloodline:</strong> You innately know when you are under the effects of or about to succumb to the effects of a curse.</p><p><strong>Uses Attribute:</strong> Perception</p>",
+    "category": "Loss, Death & Trauma",
+    "subSkills": [
+      {
+        "category": "knowledge",
+        "name": "Occultism"
+      },
+      {
+        "category": "magical",
+        "name": "Exorcism"
+      },
+      {
+        "category": "personal",
+        "name": "Clear Mind"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Occultism (Knowledge), Exorcism (Magical), Clear Mind (Personal)",
+    "feature": "Dark Bloodline: You innately know when you are under the effects of or about to succumb to the effects of a curse.",
+    "attribute": "per",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.APBM0jetM64MGO8S",
+        "name": "Dark Bloodline",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "PT3PX7vp6BjeaYkP",
+  "sort": 22,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

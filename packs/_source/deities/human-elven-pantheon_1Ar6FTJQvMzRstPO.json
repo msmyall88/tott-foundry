@@ -1,0 +1,20 @@
+{
+  "_id": "1Ar6FTJQvMzRstPO",
+  "_key": "!folders!1Ar6FTJQvMzRstPO",
+  "name": "Human & Elven Pantheon",
+  "type": "Item",
+  "folder": null,
+  "sorting": "a",
+  "sort": 0,
+  "color": "#6b4f1d",
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

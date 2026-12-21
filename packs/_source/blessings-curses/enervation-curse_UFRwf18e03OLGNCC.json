@@ -1,0 +1,40 @@
+{
+  "_id": "UFRwf18e03OLGNCC",
+  "_key": "!items!UFRwf18e03OLGNCC",
+  "name": "Enervation Curse",
+  "type": "feature",
+  "img": "systems/tott/assets/conditions/cursed.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "enervation-curse",
+    "quickNotes": "All Healing is half as effective, rounding down.",
+    "description": "<p><strong>Domains:</strong> Apathy, Body, Cessation, Curses, Decay, Despair, Flesh, Health, Life, Mortality, Pain, Sickness, Stagnation, Suffering, Weakness</p><h3>Negative</h3><p>All Healing is half as effective, rounding down. Short Rests no longer recover Fatigue or Exhaustion Damage. Fatigue and Exhaustion Damage taken are doubled.</p>",
+    "featureType": "curse",
+    "category": "Apathy, Body, Cessation, Curses, Decay, Despair, Flesh, Health, Life, Mortality, Pain, Sickness, Stagnation, Suffering, Weakness",
+    "positive": "",
+    "negative": "All Healing is half as effective, rounding down. Short Rests no longer recover Fatigue or Exhaustion Damage. Fatigue and Exhaustion Damage taken are doubled.",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "HLtYcOPXaIf1GCPN",
+  "sort": 10,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

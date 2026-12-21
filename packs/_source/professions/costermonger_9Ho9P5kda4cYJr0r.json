@@ -1,0 +1,55 @@
+{
+  "_id": "9Ho9P5kda4cYJr0r",
+  "_key": "!items!9Ho9P5kda4cYJr0r",
+  "name": "Costermonger",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "costermonger",
+    "quickNotes": "Sells fruit, vegetables, fish, or small provisions from a cart, stall, or basket.",
+    "description": "<p>Sells fruit, vegetables, fish, or small provisions from a cart, stall, or basket.</p><p><strong>Attribute:</strong> Charisma · <strong>Skills:</strong> Merchanting (Mercantile), Appraise (Mercantile), Haggling (Mercantile)</p><p><strong>Wages:</strong> N 11.2 / B 16 / E 26.4 / M 43.2 IP/day</p><p><strong>Tools:</strong> A: Handcart, baskets, scale; B: Awning, weights, coin purse</p>",
+    "attribute": "cha",
+    "subSkills": [
+      {
+        "category": "mercantile",
+        "name": "Merchanting"
+      },
+      {
+        "category": "mercantile",
+        "name": "Appraise"
+      },
+      {
+        "category": "mercantile",
+        "name": "Haggling"
+      }
+    ],
+    "skills": "Merchanting (Mercantile), Appraise (Mercantile), Haggling (Mercantile)",
+    "competency": "base",
+    "wages": {
+      "novice": 11.2,
+      "base": 16.0,
+      "expert": 26.4,
+      "master": 43.2
+    },
+    "toolsA": "Handcart, baskets, scale",
+    "toolsB": "Awning, weights, coin purse",
+    "toolChoice": "a",
+    "wage": "N 11.2 / B 16 / E 26.4 / M 43.2 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 28,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

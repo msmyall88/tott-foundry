@@ -1,0 +1,51 @@
+{
+  "_id": "5UJb14YZpiGMnIjl",
+  "_key": "!items!5UJb14YZpiGMnIjl",
+  "name": "Maneurgy",
+  "type": "feature",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "maneurgy",
+    "quickNotes": "Grants you an additional 10 mana.",
+    "description": "<p>Grants you an additional 10 mana.</p>",
+    "featureType": "feat",
+    "category": "Magical, General",
+    "xpCost": 800,
+    "requirements": {
+      "text": "Mana 20+",
+      "mode": "any",
+      "enforce": false,
+      "list": [
+        {
+          "type": "custom",
+          "key": "",
+          "value": "Mana 20+"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "QeVysAZZvq19Zr3N",
+  "sort": 86,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

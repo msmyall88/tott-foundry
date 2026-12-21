@@ -1,0 +1,20 @@
+{
+  "_id": "8sFStLeET3g1q2bJ",
+  "_key": "!folders!8sFStLeET3g1q2bJ",
+  "name": "Philia",
+  "type": "Item",
+  "folder": null,
+  "sorting": "a",
+  "sort": 6,
+  "color": "#3a2a1a",
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

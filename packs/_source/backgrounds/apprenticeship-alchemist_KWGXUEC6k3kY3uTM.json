@@ -1,0 +1,56 @@
+{
+  "_id": "KWGXUEC6k3kY3uTM",
+  "_key": "!items!KWGXUEC6k3kY3uTM",
+  "name": "Apprenticeship (Alchemist)",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "apprenticeship-alchemist",
+    "quickNotes": "Alchemist Practice: When you crafting Alchemic items you may add an additional success die to determine your…",
+    "description": "<p>You studied beneath an experienced alchemist, learning to identify reagents, prepare compounds, and survive the consequences of failed experiments. Your apprenticeship ended, but the habits and secrets of the laboratory remain with you.</p><p><strong>Skills:</strong> Alchemy (Crafting), Experimentation (Academics), Treat Poison (Assist)</p><p><strong>Alchemist Practice:</strong> When you crafting Alchemic items you may add an additional success die to determine your success. Usable a number of times per day equal to your Intelligence modifier, minimum of one.</p><p><strong>Uses Attribute:</strong> Intelligence</p>",
+    "category": "Apprenticeship, Training & Education",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Alchemy"
+      },
+      {
+        "category": "academics",
+        "name": "Experimentation"
+      },
+      {
+        "category": "assist",
+        "name": "Treat Poison"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Alchemy (Crafting), Experimentation (Academics), Treat Poison (Assist)",
+    "feature": "Alchemist Practice: When you crafting Alchemic items you may add an additional success die to determine your success. Usable a number of times per day equal to your Intelligence modifier, minimum of one.",
+    "attribute": "int",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.zmIWQP01crAOehLF",
+        "name": "Alchemist Practice",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "dyFsb98trMNK5bzm",
+  "sort": 1,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

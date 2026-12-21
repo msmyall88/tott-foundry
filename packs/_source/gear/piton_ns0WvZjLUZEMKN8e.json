@@ -1,0 +1,40 @@
+{
+  "_id": "ns0WvZjLUZEMKN8e",
+  "_key": "!items!ns0WvZjLUZEMKN8e",
+  "name": "Piton",
+  "type": "equipment",
+  "img": "icons/svg/net.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "piton",
+    "quickNotes": "Creates a secure climbing or rope anchor.",
+    "description": "<p>Creates a secure climbing or rope anchor.</p><p><em>Climbing &amp; Rigging</em> · Listed price: 14 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 14.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "2UPMfHGBVnl0GDgp",
+  "sort": 28,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

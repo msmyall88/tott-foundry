@@ -1,0 +1,36 @@
+{
+  "_id": "EPAWExDhxvrjFKXv",
+  "_key": "!items!EPAWExDhxvrjFKXv",
+  "name": "Tempered by Repetition (Ferrung Dwarf)",
+  "type": "feature",
+  "img": "systems/tott/assets/folk/human.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "tempered-by-repetition-ferrung-dwarf",
+    "quickNotes": "Repeating a failed Skill Check, Crafting Check, Saving Throw, or Attack Roll grants a stacking +2 bonus, maxi…",
+    "description": "<p>Repeating a failed Skill Check, Crafting Check, Saving Throw, or Attack Roll grants a stacking +2 bonus, maximum +10. Reset after success.</p>",
+    "featureType": "ethnic",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "SWBPSTBgpCO2wbQ4",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

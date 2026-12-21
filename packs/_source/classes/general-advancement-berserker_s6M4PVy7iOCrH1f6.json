@@ -1,0 +1,49 @@
+{
+  "_id": "s6M4PVy7iOCrH1f6",
+  "_key": "!items!s6M4PVy7iOCrH1f6",
+  "name": "General Advancement (Berserker)",
+  "type": "feature",
+  "img": "systems/tott/assets/equipment/axe.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "general-advancement-berserker",
+    "quickNotes": "Choose +1 Primary Attribute; +3 Stamina; +1 d12 Hit-Die; +12 Hit-Points; or one free General Feat.",
+    "description": "<p><strong>Choose one:</strong> Choose +1 Primary Attribute; +3 Stamina; +1 d12 Hit-Die; +12 Hit-Points; or one free General Feat.</p>",
+    "featureType": "class",
+    "category": "Berserker",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Berserker 7",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Berserker: 7"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "Y4nw9eOoKrTPTpI0",
+  "sort": 70,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

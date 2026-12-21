@@ -1,0 +1,55 @@
+{
+  "_id": "F6kCACUJvATKw9rY",
+  "_key": "!items!F6kCACUJvATKw9rY",
+  "name": "Magician",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "magician",
+    "quickNotes": "Performs wonders through practiced magic, illusion, ritual, or stagecraft for entertainment or useful service.",
+    "description": "<p>Performs wonders through practiced magic, illusion, ritual, or stagecraft for entertainment or useful service.</p><p><strong>Attribute:</strong> Luck · <strong>Skills:</strong> Sense Magic (Magical), Focus Magic (Magical), Ritual (Magical)</p><p><strong>Wages:</strong> N 29.25 / B 65 / E 130 / M 260 IP/day</p><p><strong>Tools:</strong> A: Arcane focus, chalk, reagent pouch; B: Runic tools, candles, warding kit</p>",
+    "attribute": "luk",
+    "subSkills": [
+      {
+        "category": "magical",
+        "name": "Sense Magic"
+      },
+      {
+        "category": "magical",
+        "name": "Focus Magic"
+      },
+      {
+        "category": "magical",
+        "name": "Ritual"
+      }
+    ],
+    "skills": "Sense Magic (Magical), Focus Magic (Magical), Ritual (Magical)",
+    "competency": "base",
+    "wages": {
+      "novice": 29.25,
+      "base": 65.0,
+      "expert": 130.0,
+      "master": 260.0
+    },
+    "toolsA": "Arcane focus, chalk, reagent pouch",
+    "toolsB": "Runic tools, candles, warding kit",
+    "toolChoice": "a",
+    "wage": "N 29.25 / B 65 / E 130 / M 260 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 55,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

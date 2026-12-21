@@ -1,0 +1,40 @@
+{
+  "_id": "GBxpuCjFHnqA6BMM",
+  "_key": "!items!GBxpuCjFHnqA6BMM",
+  "name": "Spatula",
+  "type": "equipment",
+  "img": "icons/svg/tankard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "spatula",
+    "quickNotes": "Food preparation and handling.",
+    "description": "<p>Food preparation and handling.</p><p><em>Cooking &amp; Mess</em> · Listed price: 21 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 21.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "pVbMq6hSzBhF3sDU",
+  "sort": 44,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

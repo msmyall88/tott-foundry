@@ -1,0 +1,49 @@
+{
+  "_id": "RgvPqyXYEUPb7QPf",
+  "_key": "!items!RgvPqyXYEUPb7QPf",
+  "name": "Golden Ledger Blessing",
+  "type": "feature",
+  "img": "icons/svg/angel.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "golden-ledger-blessing",
+    "quickNotes": "Gain Advantage on Mercantile Checks involving contracts, trades, and investments.",
+    "description": "<p><strong>Domains:</strong> Abundance, Blessings, Chance, Debt, Generosity, Labor, Law, Prosperity, Success, Tithes, Trade, Treasure, Wealth</p><h3>Positive</h3><p>Gain Advantage on Mercantile Checks involving contracts, trades, and investments. Mundane coins and gemstones weigh 50% less. After completing paid work, roll 1d10; on 10, receive an additional tip.</p>",
+    "featureType": "blessing",
+    "category": "Abundance, Blessings, Chance, Debt, Generosity, Labor, Law, Prosperity, Success, Tithes, Trade, Treasure, Wealth",
+    "positive": "Gain Advantage on Mercantile Checks involving contracts, trades, and investments. Mundane coins and gemstones weigh 50% less. After completing paid work, roll 1d10; on 10, receive an additional tip.",
+    "negative": "",
+    "durationText": "Permanent",
+    "modifiers": [
+      {
+        "label": "Golden Ledger (contracts, trades, investments)",
+        "target": "skill.mercantile",
+        "type": "advantage",
+        "value": "1",
+        "optional": true,
+        "enabled": true
+      }
+    ],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "PwlmRld1dmPoSQO7",
+  "sort": 13,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

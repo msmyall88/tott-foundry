@@ -1,0 +1,89 @@
+<section class="tab advancement {{tab.cssClass}}" data-group="primary" data-tab="advancement">
+  <div class="panel xp-panel">
+    <h3>{{localize "TOTT.XP.Title"}}</h3>
+    <div class="xp-row">
+      <div class="form-group"><label data-tooltip="TOTT.XP.AvailableHint">{{localize "TOTT.XP.Available"}}</label>{{#if isGM}}<input type="number" name="system.details.xp.available" value="{{source.details.xp.available}}">{{else}}<span class="big">{{xp.available}}</span>{{/if}}</div>
+      <div class="form-group"><label data-tooltip="TOTT.XP.PendingHint">{{localize "TOTT.XP.Pending"}}</label>{{#if isGM}}<input type="number" name="system.details.xp.pending" value="{{source.details.xp.pending}}">{{else}}<span class="big">{{xp.pending}}</span>{{/if}}</div>
+      <div class="form-group"><label>{{localize "TOTT.XP.Spent"}}</label><span class="big">{{xp.spent}}</span></div>
+    </div>
+    <p class="hint">{{localize "TOTT.Advancement.Hint"}}</p>
+  </div>
+
+  <div class="advancement-grid">
+    <div class="panel">
+      <h3>{{localize "TOTT.Advancement.Attributes"}}</h3>
+      <table class="adv-table">
+        {{#each attributes}}
+        <tr><td>{{label}}</td><td>{{base}} / {{racialMax}}</td>
+          <td><button type="button" class="mini-btn" data-action="purchase" data-kind="attribute" data-key="{{key}}" {{#if (gte base racialMax)}}disabled{{/if}}>+1 ({{cost}} XP)</button></td></tr>
+        {{/each}}
+      </table>
+    </div>
+
+    <div class="panel">
+      <h3>{{localize "TOTT.Advancement.Classes"}}</h3>
+      <table class="adv-table">
+        {{#each classAdvance}}
+        <tr><td>{{name}}</td><td>{{system.levels}} / {{system.maxLevel}}</td>
+          <td><button type="button" class="mini-btn" data-action="purchase" data-kind="classLevel" data-key="{{id}}" {{#unless canLevel}}disabled{{/unless}}>{{localize "TOTT.Advancement.LevelUp"}} ({{cost}} XP)</button></td></tr>
+        {{else}}<tr><td class="empty">{{localize "TOTT.Character.DropClass"}}</td></tr>{{/each}}
+      </table>
+    </div>
+
+    <div class="panel">
+      <h3>{{localize "TOTT.Advancement.Feats"}}</h3>
+      <p class="hint">{{localize "TOTT.Advancement.FeatsHint"}}</p>
+      <button type="button" data-action="purchaseFeat"><i class="fa-solid fa-magnifying-glass"></i> {{localize "TOTT.Advancement.BuyFeat"}}</button>
+    </div>
+
+    <div class="panel">
+      <h3>{{localize "TOTT.Advancement.Actions"}}</h3>
+      <p class="hint">{{localize "TOTT.Advancement.ActionsHint"}}</p>
+      <table class="adv-table">
+        {{#each actionAdvance}}
+        <tr><td>{{label}}</td><td data-tooltip="TOTT.Advancement.ActionsBought">{{max}}{{#if purchased}} <small>(+{{purchased}})</small>{{/if}}</td>
+          <td><button type="button" class="mini-btn" data-action="purchase" data-kind="action" data-key="{{key}}">+1 ({{cost}} XP)</button></td></tr>
+        {{/each}}
+      </table>
+    </div>
+
+    <div class="panel">
+      <h3>{{localize "TOTT.Advancement.Resources"}}</h3>
+      <table class="adv-table">
+        {{#each resourceInvest}}
+        <tr><td>{{label}}</td>
+          <td class="tiers">{{#each tiers}}<span class="tier {{#if owned}}owned{{/if}}" data-tooltip="{{value}}"></span>{{/each}}</td>
+          <td><button type="button" class="mini-btn" data-action="purchase" data-kind="resource" data-key="{{key}}" {{#unless next}}disabled{{/unless}}>+{{next}} ({{cost}} XP)</button></td></tr>
+        {{/each}}
+      </table>
+    </div>
+
+    <div class="panel">
+      <h3>{{localize "TOTT.Advancement.Proficiencies"}}</h3>
+      <table class="adv-table">
+        {{#each weaponProfs}}
+        <tr><td>{{label}}</td><td>{{die}}</td><td><button type="button" class="mini-btn" data-action="purchase" data-kind="weaponProf" data-key="{{key}}" {{#if (gte rank 10)}}disabled{{/if}}>+1 ({{cost}} XP)</button></td></tr>
+        {{/each}}
+        {{#each armorProfs}}
+        <tr><td>{{label}}</td><td>{{#if reduction}}−{{reduction}}%{{else}}—{{/if}}</td><td><button type="button" class="mini-btn" data-action="purchase" data-kind="armorProf" data-key="{{key}}" {{#if (gte rank 10)}}disabled{{/if}}>+1 ({{cost}} XP)</button></td></tr>
+        {{/each}}
+      </table>
+      <p class="hint">{{localize "TOTT.Advancement.SkillsHint"}}</p>
+    </div>
+  </div>
+
+  {{#if isGM}}
+  <div class="panel history">
+    <h3>{{localize "TOTT.Advancement.History"}} <small class="hint">({{localize "TOTT.Advancement.GMOnly"}})</small></h3>
+    <table class="history-table">
+      <thead><tr><th>{{localize "TOTT.Advancement.Date"}}</th><th></th><th>{{localize "TOTT.Advancement.Change"}}</th><th>XP</th><th></th></tr></thead>
+      <tbody>
+        {{#each history}}
+        <tr class="{{#if reversed}}reversed{{/if}}"><td>{{date}}</td><td>{{label}}</td><td>{{prev}} → {{next}}</td><td>{{cost}}</td>
+          <td>{{#unless reversed}}<a data-action="reverse" data-index="{{index}}" data-tooltip="TOTT.Advancement.Reverse"><i class="fa-solid fa-rotate-left"></i></a>{{/unless}}</td></tr>
+        {{else}}<tr><td colspan="5" class="empty">—</td></tr>{{/each}}
+      </tbody>
+    </table>
+  </div>
+  {{/if}}
+</section>

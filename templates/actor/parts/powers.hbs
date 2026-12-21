@@ -1,0 +1,29 @@
+<section class="tab powers {{tab.cssClass}}" data-group="primary" data-tab="powers">
+  <div class="spellcasting-summary">
+  {{#if system.access.mana}}<span class="tag">{{localize "TOTT.Spell.ArcaneMax"}}: +{{system.spellcasting.arcaneMaxLevel}}</span>{{/if}}
+  {{#if system.access.favor}}<span class="tag">{{localize "TOTT.Spell.DivineMin"}}: {{system.spellcasting.divineMinLevel}}</span>{{/if}}
+  {{#if system.access.spellpower}}<span class="tag">{{localize "TOTT.Spell.EldritchPrep"}}: {{system.spellcasting.prepared}} / {{system.resources.spellpower.max}} ({{localize "TOTT.Spell.MaxPrepLevel"}} {{system.spellcasting.eldritchMaxPrep}})</span>{{/if}}
+  </div>
+
+  <div class="panel compact">
+    <h3>{{localize "TOTT.Powers.Features"}}
+      {{#if editable}}<a class="item-create" data-action="itemCreate" data-type="feature" data-tooltip="TOTT.Item.Create"><i class="fa-solid fa-plus"></i></a>{{/if}}
+      {{#if isCharacter}}<a data-action="purchaseFeat" data-tooltip="TOTT.Advancement.BuyFeat"><i class="fa-solid fa-cart-plus"></i></a>{{/if}}
+    </h3>
+    {{#each featureTables}}{{> "systems/tott/templates/actor/parts/item-table.hbs" this}}{{else}}<p class="empty">—</p>{{/each}}
+  </div>
+
+  <div class="panel compact">
+    {{> "systems/tott/templates/actor/parts/item-table.hbs" abilityTable}}
+  </div>
+
+  <div class="panel compact">
+    {{> "systems/tott/templates/actor/parts/item-table.hbs" maneuverTable}}
+  </div>
+
+  <div class="panel compact">
+    <h3>{{localize "TOTT.Powers.Spells"}} {{#if editable}}<a class="item-create" data-action="itemCreate" data-type="spell" data-tooltip="TOTT.Item.Create"><i class="fa-solid fa-plus"></i></a>{{/if}}</h3>
+    {{#each spellTables}}{{> "systems/tott/templates/actor/parts/item-table.hbs" this}}{{else}}<p class="empty">—</p>{{/each}}
+    <p class="hint">{{localize "TOTT.Spell.CastHint"}}</p>
+  </div>
+</section>

@@ -1,0 +1,49 @@
+{
+  "_id": "tAnMvS3WNnpHOz4U",
+  "_key": "!items!tAnMvS3WNnpHOz4U",
+  "name": "Martial Training II",
+  "type": "feature",
+  "img": "systems/tott/assets/equipment/divine-focus.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "martial-training-ii",
+    "quickNotes": "Learn Martial Maneuvers equal to Discipline Modifier. (Learn additional Maneuvers equal to Discipline Modifier)",
+    "description": "<p>Learn additional Maneuvers equal to Discipline Modifier.</p><p><em>Upgrades Martial Training I:</em> Learn Martial Maneuvers equal to Discipline Modifier.</p>",
+    "featureType": "class",
+    "category": "Crusader",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Crusader 6",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Crusader: 6"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "TV5EFLAgwkb7C8U9",
+  "sort": 60,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

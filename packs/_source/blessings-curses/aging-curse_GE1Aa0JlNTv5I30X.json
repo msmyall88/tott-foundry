@@ -1,0 +1,40 @@
+{
+  "_id": "GE1Aa0JlNTv5I30X",
+  "_key": "!items!GE1Aa0JlNTv5I30X",
+  "name": "Aging Curse",
+  "type": "feature",
+  "img": "systems/tott/assets/conditions/cursed.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "aging-curse",
+    "quickNotes": "After each Long Rest, age 1 month.",
+    "description": "<p><strong>Domains:</strong> Cessation, Curses, Decay, Death, Eternity, Immortality, Life, Mortality, Suffering, Time, Weakness, Youth</p><h3>Negative</h3><p>After each Long Rest, age 1 month. After each Short Rest, age 1 day. You no longer gain benefits from aging.</p>",
+    "featureType": "curse",
+    "category": "Cessation, Curses, Decay, Death, Eternity, Immortality, Life, Mortality, Suffering, Time, Weakness, Youth",
+    "positive": "",
+    "negative": "After each Long Rest, age 1 month. After each Short Rest, age 1 day. You no longer gain benefits from aging.",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "HLtYcOPXaIf1GCPN",
+  "sort": 1,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

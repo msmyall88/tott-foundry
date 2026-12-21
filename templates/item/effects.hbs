@@ -1,0 +1,15 @@
+<section class="tab effects {{tab.cssClass}}" data-group="primary" data-tab="effects">
+  <h3>{{localize "TOTT.Tab.Effects"}} {{#if editable}}<a data-action="effectCreate"><i class="fa-solid fa-plus"></i></a>{{/if}}</h3>
+  <ol class="effect-list">
+    {{#each effects}}
+    <li class="effect-row" data-effect-id="{{id}}">
+      <img src="{{img}}"><span class="name">{{name}}</span>
+      {{#if transfer}}<span class="tag" data-tooltip="TOTT.Effect.TransferHint">{{localize "TOTT.Effect.Transfer"}}</span>{{/if}}
+      <a data-action="effectToggle"><i class="fa-solid {{#if disabled}}fa-toggle-off{{else}}fa-toggle-on{{/if}}"></i></a>
+      <a data-action="effectEdit"><i class="fa-solid fa-pen"></i></a>
+      <a data-action="effectDelete"><i class="fa-solid fa-trash"></i></a>
+    </li>
+    {{else}}<li class="empty">—</li>{{/each}}
+  </ol>
+  <p class="hint">{{localize "TOTT.Effect.ItemHint"}}</p>
+</section>

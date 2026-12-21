@@ -1,0 +1,40 @@
+{
+  "_id": "i4MDNUnNmapoCAqX",
+  "_key": "!items!i4MDNUnNmapoCAqX",
+  "name": "Spellscar Curse",
+  "type": "feature",
+  "img": "systems/tott/assets/conditions/cursed.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "spellscar-curse",
+    "quickNotes": "Whenever targeted by a Spell, take Damage equal to its Spell Level.",
+    "description": "<p><strong>Domains:</strong> Anti-Magic, Arcane, Blood, Body, Curses, Eldritch, Flesh, Injury, Magic, Pain, Spirits, Suffering, Weakness</p><h3>Positive</h3><p>Always know when targeted by a Spell.</p><h3>Negative</h3><p>Whenever targeted by a Spell, take Damage equal to its Spell Level. Saving Throws against Spells suffer a penalty equal to their Spell Level. Casting a Spell causes Damage to you equal to its Spell Level.</p>",
+    "featureType": "curse",
+    "category": "Anti-Magic, Arcane, Blood, Body, Curses, Eldritch, Flesh, Injury, Magic, Pain, Spirits, Suffering, Weakness",
+    "positive": "Always know when targeted by a Spell.",
+    "negative": "Whenever targeted by a Spell, take Damage equal to its Spell Level. Saving Throws against Spells suffer a penalty equal to their Spell Level. Casting a Spell causes Damage to you equal to its Spell Level.",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "HLtYcOPXaIf1GCPN",
+  "sort": 28,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

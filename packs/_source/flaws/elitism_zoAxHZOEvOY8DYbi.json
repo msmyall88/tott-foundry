@@ -1,0 +1,39 @@
+{
+  "_id": "zoAxHZOEvOY8DYbi",
+  "_key": "!items!zoAxHZOEvOY8DYbi",
+  "name": "Elitism",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "elitism",
+    "quickNotes": "You cannot willingly accept charity or protection from those beneath your status.",
+    "description": "<p><strong>Category:</strong> Prejudice</p><h3>Negative</h3><ul><li>You cannot willingly accept charity or protection from those beneath your status.</li><li>You make Social, Mercantile, and Sensory checks against those beneath your status with disadvantage.</li><li>You have disadvantage on any skill checks or rolls made in service of or defense of those beneath you.</li><li>You must take every opportunity to put down, fight, belittle, insult, or dehumanize those beneath you in status. Failing to do this results in 1d8 points of fatigue damage.</li><li>You are incapable of gaining the benefits of a short rest when within 120ft of those beneath you in status.</li><li>Whenever you take a long rest within 300ft of those beneath you in status you only gain half the benefits.</li></ul>",
+    "featureType": "flaw",
+    "category": "Prejudice",
+    "positive": "",
+    "negative": "• You cannot willingly accept charity or protection from those beneath your status. • You make Social, Mercantile, and Sensory checks against those beneath your status with disadvantage. • You have disadvantage on any skill checks or rolls made in service of or defense of those beneath you. • You must take every opportunity to put down, fight, belittle, insult, or dehumanize those beneath you in status. Failing to do this results in 1d8 points of fatigue damage. • You are incapable of gaining the benefits of a short rest when within 120ft of those beneath you in status. • Whenever you take a long rest within 300ft of those beneath you in status you only gain half the benefits.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "4Gwy3Kpy4pJZZmQp",
+  "sort": 59,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

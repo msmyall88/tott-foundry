@@ -1,0 +1,40 @@
+{
+  "_id": "rS5w3D92hmFn53Km",
+  "_key": "!items!rS5w3D92hmFn53Km",
+  "name": "Oathkeeper’s Blessing",
+  "type": "feature",
+  "img": "icons/svg/angel.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "oathkeeper-s-blessing",
+    "quickNotes": "Cannot be magically compelled to harm an ally, friend, family member, or loved one.",
+    "description": "<p><strong>Domains:</strong> Blessings, Community, Family, Friendship, Justice, Law, Leadership, Loyalty, Obedience, Order, Protection, Safety, Truth, Virtue</p><h3>Positive</h3><p>Cannot be magically compelled to harm an ally, friend, family member, or loved one. Gain Advantage on Social and Mercantile Checks involving testimony, negotiation, or promises. Fulfilling a meaningful promise permanently increases Maximum Hit-Points by 1. Cannot be magically compelled to violate an oath or contract. Successful contracts have a 1-in-10 chance to increase their reward by 10%.</p><h3>Negative</h3><p>Breaking a promise, oath, or contract causes you to lose the Blessing.</p>",
+    "featureType": "blessing",
+    "category": "Blessings, Community, Family, Friendship, Justice, Law, Leadership, Loyalty, Obedience, Order, Protection, Safety, Truth, Virtue",
+    "positive": "Cannot be magically compelled to harm an ally, friend, family member, or loved one. Gain Advantage on Social and Mercantile Checks involving testimony, negotiation, or promises. Fulfilling a meaningful promise permanently increases Maximum Hit-Points by 1. Cannot be magically compelled to violate an oath or contract. Successful contracts have a 1-in-10 chance to increase their reward by 10%.",
+    "negative": "Breaking a promise, oath, or contract causes you to lose the Blessing.",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "PwlmRld1dmPoSQO7",
+  "sort": 28,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "_id": "69ThLNPdmX0NtD6c",
+  "_key": "!items!69ThLNPdmX0NtD6c",
+  "name": "Gouladragon, Immortal of Elements",
+  "type": "faction",
+  "img": "icons/svg/temple.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "gouladragon-immortal-of-elements",
+    "quickNotes": "Earth, Electricity, Fire, Ice, Water, Wind",
+    "description": "<p><strong>Chosen Skills:</strong> Knowledge — Ancient History, Eschatology; Magical — Omen Reading; Personal — Eidetic Memory, Meditation.</p><p><strong>Chosen Weapons:</strong> Kaskara; Long Spear.</p><p><strong>Holy Symbol:</strong> A hexagram centered upon a dragon's eye, with its sections colored brown, yellow, red, dark blue, light blue, and white.</p><p><strong>Domains:</strong> Earth, Electricity, Fire, Ice, Water, Wind.</p><p><strong>Dogma:</strong> The elements obey only strength vast enough to house them all. Followers honor fire, wind, ice, earth, and lightning as primal powers to be mastered through draconic will.</p>",
+    "factionType": "religious",
+    "deity": "Gouladragon, Immortal of Elements",
+    "domains": "Earth, Electricity, Fire, Ice, Water, Wind",
+    "headquarters": "",
+    "leader": "Gouladragon, Immortal of Elements",
+    "member": false
+  },
+  "effects": [],
+  "folder": "sPLb4N22vZfRfwEY",
+  "sort": 17,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

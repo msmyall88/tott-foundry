@@ -1,0 +1,36 @@
+{
+  "_id": "LfJvEtoEXHssDSwb",
+  "_key": "!items!LfJvEtoEXHssDSwb",
+  "name": "Mossbed Vitality (Quedir Orc)",
+  "type": "feature",
+  "img": "systems/tott/assets/folk/green.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "mossbed-vitality-quedir-orc",
+    "quickNotes": "A Short Rest taken in direct sunlight grants temporary hit-points equal to your constitution score.",
+    "description": "<p>A Short Rest taken in direct sunlight grants temporary hit-points equal to your constitution score.</p>",
+    "featureType": "ethnic",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "SWBPSTBgpCO2wbQ4",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

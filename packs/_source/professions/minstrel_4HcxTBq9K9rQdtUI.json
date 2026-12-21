@@ -1,0 +1,55 @@
+{
+  "_id": "4HcxTBq9K9rQdtUI",
+  "_key": "!items!4HcxTBq9K9rQdtUI",
+  "name": "Minstrel",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "minstrel",
+    "quickNotes": "Performs songs, stories, music, news, jokes, and praise-poems while traveling or serving patrons.",
+    "description": "<p>Performs songs, stories, music, news, jokes, and praise-poems while traveling or serving patrons.</p><p><strong>Attribute:</strong> Charisma · <strong>Skills:</strong> Singing (Performance), Story Telling (Performance), Public Speaking (Social)</p><p><strong>Wages:</strong> N 15.6 / B 24 / E 40.8 / M 67.2 IP/day</p><p><strong>Tools:</strong> A: Instrument, travel case, songbook; B: Costume, tuning tools, collection bowl</p>",
+    "attribute": "cha",
+    "subSkills": [
+      {
+        "category": "performance",
+        "name": "Singing"
+      },
+      {
+        "category": "performance",
+        "name": "Story Telling"
+      },
+      {
+        "category": "social",
+        "name": "Public Speaking"
+      }
+    ],
+    "skills": "Singing (Performance), Story Telling (Performance), Public Speaking (Social)",
+    "competency": "base",
+    "wages": {
+      "novice": 15.6,
+      "base": 24.0,
+      "expert": 40.8,
+      "master": 67.2
+    },
+    "toolsA": "Instrument, travel case, songbook",
+    "toolsB": "Costume, tuning tools, collection bowl",
+    "toolChoice": "a",
+    "wage": "N 15.6 / B 24 / E 40.8 / M 67.2 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 63,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

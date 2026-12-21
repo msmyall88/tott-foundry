@@ -1,0 +1,55 @@
+{
+  "_id": "j0O6X3JO42v2BndW",
+  "_key": "!items!j0O6X3JO42v2BndW",
+  "name": "Storyteller",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "storyteller",
+    "quickNotes": "Recites tales, legends, histories, jokes, and moral lessons for audiences.",
+    "description": "<p>Recites tales, legends, histories, jokes, and moral lessons for audiences.</p><p><strong>Attribute:</strong> Charisma · <strong>Skills:</strong> Story Telling (Performance), Public Speaking (Social), Memory (Personal)</p><p><strong>Wages:</strong> N 11.7 / B 18 / E 30.6 / M 50.4 IP/day</p><p><strong>Tools:</strong> A: Tale book, props, collection bowl; B: Costume pieces, travel case, writing kit</p>",
+    "attribute": "cha",
+    "subSkills": [
+      {
+        "category": "performance",
+        "name": "Story Telling"
+      },
+      {
+        "category": "social",
+        "name": "Public Speaking"
+      },
+      {
+        "category": "personal",
+        "name": "Memory"
+      }
+    ],
+    "skills": "Story Telling (Performance), Public Speaking (Social), Memory (Personal)",
+    "competency": "base",
+    "wages": {
+      "novice": 11.7,
+      "base": 18.0,
+      "expert": 30.6,
+      "master": 50.4
+    },
+    "toolsA": "Tale book, props, collection bowl",
+    "toolsB": "Costume pieces, travel case, writing kit",
+    "toolChoice": "a",
+    "wage": "N 11.7 / B 18 / E 30.6 / M 50.4 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 88,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

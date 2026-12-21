@@ -1,0 +1,55 @@
+{
+  "_id": "nmhlBso4w3o2P7F0",
+  "_key": "!items!nmhlBso4w3o2P7F0",
+  "name": "Scout",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "scout",
+    "quickNotes": "Travels ahead of armies, caravans, or hunting parties to find danger, routes, and useful ground before return…",
+    "description": "<p>Travels ahead of armies, caravans, or hunting parties to find danger, routes, and useful ground before returning with a report.</p><p><strong>Attribute:</strong> Perception · <strong>Skills:</strong> Scouting (Covert), Reconnaissance (Covert), Observation (Sensory)</p><p><strong>Wages:</strong> N 22.4 / B 32 / E 48 / M 70.4 IP/day</p><p><strong>Tools:</strong> A: Map case, charcoal, signal whistle; B: Camouflage cloak, rope, field knife</p>",
+    "attribute": "per",
+    "subSkills": [
+      {
+        "category": "covert",
+        "name": "Scouting"
+      },
+      {
+        "category": "covert",
+        "name": "Reconnaissance"
+      },
+      {
+        "category": "sensory",
+        "name": "Observation"
+      }
+    ],
+    "skills": "Scouting (Covert), Reconnaissance (Covert), Observation (Sensory)",
+    "competency": "base",
+    "wages": {
+      "novice": 22.4,
+      "base": 32.0,
+      "expert": 48.0,
+      "master": 70.4
+    },
+    "toolsA": "Map case, charcoal, signal whistle",
+    "toolsB": "Camouflage cloak, rope, field knife",
+    "toolChoice": "a",
+    "wage": "N 22.4 / B 32 / E 48 / M 70.4 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 81,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "_id": "qYfReyKUjG9A3Oit",
+  "_key": "!items!qYfReyKUjG9A3Oit",
+  "name": "Diplomat",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "diplomat",
+    "quickNotes": "Diplomatic Course: When meeting with members of foreign lands or factions, you make rolls with a +1d4 bonus.",
+    "description": "<p>You represented a ruler, nation, noble house, guild, or other powerful interest in negotiations with outsiders. Treaties, compromises, etiquette, and political consequences taught you that a poorly chosen sentence can sometimes cause more damage than a drawn sword.</p><p><strong>Skills:</strong> Diplomacy (Social), Culture (Knowledge), Linguistics (Academics)</p><p><strong>Diplomatic Course:</strong> When meeting with members of foreign lands or factions, you make rolls with a +1d4 bonus. Usable a number of times per day equal to your Charisma modifier, minimum of one.</p><p><strong>Uses Attribute:</strong> Charisma</p>",
+    "category": "Leadership, Politics & Diplomacy",
+    "subSkills": [
+      {
+        "category": "social",
+        "name": "Diplomacy"
+      },
+      {
+        "category": "knowledge",
+        "name": "Culture"
+      },
+      {
+        "category": "academics",
+        "name": "Linguistics"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Diplomacy (Social), Culture (Knowledge), Linguistics (Academics)",
+    "feature": "Diplomatic Course: When meeting with members of foreign lands or factions, you make rolls with a +1d4 bonus. Usable a number of times per day equal to your Charisma modifier, minimum of one.",
+    "attribute": "cha",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.er4OVmHHdhyDXa8b",
+        "name": "Diplomatic Course",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "ECcGprEeiDWSLQwJ",
+  "sort": 20,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

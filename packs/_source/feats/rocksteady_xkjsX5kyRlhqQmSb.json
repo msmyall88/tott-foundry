@@ -1,0 +1,45 @@
+{
+  "_id": "xkjsX5kyRlhqQmSb",
+  "_key": "!items!xkjsX5kyRlhqQmSb",
+  "name": "Rocksteady",
+  "type": "feature",
+  "img": "icons/svg/combat.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "rocksteady",
+    "quickNotes": "Difficult terrain no longer imposes disadvantage on saving throws, and instead imposes a -1 penalty to saving…",
+    "description": "<p>Difficult terrain no longer imposes disadvantage on saving throws, and instead imposes a -1 penalty to saving throws.</p>",
+    "featureType": "feat",
+    "category": "General, Combat",
+    "xpCost": 400,
+    "requirements": {
+      "text": "",
+      "mode": "any",
+      "enforce": false,
+      "list": []
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "pzOzJdnc9J0bHQoE",
+  "sort": 108,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

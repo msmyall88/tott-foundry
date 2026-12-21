@@ -1,0 +1,56 @@
+{
+  "_id": "66ndOTykvCpupSIz",
+  "_key": "!items!66ndOTykvCpupSIz",
+  "name": "Apprenticeship (Knight)",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "apprenticeship-knight",
+    "quickNotes": "Knight Practice: While conversing with knights or guards you may add a +1d4 bonus to your Social checks.",
+    "description": "<p>You served beneath a knight, learning heraldry, courtly conduct, mounted combat, and the obligations of martial service. Your former master, their household, or the circumstances of your departure may still shape your life.</p><p><strong>Skills:</strong> Heraldry (Knowledge), Guard (Combat), Riding (Personal)</p><p><strong>Knight Practice:</strong> While conversing with knights or guards you may add a +1d4 bonus to your Social checks. Usable a number of times per day equal to your Discipline modifier, minimum of one.</p><p><strong>Uses Attribute:</strong> Discipline</p>",
+    "category": "Apprenticeship, Training & Education",
+    "subSkills": [
+      {
+        "category": "knowledge",
+        "name": "Heraldry"
+      },
+      {
+        "category": "combat",
+        "name": "Guard"
+      },
+      {
+        "category": "personal",
+        "name": "Riding"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Heraldry (Knowledge), Guard (Combat), Riding (Personal)",
+    "feature": "Knight Practice: While conversing with knights or guards you may add a +1d4 bonus to your Social checks. Usable a number of times per day equal to your Discipline modifier, minimum of one.",
+    "attribute": "dis",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.2SrKD4XxiHlbTw1x",
+        "name": "Knight Practice",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "dyFsb98trMNK5bzm",
+  "sort": 3,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "_id": "nvk7LrXJfCRqOE6h",
+  "_key": "!items!nvk7LrXJfCRqOE6h",
+  "name": "Mycelial Blessing",
+  "type": "feature",
+  "img": "icons/svg/angel.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "mycelial-blessing",
+    "quickNotes": "Immune to negative effects from mushrooms, molds, and spores.",
+    "description": "<p><strong>Domains:</strong> Antidote, Blessings, Caves, Caverns, Cleansing, Corruption, Decay, Disease, Earth, Filth, Fungi, Growth, Health, Memory, Nature, Poison, Sickness, Spores, Survival, Swamp, Water</p><h3>Positive</h3><p>Immune to negative effects from mushrooms, molds, and spores. Automatically know qualities and traits of a touched mushroom. After a Long Rest, roll 1d10; on 8+, a ring of local mushrooms grows around you.</p>",
+    "featureType": "blessing",
+    "category": "Antidote, Blessings, Caves, Caverns, Cleansing, Corruption, Decay, Disease, Earth, Filth, Fungi, Growth, Health, Memory, Nature, Poison, Sickness, Spores, Survival, Swamp, Water",
+    "positive": "Immune to negative effects from mushrooms, molds, and spores. Automatically know qualities and traits of a touched mushroom. After a Long Rest, roll 1d10; on 8+, a ring of local mushrooms grows around you.",
+    "negative": "",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "PwlmRld1dmPoSQO7",
+  "sort": 27,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

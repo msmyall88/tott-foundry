@@ -1,0 +1,40 @@
+{
+  "_id": "HjEUf6WOwxHjSUmb",
+  "_key": "!items!HjEUf6WOwxHjSUmb",
+  "name": "Lock and Key",
+  "type": "equipment",
+  "img": "icons/svg/padlock.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "lock-and-key",
+    "quickNotes": "Secures doors, chests, containers, or equipment.",
+    "description": "<p>Secures doors, chests, containers, or equipment.</p><p><em>Security &amp; Restraint</em> · Listed price: 48 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 48.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "2L1mivTd5GQ6LMin",
+  "sort": 119,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "_id": "iIGi3dHwPwyu0695",
+  "_key": "!items!iIGi3dHwPwyu0695",
+  "name": "Lordulpine, Idol of Fall",
+  "type": "faction",
+  "img": "icons/svg/temple.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "lordulpine-idol-of-fall",
+    "quickNotes": "Fall, Mourning, Paranoia, Protection, Spirits, Survival",
+    "description": "<p><strong>Chosen Skills:</strong> Personal — Boating; Social — Arbitration, Leadership; Survival — Wave Reading, Weather Sense.</p><p><strong>Chosen Weapons:</strong> Eku; Trident.</p><p><strong>Holy Symbol:</strong> A branch covered in shriveled leaves.</p><p><strong>Domains:</strong> Fall, Mourning, Paranoia, Protection, Spirits, Survival.</p><p><strong>Dogma:</strong> Warnings are gifts from the dead and the frightened. Followers protect the haunted, heed omens, honor mourning, and survive by suspicion when trust would be fatal.</p>",
+    "factionType": "religious",
+    "deity": "Lordulpine, Idol of Fall",
+    "domains": "Fall, Mourning, Paranoia, Protection, Spirits, Survival",
+    "headquarters": "",
+    "leader": "Lordulpine, Idol of Fall",
+    "member": false
+  },
+  "effects": [],
+  "folder": "SjBPXHfRqT4MrI7Q",
+  "sort": 14,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

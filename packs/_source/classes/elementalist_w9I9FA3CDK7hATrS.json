@@ -1,0 +1,20 @@
+{
+  "_id": "w9I9FA3CDK7hATrS",
+  "_key": "!folders!w9I9FA3CDK7hATrS",
+  "name": "Elementalist",
+  "type": "Item",
+  "folder": "cJmylwrZxtJpjPaR",
+  "sorting": "a",
+  "sort": 0,
+  "color": "#3a2a1a",
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

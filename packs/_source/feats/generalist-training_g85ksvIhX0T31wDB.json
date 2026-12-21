@@ -1,0 +1,45 @@
+{
+  "_id": "g85ksvIhX0T31wDB",
+  "_key": "!items!g85ksvIhX0T31wDB",
+  "name": "Generalist Training",
+  "type": "feature",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "generalist-training",
+    "quickNotes": "Increase all your races attribute maximums by 1.",
+    "description": "<p>Increase all your races attribute maximums by 1.</p>",
+    "featureType": "feat",
+    "category": "General",
+    "xpCost": 1300,
+    "requirements": {
+      "text": "",
+      "mode": "any",
+      "enforce": false,
+      "list": []
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "VBl2yunYtNZMbA9Q",
+  "sort": 58,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

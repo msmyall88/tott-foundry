@@ -1,0 +1,91 @@
+{
+  "_id": "Gegav24Czm5eKTEh",
+  "_key": "!items!Gegav24Czm5eKTEh",
+  "name": "Indomitable",
+  "type": "feature",
+  "img": "icons/svg/combat.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "indomitable",
+    "quickNotes": "You may reroll natural 1's on any saving throws until a result greater than 1 is rolled.",
+    "description": "<p>You may reroll natural 1's on any saving throws until a result greater than 1 is rolled.</p>",
+    "featureType": "feat",
+    "category": "General, Combat",
+    "xpCost": 1100,
+    "requirements": {
+      "text": "All Primary Attributes 12+",
+      "mode": "all",
+      "enforce": true,
+      "list": [
+        {
+          "type": "attr",
+          "key": "str",
+          "value": "12"
+        },
+        {
+          "type": "attr",
+          "key": "dex",
+          "value": "12"
+        },
+        {
+          "type": "attr",
+          "key": "con",
+          "value": "12"
+        },
+        {
+          "type": "attr",
+          "key": "int",
+          "value": "12"
+        },
+        {
+          "type": "attr",
+          "key": "wis",
+          "value": "12"
+        },
+        {
+          "type": "attr",
+          "key": "per",
+          "value": "12"
+        },
+        {
+          "type": "attr",
+          "key": "cha",
+          "value": "12"
+        },
+        {
+          "type": "attr",
+          "key": "dis",
+          "value": "12"
+        },
+        {
+          "type": "attr",
+          "key": "luk",
+          "value": "12"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "pzOzJdnc9J0bHQoE",
+  "sort": 74,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

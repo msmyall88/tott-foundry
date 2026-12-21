@@ -1,0 +1,56 @@
+{
+  "_id": "n7lMmaOu7yoJGJPr",
+  "_key": "!items!n7lMmaOu7yoJGJPr",
+  "name": "Sailor",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "sailor",
+    "quickNotes": "Sailor Swim: When swimming through water you can forgo a skill check made to swim, and instead move yo…",
+    "description": "<p>You served aboard ships and learned the routines of rigging, sails, watches, navigation, and life at sea. Long voyages taught you discipline, cooperation, and respect for weather that can kill the careless.</p><p><strong>Skills:</strong> Seamanship (Personal), Knot Tying (Survival), Swimming (Athletics)</p><p><strong>Sailor Swim:</strong> When swimming through water you can forgo a skill check made to swim, and instead move your full movement. Usable a number of times per day equal to your Dexterity modifier, minimum of one.</p><p><strong>Uses Attribute:</strong> Dexterity</p>",
+    "category": "Travel, Wilderness & Maritime",
+    "subSkills": [
+      {
+        "category": "personal",
+        "name": "Seamanship"
+      },
+      {
+        "category": "survival",
+        "name": "Knot Tying"
+      },
+      {
+        "category": "athletics",
+        "name": "Swimming"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Seamanship (Personal), Knot Tying (Survival), Swimming (Athletics)",
+    "feature": "Sailor Swim: When swimming through water you can forgo a skill check made to swim, and instead move your full movement. Usable a number of times per day equal to your Dexterity modifier, minimum of one.",
+    "attribute": "dex",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.G07KzTt9ozgtmoBK",
+        "name": "Sailor Swim",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "YbFYQ9GWgwSmvhAa",
+  "sort": 57,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

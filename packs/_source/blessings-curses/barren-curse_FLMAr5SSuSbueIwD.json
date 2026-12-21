@@ -1,0 +1,40 @@
+{
+  "_id": "FLMAr5SSuSbueIwD",
+  "_key": "!items!FLMAr5SSuSbueIwD",
+  "name": "Barren Curse",
+  "type": "feature",
+  "img": "systems/tott/assets/conditions/cursed.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "barren-curse",
+    "quickNotes": "Cannot cast Abilities or Spells producing beneficial effects or Healing.",
+    "description": "<p><strong>Domains:</strong> Abundance, Animal, Cessation, Curses, Decay, Death, Desert, Disease, Earth, Extinction, Famine, Fertility, Growth, Infertility, Land, Life, Nature, Plant, Rebirth, Scarcity, Spring, Survival, Weakness, Wild</p><h3>Positive</h3><p>Whenever a life is lost within 30 ft., regain 1 Hit-Point and permanently increase Maximum Hit-Points by 1.</p><h3>Negative</h3><p>Cannot cast Abilities or Spells producing beneficial effects or Healing. Cannot receive Healing, including from Rests. All Hit-Point Damage becomes permanent Maximum Hit-Point loss. Food you carry spoils after a Long Rest. You cannot impregnate or become pregnant.</p>",
+    "featureType": "curse",
+    "category": "Abundance, Animal, Cessation, Curses, Decay, Death, Desert, Disease, Earth, Extinction, Famine, Fertility, Growth, Infertility, Land, Life, Nature, Plant, Rebirth, Scarcity, Spring, Survival, Weakness, Wild",
+    "positive": "Whenever a life is lost within 30 ft., regain 1 Hit-Point and permanently increase Maximum Hit-Points by 1.",
+    "negative": "Cannot cast Abilities or Spells producing beneficial effects or Healing. Cannot receive Healing, including from Rests. All Hit-Point Damage becomes permanent Maximum Hit-Point loss. Food you carry spoils after a Long Rest. You cannot impregnate or become pregnant.",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "HLtYcOPXaIf1GCPN",
+  "sort": 3,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "_id": "IP7jogIBKcA4qEk9",
+  "_key": "!items!IP7jogIBKcA4qEk9",
+  "name": "Chalk Set",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "chalk-set",
+    "quickNotes": "Marks explored passages, hazards, doors, or directions.",
+    "description": "<p>Marks explored passages, hazards, doors, or directions.</p><p><em>Exploration &amp; Delving</em> · Listed price: 5 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 5.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "consumable",
+    "consumable": true,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "ulSn2oegM6varpGp",
+  "sort": 52,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

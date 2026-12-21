@@ -1,0 +1,24 @@
+{
+  "_id": "4LLXMJKZwjJQWjiu",
+  "_key": "!macros!4LLXMJKZwjJQWjiu",
+  "name": "Short Rest (Selected)",
+  "type": "script",
+  "img": "icons/svg/sleep.svg",
+  "command": "for (const t of canvas.tokens.controlled) await t.actor?.shortRest();",
+  "scope": "global",
+  "author": null,
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

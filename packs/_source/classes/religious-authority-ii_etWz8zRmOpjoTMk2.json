@@ -1,0 +1,49 @@
+{
+  "_id": "etWz8zRmOpjoTMk2",
+  "_key": "!items!etWz8zRmOpjoTMk2",
+  "name": "Religious Authority II",
+  "type": "feature",
+  "img": "icons/svg/holy-shield.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "religious-authority-ii",
+    "quickNotes": "+1d4 to Skill Checks directly related to your faith or deity. (+1d6)",
+    "description": "<p>+1d6.</p><p><em>Upgrades Religious Authority I:</em> +1d4 to Skill Checks directly related to your faith or deity.</p>",
+    "featureType": "class",
+    "category": "Cleric",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Cleric 5",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Cleric: 5"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "0z9LBFQznXBUOAys",
+  "sort": 51,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

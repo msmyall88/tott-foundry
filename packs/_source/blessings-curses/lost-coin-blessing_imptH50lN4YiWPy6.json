@@ -1,0 +1,40 @@
+{
+  "_id": "imptH50lN4YiWPy6",
+  "_key": "!items!imptH50lN4YiWPy6",
+  "name": "Lost Coin Blessing",
+  "type": "feature",
+  "img": "icons/svg/angel.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "lost-coin-blessing",
+    "quickNotes": "Know whether an unattended object was lost, stolen, abandoned, or deliberately hidden.",
+    "description": "<p><strong>Domains:</strong> Blessings, Chance, Crime, Friendship, Illusion, Lies, Obscurity, Reunion, Stealth, Theft, Trade, Treasure, Travel, Wealth</p><h3>Positive</h3><p>Know whether an unattended object was lost, stolen, abandoned, or deliberately hidden. Gain Advantage on Sensory or Gathering rolls made to find valuables. Mimics are Unfriendly at worst unless provoked, and you can speak with them.</p>",
+    "featureType": "blessing",
+    "category": "Blessings, Chance, Crime, Friendship, Illusion, Lies, Obscurity, Reunion, Stealth, Theft, Trade, Treasure, Travel, Wealth",
+    "positive": "Know whether an unattended object was lost, stolen, abandoned, or deliberately hidden. Gain Advantage on Sensory or Gathering rolls made to find valuables. Mimics are Unfriendly at worst unless provoked, and you can speak with them.",
+    "negative": "",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "PwlmRld1dmPoSQO7",
+  "sort": 23,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

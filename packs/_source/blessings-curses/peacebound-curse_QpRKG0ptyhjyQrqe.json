@@ -1,0 +1,49 @@
+{
+  "_id": "QpRKG0ptyhjyQrqe",
+  "_key": "!items!QpRKG0ptyhjyQrqe",
+  "name": "Peacebound Curse",
+  "type": "feature",
+  "img": "systems/tott/assets/conditions/cursed.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "peacebound-curse",
+    "quickNotes": "Cannot willingly initiate combat or make the first attack.",
+    "description": "<p><strong>Domains:</strong> Compassion, Curses, Forgiveness, Good, Kindness, Mercy, Peace, Protection, Safety, Serenity, Silence, Surrender</p><h3>Negative</h3><p>Cannot willingly initiate combat or make the first attack. Initiative rolls have Disadvantage. You cannot gain Short Rest benefits on a day in which you fought and receive only half Long Rest benefits on such a day.</p>",
+    "featureType": "curse",
+    "category": "Compassion, Curses, Forgiveness, Good, Kindness, Mercy, Peace, Protection, Safety, Serenity, Silence, Surrender",
+    "positive": "",
+    "negative": "Cannot willingly initiate combat or make the first attack. Initiative rolls have Disadvantage. You cannot gain Short Rest benefits on a day in which you fought and receive only half Long Rest benefits on such a day.",
+    "durationText": "Permanent",
+    "modifiers": [
+      {
+        "label": "Peacebound",
+        "target": "initiative",
+        "type": "advantage",
+        "value": "-1",
+        "optional": false,
+        "enabled": true
+      }
+    ],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "HLtYcOPXaIf1GCPN",
+  "sort": 25,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

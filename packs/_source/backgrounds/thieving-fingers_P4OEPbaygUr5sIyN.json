@@ -1,0 +1,42 @@
+{
+  "_id": "P4OEPbaygUr5sIyN",
+  "_key": "!items!P4OEPbaygUr5sIyN",
+  "name": "Thieving Fingers",
+  "type": "feature",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "thieving-fingers",
+    "quickNotes": "You may pocket an item the size of a key, ring, or earring without anyone seeing.",
+    "description": "<p>You may pocket an item the size of a key, ring, or earring without anyone seeing. Usable a number of times per day equal to your Dexterity modifier, minimum of one.</p>",
+    "featureType": "background",
+    "category": "Criminal Past (Theft)",
+    "durationText": "Permanent",
+    "activationMode": "limited",
+    "uses": {
+      "value": 1,
+      "max": "max(1, @dex)",
+      "per": "day"
+    },
+    "activation": {
+      "type": "special",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "eJgvnfsxV7bfSdvK",
+  "sort": 13,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

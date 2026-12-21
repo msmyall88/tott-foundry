@@ -1,0 +1,39 @@
+{
+  "_id": "DD8Rmfbp6512E7rQ",
+  "_key": "!items!DD8Rmfbp6512E7rQ",
+  "name": "Taphomania",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "taphomania",
+    "quickNotes": "Whenever you encounter an unburied corpse, you must bury it.",
+    "description": "<p><strong>Category:</strong> Mania</p><h3>Negative</h3><ul><li>Whenever you encounter an unburied corpse, you must bury it. If you do not, you gain no benefits from your next long rest.</li><li>Whenever you encounter an opened mausoleum or crypt, you must inspect it. If you do not, you gain no benefits from your next long rest.</li><li>Whenever you encounter a disturbed grave site, you must investigate it and resettle it. If you do not, you gain no benefits from your next long rest.</li><li>You are incapable of disturbing a grave site, corpse, or funerary rite/procession.</li></ul><h3>Positive / Recovery</h3><p>• You can identify burial sites, crypts, mausoleums, grave stones, disturbed graves, and coffins without the need to make a check. • You have advantage on Sensory, Knowledge, or Survival checks within or involving crypts, graves, corpses, burial sites, funerary customs, and disturbed resting places.</p>",
+    "featureType": "flaw",
+    "category": "Mania",
+    "positive": "• You can identify burial sites, crypts, mausoleums, grave stones, disturbed graves, and coffins without the need to make a check. • You have advantage on Sensory, Knowledge, or Survival checks within or involving crypts, graves, corpses, burial sites, funerary customs, and disturbed resting places.",
+    "negative": "• Whenever you encounter an unburied corpse, you must bury it. If you do not, you gain no benefits from your next long rest. • Whenever you encounter an opened mausoleum or crypt, you must inspect it. If you do not, you gain no benefits from your next long rest. • Whenever you encounter a disturbed grave site, you must investigate it and resettle it. If you do not, you gain no benefits from your next long rest. • You are incapable of disturbing a grave site, corpse, or funerary rite/procession.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "yltS5hd1qGyQKtbv",
+  "sort": 29,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

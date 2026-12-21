@@ -1,0 +1,56 @@
+{
+  "_id": "trfH7l2VPJt98sDZ",
+  "_key": "!items!trfH7l2VPJt98sDZ",
+  "name": "Criminal Past (Theft)",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "criminal-past-theft",
+    "quickNotes": "Thieving Fingers: You may pocket an item the size of a key, ring, or earring without anyone seeing.",
+    "description": "<p>You stole something valuable enough that its former owner has not forgotten. The item, its true significance, or the people searching for it may still follow you long after the original crime.</p><p><strong>Skills:</strong> Burglary (Covert), Fencing (Mercantile), Room Reading (Sensory)</p><p><strong>Thieving Fingers:</strong> You may pocket an item the size of a key, ring, or earring without anyone seeing. Usable a number of times per day equal to your Dexterity modifier, minimum of one.</p><p><strong>Uses Attribute:</strong> Dexterity</p>",
+    "category": "Crime, Captivity & Law",
+    "subSkills": [
+      {
+        "category": "covert",
+        "name": "Burglary"
+      },
+      {
+        "category": "mercantile",
+        "name": "Fencing"
+      },
+      {
+        "category": "sensory",
+        "name": "Room Reading"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Burglary (Covert), Fencing (Mercantile), Room Reading (Sensory)",
+    "feature": "Thieving Fingers: You may pocket an item the size of a key, ring, or earring without anyone seeing. Usable a number of times per day equal to your Dexterity modifier, minimum of one.",
+    "attribute": "dex",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.P4OEPbaygUr5sIyN",
+        "name": "Thieving Fingers",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "VUVRENQBj3wJQSBa",
+  "sort": 13,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

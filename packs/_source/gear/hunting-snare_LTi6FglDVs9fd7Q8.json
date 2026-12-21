@@ -1,0 +1,40 @@
+{
+  "_id": "LTi6FglDVs9fd7Q8",
+  "_key": "!items!LTi6FglDVs9fd7Q8",
+  "name": "Hunting Snare",
+  "type": "equipment",
+  "img": "icons/svg/trap.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "hunting-snare",
+    "quickNotes": "Captures rabbits and other small game.",
+    "description": "<p>Captures rabbits and other small game.</p><p><em>Hunting &amp; Foraging</em> · Listed price: ~10 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 10.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "n5R1FQzOIABREECj",
+  "sort": 82,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

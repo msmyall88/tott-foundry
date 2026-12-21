@@ -1,0 +1,39 @@
+{
+  "_id": "8Sg1CwPz2VUXn5Hv",
+  "_key": "!items!8Sg1CwPz2VUXn5Hv",
+  "name": "Deafness",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "deafness",
+    "quickNotes": "You automatically fail checks relying on hearing.",
+    "description": "<p><strong>Category:</strong> Disability</p><h3>Negative</h3><ul><li>You automatically fail checks relying on hearing.</li><li>You cannot perceive Social checks without making a lip reading check.</li></ul><h3>Positive / Recovery</h3><p>• Whenever you make a skill check relying on sight or feeling vibrations you do so with advantage. • You gain the skill lip reading and sign language. • You are immune to the effects of Sonic damage and Sonic abilities, or those which require you to hear them.</p>",
+    "featureType": "flaw",
+    "category": "Disability",
+    "positive": "• Whenever you make a skill check relying on sight or feeling vibrations you do so with advantage. • You gain the skill lip reading and sign language. • You are immune to the effects of Sonic damage and Sonic abilities, or those which require you to hear them.",
+    "negative": "• You automatically fail checks relying on hearing. • You cannot perceive Social checks without making a lip reading check.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "UYiYiOARbKPu5fJl",
+  "sort": 11,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

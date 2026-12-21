@@ -1,0 +1,40 @@
+{
+  "_id": "iLkg4F8f74YpgsVj",
+  "_key": "!items!iLkg4F8f74YpgsVj",
+  "name": "Leather Repair Kit",
+  "type": "equipment",
+  "img": "icons/svg/clockwork.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "leather-repair-kit",
+    "quickNotes": "Patches straps, belts, boots, harness, packs, and leather armor components.",
+    "description": "<p>Patches straps, belts, boots, harness, packs, and leather armor components.</p><p><em>Repair &amp; Maintenance</em> · Listed price: ~36 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 36.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "nQY79yPUogO56XTQ",
+  "sort": 114,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "_id": "vwvF7jYrUyEuZhBA",
+  "_key": "!items!vwvF7jYrUyEuZhBA",
+  "name": "Cutler",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "cutler",
+    "quickNotes": "Makes, sharpens, handles, and sells knives, shears, blades, and small cutting tools.",
+    "description": "<p>Makes, sharpens, handles, and sells knives, shears, blades, and small cutting tools.</p><p><strong>Attribute:</strong> Dexterity · <strong>Skills:</strong> Weapon Smithing (Crafting), Blacksmithing (Crafting), Appraise (Mercantile)</p><p><strong>Wages:</strong> N 25.92 / B 36 / E 55.8 / M 82.8 IP/day</p><p><strong>Tools:</strong> A: Forge hammer, tongs, anvil tools; B: Files, chisels, punches, quench gear</p>",
+    "attribute": "dex",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Weapon Smithing"
+      },
+      {
+        "category": "crafting",
+        "name": "Blacksmithing"
+      },
+      {
+        "category": "mercantile",
+        "name": "Appraise"
+      }
+    ],
+    "skills": "Weapon Smithing (Crafting), Blacksmithing (Crafting), Appraise (Mercantile)",
+    "competency": "base",
+    "wages": {
+      "novice": 25.92,
+      "base": 36.0,
+      "expert": 55.8,
+      "master": 82.8
+    },
+    "toolsA": "Forge hammer, tongs, anvil tools",
+    "toolsB": "Files, chisels, punches, quench gear",
+    "toolChoice": "a",
+    "wage": "N 25.92 / B 36 / E 55.8 / M 82.8 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 29,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

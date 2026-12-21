@@ -1,0 +1,49 @@
+{
+  "_id": "H56JH4X4uKnrZi40",
+  "_key": "!items!H56JH4X4uKnrZi40",
+  "name": "Divine Weapon II",
+  "type": "feature",
+  "img": "systems/tott/assets/equipment/divine-focus.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "divine-weapon-ii",
+    "quickNotes": "With your deity's chosen weapon, use Crusader Level as Proficiency Level if higher; weapon counts as magical.",
+    "description": "<p>With your deity's chosen weapon, use Crusader Level as Proficiency Level if higher; weapon counts as magical.</p><p><em>Upgrades Consecrated Arms I:</em> Your deity's chosen weapon is magical for overcoming Damage Reduction.</p>",
+    "featureType": "class",
+    "category": "Crusader",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Crusader 5",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Crusader: 5"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "TV5EFLAgwkb7C8U9",
+  "sort": 50,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

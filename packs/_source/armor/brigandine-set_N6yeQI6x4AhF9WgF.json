@@ -1,0 +1,46 @@
+{
+  "_id": "N6yeQI6x4AhF9WgF",
+  "_key": "!items!N6yeQI6x4AhF9WgF",
+  "name": "Brigandine Set",
+  "type": "armor",
+  "img": "systems/tott/assets/equipment/medium-armor.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "brigandine-set",
+    "quickNotes": "Medium Armor · AC 3.88, DP 1.4, CP 2.94",
+    "description": "<p>Medium Armor set of 3 pieces.</p>",
+    "quantity": 1,
+    "weight": 29.8,
+    "value": 1445,
+    "location": "carried",
+    "identified": true,
+    "hp": {
+      "value": 181,
+      "max": 181
+    },
+    "slot": "set",
+    "category": "medium",
+    "pieces": 3,
+    "ac": 3.88,
+    "dp": 1.4,
+    "dr": 0.78,
+    "cp": 2.94,
+    "mac": 0,
+    "cover": 0
+  },
+  "effects": [],
+  "folder": "qChtFhUBw4e8wvT6",
+  "sort": 11,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

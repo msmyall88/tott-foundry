@@ -1,0 +1,55 @@
+{
+  "_id": "b4ej7pCm21Q7BuBC",
+  "_key": "!items!b4ej7pCm21Q7BuBC",
+  "name": "Miller",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "miller",
+    "quickNotes": "Grinds grain into flour or meal using a watermill, windmill, or hand mill and maintains the mill's machinery.",
+    "description": "<p>Grinds grain into flour or meal using a watermill, windmill, or hand mill and maintains the mill's machinery.</p><p><strong>Attribute:</strong> Discipline · <strong>Skills:</strong> Miller (Crafting), Mathematics (Academics), Home Maintenance (Personal)</p><p><strong>Wages:</strong> N 23.04 / B 32 / E 49.6 / M 73.6 IP/day</p><p><strong>Tools:</strong> A: Grain scoop, hand sieve, toll measure; B: Millstone tools, grease pot, adjustment wedges</p>",
+    "attribute": "dis",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Miller"
+      },
+      {
+        "category": "academics",
+        "name": "Mathematics"
+      },
+      {
+        "category": "personal",
+        "name": "Home Maintenance"
+      }
+    ],
+    "skills": "Miller (Crafting), Mathematics (Academics), Home Maintenance (Personal)",
+    "competency": "base",
+    "wages": {
+      "novice": 23.04,
+      "base": 32.0,
+      "expert": 49.6,
+      "master": 73.6
+    },
+    "toolsA": "Grain scoop, hand sieve, toll measure",
+    "toolsB": "Millstone tools, grease pot, adjustment wedges",
+    "toolChoice": "a",
+    "wage": "N 23.04 / B 32 / E 49.6 / M 73.6 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 62,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

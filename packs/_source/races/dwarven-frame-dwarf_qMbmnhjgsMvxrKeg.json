@@ -1,0 +1,36 @@
+{
+  "_id": "qMbmnhjgsMvxrKeg",
+  "_key": "!items!qMbmnhjgsMvxrKeg",
+  "name": "Dwarven Frame (Dwarf)",
+  "type": "feature",
+  "img": "systems/tott/assets/folk/human.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "dwarven-frame-dwarf",
+    "quickNotes": "As long as your Equip Weight would not reduce your Movement Speed to 0, you suffer no Movement-Speed reductio…",
+    "description": "<p>As long as your Equip Weight would not reduce your Movement Speed to 0, you suffer no Movement-Speed reduction from Equip Weight. If your Equip Weight would reduce Movement to 0: your Movement becomes 0.</p>",
+    "featureType": "racial",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "CdrAK967gyUWFLa5",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

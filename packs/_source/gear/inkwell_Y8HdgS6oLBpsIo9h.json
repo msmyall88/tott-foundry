@@ -1,0 +1,40 @@
+{
+  "_id": "Y8HdgS6oLBpsIo9h",
+  "_key": "!items!Y8HdgS6oLBpsIo9h",
+  "name": "Inkwell",
+  "type": "equipment",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "inkwell",
+    "quickNotes": "Writing and drawing ink.",
+    "description": "<p>Writing and drawing ink.</p><p><em>Writing &amp; Records</em> · Listed price: 17 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 17.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "object",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "R1olfBoaZdiiUKBb",
+  "sort": 151,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "_id": "1ThIXSjjqz1PFI3G",
+  "_key": "!items!1ThIXSjjqz1PFI3G",
+  "name": "Hand Saw",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "hand-saw",
+    "quickNotes": "Cuts timber, doors, branches, poles, and construction material.",
+    "description": "<p>Cuts timber, doors, branches, poles, and construction material.</p><p><em>Exploration &amp; Delving</em> · Listed price: ~28 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 28.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "ulSn2oegM6varpGp",
+  "sort": 58,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

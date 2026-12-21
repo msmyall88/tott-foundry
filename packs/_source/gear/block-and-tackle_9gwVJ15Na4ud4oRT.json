@@ -1,0 +1,40 @@
+{
+  "_id": "9gwVJ15Na4ud4oRT",
+  "_key": "!items!9gwVJ15Na4ud4oRT",
+  "name": "Block and Tackle",
+  "type": "equipment",
+  "img": "icons/svg/net.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "block-and-tackle",
+    "quickNotes": "Uses rope and pulleys to lift or move heavy loads.",
+    "description": "<p>Uses rope and pulleys to lift or move heavy loads.</p><p><em>Climbing &amp; Rigging</em> · Listed price: 42 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 42.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "2UPMfHGBVnl0GDgp",
+  "sort": 18,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

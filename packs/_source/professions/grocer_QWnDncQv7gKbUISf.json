@@ -1,0 +1,55 @@
+{
+  "_id": "QWnDncQv7gKbUISf",
+  "_key": "!items!QWnDncQv7gKbUISf",
+  "name": "Grocer",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "grocer",
+    "quickNotes": "Sells dry goods, preserved foods, grains, spices, household necessities, and other market staples.",
+    "description": "<p>Sells dry goods, preserved foods, grains, spices, household necessities, and other market staples.</p><p><strong>Attribute:</strong> Charisma · <strong>Skills:</strong> Grocer (Mercantile), Commodities (Mercantile), Accounting (Academics)</p><p><strong>Wages:</strong> N 22.4 / B 32 / E 52.8 / M 86.4 IP/day</p><p><strong>Tools:</strong> A: Scale, weights, scoops; B: Ledger, sacks, storage jars</p>",
+    "attribute": "cha",
+    "subSkills": [
+      {
+        "category": "mercantile",
+        "name": "Grocer"
+      },
+      {
+        "category": "mercantile",
+        "name": "Commodities"
+      },
+      {
+        "category": "academics",
+        "name": "Accounting"
+      }
+    ],
+    "skills": "Grocer (Mercantile), Commodities (Mercantile), Accounting (Academics)",
+    "competency": "base",
+    "wages": {
+      "novice": 22.4,
+      "base": 32.0,
+      "expert": 52.8,
+      "master": 86.4
+    },
+    "toolsA": "Scale, weights, scoops",
+    "toolsB": "Ledger, sacks, storage jars",
+    "toolChoice": "a",
+    "wage": "N 22.4 / B 32 / E 52.8 / M 86.4 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 42,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "_id": "cRY489z0GfkrNx6k",
+  "_key": "!items!cRY489z0GfkrNx6k",
+  "name": "Game Bag",
+  "type": "equipment",
+  "img": "icons/svg/trap.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "game-bag",
+    "quickNotes": "Carries gathered game, mushrooms, roots, herbs, or forage.",
+    "description": "<p>Carries gathered game, mushrooms, roots, herbs, or forage.</p><p><em>Hunting &amp; Foraging</em> · Listed price: ~16 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 16.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "n5R1FQzOIABREECj",
+  "sort": 81,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

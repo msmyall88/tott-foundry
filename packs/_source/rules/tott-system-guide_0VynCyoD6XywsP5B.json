@@ -1,0 +1,291 @@
+{
+  "_id": "0VynCyoD6XywsP5B",
+  "_key": "!journal!0VynCyoD6XywsP5B",
+  "name": "ToTT System Guide",
+  "pages": [
+    {
+      "_id": "8eyrWpvvQC1IgCs7",
+      "_key": "!journal.pages!0VynCyoD6XywsP5B.8eyrWpvvQC1IgCs7",
+      "name": "Getting Started",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>This compendium explains how the <strong>Tomes of Tales &amp; Treasures</strong> system for Foundry VTT works. It covers what the system does for you. The rules themselves are in your rulebooks.</p>\n<h2>First steps for the GM</h2>\n<ol>\n<li>Open <em>Configure Settings → System Settings</em> and choose the <strong>Campaign Ruleset</strong> (Casual, Standard, Heroic or Hardcore). Many calculations depend on it: AC bases, initiative behaviour, carry weight and attribute generation.</li>\n<li>Look through the compendiums in the <em>Tomes of Tales &amp; Treasures</em> folder: Races, Classes &amp; Class Features, Backgrounds, Professions, Feats, Blessings &amp; Curses, Character Flaws, Deities, Weapons, Armor and Adventuring Gear. Drag what you need onto sheets, or import it into the world.</li>\n<li>Use the <strong>Compendium Browser</strong> button at the top of the Items or Compendium sidebar to search every compendium by many criteria at once.</li>\n<li>Make your own content as Items. Every item type has a <em>Modifiers</em> tab and a <em>Grants</em> list, so custom content automates in the same way as the built-in data.</li>\n<li>Drag the macros you want from the <em>Macros</em> compendium onto your hotbar.</li>\n</ol>\n<h2>Sheet basics</h2>\n<ul>\n<li>Every sheet has a <i class=\"fa-solid fa-lock\"></i> lock button in its title bar. It switches between <strong>play mode</strong> and <strong>edit mode</strong>. Edit mode shows raw values, inputs and the delete buttons.</li>\n<li>Click attribute names, skill categories, sub-skills and anything with a die icon to roll it. <kbd>Shift</kbd>-click skips the roll dialog, or opens it if you set \"Skip Roll Dialog by Default\".</li>\n<li>Hover over names, values and icons: most of them explain where their numbers come from.</li>\n<li>Item names are coloured by craft level. A <span style=\"outline:1px solid #c00\">red outline</span> means the item is damaged enough to lower its damage rolls; a <s style=\"color:#c00\">red strike-through</s> means it is broken (0 HP).</li>\n</ul>"
+      },
+      "sort": 100000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.2.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "Sv3Fr2IAoGu59HN6",
+      "_key": "!journal.pages!0VynCyoD6XywsP5B.Sv3Fr2IAoGu59HN6",
+      "name": "Character Creation",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<ol>\n<li><strong>Race.</strong> Drop a Race on the Character tab. A character has only one race; dropping another replaces it. Choose an <em>ethnicity</em> on the race's Details tab: its attribute bonuses apply automatically and its trait feature is granted. The race also grants its folk and racial features.</li>\n<li><strong>Sex.</strong> Set sex on the Character tab before generating attributes. With \"Apply Sex-Based Modifiers\" on, the attribute rerolls of 1s and the other sex-based adjustments apply automatically.</li>\n<li><strong>Attributes.</strong> Click <em>Generate Attributes</em> in the sheet header. The owner can use it once; after that it disables itself. A GM can tick <em>Reopen</em> next to it to allow another roll. The generator follows the campaign ruleset and the race's dice formulas.</li>\n<li><strong>Class.</strong> Drop a class. Its sub-skills are added, its hit-die is rolled and its level-1 features are granted. When a class lists \"Any N of choice\", you are asked to pick those sub-skills. Dropping a class you already have levels it up; upgraded features (II, III) replace the earlier rank automatically.</li>\n<li><strong>Background and Profession.</strong> Drop each one on its slot. Their sub-skills are added and the background's feature is granted. Starting wealth from a background is its base pay × Wisdom score.</li>\n<li><strong>Languages.</strong> On the Roleplay tab. Native languages come from the race; others cost 100 XP to speak and 100 XP to read and write.</li>\n<li><strong>Equipment.</strong> Drag weapons, armor and gear in, then equip them. Equipped armor sets AC, DP, DR and CP. Equip weight is compared against carry weight to apply penalties and the Encumbered condition.</li>\n</ol>\n<p>Granted items carry a link back to their source. Removing a race, class or feature also removes the items it granted.</p>"
+      },
+      "sort": 200000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.2.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "5988pFN2kofa1heo",
+      "_key": "!journal.pages!0VynCyoD6XywsP5B.5988pFN2kofa1heo",
+      "name": "Dice Notation",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>You can type any formula into the roll dialog or into an item's formula fields. It supports Foundry's normal syntax plus these ToTT additions:</p>\n<table><thead><tr><th>Notation</th><th>Meaning</th><th>Example</th></tr></thead><tbody>\n<tr><td><code>aN</code> / <code>daN</code></td><td>Advantage / disadvantage at level N (up to 3). Each extra die is rolled and the best or worst is kept, per die.</td><td><code>1d20a1</code> → <code>2d20kh1</code></td></tr>\n<tr><td><code>uN</code> / <code>dnN</code></td><td>Upgrade / downgrade the die N steps along the die progression chart.</td><td><code>1d12u</code> → <code>2d6</code></td></tr>\n<tr><td><code>pN</code></td><td>Protection: results of N or lower do not count.</td><td><code>3d6p1</code></td></tr>\n<tr><td><code>tN</code></td><td>Doubt: results of N or higher do not count.</td><td><code>2d8t8</code></td></tr>\n<tr><td><code>tkN</code></td><td>Take a number: the die shows N instead of being rolled.</td><td><code>1d20tk10</code></td></tr>\n<tr><td><code>crsN</code> / <code>crfN</code></td><td>Override the critical success / failure threshold.</td><td><code>1d20crs18</code></td></tr>\n<tr><td><code>vs …</code></td><td>Resolve the roll against a target. Options: <code>dc15</code>, <code>save12</code>, <code>skill</code>, <code>under14</code>, <code>ac</code>, <code>cover</code>, <code>mac</code>, <code>opposed</code>.</td><td><code>1d20+4 vs dc15</code></td></tr>\n</tbody></table>\n<p>Foundry's own modifiers still work: <code>r</code>, <code>rr</code>, <code>x</code>, <code>xo</code>, <code>kh</code>, <code>kl</code>, <code>dh</code>, <code>dl</code>, <code>min</code>, <code>max</code>, <code>cs</code>, <code>cf</code>. The system reorders modifiers so they apply in a consistent order. It also rejects combinations that cannot work, such as advantage combined with keep, take combined with reroll, or an explode that would never stop.</p>\n<p>Roll data shortcuts: <code>@str</code>…<code>@luk</code> and <code>@agi</code>…<code>@spi</code> give attribute modifiers, plus <code>@level</code> and <code>@proficiency</code>.</p>"
+      },
+      "sort": 300000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.2.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "YWZngUqqzeDucGU2",
+      "_key": "!journal.pages!0VynCyoD6XywsP5B.YWZngUqqzeDucGU2",
+      "name": "Rolling & Chat Cards",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>Every roll goes through the same pipeline:</p>\n<ol>\n<li>Modifiers are gathered from equipped items, features and conditions.</li>\n<li>The optional roll dialog opens. There you can toggle optional modifiers, set advantage, upgrades, a target and the roll mode.</li>\n<li>The roll is evaluated, and the system posts a chat card.</li>\n</ol>\n<h2>Attacks</h2>\n<p>Target tokens before you attack. The card shows each target's result: <em>Dodge</em> (natural roll at or below their DAC), <em>Hit</em>, <em>Glancing Blow</em> (total exactly equal to AC), <em>Miss</em> or <em>Critical</em>. Critical Protection is taken into account. When \"Hide Armor Class Results\" is on, players see only the outcome.</p>\n<h2>Damage</h2>\n<p>Damage cards have apply buttons: full, half, double, quarter, heal and raw. Each selected or targeted token works out its own DP and DR for each damage type when the button is pressed. Penetration, Non-Lethal and Glancing Blows are handled automatically. Temporary HP absorbs damage first. The GM can undo any application from the card.</p>\n<p>Players can apply damage to tokens they do not own. The system routes the request to the GM's client, so a GM must be connected.</p>\n<h2>Saves and conditions</h2>\n<p>Spell and ability cards can carry a save button. Each recipient rolls with their own bonuses. Damage resistance or immunity to the damage type gives advantage or an automatic success. Condition buttons toggle the named status on the targets.</p>"
+      },
+      "sort": 400000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.2.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "FzOJZSPoHKuuLZ1y",
+      "_key": "!journal.pages!0VynCyoD6XywsP5B.FzOJZSPoHKuuLZ1y",
+      "name": "Combat & Initiative",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<ul>\n<li>Initiative is <code>1d20 + Initiative modifier</code>, with a small random fraction added to break ties. In a <strong>social encounter</strong> it uses Enthusiasm instead. Turn social mode on with the <i class=\"fa-solid fa-comments\"></i> button in the combat tracker.</li>\n<li>Remaining ties are settled by the <em>Initiative Tie Resolution</em> setting.</li>\n<li>A <strong>natural 20</strong> on initiative gives that combatant an extra turn at the end of the round. A <strong>natural 1</strong> makes them skip their first turn.</li>\n<li>In the <strong>Hardcore</strong> ruleset, everyone rerolls initiative each round.</li>\n<li>At the start of a turn, actions refresh. Dying creatures progress their dying state if \"Automate Dying Progression\" is on.</li>\n<li>When combat ends, each participant gets a Combat Recovery card. It restores half the stamina they spent and resets per-encounter uses.</li>\n</ul>"
+      },
+      "sort": 500000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.2.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "oMeQzUCYLEwYNmTJ",
+      "_key": "!journal.pages!0VynCyoD6XywsP5B.oMeQzUCYLEwYNmTJ",
+      "name": "Rests",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>The rest buttons (Combat Recovery, Short, Long and Extended) are on the character's Overview tab. You can also use the macros on selected tokens.</p>\n<ul>\n<li><strong>Short Rest</strong>: lets you spend Hit Dice, and recovers stamina, fatigue and short-rest uses.</li>\n<li><strong>Long Rest</strong>: restores stamina, mana, favor and spellpower, removes fatigue, reduces exhaustion and resets long-rest uses. Mana Burn recovery applies to races that have it.</li>\n<li><strong>Extended Rest</strong>: a full recovery that also clears exhaustion.</li>\n</ul>\n<p>Each rest posts a chat summary of what changed.</p>"
+      },
+      "sort": 600000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.2.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "Q7ZF21xyzzhw0tuK",
+      "_key": "!journal.pages!0VynCyoD6XywsP5B.Q7ZF21xyzzhw0tuK",
+      "name": "Advancement",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>Award XP with the <em>Award XP</em> macro, or by editing the field on the Advancement tab. Awarded XP is pending until the player spends it.</p>\n<p>On the Advancement tab you can buy attribute points, sub-skills, weapon and armor proficiency ranks, class levels and extra actions (Attack, Bonus, Reaction or Move: 1000 XP each). <strong>Buy Feat</strong> opens the Compendium Browser in purchase mode, showing each feat's XP cost and whether you meet its requirements. Languages are bought on the Roleplay tab.</p>\n<p>The cost is shown before you confirm, and every purchase is recorded in the history (visible to the GM). A purchase can be <strong>reversed</strong> from the history, which refunds its XP.</p>\n<p>The <em>Class Level Cost Rule</em> setting chooses between the rulebook's two readings of class level cost.</p>"
+      },
+      "sort": 700000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.2.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "fYPqZfOTvmNZ5xFF",
+      "_key": "!journal.pages!0VynCyoD6XywsP5B.fYPqZfOTvmNZ5xFF",
+      "name": "Items & Automation",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<h2>Descriptions</h2>\n<p>Items have <em>Quick Notes</em> (one line shown in the Note column of character sheets), a Description, a Hidden Description (seen by the GM, and by the owner once the item is identified) and GM Notes.</p>\n<h2>Modifiers</h2>\n<p>Every item has a Modifiers list. Each modifier has a <em>target</em>, such as <code>attack</code>, <code>damage</code>, <code>save.agi</code>, <code>skill.athletics</code>, <code>check</code> or <code>all</code>. Its <em>type</em> is one of: bonus, extra dice, advantage, upgrade, protection, doubt, reroll, explode, crit range or take. A modifier marked optional appears unchecked in the roll dialog. Modifiers from unequipped items do not apply.</p>\n<h2>Active Effects</h2>\n<p>For permanent stat changes, use Active Effects on the item's Effects tab, for example <code>system.attributes.str.bonus</code> with mode Add. Effects on unequipped items and disabled features are suppressed automatically.</p>\n<h2>Grants</h2>\n<p>To make an item grant others, drag items onto the Grants area of its Details tab. Set the level at which each one is granted. Mark a grant optional to have the player choose it in a dialog.</p>\n<h2>Using powers</h2>\n<p>Spells, maneuvers, abilities and usable equipment have a Use button. It does the following:</p>\n<ul><li>checks the action and resource costs and spends them;</li>\n<li>applies any upcasting;</li>\n<li>rolls the attack, or posts the save or check;</li>\n<li>offers damage and healing buttons.</li></ul>\n<p>Arcane casting spends mana equal to the casting level and applies Mana Burn when you run short. Divine casting spends favor. Eldritch spells must be prepared first.</p>\n<h2>Durability</h2>\n<p>A natural 1 on an attack damages the weapon. Weapons lose damage as they lose HP, unless they are Reliable. Armor's AC and DP scale with its remaining HP. Broken items stop working.</p><h2>Requirements</h2>\n<p>Features can list requirements: attribute or compound scores, level, 1st level only, class, class level, race, folk, sub-skill or sex. When \"Enforce requirements\" is ticked on the feature and the <em>Enforce Feature Requirements</em> setting is on, players cannot add it to a character who does not qualify.</p>\n<h2>Crafting &amp; Materials</h2>\n<p>Weapons, armor and equipment have a <strong>Crafting</strong> tab. Drop Material items on it and set the percentage of the item each one makes up (it may exceed 100% for gems and adornments). Materials change weight, value, HP, durability, AC, DP, CP, damage and resistances in proportion to their share. The craft level is applied after materials. The final values are shown next to the base values on the Details tab.</p>"
+      },
+      "sort": 800000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.2.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "r93nIsML6kMAkjQo",
+      "_key": "!journal.pages!0VynCyoD6XywsP5B.r93nIsML6kMAkjQo",
+      "name": "Compendium Browser",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>Open it from the <i class=\"fa-solid fa-magnifying-glass\"></i> <em>Compendium Browser</em> button in the Items or Compendium sidebar, from the <em>Compendium Browser</em> macro, or from the buttons on character sheets.</p>\n<ol>\n<li>Pick the document kind (Items, Actors, Journals) and the item type, such as Spell or Race.</li>\n<li>Add any number of <strong>criteria</strong>. Each one is a field, an operator (contains, =, ≥, ≤, …) and a value. The fields offered depend on the type: spell school, level and domain; race base attributes, folk and languages; feat XP cost and requirements; weapon category and damage; and many more.</li>\n<li>Untick compendiums to leave them out. Click a column heading to sort.</li>\n<li>Drag a result onto a sheet, or click it to open it.</li>\n</ol>\n<p>Example: <em>Race</em> with <code>Base Strength ≥ 16</code>. Another: <em>Spell</em> with <code>School = Evocation</code> and <code>Spell Level ≤ 3</code>.</p>"
+      },
+      "sort": 900000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.2.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "JmJNbdbfnJErwCR1",
+      "_key": "!journal.pages!0VynCyoD6XywsP5B.JmJNbdbfnJErwCR1",
+      "name": "Settings",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<table><tbody>\n<tr><td>Campaign Ruleset</td><td>Casual, Standard, Heroic or Hardcore.</td></tr>\n<tr><td>Initiative Tie Resolution</td><td>How identical initiative totals are ordered.</td></tr>\n<tr><td>Automate Dying Progression</td><td>Advances dying creatures at the start of their turn.</td></tr>\n<tr><td>Track Action Economy</td><td>Refreshes and spends actions automatically.</td></tr>\n<tr><td>Enforce Resource Costs</td><td>Blocks a power when its costs cannot be paid. The GM can override.</td></tr>\n<tr><td>Damage Confirmation Popup</td><td>Never, only when the damage would cause Dying, or always.</td></tr>\n<tr><td>Hide Armor Class Results</td><td>Players see only the outcome of attacks.</td></tr>\n<tr><td>Skip Roll Dialog by Default</td><td>A per-user preference.</td></tr>\n<tr><td>Class Level Cost Rule</td><td>Character-level based or flat.</td></tr>\n<tr><td>Automate Encumbrance Condition</td><td>Toggles Encumbered based on carry weight.</td></tr>\n<tr><td>Apply Sex-Based Modifiers</td><td>Applies the group's sex-based rules: attribute rerolls of 1s at creation, hit-points, stamina, mana, spellpower, influence, lifespan, vision, hunger and weight limits.</td></tr>\n<tr><td>Enforce Feature Requirements</td><td>Blocks features whose requirements are enforced and not met. The GM can override.</td></tr>\n<tr><td>Erotic Roleplay (ERP) Content</td><td>Shows the ERP tab on player character sheets.</td></tr>\n</tbody></table>"
+      },
+      "sort": 1000000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.2.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    }
+  ],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "_id": "PDPVuqK2I9B8Mml8",
+  "_key": "!items!PDPVuqK2I9B8Mml8",
+  "name": "Constable",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "constable",
+    "quickNotes": "Keeps local peace, supervises watches, arrests offenders, and enforces town or lordly orders.",
+    "description": "<p>Keeps local peace, supervises watches, arrests offenders, and enforces town or lordly orders.</p><p><strong>Attribute:</strong> Discipline · <strong>Skills:</strong> Guard (Combat), Parry (Combat), Grappling (Combat)</p><p><strong>Wages:</strong> N 27 / B 45 / E 81 / M 135 IP/day</p><p><strong>Tools:</strong> A: Baton, manacles, whistle; B: Lantern, rope, warrant ledger</p>",
+    "attribute": "dis",
+    "subSkills": [
+      {
+        "category": "combat",
+        "name": "Guard"
+      },
+      {
+        "category": "combat",
+        "name": "Parry"
+      },
+      {
+        "category": "combat",
+        "name": "Grappling"
+      }
+    ],
+    "skills": "Guard (Combat), Parry (Combat), Grappling (Combat)",
+    "competency": "base",
+    "wages": {
+      "novice": 27.0,
+      "base": 45.0,
+      "expert": 81.0,
+      "master": 135.0
+    },
+    "toolsA": "Baton, manacles, whistle",
+    "toolsB": "Lantern, rope, warrant ledger",
+    "toolChoice": "a",
+    "wage": "N 27 / B 45 / E 81 / M 135 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 25,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

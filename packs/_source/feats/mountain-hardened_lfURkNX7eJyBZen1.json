@@ -1,0 +1,54 @@
+{
+  "_id": "lfURkNX7eJyBZen1",
+  "_key": "!items!lfURkNX7eJyBZen1",
+  "name": "Mountain Hardened",
+  "type": "feature",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "mountain-hardened",
+    "quickNotes": "Saving throws against the effects of high altitudes are made with a +5 bonus.",
+    "description": "<p>Saving throws against the effects of high altitudes are made with a +5 bonus.</p>",
+    "featureType": "feat",
+    "category": "General",
+    "xpCost": 300,
+    "requirements": {
+      "text": "",
+      "mode": "any",
+      "enforce": false,
+      "list": []
+    },
+    "durationText": "Permanent",
+    "modifiers": [
+      {
+        "label": "Mountain Hardened (vs. high altitude)",
+        "target": "save",
+        "type": "bonus",
+        "value": "5",
+        "optional": true,
+        "enabled": true
+      }
+    ],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "VBl2yunYtNZMbA9Q",
+  "sort": 91,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

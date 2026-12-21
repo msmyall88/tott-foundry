@@ -1,0 +1,36 @@
+{
+  "_id": "CfRtN7jYPa4hth4j",
+  "_key": "!items!CfRtN7jYPa4hth4j",
+  "name": "Hearth Guardian (Halfling)",
+  "type": "feature",
+  "img": "systems/tott/assets/folk/human.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "hearth-guardian-halfling",
+    "quickNotes": "While inside your: camp, residence, inn room, or another location you prepared for a Long Rest gain +2 Armor…",
+    "description": "<p>While inside your: camp, residence, inn room, or another location you prepared for a Long Rest gain +2 Armor Class, +2 Skill Checks, and +2 Saving Throws.</p>",
+    "featureType": "racial",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "CdrAK967gyUWFLa5",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

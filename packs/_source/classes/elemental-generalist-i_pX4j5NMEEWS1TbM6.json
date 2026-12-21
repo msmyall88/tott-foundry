@@ -1,0 +1,49 @@
+{
+  "_id": "pX4j5NMEEWS1TbM6",
+  "_key": "!items!pX4j5NMEEWS1TbM6",
+  "name": "Elemental Generalist I",
+  "type": "feature",
+  "img": "systems/tott/assets/schools/evocation.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "elemental-generalist-i",
+    "quickNotes": "Gain one Spell from each of Fire, Water, Earth, Ice, Wind, and Lightning; choose two 1st-, two 2nd-, and two…",
+    "description": "<p>Gain one Spell from each of Fire, Water, Earth, Ice, Wind, and Lightning; choose two 1st-, two 2nd-, and two 3rd-Level Spells among them.</p>",
+    "featureType": "class",
+    "category": "Elementalist",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Elementalist 3",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Elementalist: 3"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "w9I9FA3CDK7hATrS",
+  "sort": 31,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "_id": "5JIwmnHjBU6NWMqb",
+  "_key": "!items!5JIwmnHjBU6NWMqb",
+  "name": "Improved Natural Armor",
+  "type": "feature",
+  "img": "icons/svg/combat.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "improved-natural-armor",
+    "quickNotes": "Grants you an additional +1 natural armor.",
+    "description": "<p>Grants you an additional +1 natural armor.</p>",
+    "featureType": "feat",
+    "category": "General, Combat",
+    "xpCost": 800,
+    "requirements": {
+      "text": "Natural Armor 1+",
+      "mode": "any",
+      "enforce": false,
+      "list": [
+        {
+          "type": "custom",
+          "key": "",
+          "value": "Natural Armor 1+"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "pzOzJdnc9J0bHQoE",
+  "sort": 72,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

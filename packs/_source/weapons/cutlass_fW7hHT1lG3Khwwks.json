@@ -1,0 +1,71 @@
+{
+  "_id": "fW7hHT1lG3Khwwks",
+  "_key": "!items!fW7hHT1lG3Khwwks",
+  "name": "Cutlass",
+  "type": "weapon",
+  "img": "systems/tott/assets/equipment/katana.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "cutlass",
+    "quickNotes": "1d6 Slashing · Handguard, Parry",
+    "description": "<p><em>Curved Swords</em></p>",
+    "quantity": 1,
+    "weight": 2.5,
+    "value": 201,
+    "location": "carried",
+    "craftLevel": "common",
+    "identified": true,
+    "durability": 9,
+    "hp": {
+      "value": 15,
+      "max": 15
+    },
+    "slot": "none",
+    "category": "curvedSword",
+    "hands": "one",
+    "grip": "one",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 20,
+    "critFailure": 1,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d6",
+          "type": "slashing"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "2d6",
+          "type": "slashing"
+        }
+      ]
+    },
+    "keywords": [
+      "Handguard",
+      "Parry"
+    ],
+    "notes": "",
+    "range": {
+      "normal": 0,
+      "long": 0,
+      "reach": 5
+    }
+  },
+  "effects": [],
+  "folder": "3eFnz0vxm9BeRV25",
+  "sort": 21,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

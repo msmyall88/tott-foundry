@@ -1,0 +1,40 @@
+{
+  "_id": "3Q99soaPiHt7AwkD",
+  "_key": "!items!3Q99soaPiHt7AwkD",
+  "name": "Tinder Bundle",
+  "type": "equipment",
+  "img": "icons/svg/light.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "tinder-bundle",
+    "quickNotes": "Dry material prepared specifically for starting fires.",
+    "description": "<p>Dry material prepared specifically for starting fires.</p><p><em>Light &amp; Fire</em> · Listed price: ~3 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 3.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "lFpxiuDTGqT2a4ie",
+  "sort": 92,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

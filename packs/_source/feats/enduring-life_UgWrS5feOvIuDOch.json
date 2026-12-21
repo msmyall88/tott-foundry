@@ -1,0 +1,65 @@
+{
+  "_id": "UgWrS5feOvIuDOch",
+  "_key": "!items!UgWrS5feOvIuDOch",
+  "name": "Enduring Life",
+  "type": "feature",
+  "img": "icons/svg/combat.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "enduring-life",
+    "quickNotes": "When making a saving throw against an ability/spell that would cause instant death, aging of your character…",
+    "description": "<p>When making a saving throw against an ability/spell that would cause instant death, aging of your character, or reduce your maximum life span you are granted a +3 bonus.</p>",
+    "featureType": "feat",
+    "category": "General, Combat",
+    "xpCost": 500,
+    "requirements": {
+      "text": "16+ Discipline or 16+ Endurance",
+      "mode": "any",
+      "enforce": true,
+      "list": [
+        {
+          "type": "attr",
+          "key": "dis",
+          "value": "16"
+        },
+        {
+          "type": "comp",
+          "key": "end",
+          "value": "16"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [
+      {
+        "label": "Enduring Life (vs. instant death / aging)",
+        "target": "save",
+        "type": "bonus",
+        "value": "3",
+        "optional": true,
+        "enabled": true
+      }
+    ],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "pzOzJdnc9J0bHQoE",
+  "sort": 37,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

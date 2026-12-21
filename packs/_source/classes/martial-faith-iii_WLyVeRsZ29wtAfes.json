@@ -1,0 +1,49 @@
+{
+  "_id": "WLyVeRsZ29wtAfes",
+  "_key": "!items!WLyVeRsZ29wtAfes",
+  "name": "Martial Faith III",
+  "type": "feature",
+  "img": "systems/tott/assets/equipment/divine-focus.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "martial-faith-iii",
+    "quickNotes": "Learn one 1st-Level Spell from each deity Domain. (Learn one 3rd-Level Spell from each deity Domain)",
+    "description": "<p>Learn one 3rd-Level Spell from each deity Domain.</p><p><em>Upgrades Martial Faith II:</em> Learn one 1st-Level Spell from each deity Domain. Learn one 2nd-Level Spell from each deity Domain.</p>",
+    "featureType": "class",
+    "category": "Crusader",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Crusader 9",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Crusader: 9"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "TV5EFLAgwkb7C8U9",
+  "sort": 91,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

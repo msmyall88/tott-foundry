@@ -1,0 +1,56 @@
+{
+  "_id": "adzBDndl6qXCQ1Qr",
+  "_key": "!items!adzBDndl6qXCQ1Qr",
+  "name": "Mirewalker",
+  "type": "feature",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "mirewalker",
+    "quickNotes": "Your movement in knee deep water, muck, snow, or refuse is no longer reduced by half, instead it is reduced b…",
+    "description": "<p>Your movement in knee deep water, muck, snow, or refuse is no longer reduced by half, instead it is reduced by 5ft.</p>",
+    "featureType": "feat",
+    "category": "General, Skill, Combat",
+    "xpCost": 400,
+    "requirements": {
+      "text": "Agility 16+ or Poise 16+",
+      "mode": "any",
+      "enforce": true,
+      "list": [
+        {
+          "type": "comp",
+          "key": "agi",
+          "value": "16"
+        },
+        {
+          "type": "comp",
+          "key": "poi",
+          "value": "16"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "91KGrekwHy0nJtda",
+  "sort": 90,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

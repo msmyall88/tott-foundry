@@ -1,0 +1,55 @@
+{
+  "_id": "McimrdSlCur2pkRq",
+  "_key": "!items!McimrdSlCur2pkRq",
+  "name": "Messenger",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "messenger",
+    "quickNotes": "Carries verbal or written messages through streets, estates, towns, and nearby villages.",
+    "description": "<p>Carries verbal or written messages through streets, estates, towns, and nearby villages.</p><p><strong>Attribute:</strong> Constitution · <strong>Skills:</strong> City Navigation (Survival), Sprinting (Athletics), Memory (Personal)</p><p><strong>Wages:</strong> N 19.2 / B 24 / E 30 / M 36 IP/day</p><p><strong>Tools:</strong> A: Message satchel, map case, sealing wax; B: Riding tack, lantern, writing slate</p>",
+    "attribute": "con",
+    "subSkills": [
+      {
+        "category": "survival",
+        "name": "City Navigation"
+      },
+      {
+        "category": "athletics",
+        "name": "Sprinting"
+      },
+      {
+        "category": "personal",
+        "name": "Memory"
+      }
+    ],
+    "skills": "City Navigation (Survival), Sprinting (Athletics), Memory (Personal)",
+    "competency": "base",
+    "wages": {
+      "novice": 19.2,
+      "base": 24.0,
+      "expert": 30.0,
+      "master": 36.0
+    },
+    "toolsA": "Message satchel, map case, sealing wax",
+    "toolsB": "Riding tack, lantern, writing slate",
+    "toolChoice": "a",
+    "wage": "N 19.2 / B 24 / E 30 / M 36 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 60,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "_id": "X8nW0I8JAoeLzLg5",
+  "_key": "!items!X8nW0I8JAoeLzLg5",
+  "name": "Persistent Focus",
+  "type": "feature",
+  "img": "icons/svg/combat.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "persistent-focus",
+    "quickNotes": "While you are under the effects of an ongoing ability/spell requiring a saving throw each round, you are a gr…",
+    "description": "<p>While you are under the effects of an ongoing ability/spell requiring a saving throw each round, you are a granted a +3 bonus to saving throws.</p>",
+    "featureType": "feat",
+    "category": "General, Combat",
+    "xpCost": 800,
+    "requirements": {
+      "text": "",
+      "mode": "any",
+      "enforce": false,
+      "list": []
+    },
+    "durationText": "Permanent",
+    "modifiers": [
+      {
+        "label": "Persistent Focus (repeating save each round)",
+        "target": "save",
+        "type": "bonus",
+        "value": "3",
+        "optional": true,
+        "enabled": true
+      }
+    ],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "pzOzJdnc9J0bHQoE",
+  "sort": 99,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "_id": "94CxoTDhHrYElZF9",
+  "_key": "!items!94CxoTDhHrYElZF9",
+  "name": "Lone Wolf",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "lone-wolf",
+    "quickNotes": "Lone Wolf Defense: You are granted advantage on saving throws against your own abilities.",
+    "description": "<p>You have spent much of your life relying upon yourself rather than companions, institutions, or family. Independence keeps you alive, but trusting others does not come easily.</p><p><strong>Skills:</strong> Hide (Covert), Bushcraft (Survival), Observation (Sensory)</p><p><strong>Lone Wolf Defense:</strong> You are granted advantage on saving throws against your own abilities.</p><p><strong>Uses Attribute:</strong> Strength</p>",
+    "category": "Outcast, Exile & Survival",
+    "subSkills": [
+      {
+        "category": "covert",
+        "name": "Hide"
+      },
+      {
+        "category": "survival",
+        "name": "Bushcraft"
+      },
+      {
+        "category": "sensory",
+        "name": "Observation"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Hide (Covert), Bushcraft (Survival), Observation (Sensory)",
+    "feature": "Lone Wolf Defense: You are granted advantage on saving throws against your own abilities.",
+    "attribute": "str",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.EgeSOVGTNiLAfELL",
+        "name": "Lone Wolf Defense",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "r2bQ4VVsNJPukZOc",
+  "sort": 35,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

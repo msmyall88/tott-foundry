@@ -1,0 +1,39 @@
+{
+  "_id": "KeToPUBnLBGlQgrn",
+  "_key": "!items!KeToPUBnLBGlQgrn",
+  "name": "Bipolar Disorder (Sorrow)",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "bipolar-disorder-sorrow",
+    "quickNotes": "Whenever you become the target of a spell or effect that changes your emotions, you instead become inflicted…",
+    "description": "<p><strong>Category:</strong> Mental Disorder</p><h3>Negative</h3><ul><li>Whenever you become the target of a spell or effect that changes your emotions, you instead become inflicted with the depressed condition.</li><li>The depressed condition for your character does not go away until a short rest is taken.</li><li>If you take a short rest while under the effects of the depressed condition, you only receive half the benefits of a short rest.</li></ul><h3>Positive / Recovery</h3><p>While under the effects of the depressed condition, you no longer make attack rolls with disadvantage and instead make them normally.</p>",
+    "featureType": "flaw",
+    "category": "Mental Disorder",
+    "positive": "While under the effects of the depressed condition, you no longer make attack rolls with disadvantage and instead make them normally.",
+    "negative": "• Whenever you become the target of a spell or effect that changes your emotions, you instead become inflicted with the depressed condition. • The depressed condition for your character does not go away until a short rest is taken. • If you take a short rest while under the effects of the depressed condition, you only receive half the benefits of a short rest.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "3csIzqhLPgtKiiS3",
+  "sort": 33,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

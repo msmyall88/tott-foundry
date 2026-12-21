@@ -1,0 +1,55 @@
+{
+  "_id": "Qwc7V5qirvIrPplp",
+  "_key": "!items!Qwc7V5qirvIrPplp",
+  "name": "Harlot",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "harlot",
+    "quickNotes": "Sells sexual services in streets, taverns, brothels, or informal arrangements.",
+    "description": "<p>Sells sexual services in streets, taverns, brothels, or informal arrangements.</p><p><strong>Attribute:</strong> Charisma · <strong>Skills:</strong> Carnal (Personal), Seduction (Social), Body Reading (Sensory)</p><p><strong>Wages:</strong> N 9 / B 12 / E 15.6 / M 19.8 IP/day</p><p><strong>Tools:</strong> A: Grooming kit, perfume, clean linens; B: Cosmetics, spare clothing, personal protection</p>",
+    "attribute": "cha",
+    "subSkills": [
+      {
+        "category": "personal",
+        "name": "Carnal"
+      },
+      {
+        "category": "social",
+        "name": "Seduction"
+      },
+      {
+        "category": "sensory",
+        "name": "Body Reading"
+      }
+    ],
+    "skills": "Carnal (Personal), Seduction (Social), Body Reading (Sensory)",
+    "competency": "base",
+    "wages": {
+      "novice": 9.0,
+      "base": 12.0,
+      "expert": 15.6,
+      "master": 19.8
+    },
+    "toolsA": "Grooming kit, perfume, clean linens",
+    "toolsB": "Cosmetics, spare clothing, personal protection",
+    "toolChoice": "a",
+    "wage": "N 9 / B 12 / E 15.6 / M 19.8 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 44,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "_id": "aKDHxDQzrbgM9ciB",
+  "_key": "!items!aKDHxDQzrbgM9ciB",
+  "name": "Vow of Charity",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "vow-of-charity",
+    "quickNotes": "You can no longer accept/negotiate payment (unless offered) for deeds, quests, or tasks completed for others.",
+    "description": "<p><strong>Category:</strong> Vow</p><h3>Negative</h3><ul><li>You can no longer accept/negotiate payment (unless offered) for deeds, quests, or tasks completed for others.</li><li>You can no longer walk by a needy, homeless, or downtrodden individual without offering some form of aid.</li><li>You can no longer refuse strangers who ask you for acts of kindness or compassion.</li><li>If you break this vow, take 3d6 points of exhaustion damage for each offense.</li><li>If you break this vow one attribute is permanently reduced by 1 at random each offense.</li></ul>",
+    "featureType": "flaw",
+    "category": "Vow",
+    "positive": "",
+    "negative": "• You can no longer accept/negotiate payment (unless offered) for deeds, quests, or tasks completed for others. • You can no longer walk by a needy, homeless, or downtrodden individual without offering some form of aid. • You can no longer refuse strangers who ask you for acts of kindness or compassion. • If you break this vow, take 3d6 points of exhaustion damage for each offense. • If you break this vow one attribute is permanently reduced by 1 at random each offense.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "SJupsjPNuCBOqck7",
+  "sort": 68,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

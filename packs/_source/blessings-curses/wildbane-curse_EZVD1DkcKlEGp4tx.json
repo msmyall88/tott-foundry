@@ -1,0 +1,40 @@
+{
+  "_id": "EZVD1DkcKlEGp4tx",
+  "_key": "!items!EZVD1DkcKlEGp4tx",
+  "name": "Wildbane Curse",
+  "type": "feature",
+  "img": "systems/tott/assets/conditions/cursed.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "wildbane-curse",
+    "quickNotes": "Animals, Beasts, Elementals, and Vermin are always Unfriendly toward you.",
+    "description": "<p><strong>Domains:</strong> Animal, Curses, Elementalism, Forest, Hate, Nature, Oppression, Prejudice, Survival, Vermin, Wild</p><h3>Negative</h3><p>Animals, Beasts, Elementals, and Vermin are always Unfriendly toward you. Hostile creatures of those Types target you before other creatures. They have Advantage on Saving Throws against your Spells and Abilities.</p>",
+    "featureType": "curse",
+    "category": "Animal, Curses, Elementalism, Forest, Hate, Nature, Oppression, Prejudice, Survival, Vermin, Wild",
+    "positive": "",
+    "negative": "Animals, Beasts, Elementals, and Vermin are always Unfriendly toward you. Hostile creatures of those Types target you before other creatures. They have Advantage on Saving Throws against your Spells and Abilities.",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "HLtYcOPXaIf1GCPN",
+  "sort": 34,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

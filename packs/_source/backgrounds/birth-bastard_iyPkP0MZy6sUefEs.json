@@ -1,0 +1,56 @@
+{
+  "_id": "iyPkP0MZy6sUefEs",
+  "_key": "!items!iyPkP0MZy6sUefEs",
+  "name": "Birth (Bastard)",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "birth-bastard",
+    "quickNotes": "Bastards Claim: When facing a challenge from a non-noble you may throw your name into the mix, granting y…",
+    "description": "<p>You were born outside a recognized noble or royal marriage. Your blood may give you a claim to status, property, or inheritance, but proving that claim may bring as many enemies as opportunities.</p><p><strong>Skills:</strong> Genealogy (Knowledge), Etiquette (Social), Detect Lies (Sensory)</p><p><strong>Bastards Claim:</strong> When facing a challenge from a non-noble you may throw your name into the mix, granting you a +1d4 bonus on Social Checks. Usable a number of times per day equal to your Charisma modifier, minimum of one.</p><p><strong>Uses Attribute:</strong> Charisma</p>",
+    "category": "Childhood, Birth & Family",
+    "subSkills": [
+      {
+        "category": "knowledge",
+        "name": "Genealogy"
+      },
+      {
+        "category": "social",
+        "name": "Etiquette"
+      },
+      {
+        "category": "sensory",
+        "name": "Detect Lies"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Genealogy (Knowledge), Etiquette (Social), Detect Lies (Sensory)",
+    "feature": "Bastards Claim: When facing a challenge from a non-noble you may throw your name into the mix, granting you a +1d4 bonus on Social Checks. Usable a number of times per day equal to your Charisma modifier, minimum of one.",
+    "attribute": "cha",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.Tno1YY4wV0s2gtVZ",
+        "name": "Bastards Claim",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "qAZSRN9ySuXl0iwz",
+  "sort": 7,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

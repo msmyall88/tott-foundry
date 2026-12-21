@@ -1,0 +1,34 @@
+{
+  "_id": "UflPtavX3mBdBPFp",
+  "_key": "!items!UflPtavX3mBdBPFp",
+  "name": "Guard & The White Elf",
+  "type": "faction",
+  "img": "icons/svg/temple.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "guard-the-white-elf",
+    "quickNotes": "Light, Loyalty, Peace, Protection, Safety",
+    "description": "<p><strong>Chosen Skills:</strong> Assist — Combat Medicine, Diagnosis, First Aid; Crafting — Herbalism; Knowledge — Botany.</p><p><strong>Chosen Weapons:</strong> Monk's Spade; Sickle.</p><p><strong>Holy Symbol:</strong> A lantern holding a beaming ball of light.</p><p><strong>Domains:</strong> Light, Loyalty, Peace, Protection, Safety.</p><p><strong>Dogma:</strong> Peace is not passive; it is watched over, lit, and defended. Followers must protect homes, roads, children, and sleeping communities, casting light into places where danger hides and never abandoning those placed under their care.</p>",
+    "factionType": "religious",
+    "deity": "Guard & The White Elf",
+    "domains": "Light, Loyalty, Peace, Protection, Safety",
+    "headquarters": "",
+    "leader": "Guard & The White Elf",
+    "member": false
+  },
+  "effects": [],
+  "folder": "1Ar6FTJQvMzRstPO",
+  "sort": 3,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

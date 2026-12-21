@@ -1,0 +1,54 @@
+{
+  "_id": "OgQlqCyrEXHft4I9",
+  "_key": "!items!OgQlqCyrEXHft4I9",
+  "name": "Patrons Whisper II",
+  "type": "feature",
+  "img": "systems/tott/assets/equipment/eldritch-focus.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "patrons-whisper-ii",
+    "quickNotes": "Once per day, make one Social, Magical, or Sensory Check with Advantage. (Twice per day)",
+    "description": "<p>Twice per day.</p><p><em>Upgrades Patrons Whisper I:</em> Once per day, make one Social, Magical, or Sensory Check with Advantage.</p>",
+    "featureType": "class",
+    "category": "Warlock & Witch",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Warlock & Witch 4",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Warlock & Witch: 4"
+        }
+      ]
+    },
+    "activationMode": "limited",
+    "uses": {
+      "value": 2,
+      "max": "2",
+      "per": "day"
+    },
+    "activation": {
+      "type": "special",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "xhiv2Ec5lwVpDFKz",
+  "sort": 40,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "_id": "w9kzQjA54yhEp32r",
+  "_key": "!items!w9kzQjA54yhEp32r",
+  "name": "Endure the Empty (Tortung Kaptle)",
+  "type": "feature",
+  "img": "systems/tott/assets/folk/scale.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "endure-the-empty-tortung-kaptle",
+    "quickNotes": "Your movement speed is reduced by 5 feet.",
+    "description": "<p>Your movement speed is reduced by 5 feet. Hunger and thirst accumulate at half the rate.</p>",
+    "featureType": "ethnic",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "SWBPSTBgpCO2wbQ4",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

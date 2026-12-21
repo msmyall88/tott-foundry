@@ -1,0 +1,40 @@
+{
+  "_id": "iisx5pX0w6am10c1",
+  "_key": "!items!iisx5pX0w6am10c1",
+  "name": "Dried Meat, 1 lb",
+  "type": "equipment",
+  "img": "icons/svg/regen.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "dried-meat-1-lb",
+    "quickNotes": "Durable travel food requiring little preparation.",
+    "description": "<p>Durable travel food requiring little preparation.</p><p><em>Survival Supplies</em> · Listed price: ~10 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 10.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "consumable",
+    "consumable": true,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "soUMYCF9CmaJ6g8f",
+  "sort": 135,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,5 @@
+<ul class="tag-list subskill-tags">
+  {{#each subSkills}}
+  <li class="tag" data-tooltip="{{tooltip}}"><span class="cat">{{categoryLabel}}:</span> {{name}}{{#if @root.editable}} <a data-action="arrayRemove" data-path="system.subSkills" data-index="{{index}}"><i class="fa-solid fa-xmark"></i></a>{{/if}}</li>
+  {{else}}<li class="empty">—</li>{{/each}}
+</ul>

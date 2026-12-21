@@ -1,0 +1,39 @@
+{
+  "_id": "cBvQYLBplNAmqLf3",
+  "_key": "!items!cBvQYLBplNAmqLf3",
+  "name": "Asthma",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "asthma",
+    "quickNotes": "Whenever you are exposed to heavy dust, smoke, airborne poison, dense fog, or dangerous inhalants you make sa…",
+    "description": "<p><strong>Category:</strong> Health Disorder</p><h3>Negative</h3><ul><li>Whenever you are exposed to heavy dust, smoke, airborne poison, dense fog, or dangerous inhalants you make saving throws with disadvantage.</li><li>On a failed saving throw against an inhalant based effect, you are stunned and cannot act until the beginning of your next turn.</li><li>The maximum amount of time you may hold your breath is reduced by half.</li><li>Each round you are exposed to inhalant based effects (regardless of successful saving throw) take 1d6 points of fatigue damage.</li></ul>",
+    "featureType": "flaw",
+    "category": "Health Disorder",
+    "positive": "",
+    "negative": "• Whenever you are exposed to heavy dust, smoke, airborne poison, dense fog, or dangerous inhalants you make saving throws with disadvantage. • On a failed saving throw against an inhalant based effect, you are stunned and cannot act until the beginning of your next turn. • The maximum amount of time you may hold your breath is reduced by half. • Each round you are exposed to inhalant based effects (regardless of successful saving throw) take 1d6 points of fatigue damage.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "e4LbJzU1Lz2V8PT2",
+  "sort": 22,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

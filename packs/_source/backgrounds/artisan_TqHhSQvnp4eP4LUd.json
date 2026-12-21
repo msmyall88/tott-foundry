@@ -1,0 +1,57 @@
+{
+  "_id": "TqHhSQvnp4eP4LUd",
+  "_key": "!items!TqHhSQvnp4eP4LUd",
+  "name": "Artisan",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "artisan",
+    "quickNotes": "Artisan Practice: When appraising the goods of another person, as long as you possess the craft you may gai…",
+    "description": "<p>You earned your living producing or repairing useful goods through practiced craftsmanship. You understand customers, materials, workmanship, and the difference between something merely finished and something made well.</p><p><strong>Skills:</strong> Any One (Crafting), Appraise (Mercantile), Business (Academics)</p><p><strong>Artisan Practice:</strong> When appraising the goods of another person, as long as you possess the craft you may gain a +1d4 bonus. Usable a number of times per day equal to your Intelligence modifier, minimum of one.</p><p><strong>Uses Attribute:</strong> Intelligence</p>",
+    "category": "Labor, Trade & Craft",
+    "subSkills": [
+      {
+        "category": "mercantile",
+        "name": "Appraise"
+      },
+      {
+        "category": "academics",
+        "name": "Business"
+      }
+    ],
+    "skillChoices": [
+      {
+        "category": "crafting",
+        "count": 1
+      }
+    ],
+    "skills": "Any One (Crafting), Appraise (Mercantile), Business (Academics)",
+    "feature": "Artisan Practice: When appraising the goods of another person, as long as you possess the craft you may gain a +1d4 bonus. Usable a number of times per day equal to your Intelligence modifier, minimum of one.",
+    "attribute": "int",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.cfF1FR8xiE2ktUca",
+        "name": "Artisan Practice",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "oBGE0QWtT9zcnYFG",
+  "sort": 17,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

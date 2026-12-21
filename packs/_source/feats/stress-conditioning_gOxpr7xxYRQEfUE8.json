@@ -1,0 +1,65 @@
+{
+  "_id": "gOxpr7xxYRQEfUE8",
+  "_key": "!items!gOxpr7xxYRQEfUE8",
+  "name": "Stress Conditioning",
+  "type": "feature",
+  "img": "icons/svg/combat.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "stress-conditioning",
+    "quickNotes": "While you are under the effects of a wound or injury, you are granted a +3 bonus on saving throws to prevent…",
+    "description": "<p>While you are under the effects of a wound or injury, you are granted a +3 bonus on saving throws to prevent further wounds or injuries.</p>",
+    "featureType": "feat",
+    "category": "General, Combat",
+    "xpCost": 400,
+    "requirements": {
+      "text": "Constitution 16+ or Discipline 16+",
+      "mode": "any",
+      "enforce": true,
+      "list": [
+        {
+          "type": "attr",
+          "key": "con",
+          "value": "16"
+        },
+        {
+          "type": "attr",
+          "key": "dis",
+          "value": "16"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [
+      {
+        "label": "Stress Conditioning (while wounded)",
+        "target": "save",
+        "type": "bonus",
+        "value": "3",
+        "optional": true,
+        "enabled": true
+      }
+    ],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "pzOzJdnc9J0bHQoE",
+  "sort": 118,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

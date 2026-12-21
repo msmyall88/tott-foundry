@@ -1,0 +1,34 @@
+{
+  "_id": "8QMkNiIEAhGYRGn9",
+  "_key": "!items!8QMkNiIEAhGYRGn9",
+  "name": "Vathprank, Idol of Monsoon",
+  "type": "faction",
+  "img": "icons/svg/temple.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "vathprank-idol-of-monsoon",
+    "quickNotes": "Chaos, Community, Nature, Water, Weather, Wind",
+    "description": "<p><strong>Chosen Skills:</strong> Personal — Boating; Social — Arbitration, Leadership; Survival — Wave Reading, Weather Sense.</p><p><strong>Chosen Weapons:</strong> Eku; Trident.</p><p><strong>Holy Symbol:</strong> A twisted, gnarled branch.</p><p><strong>Domains:</strong> Chaos, Community, Nature, Water, Weather, Wind.</p><p><strong>Dogma:</strong> Storms reveal whether a community is real. Followers must reconcile, prepare, shelter one another, and dance with chaos before weather decides who was alone.</p>",
+    "factionType": "religious",
+    "deity": "Vathprank, Idol of Monsoon",
+    "domains": "Chaos, Community, Nature, Water, Weather, Wind",
+    "headquarters": "",
+    "leader": "Vathprank, Idol of Monsoon",
+    "member": false
+  },
+  "effects": [],
+  "folder": "SjBPXHfRqT4MrI7Q",
+  "sort": 15,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

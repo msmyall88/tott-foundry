@@ -1,0 +1,44 @@
+{
+  "_id": "KxHlab5naC47gAcc",
+  "_key": "!items!KxHlab5naC47gAcc",
+  "name": "Cloak Pin",
+  "type": "armor",
+  "img": "systems/tott/assets/equipment/accessory.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "cloak-pin",
+    "quickNotes": "Overlayer accessory",
+    "description": "",
+    "quantity": 1,
+    "weight": 0.2,
+    "value": 29,
+    "location": "carried",
+    "identified": true,
+    "durability": 6,
+    "hp": {
+      "value": 9,
+      "max": 9
+    },
+    "slot": "overlayer",
+    "category": "accessory",
+    "ac": 0.005,
+    "dp": 0.008,
+    "dr": 0.005,
+    "cp": 0.006
+  },
+  "effects": [],
+  "folder": "vZ4xEtrNaKRJcnjT",
+  "sort": 46,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "_id": "Ctjr6e9bYv4o7RRX",
+  "_key": "!items!Ctjr6e9bYv4o7RRX",
+  "name": "Roadside Contacts III",
+  "type": "feature",
+  "img": "icons/svg/sound.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "roadside-contacts-iii",
+    "quickNotes": "+2 Social Checks to locate lodging, places, or people in settlements containing… (Bonus becomes +6)",
+    "description": "<p>Bonus becomes +6.</p><p><em>Upgrades Roadside Contacts II:</em> +2 Social Checks to locate lodging, places, or people in settlements containing an inn, tavern, theater, fair, or public gathering hall. Bonus becomes +4.</p>",
+    "featureType": "class",
+    "category": "Minstrel",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Minstrel 9",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Minstrel: 9"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "KoehgfaLvk6IEfzr",
+  "sort": 90,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "_id": "SF2wF4qgl12G6Uyo",
+  "_key": "!items!SF2wF4qgl12G6Uyo",
+  "name": "Lasting Creation II",
+  "type": "feature",
+  "img": "icons/svg/clockwork.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "lasting-creation-ii",
+    "quickNotes": "Items you craft gain +1 Durability and +10% HP, minimum 1. (+1 Durability and +20% HP)",
+    "description": "<p>+1 Durability and +20% HP.</p><p><em>Upgrades Lasting Creation I:</em> Items you craft gain +1 Durability and +10% HP, minimum 1.</p>",
+    "featureType": "class",
+    "category": "Craftsman",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Craftsman 6",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Craftsman: 6"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "bpaJg9vSLAdoZX90",
+  "sort": 60,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "_id": "mULVw3QhU6Q0CRO0",
+  "_key": "!items!mULVw3QhU6Q0CRO0",
+  "name": "Lamellar Set",
+  "type": "armor",
+  "img": "systems/tott/assets/equipment/medium-armor.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "lamellar-set",
+    "quickNotes": "Medium Armor · AC 4.02, DP 1.46, CP 3.06",
+    "description": "<p>Medium Armor set of 3 pieces.</p>",
+    "quantity": 1,
+    "weight": 28.7,
+    "value": 1429,
+    "location": "carried",
+    "identified": true,
+    "hp": {
+      "value": 189,
+      "max": 189
+    },
+    "slot": "set",
+    "category": "medium",
+    "pieces": 3,
+    "ac": 4.02,
+    "dp": 1.46,
+    "dr": 0.84,
+    "cp": 3.06,
+    "mac": 0,
+    "cover": 0
+  },
+  "effects": [],
+  "folder": "qChtFhUBw4e8wvT6",
+  "sort": 15,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "_id": "mQn1dSxqSfJjsgSg",
+  "_key": "!items!mQn1dSxqSfJjsgSg",
+  "name": "Encore II",
+  "type": "feature",
+  "img": "icons/svg/sound.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "encore-ii",
+    "quickNotes": "Spend Influence as a Reaction when an ally succeeds a d20 roll; they repeat the… (Spend up to two Influence and allow two additional repetitions)",
+    "description": "<p>Spend up to two Influence and allow two additional repetitions.</p><p><em>Upgrades Encore I:</em> Spend Influence as a Reaction when an ally succeeds a d20 roll; they repeat the Action without consuming an Action and add Influence Die result as a  bonus.</p>",
+    "featureType": "class",
+    "category": "Minstrel",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Minstrel 5",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Minstrel: 5"
+        }
+      ]
+    },
+    "activationMode": "activated",
+    "activation": {
+      "type": "reaction",
+      "cost": 1,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "KoehgfaLvk6IEfzr",
+  "sort": 51,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

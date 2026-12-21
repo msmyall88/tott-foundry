@@ -1,0 +1,42 @@
+{
+  "_id": "VEU2m8SCkIVxJ2AB",
+  "_key": "!items!VEU2m8SCkIVxJ2AB",
+  "name": "Everyday I’m Smuggling",
+  "type": "feature",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "everyday-i-m-smuggling",
+    "quickNotes": "When concealing cargo, goods, or items you may add a +1d4 bonus to skill checks made to hide the items or avo…",
+    "description": "<p>When concealing cargo, goods, or items you may add a +1d4 bonus to skill checks made to hide the items or avoid their detection. This is usable a number of times per day equal to your Wisdom modifier, minimum of one..</p>",
+    "featureType": "background",
+    "category": "Smuggler",
+    "durationText": "Permanent",
+    "activationMode": "limited",
+    "uses": {
+      "value": 1,
+      "max": "max(1, @wis)",
+      "per": "day"
+    },
+    "activation": {
+      "type": "special",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "eJgvnfsxV7bfSdvK",
+  "sort": 16,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

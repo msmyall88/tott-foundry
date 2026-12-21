@@ -1,0 +1,39 @@
+{
+  "_id": "nayBiCoDWjsueyjq",
+  "_key": "!items!nayBiCoDWjsueyjq",
+  "name": "Anemia",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "anemia",
+    "quickNotes": "Whenever you take bleeding damage you take twice as much damage.",
+    "description": "<p><strong>Category:</strong> Health Disorder</p><h3>Negative</h3><ul><li>Whenever you take bleeding damage you take twice as much damage.</li><li>You make checks related to prolonged activities with disadvantage (ie forced marches).</li><li>If you have fatigue damage equal to or greater than your constitution modifier your movement speed is reduced by half.</li></ul>",
+    "featureType": "flaw",
+    "category": "Health Disorder",
+    "positive": "",
+    "negative": "• Whenever you take bleeding damage you take twice as much damage. • You make checks related to prolonged activities with disadvantage (ie forced marches). • If you have fatigue damage equal to or greater than your constitution modifier your movement speed is reduced by half.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "e4LbJzU1Lz2V8PT2",
+  "sort": 20,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

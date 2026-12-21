@@ -1,0 +1,40 @@
+{
+  "_id": "sjtgngwX2iyKu70j",
+  "_key": "!items!sjtgngwX2iyKu70j",
+  "name": "Scroll",
+  "type": "equipment",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "scroll",
+    "quickNotes": "Portable written record or document.",
+    "description": "<p>Portable written record or document.</p><p><em>Writing &amp; Records</em> · Listed price: 14 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 14.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "object",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "R1olfBoaZdiiUKBb",
+  "sort": 156,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

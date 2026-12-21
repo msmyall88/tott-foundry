@@ -1,0 +1,40 @@
+{
+  "_id": "prXXhKhIWupSRJUw",
+  "_key": "!items!prXXhKhIWupSRJUw",
+  "name": "Climbing Spikes",
+  "type": "equipment",
+  "img": "icons/svg/net.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "climbing-spikes",
+    "quickNotes": "Assists climbing trees, ice, masonry, or steep terrain where appropriate.",
+    "description": "<p>Assists climbing trees, ice, masonry, or steep terrain where appropriate.</p><p><em>Climbing &amp; Rigging</em> · Listed price: ~35 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 35.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "2UPMfHGBVnl0GDgp",
+  "sort": 21,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

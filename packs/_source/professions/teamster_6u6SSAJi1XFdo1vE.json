@@ -1,0 +1,55 @@
+{
+  "_id": "6u6SSAJi1XFdo1vE",
+  "_key": "!items!6u6SSAJi1XFdo1vE",
+  "name": "Teamster",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "teamster",
+    "quickNotes": "Drives teams of horses, oxen, or mules that haul carts and wagons over roads.",
+    "description": "<p>Drives teams of horses, oxen, or mules that haul carts and wagons over roads.</p><p><strong>Attribute:</strong> Constitution · <strong>Skills:</strong> Wagoneering (Personal), Animal Handling (Survival), Navigation (Survival)</p><p><strong>Wages:</strong> N 17.6 / B 22 / E 27.5 / M 33 IP/day</p><p><strong>Tools:</strong> A: Harness tools, whip, spare tack; B: Grease pot, rope, wagon jack</p>",
+    "attribute": "con",
+    "subSkills": [
+      {
+        "category": "personal",
+        "name": "Wagoneering"
+      },
+      {
+        "category": "survival",
+        "name": "Animal Handling"
+      },
+      {
+        "category": "survival",
+        "name": "Navigation"
+      }
+    ],
+    "skills": "Wagoneering (Personal), Animal Handling (Survival), Navigation (Survival)",
+    "competency": "base",
+    "wages": {
+      "novice": 17.6,
+      "base": 22.0,
+      "expert": 27.5,
+      "master": 33.0
+    },
+    "toolsA": "Harness tools, whip, spare tack",
+    "toolsB": "Grease pot, rope, wagon jack",
+    "toolChoice": "a",
+    "wage": "N 17.6 / B 22 / E 27.5 / M 33 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 93,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

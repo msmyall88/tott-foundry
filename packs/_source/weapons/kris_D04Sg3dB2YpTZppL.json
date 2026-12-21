@@ -1,0 +1,71 @@
+{
+  "_id": "D04Sg3dB2YpTZppL",
+  "_key": "!items!D04Sg3dB2YpTZppL",
+  "name": "Kris",
+  "type": "weapon",
+  "img": "systems/tott/assets/equipment/dagger.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "kris",
+    "quickNotes": "1d4 Slashing · Light, Lethal",
+    "description": "<p><em>Daggers</em></p>",
+    "quantity": 1,
+    "weight": 1.2,
+    "value": 119,
+    "location": "carried",
+    "craftLevel": "common",
+    "identified": true,
+    "durability": 5,
+    "hp": {
+      "value": 5,
+      "max": 5
+    },
+    "slot": "none",
+    "category": "dagger",
+    "hands": "one",
+    "grip": "one",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 19,
+    "critFailure": 1,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d4",
+          "type": "slashing"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "2d4",
+          "type": "slashing"
+        }
+      ]
+    },
+    "keywords": [
+      "Light",
+      "Lethal"
+    ],
+    "notes": "",
+    "range": {
+      "normal": 0,
+      "long": 0,
+      "reach": 5
+    }
+  },
+  "effects": [],
+  "folder": "nznIrKWOe1rgcgVM",
+  "sort": 30,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

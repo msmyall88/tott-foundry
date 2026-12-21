@@ -1,0 +1,49 @@
+{
+  "_id": "bB1FWBi2MHYPnpEV",
+  "_key": "!items!bB1FWBi2MHYPnpEV",
+  "name": "Borrowed Power III",
+  "type": "feature",
+  "img": "systems/tott/assets/equipment/eldritch-focus.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "borrowed-power-iii",
+    "quickNotes": "Spend up to 1 additional unspent Spellpower when casting to upcast by that amou… (Spend up to 3 additional Spellpower for upcasting)",
+    "description": "<p>Spend up to 3 additional Spellpower for upcasting.</p><p><em>Upgrades Borrowed Power II:</em> Spend up to 1 additional unspent Spellpower when casting to upcast by that amount. Spend up to 2 additional Spellpower for upcasting.</p>",
+    "featureType": "class",
+    "category": "Warlock & Witch",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Warlock & Witch 10",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Warlock & Witch: 10"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "xhiv2Ec5lwVpDFKz",
+  "sort": 102,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

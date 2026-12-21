@@ -1,0 +1,56 @@
+{
+  "_id": "h6GfDdubZssse6K1",
+  "_key": "!items!h6GfDdubZssse6K1",
+  "name": "Near Death Experience",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "near-death-experience",
+    "quickNotes": "Deathly Revelation: When dropped to or below 0 hit points you may regain 1d4 hit-points.",
+    "description": "<p>You came close enough to death to believe your life should have ended. Surviving changed your priorities, leaving you determined to experience, accomplish, or understand things you once took for granted.</p><p><strong>Skills:</strong> First Aid (Assist), Pareidolia (Sensory), Lingering Spell (Magical)</p><p><strong>Deathly Revelation:</strong> When dropped to or below 0 hit points you may regain 1d4 hit-points. Usable a number of times per day equal to your Discipline modifier.</p><p><strong>Uses Attribute:</strong> Discipline</p>",
+    "category": "Loss, Death & Trauma",
+    "subSkills": [
+      {
+        "category": "assist",
+        "name": "First Aid"
+      },
+      {
+        "category": "sensory",
+        "name": "Pareidolia"
+      },
+      {
+        "category": "magical",
+        "name": "Lingering Spell"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "First Aid (Assist), Pareidolia (Sensory), Lingering Spell (Magical)",
+    "feature": "Deathly Revelation: When dropped to or below 0 hit points you may regain 1d4 hit-points. Usable a number of times per day equal to your Discipline modifier.",
+    "attribute": "dis",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.w0pafveHY5NCdXOK",
+        "name": "Deathly Revelation",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "PT3PX7vp6BjeaYkP",
+  "sort": 26,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

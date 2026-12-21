@@ -1,0 +1,56 @@
+{
+  "_id": "8SC3tYHuJfX4iTNV",
+  "_key": "!items!8SC3tYHuJfX4iTNV",
+  "name": "War (Refugee)",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "war-refugee",
+    "quickNotes": "War Adverse: Whenever you are in an area of war, in fighting, or faction wars, you may get an innate s…",
+    "description": "<p>War destroyed or made your homeland too dangerous to remain. You survived displacement, scarcity, and uncertainty while carrying whatever pieces of your former life you could save.</p><p><strong>Skills:</strong> Move Silently (Covert), Rationing (Survival), Scrounging (Gathering)</p><p><strong>War Adverse:</strong> Whenever you are in an area of war, in fighting, or faction wars, you may get an innate sense as to which side someone aligns with. Usable a number of times per day equal to your Perception modifier, minimum of one.</p><p><strong>Uses Attribute:</strong> Perception</p>",
+    "category": "War, Soldiering & Conflict",
+    "subSkills": [
+      {
+        "category": "covert",
+        "name": "Move Silently"
+      },
+      {
+        "category": "survival",
+        "name": "Rationing"
+      },
+      {
+        "category": "gathering",
+        "name": "Scrounging"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Move Silently (Covert), Rationing (Survival), Scrounging (Gathering)",
+    "feature": "War Adverse: Whenever you are in an area of war, in fighting, or faction wars, you may get an innate sense as to which side someone aligns with. Usable a number of times per day equal to your Perception modifier, minimum of one.",
+    "attribute": "per",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.5ddUWwqdIIfdC7RD",
+        "name": "War Adverse",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "RfSjrCCohrdGUjwV",
+  "sort": 61,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

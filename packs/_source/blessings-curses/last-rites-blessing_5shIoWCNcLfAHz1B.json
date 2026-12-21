@@ -1,0 +1,40 @@
+{
+  "_id": "5shIoWCNcLfAHz1B",
+  "_key": "!items!5shIoWCNcLfAHz1B",
+  "name": "Last Rites Blessing",
+  "type": "feature",
+  "img": "icons/svg/angel.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "last-rites-blessing",
+    "quickNotes": "Creatures you land the killing blow against cannot rise as Undead.",
+    "description": "<p><strong>Domains:</strong> Blessings, Cessation, Death, Decay, Forgiveness, Life, Mortality, Mourning, Protection, Purity, Safety, Spirits, Truth, Undeath</p><h3>Positive</h3><p>Creatures you land the killing blow against cannot rise as Undead. Corpses of creatures slain by you do not rot or attract scavengers. Automatically know the name, Profession, and next of kin of anyone you slay.</p>",
+    "featureType": "blessing",
+    "category": "Blessings, Cessation, Death, Decay, Forgiveness, Life, Mortality, Mourning, Protection, Purity, Safety, Spirits, Truth, Undeath",
+    "positive": "Creatures you land the killing blow against cannot rise as Undead. Corpses of creatures slain by you do not rot or attract scavengers. Automatically know the name, Profession, and next of kin of anyone you slay.",
+    "negative": "",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "PwlmRld1dmPoSQO7",
+  "sort": 21,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

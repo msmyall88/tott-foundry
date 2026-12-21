@@ -1,0 +1,56 @@
+{
+  "_id": "OngZwpc14y8goVd8",
+  "_key": "!items!OngZwpc14y8goVd8",
+  "name": "Apprenticeship (Merchant)",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "apprenticeship-merchant",
+    "quickNotes": "Merchant Practice: When negotiating sale prices for goods you have made or services you can render you may a…",
+    "description": "<p>You learned trade beneath an experienced merchant, accompanying deals, caravans, markets, and negotiations. You understand that value depends as much upon timing and persuasion as the goods themselves.</p><p><strong>Skills:</strong> Merchanting (Mercantile), Negotiation (Social), Accounting (Academics)</p><p><strong>Merchant Practice:</strong> When negotiating sale prices for goods you have made or services you can render you may add a +1d4 bonus to the Social or Mercantile checks. Usable a number of times per day equal to your Charisma modifier, minimum of one.</p><p><strong>Uses Attribute:</strong> Charisma</p>",
+    "category": "Apprenticeship, Training & Education",
+    "subSkills": [
+      {
+        "category": "mercantile",
+        "name": "Merchanting"
+      },
+      {
+        "category": "social",
+        "name": "Negotiation"
+      },
+      {
+        "category": "academics",
+        "name": "Accounting"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Merchanting (Mercantile), Negotiation (Social), Accounting (Academics)",
+    "feature": "Merchant Practice: When negotiating sale prices for goods you have made or services you can render you may add a +1d4 bonus to the Social or Mercantile checks. Usable a number of times per day equal to your Charisma modifier, minimum of one.",
+    "attribute": "cha",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.VJELhhtoRGatzGTy",
+        "name": "Merchant Practice",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "dyFsb98trMNK5bzm",
+  "sort": 4,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

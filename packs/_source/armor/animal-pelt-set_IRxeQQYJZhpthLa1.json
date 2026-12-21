@@ -1,0 +1,46 @@
+{
+  "_id": "IRxeQQYJZhpthLa1",
+  "_key": "!items!IRxeQQYJZhpthLa1",
+  "name": "Animal Pelt Set",
+  "type": "armor",
+  "img": "systems/tott/assets/equipment/light-armor.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "animal-pelt-set",
+    "quickNotes": "Light Armor · AC 2.79, DP 1.35, CP 1.74",
+    "description": "<p>Light Armor set of 5 pieces.</p>",
+    "quantity": 1,
+    "weight": 23.9,
+    "value": 610,
+    "location": "carried",
+    "identified": true,
+    "hp": {
+      "value": 137,
+      "max": 137
+    },
+    "slot": "set",
+    "category": "light",
+    "pieces": 5,
+    "ac": 2.79,
+    "dp": 1.35,
+    "dr": 0.53,
+    "cp": 1.74,
+    "mac": 0,
+    "cover": 0
+  },
+  "effects": [],
+  "folder": "LUOWmbTovpKGYjHw",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "_id": "AnmNe7VbfvJyPxKR",
+  "_key": "!items!AnmNe7VbfvJyPxKR",
+  "name": "Laundress",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "laundress",
+    "quickNotes": "Washes, boils, beats, dries, mends, and folds clothing and household linen.",
+    "description": "<p>Washes, boils, beats, dries, mends, and folds clothing and household linen.</p><p><strong>Attribute:</strong> Constitution · <strong>Skills:</strong> Laundry Washing (Personal), Deep Cleaning (Personal), Hygiene (Personal)</p><p><strong>Wages:</strong> N 6.75 / B 9 / E 11.7 / M 14.85 IP/day</p><p><strong>Tools:</strong> A: Broom, bucket, cloths; B: Soap, brush, laundry tub</p>",
+    "attribute": "con",
+    "subSkills": [
+      {
+        "category": "personal",
+        "name": "Laundry Washing"
+      },
+      {
+        "category": "personal",
+        "name": "Deep Cleaning"
+      },
+      {
+        "category": "personal",
+        "name": "Hygiene"
+      }
+    ],
+    "skills": "Laundry Washing (Personal), Deep Cleaning (Personal), Hygiene (Personal)",
+    "competency": "base",
+    "wages": {
+      "novice": 6.75,
+      "base": 9.0,
+      "expert": 11.7,
+      "master": 14.85
+    },
+    "toolsA": "Broom, bucket, cloths",
+    "toolsB": "Soap, brush, laundry tub",
+    "toolChoice": "a",
+    "wage": "N 6.75 / B 9 / E 11.7 / M 14.85 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 52,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

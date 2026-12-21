@@ -1,0 +1,20 @@
+{
+  "_id": "TAH2RmWp1hv30tIl",
+  "_key": "!folders!TAH2RmWp1hv30tIl",
+  "name": "Classes",
+  "type": "Item",
+  "folder": null,
+  "sorting": "a",
+  "sort": 0,
+  "color": "#1f3a7a",
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

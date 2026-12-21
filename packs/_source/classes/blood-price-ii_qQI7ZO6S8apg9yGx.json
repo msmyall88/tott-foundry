@@ -1,0 +1,49 @@
+{
+  "_id": "qQI7ZO6S8apg9yGx",
+  "_key": "!items!qQI7ZO6S8apg9yGx",
+  "name": "Blood Price II",
+  "type": "feature",
+  "img": "systems/tott/assets/equipment/eldritch-focus.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "blood-price-ii",
+    "quickNotes": "During a Short Rest, expend a Hit-Die to gain Temporary Spellpower equal to its… (Expend up to two Hit-Dice)",
+    "description": "<p>Expend up to two Hit-Dice.</p><p><em>Upgrades Blood Price I:</em> During a Short Rest, expend a Hit-Die to gain Temporary Spellpower equal to its result; no Healing is produced.</p>",
+    "featureType": "class",
+    "category": "Warlock & Witch",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Warlock & Witch 6",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Warlock & Witch: 6"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "xhiv2Ec5lwVpDFKz",
+  "sort": 61,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

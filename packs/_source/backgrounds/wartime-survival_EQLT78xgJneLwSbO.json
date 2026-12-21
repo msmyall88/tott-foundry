@@ -1,0 +1,42 @@
+{
+  "_id": "EQLT78xgJneLwSbO",
+  "_key": "!items!EQLT78xgJneLwSbO",
+  "name": "Wartime Survival",
+  "type": "feature",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "wartime-survival",
+    "quickNotes": "When entering or moving through an active battlezone you are granted a +1d4 on rolls to avoid ambushes or det…",
+    "description": "<p>When entering or moving through an active battlezone you are granted a +1d4 on rolls to avoid ambushes or detection. Usable a number of times per day equal to your Intelligence modifier, minimum of one.</p>",
+    "featureType": "background",
+    "category": "War (Survivor)",
+    "durationText": "Permanent",
+    "activationMode": "limited",
+    "uses": {
+      "value": 1,
+      "max": "max(1, @int)",
+      "per": "day"
+    },
+    "activation": {
+      "type": "special",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "eJgvnfsxV7bfSdvK",
+  "sort": 62,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,170 @@
+<section class="tab combat {{tab.cssClass}}" data-group="primary" data-tab="combat">
+  <div class="combat-grid">
+    <div class="panel defenses">
+      <h3>{{localize "TOTT.Defense.Title"}}</h3>
+      <table class="defense-table">
+        <thead><tr><th></th><th>{{localize "TOTT.Attr.Score"}}</th>{{#if editMode}}<th>{{localize "TOTT.Attr.Bonus"}}</th>{{#if isGM}}<th>{{localize "TOTT.Attr.Override"}}</th>{{/if}}{{/if}}</tr></thead>
+        <tbody>
+          {{#each (tottConfig "acKeys") as |label k|}}
+          <tr><td data-tooltip="{{lookup @root.system.breakdown k}}">{{label}}</td>
+            <td class="score">{{lookup (lookup @root.system.defenses k) "value"}}</td>
+            {{#if @root.editMode}}
+            <td><input type="number" name="system.defenses.{{k}}.bonus" value="{{lookup (lookup @root.source.defenses k) 'bonus'}}"></td>
+            {{#if @root.isGM}}<td><input type="number" name="system.defenses.{{k}}.override" value="{{lookup (lookup @root.source.defenses k) 'override'}}"></td>{{/if}}
+            {{/if}}
+          </tr>
+          {{/each}}
+        </tbody>
+      </table>
+      <div class="form-group"><label data-tooltip="TOTT.Defense.CoverHint">{{localize "TOTT.Defense.Cover"}}</label><input type="number" name="system.defenses.cover" value="{{source.defenses.cover}}" min="0" max="100"></div>
+      <div class="form-group"><label data-tooltip="TOTT.Combat.CritRatioHint">{{localize "TOTT.Combat.CritRatio"}}</label><span>{{system.critRatio.success}}–20 / 1–{{system.critRatio.failure}}</span></div>
+      {{#if editMode}}
+      <div class="form-row">
+        <div class="form-group"><label>{{localize "TOTT.Combat.CritWiden"}}</label><input type="number" name="system.critical.success" value="{{source.critical.success}}"></div>
+        <div class="form-group"><label>{{localize "TOTT.Combat.FumbleWiden"}}</label><input type="number" name="system.critical.failure" value="{{source.critical.failure}}"></div>
+      </div>
+      {{/if}}
+    </div>
+
+    <div class="panel actions-panel">
+      <h3>{{localize "TOTT.Actions.Title"}}</h3>
+      <table class="actions-table">
+        <thead><tr><th></th><th>{{localize "TOTT.Actions.Max"}}</th><th>{{localize "TOTT.Actions.Left"}}</th>{{#if editMode}}<th>{{localize "TOTT.Attr.Bonus"}}</th>{{/if}}</tr></thead>
+        <tbody>
+          {{#each actions}}
+          <tr data-tooltip="<strong>{{label}}</strong><br>{{sources}}">
+            <td>{{label}}</td>
+            <td class="score">{{max}}</td>
+            <td><input type="number" name="system.actions.{{key}}.value" value="{{value}}" min="0"></td>
+            {{#if @root.editMode}}<td><input type="number" name="system.actions.{{key}}.bonus" value="{{bonus}}"></td>{{/if}}
+          </tr>
+          {{/each}}
+        </tbody>
+      </table>
+      <h4>{{localize "TOTT.Actions.Adjustments"}} {{#if editable}}<a data-action="arrayAdd" data-path="system.actionAdjustments" data-default='{"label":"","action":"attack","value":1}' data-tooltip="TOTT.Actions.AddAdjustment"><i class="fa-solid fa-plus"></i></a>{{/if}}</h4>
+      <table class="adjust-table">
+        {{#each source.actionAdjustments}}
+        <tr>
+          <td><input type="text" name="system.actionAdjustments.{{@index}}.label" value="{{label}}" placeholder="{{localize 'TOTT.Actions.Source'}}"></td>
+          <td><select name="system.actionAdjustments.{{@index}}.action">{{#each @root.config.actionTypes as |a k|}}<option value="{{k}}" {{#if (tottEq k ../action)}}selected{{/if}}>{{a.label}}</option>{{/each}}</select></td>
+          <td><input type="number" name="system.actionAdjustments.{{@index}}.value" value="{{value}}"></td>
+          <td><a data-action="arrayRemove" data-path="system.actionAdjustments" data-index="{{@index}}"><i class="fa-solid fa-trash"></i></a></td>
+        </tr>
+        {{else}}<tr><td class="empty hint">{{localize "TOTT.Actions.AdjustHint"}}</td></tr>{{/each}}
+      </table>
+    </div>
+
+    <div class="panel movement">
+      <h3>{{localize "TOTT.Movement.Title"}}</h3>
+      <table>
+        {{#each movement}}
+        <tr data-tooltip="<strong>{{label}}</strong><br>{{tooltip}}"><td>{{label}}</td><td class="score">{{final}} ft</td>
+          {{#if @root.editMode}}<td><input type="number" name="system.movement.{{key}}.base" value="{{base}}" data-tooltip="TOTT.Movement.Base"></td><td><input type="number" name="system.movement.{{key}}.bonus" value="{{bonus}}" data-tooltip="TOTT.Attr.Bonus"></td>{{/if}}</tr>
+        {{/each}}
+        <tr data-tooltip="TOTT.Movement.HustleHint"><td>{{localize "TOTT.Movement.Hustle"}}</td><td class="score">{{system.movementFinal.hustle}} ft</td></tr>
+        <tr><td>{{localize "TOTT.Movement.Used"}}</td><td><input type="number" name="system.movementUsed" value="{{source.movementUsed}}" min="0"></td></tr>
+      </table>
+    </div>
+
+    <div class="panel senses">
+      <h3>{{localize "TOTT.Senses"}}</h3>
+      <ul class="senses-list">
+        {{#each senses}}<li data-tooltip="{{tooltip}}"><span class="label">{{label}}</span> <span class="score">{{value}} ft</span></li>{{else}}<li class="empty">—</li>{{/each}}
+        {{#if system.senses.special}}<li class="special">{{system.senses.special}}</li>{{/if}}
+      </ul>
+      {{#if editMode}}
+      <p class="hint">{{localize "TOTT.Sense.RatingHint"}}</p>
+      <div class="sense-edit">
+        {{#each senseEdit}}<div class="form-group" data-tooltip="{{desc}}"><label>{{label}}</label><input type="number" step="0.5" name="system.senses.{{key}}" value="{{value}}"></div>{{/each}}
+      </div>
+      <div class="form-group stacked"><label>{{localize "TOTT.Sense.Special"}}</label><input type="text" name="system.senses.special" value="{{source.senses.special}}"></div>
+      {{/if}}
+    </div>
+
+    <div class="panel resistances wide">
+      <h3>{{localize "TOTT.Defense.Resistances"}}</h3>
+      <div class="dr-columns">
+        <div class="dr-column">
+          <h4>{{localize "TOTT.Defense.DamageTypes"}}</h4>
+          {{#if editMode}}
+          <table class="dr-table">
+            <thead><tr><th></th><th>{{localize "TOTT.Defense.State"}}</th><th data-tooltip="{{system.breakdown.dp}}">DP</th><th>{{localize "TOTT.Defense.Final"}}</th></tr></thead>
+            <tbody>
+              {{#each damageDefenses}}
+              <tr><td>{{#if img}}<img class="cell-icon" src="{{img}}" alt="">{{/if}} {{label}}</td>
+                <td><select name="system.defenses.dr.{{key}}" data-dtype="Number">{{#each @root.drStates as |s|}}<option value="{{s.value}}" {{#if (tottEq s.value ../value)}}selected{{/if}}>{{s.label}}</option>{{/each}}</select></td>
+                <td><input type="number" name="system.defenses.dpTypes.{{key}}" value="{{dp}}" min="0"></td>
+                <td class="state-{{final}}">{{stateLabel}}</td></tr>
+              {{/each}}
+            </tbody>
+          </table>
+          {{else}}
+          <ul class="dr-list">
+            {{#each drList}}<li class="dr-{{value}}"><strong>{{label}}</strong> {{state}}</li>{{else}}<li class="empty">{{localize "TOTT.Defense.NoResistances"}}</li>{{/each}}
+          </ul>
+          {{/if}}
+        </div>
+        <div class="dr-column">
+          <h4>{{localize "TOTT.Defense.Conditions"}}</h4>
+          {{#if editMode}}
+          <table class="dr-table">
+            <thead><tr><th></th><th>{{localize "TOTT.Defense.State"}}</th><th>{{localize "TOTT.Defense.Final"}}</th></tr></thead>
+            <tbody>
+              {{#each conditionDefenses}}
+              <tr><td><img class="cell-icon cond-icon" src="{{img}}" alt=""> {{label}}</td>
+                <td><select name="system.defenses.conditionDefenses.{{key}}" data-dtype="Number">{{#each @root.drStates as |s|}}<option value="{{s.value}}" {{#if (tottEq s.value ../value)}}selected{{/if}}>{{s.label}}</option>{{/each}}</select></td>
+                <td class="state-{{final}}">{{stateLabel}}</td></tr>
+              {{/each}}
+            </tbody>
+          </table>
+          {{else}}
+          <ul class="dr-list">
+            {{#each conditionList}}<li class="dr-{{value}}"><strong>{{label}}</strong> {{state}}</li>{{else}}<li class="empty">{{localize "TOTT.Defense.NoConditionDefenses"}}</li>{{/each}}
+          </ul>
+          {{/if}}
+        </div>
+      </div>
+      <p class="hint">{{localize "TOTT.Defense.StateHint"}}</p>
+    </div>
+
+    <div class="panel weight wide">
+      <h3>{{localize "TOTT.Weight.Title"}}</h3>
+      <div class="meter" data-tooltip="{{system.breakdown.equipMax}}"><label>{{localize "TOTT.Weight.Equip"}}</label><div class="bar"><span class="fill {{#if system.weights.equipTier}}over{{/if}}" style="width: {{system.weights.equipPct}}%"></span><span class="values">{{system.weights.equip}} / {{system.weights.equipMax}} lb</span></div></div>
+      <div class="meter" data-tooltip="{{system.breakdown.carryMax}}"><label>{{localize "TOTT.Weight.Carry"}}</label><div class="bar"><span class="fill {{#if system.weights.encumbered}}over{{/if}}" style="width: {{system.weights.carryPct}}%"></span><span class="values">{{system.weights.carry}} / {{system.weights.carryMax}} lb</span></div></div>
+      {{#if system.weights.equipTier}}<p class="warning">{{localize "TOTT.Weight.EquipOver"}} ({{system.weights.equipTier}})</p>{{/if}}
+      {{#if system.weights.overloaded}}<p class="warning">{{localize "TOTT.Weight.Overloaded"}}</p>{{else if system.weights.encumbered}}<p class="warning">{{localize "TOTT.Weight.Encumbered"}}</p>{{/if}}
+    </div>
+  </div>
+
+  <div class="panel">
+    {{> "systems/tott/templates/actor/parts/item-table.hbs" weaponTable}}
+    <p class="hint">{{localize "TOTT.Combat.AttackHint"}}</p>
+    {{> "systems/tott/templates/actor/parts/item-table.hbs" armorTable}}
+  </div>
+
+  <div class="panel proficiencies">
+    <h3>{{localize "TOTT.Proficiency.Title"}}</h3>
+    <div class="prof-columns">
+      <table class="prof-table">
+        <thead><tr><th>{{localize "TOTT.Proficiency.Weapons"}}</th><th>{{localize "TOTT.Proficiency.Rank"}}</th><th>{{localize "TOTT.Skill.Die"}}</th></tr></thead>
+        <tbody>
+          {{#each weaponProfs}}
+          <tr class="{{#unless rank}}dim{{/unless}}"><td>{{label}}</td>
+            <td>{{#if @root.editMode}}<input type="number" name="system.proficiencies.weapons.{{key}}" value="{{rank}}" min="0" max="10">{{else}}{{rank}}{{/if}}</td>
+            <td>{{die}}</td></tr>
+          {{/each}}
+        </tbody>
+      </table>
+      <table class="prof-table">
+        <thead><tr><th>{{localize "TOTT.Proficiency.Armor"}}</th><th>{{localize "TOTT.Proficiency.Rank"}}</th><th data-tooltip="TOTT.Proficiency.ReductionHint">{{localize "TOTT.Proficiency.WeightReduction"}}</th></tr></thead>
+        <tbody>
+          {{#each armorProfs}}
+          <tr class="{{#unless rank}}dim{{/unless}}"><td>{{label}}</td>
+            <td>{{#if @root.editMode}}<input type="number" name="system.proficiencies.armor.{{key}}" value="{{rank}}" min="0" max="10">{{else}}{{rank}}{{/if}}</td>
+            <td>{{#if reduction}}−{{reduction}}%{{else}}—{{/if}}</td></tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

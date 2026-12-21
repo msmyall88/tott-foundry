@@ -1,0 +1,55 @@
+{
+  "_id": "aoEwQQy471RcMbIJ",
+  "_key": "!items!aoEwQQy471RcMbIJ",
+  "name": "Jester",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "jester",
+    "quickNotes": "Entertains courts or crowds with jokes, satire, tricks, stories, music, and foolish wisdom.",
+    "description": "<p>Entertains courts or crowds with jokes, satire, tricks, stories, music, and foolish wisdom.</p><p><strong>Attribute:</strong> Charisma · <strong>Skills:</strong> Jestering (Performance), Clowning (Performance), Stand-Up Comedy (Performance)</p><p><strong>Wages:</strong> N 19.5 / B 30 / E 51 / M 84 IP/day</p><p><strong>Tools:</strong> A: Costume, props, instrument; B: Make-up kit, travel case, collection bowl</p>",
+    "attribute": "cha",
+    "subSkills": [
+      {
+        "category": "performance",
+        "name": "Jestering"
+      },
+      {
+        "category": "performance",
+        "name": "Clowning"
+      },
+      {
+        "category": "performance",
+        "name": "Stand-Up Comedy"
+      }
+    ],
+    "skills": "Jestering (Performance), Clowning (Performance), Stand-Up Comedy (Performance)",
+    "competency": "base",
+    "wages": {
+      "novice": 19.5,
+      "base": 30.0,
+      "expert": 51.0,
+      "master": 84.0
+    },
+    "toolsA": "Costume, props, instrument",
+    "toolsB": "Make-up kit, travel case, collection bowl",
+    "toolChoice": "a",
+    "wage": "N 19.5 / B 30 / E 51 / M 84 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 49,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

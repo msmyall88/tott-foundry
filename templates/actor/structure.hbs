@@ -1,0 +1,55 @@
+<section class="structure-body">
+  <header class="sheet-header">
+    <img class="profile-img" src="{{actor.img}}" data-action="editImage" data-edit="img">
+    <div class="header-main">
+      <input class="actor-name" type="text" name="name" value="{{actor.name}}">
+      <div class="header-row">
+        <div class="form-group"><label>{{localize "TOTT.Structure.Type"}}</label><select name="system.structureType">{{selectOptions config.structureTypes selected=source.structureType}}</select></div>
+        <div class="form-group"><label>HP</label><input type="number" name="system.hp.value" value="{{source.hp.value}}"> / <input type="number" name="system.hp.max" value="{{source.hp.max}}"></div>
+        {{#if system.collapsed}}<span class="tag warning">{{localize "TOTT.Structure.Collapsed"}}</span>{{/if}}
+      </div>
+    </div>
+  </header>
+  <div class="panel">
+    <div class="form-grid">
+      <div class="form-group"><label>{{localize "TOTT.Character.Size"}}</label><input type="text" name="system.size" value="{{source.size}}"></div>
+      <div class="form-group"><label>{{localize "TOTT.Structure.Floors"}}</label><input type="number" name="system.floors" value="{{source.floors}}"></div>
+      <div class="form-group"><label>{{localize "TOTT.Item.Material"}}</label><input type="text" name="system.material" value="{{source.material}}"></div>
+      <div class="form-group"><label>{{localize "TOTT.Item.Durability"}}</label><input type="number" name="system.durability" value="{{source.durability}}"></div>
+      <div class="form-group"><label>AC</label><input type="number" name="system.ac" value="{{source.ac}}"></div>
+      <div class="form-group"><label>DP</label><input type="number" name="system.dp" value="{{source.dp}}"></div>
+      <div class="form-group"><label>{{localize "TOTT.Item.Value"}}</label><input type="number" name="system.value" value="{{source.value}}"></div>
+      <div class="form-group"><label>{{localize "TOTT.Structure.Upkeep"}}</label><input type="number" name="system.upkeep" value="{{source.upkeep}}"></div>
+      <div class="form-group"><label>{{localize "TOTT.Structure.Income"}}</label><input type="number" name="system.income" value="{{source.income}}"></div>
+      <div class="form-group"><label>{{localize "TOTT.Structure.Taxes"}}</label><input type="number" name="system.taxes" value="{{source.taxes}}"></div>
+      <div class="form-group"><label>{{localize "TOTT.Structure.Owner"}}</label><input type="text" name="system.owner" value="{{source.owner}}"></div>
+      <div class="form-group"><label>{{localize "TOTT.Character.Location"}}</label><input type="text" name="system.location" value="{{source.location}}"></div>
+      <div class="form-group"><label>{{localize "TOTT.Structure.Mobile"}}</label><input type="checkbox" name="system.mobile" {{checked source.mobile}}></div>
+      {{#if source.mobile}}<div class="form-group"><label>{{localize "TOTT.Movement.Title"}}</label><input type="number" name="system.speed" value="{{source.speed}}"></div>{{/if}}
+      <div class="form-group"><label>{{localize "TOTT.Structure.Construction"}}</label><input type="number" name="system.construction.progress" value="{{source.construction.progress}}"> / <input type="number" name="system.construction.required" value="{{source.construction.required}}"></div>
+    </div>
+  </div>
+  {{#each (tottConfig "structureLists") as |def key|}}
+  <div class="panel">
+    <h3>{{def.label}} <a data-action="arrayAdd" data-path="system.{{key}}" data-default='{{def.default}}'><i class="fa-solid fa-plus"></i></a></h3>
+    <table class="structure-table">
+      {{#each (lookup @root.source key) as |row idx|}}
+      <tr>{{#each def.fields as |f|}}<td><input type="{{#if (tottEq f.type 'number')}}number{{else if (tottEq f.type 'boolean')}}checkbox{{else}}text{{/if}}" name="system.{{key}}.{{idx}}.{{f.key}}" {{#if (tottEq f.type 'boolean')}}{{checked (lookup row f.key)}}{{else}}value="{{lookup row f.key}}"{{/if}} placeholder="{{f.label}}" data-tooltip="{{f.label}}"></td>{{/each}}
+        {{#if row.uuid}}<td><a data-action="openLinked" data-uuid="{{row.uuid}}"><i class="fa-solid fa-up-right-from-square"></i></a></td>{{/if}}
+        <td><a data-action="arrayRemove" data-path="system.{{key}}" data-index="{{idx}}"><i class="fa-solid fa-trash"></i></a></td></tr>
+      {{/each}}
+    </table>
+  </div>
+  {{/each}}
+  <div class="panel">
+    <h3>{{localize "TOTT.Structure.Storage"}} ({{system.storedWeight}})</h3>
+    <ol class="item-list">{{#each items}}<li class="item-row" data-item-id="{{id}}"><img class="item-img" src="{{img}}"><span class="item-name" data-action="itemEdit">{{name}}</span><span>×{{quantity}}</span><a data-action="itemDelete"><i class="fa-solid fa-trash"></i></a></li>{{else}}<li class="empty drop-hint">{{localize "TOTT.Structure.DropItems"}}</li>{{/each}}</ol>
+    <div class="currency-row">{{#each currencies}}<div class="form-group"><label>{{abbr}}</label><input type="number" name="system.currency.{{key}}" value="{{value}}"></div>{{/each}}</div>
+  </div>
+  <div class="panel">
+    <h3>{{localize "TOTT.Tab.Description"}}</h3>
+    <prose-mirror name="system.description" value="{{source.description}}" toggled>{{{enrichedDescription}}}</prose-mirror>
+    <h3>{{localize "TOTT.Roleplay.Notes"}}</h3>
+    <prose-mirror name="system.notes" value="{{source.notes}}" toggled>{{{enrichedNotes}}}</prose-mirror>
+  </div>
+</section>

@@ -1,0 +1,36 @@
+{
+  "_id": "WVD950vZFvXPnvdy",
+  "_key": "!items!WVD950vZFvXPnvdy",
+  "name": "Innate Hydromancy (Blue Ilfelm)",
+  "type": "feature",
+  "img": "systems/tott/assets/folk/elf.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "innate-hydromancy-blue-ilfelm",
+    "quickNotes": "You gain access to all Water domain cantrips.",
+    "description": "<p>You gain access to all Water domain cantrips. You gain access to an additional number of spells equal to Luck score of the Water domain, the chosen spells may be 1st, 2nd, or 3rd level.</p>",
+    "featureType": "ethnic",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "SWBPSTBgpCO2wbQ4",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "_id": "Sn3Tv3euBD2NHWzc",
+  "_key": "!items!Sn3Tv3euBD2NHWzc",
+  "name": "Tricksters Knack (Coyol Dog-Kin)",
+  "type": "feature",
+  "img": "systems/tott/assets/folk/paw.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "tricksters-knack-coyol-dog-kin",
+    "quickNotes": "You gain 3 Spellpower, and may prepare any Illusion spells of 3rd level or lower using this spellpower.",
+    "description": "<p>You gain 3 Spellpower, and may prepare any Illusion spells of 3rd level or lower using this spellpower.</p>",
+    "featureType": "ethnic",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "SWBPSTBgpCO2wbQ4",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

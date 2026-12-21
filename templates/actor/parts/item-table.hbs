@@ -1,0 +1,38 @@
+<table class="item-table type-{{type}}">
+  <thead>
+    <tr>
+      <th class="col-name" colspan="2">{{label}}{{#if create}} <a class="item-create" data-action="itemCreate" data-type="{{type}}" data-tooltip="TOTT.Item.Create"><i class="fa-solid fa-plus"></i></a>{{/if}}</th>
+      {{#each columns}}<th class="col-extra">{{this}}</th>{{/each}}
+      <th class="col-note">{{localize "TOTT.Column.Note"}}</th>
+      {{#if showUses}}<th class="col-uses">{{localize "TOTT.Column.Uses"}}</th>{{/if}}
+      <th class="col-controls"></th>
+    </tr>
+  </thead>
+  <tbody>
+    {{#each rows}}
+    <tr class="item-row {{rowClass}}" data-item-id="{{id}}" data-document-class="Item" draggable="true">
+      <td class="col-img"><img class="item-img rollable" src="{{img}}" data-action="itemUse" data-tooltip="TOTT.Item.Use" alt=""></td>
+      <td class="col-name" data-action="itemEdit" data-tooltip="{{tooltip}}">
+        <span class="name" style="{{nameStyle}}">{{name}}</span>
+        {{#if granted}}<i class="fa-solid fa-link granted" data-tooltip="{{sourceName}}"></i>{{/if}}
+        {{#if system.broken}}<span class="tag broken-tag">{{localize "TOTT.Item.Broken"}}</span>{{else if system.damaged}}<span class="tag damaged-tag" data-tooltip="{{localize 'TOTT.Item.DamagedHint'}} (−{{system.damagePenalty}})">{{localize "TOTT.Item.Damaged"}}</span>{{/if}}
+      </td>
+      {{#each cells}}<td class="col-extra {{cls}}"{{#if tooltip}} data-tooltip="{{tooltip}}"{{/if}}>{{#if img}}<img class="cell-icon" src="{{img}}" alt=""> {{/if}}{{#if html}}{{{value}}}{{else}}{{value}}{{/if}}</td>{{/each}}
+      <td class="col-note">{{note}}</td>
+      {{#if ../showUses}}<td class="col-uses">{{#if uses}}<a class="uses" data-action="itemUses" data-tooltip="TOTT.Item.UsesHint">{{uses.value}}/{{uses.max}}</a>{{/if}}</td>{{/if}}
+      <td class="col-controls">
+        {{#if (tottEq type "weapon")}}
+        <a class="item-control" data-action="itemDamage" data-tooltip="TOTT.Chat.RollDamage"><i class="fa-solid fa-burst"></i></a>
+        <a class="item-control" data-action="itemDamage" data-critical="true" data-tooltip="TOTT.Chat.RollCritical"><i class="fa-solid fa-star"></i></a>
+        {{/if}}
+        {{#if (tottEq type "spell")}}{{#if (tottEq system.spellType "eldritch")}}<a class="item-control {{#if system.prepared}}active{{/if}}" data-action="itemPrepare" data-tooltip="TOTT.Spell.Prepare"><i class="fa-solid fa-book-open"></i></a>{{/if}}{{/if}}
+        {{#if physical}}<a class="item-control location loc-{{system.location}}" data-action="itemLocation" data-tooltip="{{locationLabel}}"><i class="fa-solid {{#if (tottEq system.location 'equipped')}}fa-shield-halved{{else if (tottEq system.location 'carried')}}fa-sack{{else}}fa-box-archive{{/if}}"></i></a>{{/if}}
+        <a class="item-control" data-action="itemChat" data-tooltip="TOTT.Item.Chat"><i class="fa-solid fa-comment"></i></a>
+        {{#if @root.editable}}<a class="item-control" data-action="itemDelete" data-tooltip="TOTT.Item.Delete"><i class="fa-solid fa-trash"></i></a>{{/if}}
+      </td>
+    </tr>
+    {{else}}
+    <tr class="empty-row"><td colspan="{{span}}" class="empty">—</td></tr>
+    {{/each}}
+  </tbody>
+</table>

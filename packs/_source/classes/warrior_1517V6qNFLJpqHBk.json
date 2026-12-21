@@ -1,0 +1,280 @@
+{
+  "_id": "1517V6qNFLJpqHBk",
+  "_key": "!items!1517V6qNFLJpqHBk",
+  "name": "Warrior",
+  "type": "class",
+  "img": "systems/tott/assets/equipment/sword.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "warrior",
+    "quickNotes": "Martial class · d10 Hit-Die · Stamina",
+    "description": "<p>Warriors are versatile Martial combatants built around breadth of training, weapon familiarity, tactical positioning, and a large selection of Maneuvers.</p><p>Where the Berserker emphasizes pressure and commitment, the Warrior emphasizes having the appropriate response available when the battlefield changes.</p><h3>Statistics</h3><ul><li><strong>Hit-Die:</strong> d10</li><li><strong>Resources:</strong> Stamina</li><li><strong>Armor Proficiencies:</strong> 4</li><li><strong>Weapon Proficiencies:</strong> 4</li></ul><h3>Class Skills</h3><ul><li>Combat: Disarming, Guard, Parry, Skirmish</li><li>Social: Intimidation, Leadership</li><li>Academics: Strategic Planning</li><li>Assist: Combat Medicine</li></ul><h3>Starting Equipment</h3><p>A. Longsword, Tunic, Trousers, Tabard, Leather Belt, Leather Turnshoes, Chainmail Set, Heater Shield, Backpack, Small Waterskin, Small Tent, Hooded Lantern, Hemp Rope, Whetstone, Healers Kit, War Horn.</p><p>B. Battleaxe, Shirt, Trousers, Surcoat, Leather Belt, Leather Turnshoes, Ringmail Set, Targe Shield, Backpack, Small Waterskin, Winter Blanket, Flint and Steel, Hemp Rope (25 ft.), Shovel, Whetstone, Soap.</p><h3>Action Progression</h3><ul><li>Attack Action: 1 + 1 per 3rd Level</li><li>Bonus Action: 1 + 1 per 3rd Level</li><li>Reaction: 1 + 1 per 3rd Level</li><li>Move Action: 1 + 1 per 4th Level</li></ul>",
+    "classType": "martial",
+    "levels": 1,
+    "maxLevel": 10,
+    "hitDie": "d10",
+    "hpRolls": [],
+    "primary": false,
+    "resources": {
+      "stamina": {
+        "access": true,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "mana": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "favor": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "spellpower": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "ki": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "influence": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      }
+    },
+    "resourcesText": "Stamina",
+    "armorProficiencies": 4,
+    "weaponProficiencies": 4,
+    "subSkills": [
+      {
+        "category": "combat",
+        "name": "Disarming"
+      },
+      {
+        "category": "combat",
+        "name": "Guard"
+      },
+      {
+        "category": "combat",
+        "name": "Parry"
+      },
+      {
+        "category": "combat",
+        "name": "Skirmish"
+      },
+      {
+        "category": "social",
+        "name": "Intimidation"
+      },
+      {
+        "category": "social",
+        "name": "Leadership"
+      },
+      {
+        "category": "academics",
+        "name": "Strategic Planning"
+      },
+      {
+        "category": "assist",
+        "name": "Combat Medicine"
+      }
+    ],
+    "skillChoices": [],
+    "classSkills": "Combat: Disarming, Guard, Parry, Skirmish; Social: Intimidation, Leadership; Academics: Strategic Planning; Assist: Combat Medicine",
+    "startingEquipment": "A: Longsword, Tunic, Trousers, Tabard, Leather Belt, Leather Turnshoes, Chainmail Set, Heater Shield, Backpack, Small Waterskin, Small Tent, Hooded Lantern, Hemp Rope, Whetstone, Healers Kit, War Horn. | B: Battleaxe, Shirt, Trousers, Surcoat, Leather Belt, Leather Turnshoes, Ringmail Set, Targe Shield, Backpack, Small Waterskin, Winter Blanket, Flint and Steel, Hemp Rope (25 ft.), Shovel, Whetstone, Soap.",
+    "progression": "<table><thead><tr><th>Level</th><th>Features</th></tr></thead><tbody><tr><td>1</td><td>@UUID[Compendium.tott.classes.Item.OtczkNG4D2wlvhG8]{Martial Journey I}, @UUID[Compendium.tott.classes.Item.nYjP9M7Lu78fr5vR]{Battlefield Awareness I}, @UUID[Compendium.tott.classes.Item.BJq9NzlrWiFaXmZV]{Weapon Familiarity I}</td></tr><tr><td>2</td><td>@UUID[Compendium.tott.classes.Item.NXePy9Y4PWiA9Erl]{Combat Drills I}</td></tr><tr><td>3</td><td>@UUID[Compendium.tott.classes.Item.3VuifGKCXJLxMay1]{Battle Rhythm I}, @UUID[Compendium.tott.classes.Item.FTE5UtA82V00bLf9]{Combat Reserves I}</td></tr><tr><td>4</td><td>@UUID[Compendium.tott.classes.Item.7V3G3aluS3p4LVb2]{Combat Drills II}</td></tr><tr><td>5</td><td>@UUID[Compendium.tott.classes.Item.KeCjV1KHZAnUaJYV]{Martial Journey II}, @UUID[Compendium.tott.classes.Item.QlXETqRTcxmwh3Vp]{Battlefield Awareness II}, @UUID[Compendium.tott.classes.Item.M53m4dr9Rp83soBB]{Weapon Familiarity II}</td></tr><tr><td>6</td><td>@UUID[Compendium.tott.classes.Item.RcHIvE809vQv3EcM]{Battle Rhythm II}, @UUID[Compendium.tott.classes.Item.B2YKeJEuxuM4QUL8]{Combat Reserves II}</td></tr><tr><td>7</td><td>@UUID[Compendium.tott.classes.Item.l03qPqMqiZlUyKyR]{General Advancement (Warrior)}</td></tr><tr><td>8</td><td>@UUID[Compendium.tott.classes.Item.q4exkwMyJToJAvwR]{Combat Drills III}</td></tr><tr><td>9</td><td>@UUID[Compendium.tott.classes.Item.y55So8ZOyL1xZGNs]{Battle Rhythm III}, @UUID[Compendium.tott.classes.Item.tApxEPFF3R84Swcg]{Combat Reserves III}</td></tr><tr><td>10</td><td>@UUID[Compendium.tott.classes.Item.BexUOmP3fxPUGcFu]{Martial Journey III}, @UUID[Compendium.tott.classes.Item.QukRmhh8hiU5UlIS]{Battlefield Awareness III}, @UUID[Compendium.tott.classes.Item.ZoObkAFnduc1j0Nk]{Weapon Familiarity III}</td></tr></tbody></table>",
+    "actions": {
+      "attack": {
+        "base": 0,
+        "per": 3,
+        "at": 0
+      },
+      "bonus": {
+        "base": 0,
+        "per": 3,
+        "at": 0
+      },
+      "move": {
+        "base": 0,
+        "per": 4,
+        "at": 0
+      },
+      "reaction": {
+        "base": 0,
+        "per": 3,
+        "at": 0
+      },
+      "free": {
+        "base": 0,
+        "per": 0,
+        "at": 0
+      },
+      "legendary": {
+        "base": 0,
+        "per": 0,
+        "at": 0
+      },
+      "legendaryReaction": {
+        "base": 0,
+        "per": 0,
+        "at": 0
+      }
+    },
+    "focus": false,
+    "grants": [
+      {
+        "uuid": "Compendium.tott.classes.Item.OtczkNG4D2wlvhG8",
+        "name": "Martial Journey I",
+        "level": 1,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.nYjP9M7Lu78fr5vR",
+        "name": "Battlefield Awareness I",
+        "level": 1,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.BJq9NzlrWiFaXmZV",
+        "name": "Weapon Familiarity I",
+        "level": 1,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.NXePy9Y4PWiA9Erl",
+        "name": "Combat Drills I",
+        "level": 2,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.3VuifGKCXJLxMay1",
+        "name": "Battle Rhythm I",
+        "level": 3,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.FTE5UtA82V00bLf9",
+        "name": "Combat Reserves I",
+        "level": 3,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.7V3G3aluS3p4LVb2",
+        "name": "Combat Drills II",
+        "level": 4,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.KeCjV1KHZAnUaJYV",
+        "name": "Martial Journey II",
+        "level": 5,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.QlXETqRTcxmwh3Vp",
+        "name": "Battlefield Awareness II",
+        "level": 5,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.M53m4dr9Rp83soBB",
+        "name": "Weapon Familiarity II",
+        "level": 5,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.RcHIvE809vQv3EcM",
+        "name": "Battle Rhythm II",
+        "level": 6,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.B2YKeJEuxuM4QUL8",
+        "name": "Combat Reserves II",
+        "level": 6,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.l03qPqMqiZlUyKyR",
+        "name": "General Advancement (Warrior)",
+        "level": 7,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.q4exkwMyJToJAvwR",
+        "name": "Combat Drills III",
+        "level": 8,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.y55So8ZOyL1xZGNs",
+        "name": "Battle Rhythm III",
+        "level": 9,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.tApxEPFF3R84Swcg",
+        "name": "Combat Reserves III",
+        "level": 9,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.BexUOmP3fxPUGcFu",
+        "name": "Martial Journey III",
+        "level": 10,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.QukRmhh8hiU5UlIS",
+        "name": "Battlefield Awareness III",
+        "level": 10,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.ZoObkAFnduc1j0Nk",
+        "name": "Weapon Familiarity III",
+        "level": 10,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "TAH2RmWp1hv30tIl",
+  "sort": 6,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

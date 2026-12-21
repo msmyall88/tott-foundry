@@ -1,0 +1,55 @@
+{
+  "_id": "UJOcyHkDxes2f2ql",
+  "_key": "!items!UJOcyHkDxes2f2ql",
+  "name": "Cook",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "cook",
+    "quickNotes": "Prepares daily meals for households, inns, crews, camps, or institutions.",
+    "description": "<p>Prepares daily meals for households, inns, crews, camps, or institutions.</p><p><strong>Attribute:</strong> Wisdom · <strong>Skills:</strong> Cooking (Crafting), Taste (Sensory), Dietician (Assist)</p><p><strong>Wages:</strong> N 13.5 / B 18 / E 24.3 / M 32.4 IP/day</p><p><strong>Tools:</strong> A: Cookpot, kitchen knife, ladle; B: Skillet, spice box, fire iron</p>",
+    "attribute": "wis",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Cooking"
+      },
+      {
+        "category": "sensory",
+        "name": "Taste"
+      },
+      {
+        "category": "assist",
+        "name": "Dietician"
+      }
+    ],
+    "skills": "Cooking (Crafting), Taste (Sensory), Dietician (Assist)",
+    "competency": "base",
+    "wages": {
+      "novice": 13.5,
+      "base": 18.0,
+      "expert": 24.3,
+      "master": 32.4
+    },
+    "toolsA": "Cookpot, kitchen knife, ladle",
+    "toolsB": "Skillet, spice box, fire iron",
+    "toolChoice": "a",
+    "wage": "N 13.5 / B 18 / E 24.3 / M 32.4 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 26,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

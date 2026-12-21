@@ -1,0 +1,40 @@
+{
+  "_id": "Jr7jA9S5Uo4ROaaV",
+  "_key": "!items!Jr7jA9S5Uo4ROaaV",
+  "name": "Pen Knife",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "pen-knife",
+    "quickNotes": "Fine cutting, trimming quills, carving, scraping, and general utility.",
+    "description": "<p>Fine cutting, trimming quills, carving, scraping, and general utility.</p><p><em>Exploration &amp; Delving</em> · Listed price: 18 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 18.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "ulSn2oegM6varpGp",
+  "sort": 63,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

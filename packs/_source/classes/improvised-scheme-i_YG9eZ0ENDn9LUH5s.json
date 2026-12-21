@@ -1,0 +1,49 @@
+{
+  "_id": "YG9eZ0ENDn9LUH5s",
+  "_key": "!items!YG9eZ0ENDn9LUH5s",
+  "name": "Improvised Scheme I",
+  "type": "feature",
+  "img": "systems/tott/assets/equipment/dagger.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "improvised-scheme-i",
+    "quickNotes": "After failing a Skill Check while possessing an appropriate Sub-Skill, immediately make another Skill Roll at…",
+    "description": "<p>After failing a Skill Check while possessing an appropriate Sub-Skill, immediately make another Skill Roll at -4 as part of the same Action.</p>",
+    "featureType": "class",
+    "category": "Rogue",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Rogue 3",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Rogue: 3"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "lcQpjgQ7hwqvTYEs",
+  "sort": 30,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

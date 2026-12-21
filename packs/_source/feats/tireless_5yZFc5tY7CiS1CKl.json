@@ -1,0 +1,56 @@
+{
+  "_id": "5yZFc5tY7CiS1CKl",
+  "_key": "!items!5yZFc5tY7CiS1CKl",
+  "name": "Tireless",
+  "type": "feature",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "tireless",
+    "quickNotes": "As long as you had previously fully rested and have no attribute damage saving throws against fatigue damage…",
+    "description": "<p>As long as you had previously fully rested and have no attribute damage saving throws against fatigue damage, or sleep effects are made with advantage.</p>",
+    "featureType": "feat",
+    "category": "General",
+    "xpCost": 700,
+    "requirements": {
+      "text": "Endurance 16+ or Metabolism 16+",
+      "mode": "any",
+      "enforce": true,
+      "list": [
+        {
+          "type": "comp",
+          "key": "end",
+          "value": "16"
+        },
+        {
+          "type": "comp",
+          "key": "met",
+          "value": "16"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "VBl2yunYtNZMbA9Q",
+  "sort": 120,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

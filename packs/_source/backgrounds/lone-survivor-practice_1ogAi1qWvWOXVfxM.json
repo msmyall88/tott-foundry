@@ -1,0 +1,42 @@
+{
+  "_id": "1ogAi1qWvWOXVfxM",
+  "_key": "!items!1ogAi1qWvWOXVfxM",
+  "name": "Lone Survivor Practice",
+  "type": "feature",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "lone-survivor-practice",
+    "quickNotes": "Anytime you would roll a saving throw, you may choose to instead take a value equal to your Constitution Scor…",
+    "description": "<p>Anytime you would roll a saving throw, you may choose to instead take a value equal to your Constitution Score as the roll result. Usable a number of times per day equal to your Constitution modifier, minimum of one.</p>",
+    "featureType": "background",
+    "category": "Lone Survivor",
+    "durationText": "Permanent",
+    "activationMode": "limited",
+    "uses": {
+      "value": 1,
+      "max": "max(1, @con)",
+      "per": "day"
+    },
+    "activation": {
+      "type": "special",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "eJgvnfsxV7bfSdvK",
+  "sort": 25,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

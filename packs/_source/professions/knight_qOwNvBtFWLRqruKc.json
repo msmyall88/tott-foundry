@@ -1,0 +1,55 @@
+{
+  "_id": "qOwNvBtFWLRqruKc",
+  "_key": "!items!qOwNvBtFWLRqruKc",
+  "name": "Knight",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "knight",
+    "quickNotes": "A mounted armored warrior bound by service, oath, land, and reputation, trained for costly professional warfa…",
+    "description": "<p>A mounted armored warrior bound by service, oath, land, and reputation, trained for costly professional warfare.</p><p><strong>Attribute:</strong> Discipline · <strong>Skills:</strong> Mounted Melee (Combat), Guard (Combat), Heraldry (Knowledge)</p><p><strong>Wages:</strong> N 120 / B 240 / E 480 / M 960 IP/day</p><p><strong>Tools:</strong> A: Lance, sword, armor-care kit; B: Riding tack, shield, heraldic surcoat</p>",
+    "attribute": "dis",
+    "subSkills": [
+      {
+        "category": "combat",
+        "name": "Mounted Melee"
+      },
+      {
+        "category": "combat",
+        "name": "Guard"
+      },
+      {
+        "category": "knowledge",
+        "name": "Heraldry"
+      }
+    ],
+    "skills": "Mounted Melee (Combat), Guard (Combat), Heraldry (Knowledge)",
+    "competency": "base",
+    "wages": {
+      "novice": 120.0,
+      "base": 240.0,
+      "expert": 480.0,
+      "master": 960.0
+    },
+    "toolsA": "Lance, sword, armor-care kit",
+    "toolsB": "Riding tack, shield, heraldic surcoat",
+    "toolChoice": "a",
+    "wage": "N 120 / B 240 / E 480 / M 960 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 51,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

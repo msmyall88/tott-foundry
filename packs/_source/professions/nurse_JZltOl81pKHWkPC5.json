@@ -1,0 +1,55 @@
+{
+  "_id": "JZltOl81pKHWkPC5",
+  "_key": "!items!JZltOl81pKHWkPC5",
+  "name": "Nurse",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "nurse",
+    "quickNotes": "Cares for the sick, injured, elderly, and recovering through feeding, washing, observation, and treatment.",
+    "description": "<p>Cares for the sick, injured, elderly, and recovering through feeding, washing, observation, and treatment.</p><p><strong>Attribute:</strong> Wisdom · <strong>Skills:</strong> Nursing (Assist), First Aid (Assist), Wound Care (Assist)</p><p><strong>Wages:</strong> N 13.5 / B 18 / E 23.4 / M 29.7 IP/day</p><p><strong>Tools:</strong> A: Bandages, linens, wash basin; B: Herb pouch, needles, splints</p>",
+    "attribute": "wis",
+    "subSkills": [
+      {
+        "category": "assist",
+        "name": "Nursing"
+      },
+      {
+        "category": "assist",
+        "name": "First Aid"
+      },
+      {
+        "category": "assist",
+        "name": "Wound Care"
+      }
+    ],
+    "skills": "Nursing (Assist), First Aid (Assist), Wound Care (Assist)",
+    "competency": "base",
+    "wages": {
+      "novice": 13.5,
+      "base": 18.0,
+      "expert": 23.4,
+      "master": 29.7
+    },
+    "toolsA": "Bandages, linens, wash basin",
+    "toolsB": "Herb pouch, needles, splints",
+    "toolChoice": "a",
+    "wage": "N 13.5 / B 18 / E 23.4 / M 29.7 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 66,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

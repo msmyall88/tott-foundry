@@ -1,0 +1,56 @@
+{
+  "_id": "qFzqWTFKJahOftWA",
+  "_key": "!items!qFzqWTFKJahOftWA",
+  "name": "Hardy Resistance",
+  "type": "feature",
+  "img": "icons/svg/combat.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "hardy-resistance",
+    "quickNotes": "When taking damage from any combat source, it may not reduce you from half hit-points or more to 0 hit-points…",
+    "description": "<p>When taking damage from any combat source, it may not reduce you from half hit-points or more to 0 hit-points in a single attack.</p>",
+    "featureType": "feat",
+    "category": "General, Combat",
+    "xpCost": 700,
+    "requirements": {
+      "text": "Constitution 16+ or Endurance 16+",
+      "mode": "any",
+      "enforce": true,
+      "list": [
+        {
+          "type": "attr",
+          "key": "con",
+          "value": "16"
+        },
+        {
+          "type": "comp",
+          "key": "end",
+          "value": "16"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "pzOzJdnc9J0bHQoE",
+  "sort": 64,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

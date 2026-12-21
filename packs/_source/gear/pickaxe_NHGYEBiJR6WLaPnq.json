@@ -1,0 +1,40 @@
+{
+  "_id": "NHGYEBiJR6WLaPnq",
+  "_key": "!items!NHGYEBiJR6WLaPnq",
+  "name": "Pickaxe",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "pickaxe",
+    "quickNotes": "Breaks rock, masonry, packed soil, mineral deposits, or barriers.",
+    "description": "<p>Breaks rock, masonry, packed soil, mineral deposits, or barriers.</p><p><em>Exploration &amp; Delving</em> · Listed price: 117 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 117.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "ulSn2oegM6varpGp",
+  "sort": 64,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

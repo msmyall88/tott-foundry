@@ -1,0 +1,46 @@
+{
+  "_id": "zzOriNPehKxB9AcA",
+  "_key": "!items!zzOriNPehKxB9AcA",
+  "name": "Chain Set",
+  "type": "armor",
+  "img": "systems/tott/assets/equipment/medium-armor.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "chain-set",
+    "quickNotes": "Medium Armor · AC 3.65, DP 1.22, CP 2.88",
+    "description": "<p>Medium Armor set of 3 pieces.</p>",
+    "quantity": 1,
+    "weight": 23.9,
+    "value": 1227,
+    "location": "carried",
+    "identified": true,
+    "hp": {
+      "value": 157,
+      "max": 157
+    },
+    "slot": "set",
+    "category": "medium",
+    "pieces": 3,
+    "ac": 3.65,
+    "dp": 1.22,
+    "dr": 0.72,
+    "cp": 2.88,
+    "mac": 0,
+    "cover": 0
+  },
+  "effects": [],
+  "folder": "qChtFhUBw4e8wvT6",
+  "sort": 12,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "_id": "3BNy2jLt7zeoj1OH",
+  "_key": "!items!3BNy2jLt7zeoj1OH",
+  "name": "Maritime Life",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "maritime-life",
+    "quickNotes": "Maritime Lore: Whenever you encounter an aquatic creature, you may innately know a random fact about it.",
+    "description": "<p>The sea, rivers, ports, and coastal settlements shaped most of your life. You are comfortable around small craft, changing tides, rough water, and the practical routines of people whose livelihood depends upon the water.</p><p><strong>Skills:</strong> Seamanship (Personal), Wave Reading (Survival), Swimming (Athletics)</p><p><strong>Maritime Lore:</strong> Whenever you encounter an aquatic creature, you may innately know a random fact about it. Usable a number of times per day equal to your Wisdom modifier, minimum of one.</p><p><strong>Uses Attribute:</strong> Wisdom</p>",
+    "category": "Travel, Wilderness & Maritime",
+    "subSkills": [
+      {
+        "category": "personal",
+        "name": "Seamanship"
+      },
+      {
+        "category": "survival",
+        "name": "Wave Reading"
+      },
+      {
+        "category": "athletics",
+        "name": "Swimming"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Seamanship (Personal), Wave Reading (Survival), Swimming (Athletics)",
+    "feature": "Maritime Lore: Whenever you encounter an aquatic creature, you may innately know a random fact about it. Usable a number of times per day equal to your Wisdom modifier, minimum of one.",
+    "attribute": "wis",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.XcplAQtfXelpgIn3",
+        "name": "Maritime Lore",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "YbFYQ9GWgwSmvhAa",
+  "sort": 55,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "_id": "RpQkJAIPtCwi26WM",
+  "_key": "!items!RpQkJAIPtCwi26WM",
+  "name": "Ropemaker",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "ropemaker",
+    "quickNotes": "Twists hemp, flax, hair, or other fibers into rope, cordage, and lines for ships, carts, wells, construction…",
+    "description": "<p>Twists hemp, flax, hair, or other fibers into rope, cordage, and lines for ships, carts, wells, construction, and households.</p><p><strong>Attribute:</strong> Strength · <strong>Skills:</strong> Rope Making (Crafting), Wicker Work (Crafting), Appraise (Mercantile)</p><p><strong>Wages:</strong> N 16.8 / B 24 / E 34.8 / M 49.2 IP/day</p><p><strong>Tools:</strong> A: Ropewalk hooks, twisting spindle, fiber knife; B: Tar pot, measuring line, marlinspike</p>",
+    "attribute": "str",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Rope Making"
+      },
+      {
+        "category": "crafting",
+        "name": "Wicker Work"
+      },
+      {
+        "category": "mercantile",
+        "name": "Appraise"
+      }
+    ],
+    "skills": "Rope Making (Crafting), Wicker Work (Crafting), Appraise (Mercantile)",
+    "competency": "base",
+    "wages": {
+      "novice": 16.8,
+      "base": 24.0,
+      "expert": 34.8,
+      "master": 49.2
+    },
+    "toolsA": "Ropewalk hooks, twisting spindle, fiber knife",
+    "toolsB": "Tar pot, measuring line, marlinspike",
+    "toolChoice": "a",
+    "wage": "N 16.8 / B 24 / E 34.8 / M 49.2 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 76,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

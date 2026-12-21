@@ -1,0 +1,54 @@
+{
+  "_id": "t1cB7cYN77IKIxjT",
+  "_key": "!items!t1cB7cYN77IKIxjT",
+  "name": "Natural Beauty",
+  "type": "feature",
+  "img": "icons/svg/cowled.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "natural-beauty",
+    "quickNotes": "While your character is unclothed you are granted a +3 bonus towards your appearance score.",
+    "description": "<p>While your character is unclothed you are granted a +3 bonus towards your appearance score.</p>",
+    "featureType": "feat",
+    "category": "General, Roleplay",
+    "xpCost": 100,
+    "requirements": {
+      "text": "",
+      "mode": "any",
+      "enforce": false,
+      "list": []
+    },
+    "durationText": "Permanent",
+    "modifiers": [
+      {
+        "label": "Natural Beauty (unclothed)",
+        "target": "stat.comp.app",
+        "type": "bonus",
+        "value": "3",
+        "optional": false,
+        "enabled": false
+      }
+    ],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "Z5811sxrqiyhSxsx",
+  "sort": 92,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

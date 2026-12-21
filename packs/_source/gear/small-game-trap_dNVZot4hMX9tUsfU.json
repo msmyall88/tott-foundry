@@ -1,0 +1,40 @@
+{
+  "_id": "dNVZot4hMX9tUsfU",
+  "_key": "!items!dNVZot4hMX9tUsfU",
+  "name": "Small Game Trap",
+  "type": "equipment",
+  "img": "icons/svg/trap.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "small-game-trap",
+    "quickNotes": "Reusable trap for small animals.",
+    "description": "<p>Reusable trap for small animals.</p><p><em>Hunting &amp; Foraging</em> · Listed price: ~22 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 22.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "n5R1FQzOIABREECj",
+  "sort": 83,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

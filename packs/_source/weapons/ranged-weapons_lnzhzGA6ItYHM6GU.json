@@ -1,0 +1,20 @@
+{
+  "_id": "lnzhzGA6ItYHM6GU",
+  "_key": "!folders!lnzhzGA6ItYHM6GU",
+  "name": "Ranged Weapons",
+  "type": "Item",
+  "folder": null,
+  "sorting": "a",
+  "sort": 13,
+  "color": "#3a2a1a",
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

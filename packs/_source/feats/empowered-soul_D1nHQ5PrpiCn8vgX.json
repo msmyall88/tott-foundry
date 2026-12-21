@@ -1,0 +1,56 @@
+{
+  "_id": "D1nHQ5PrpiCn8vgX",
+  "_key": "!items!D1nHQ5PrpiCn8vgX",
+  "name": "Empowered Soul",
+  "type": "feature",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "empowered-soul",
+    "quickNotes": "You no longer make saving throws to resist the actions of possessing spirits with disadvantage, instead you m…",
+    "description": "<p>You no longer make saving throws to resist the actions of possessing spirits with disadvantage, instead you make them with a -2 penalty.</p>",
+    "featureType": "feat",
+    "category": "Magical, General, Combat",
+    "xpCost": 400,
+    "requirements": {
+      "text": "Enthusiasm 16+ or Spirit 16+",
+      "mode": "any",
+      "enforce": true,
+      "list": [
+        {
+          "type": "comp",
+          "key": "ent",
+          "value": "16"
+        },
+        {
+          "type": "comp",
+          "key": "spi",
+          "value": "16"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "QeVysAZZvq19Zr3N",
+  "sort": 36,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

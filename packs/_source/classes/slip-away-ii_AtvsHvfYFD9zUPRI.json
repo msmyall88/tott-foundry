@@ -1,0 +1,49 @@
+{
+  "_id": "AtvsHvfYFD9zUPRI",
+  "_key": "!items!AtvsHvfYFD9zUPRI",
+  "name": "Slip Away II",
+  "type": "feature",
+  "img": "systems/tott/assets/equipment/dagger.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "slip-away-ii",
+    "quickNotes": "After hitting, succeeding a Covert Check, or causing an enemy to fail an Oppose… (Movement becomes 20 ft., maximum normal Movement)",
+    "description": "<p>Movement becomes 20 ft., maximum normal Movement.</p><p><em>Upgrades Slip Away I:</em> After hitting, succeeding a Covert Check, or causing an enemy to fail an Opposed Check against you, move up to 10 ft. without provoking an Attack of Opportunity, maximum your Movement.</p>",
+    "featureType": "class",
+    "category": "Rogue",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Rogue 5",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Rogue: 5"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "lcQpjgQ7hwqvTYEs",
+  "sort": 52,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

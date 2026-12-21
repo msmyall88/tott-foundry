@@ -1,0 +1,25 @@
+# Changelog
+
+## 0.2.0
+
+### Content
+- New compendiums: Classes & Class Features (11 classes, 209 features granted by level), Backgrounds (63, with their features), Professions (100), Feats (130), Blessings & Curses (70), Character Flaws (77), Deities & Pantheons (22), Adventuring Gear (159).
+- Races updated: height and weight ranges by sex, all senses, languages, condition defenses, folk art.
+- Rules Reference adds Conditions and Skill Categories journals; the System Guide is updated.
+- Compendium Browser: search any compendium by many criteria at once; buy feats with XP from it.
+
+### Sheets
+- Edit-mode lock button on every sheet; portraits 35% larger; section titles fixed.
+- Character: Misc box, Recovery box, clickable attributes and skills, sub-skill descriptions on hover, success-roll window, resources, actions with sources, senses, damage and condition defenses with immunity / resistance / weakness / vulnerability, languages, relationships with factions and actors, fame, feat and action purchases, GM-only history, optional ERP tab.
+- Items: Quick Notes, Hidden Description and GM Notes; craft-level colours; damaged and broken marks; Crafting tab with materials; new Material item type; structured feature requirements; spell schools and subschools, ritual component, upcast step, channelling; maneuver extra effects; equipment extra actions; class "of choice" skills and "+1 at level N" actions; profession wages per competency.
+
+### Rules
+- Foundry's default conditions replaced by the ToTT conditions.
+- Modifiers can change statistics (HP, resources, lifespan, attributes, AC, movement, senses, actions, weight limits…), not only rolls.
+- Optional sex-based modifiers; roll-under criticals; armor proficiency weight reduction; coin weight.
+
+### Installation
+- Releases are built by GitHub Actions; install with the manifest URL in the README.
+
+## 0.1.0
+- First version.

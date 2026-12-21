@@ -1,0 +1,44 @@
+{
+  "_id": "0EV1MivfmmYrQqlu",
+  "_key": "!items!0EV1MivfmmYrQqlu",
+  "name": "Torque",
+  "type": "armor",
+  "img": "systems/tott/assets/equipment/accessory.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "torque",
+    "quickNotes": "Neck accessory",
+    "description": "",
+    "quantity": 1,
+    "weight": 1.2,
+    "value": 165,
+    "location": "carried",
+    "identified": true,
+    "durability": 8,
+    "hp": {
+      "value": 12,
+      "max": 12
+    },
+    "slot": "neck",
+    "category": "accessory",
+    "ac": 0.014,
+    "dp": 0.018,
+    "dr": 0.01,
+    "cp": 0.009
+  },
+  "effects": [],
+  "folder": "vZ4xEtrNaKRJcnjT",
+  "sort": 42,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

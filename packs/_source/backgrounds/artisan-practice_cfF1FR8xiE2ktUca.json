@@ -1,0 +1,42 @@
+{
+  "_id": "cfF1FR8xiE2ktUca",
+  "_key": "!items!cfF1FR8xiE2ktUca",
+  "name": "Artisan Practice",
+  "type": "feature",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "artisan-practice",
+    "quickNotes": "When appraising the goods of another person, as long as you possess the craft you may gain a +1d4 bonus.",
+    "description": "<p>When appraising the goods of another person, as long as you possess the craft you may gain a +1d4 bonus. Usable a number of times per day equal to your Intelligence modifier, minimum of one.</p>",
+    "featureType": "background",
+    "category": "Artisan",
+    "durationText": "Permanent",
+    "activationMode": "limited",
+    "uses": {
+      "value": 1,
+      "max": "max(1, @int)",
+      "per": "day"
+    },
+    "activation": {
+      "type": "special",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "eJgvnfsxV7bfSdvK",
+  "sort": 17,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

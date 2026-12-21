@@ -1,0 +1,55 @@
+{
+  "_id": "WI6yyTiVRGizAOc0",
+  "_key": "!items!WI6yyTiVRGizAOc0",
+  "name": "Squire",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "squire",
+    "quickNotes": "Serves a knight or noble, maintains arms and horses, and trains for mounted warfare and household service.",
+    "description": "<p>Serves a knight or noble, maintains arms and horses, and trains for mounted warfare and household service.</p><p><strong>Attribute:</strong> Discipline · <strong>Skills:</strong> Guard (Combat), Mounted Melee (Combat), Heraldry (Knowledge)</p><p><strong>Wages:</strong> N 29.25 / B 45 / E 76.5 / M 126 IP/day</p><p><strong>Tools:</strong> A: Armor-care kit, whetstone, shield tools; B: Riding tack, grooming brush, heraldic gear</p>",
+    "attribute": "dis",
+    "subSkills": [
+      {
+        "category": "combat",
+        "name": "Guard"
+      },
+      {
+        "category": "combat",
+        "name": "Mounted Melee"
+      },
+      {
+        "category": "knowledge",
+        "name": "Heraldry"
+      }
+    ],
+    "skills": "Guard (Combat), Mounted Melee (Combat), Heraldry (Knowledge)",
+    "competency": "base",
+    "wages": {
+      "novice": 29.25,
+      "base": 45.0,
+      "expert": 76.5,
+      "master": 126.0
+    },
+    "toolsA": "Armor-care kit, whetstone, shield tools",
+    "toolsB": "Riding tack, grooming brush, heraldic gear",
+    "toolChoice": "a",
+    "wage": "N 29.25 / B 45 / E 76.5 / M 126 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 87,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

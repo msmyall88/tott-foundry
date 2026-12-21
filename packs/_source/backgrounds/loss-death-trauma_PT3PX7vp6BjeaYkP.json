@@ -1,0 +1,20 @@
+{
+  "_id": "PT3PX7vp6BjeaYkP",
+  "_key": "!folders!PT3PX7vp6BjeaYkP",
+  "name": "Loss, Death & Trauma",
+  "type": "Item",
+  "folder": null,
+  "sorting": "a",
+  "sort": 5,
+  "color": "#3a2a1a",
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

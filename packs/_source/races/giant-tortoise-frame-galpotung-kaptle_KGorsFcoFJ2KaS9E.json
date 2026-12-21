@@ -1,0 +1,36 @@
+{
+  "_id": "KGorsFcoFJ2KaS9E",
+  "_key": "!items!KGorsFcoFJ2KaS9E",
+  "name": "Giant Tortoise Frame (Galpotung Kaptle)",
+  "type": "feature",
+  "img": "systems/tott/assets/folk/scale.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "giant-tortoise-frame-galpotung-kaptle",
+    "quickNotes": "Your size category becomes medium.",
+    "description": "<p>Your size category becomes medium. Treat yourself as two sizes larger for carry weight, push weight, drag weight, and resisting forced movement. Your movement speed is reduced 10 feet. Saurian Saurians possess a much more openly confrontational culture than many other Scale Folk. Traditional Saurian communities respect strength, challenge, visible effort, and honor demonstrated through action. Formal challenges carry substantial social weight. Once committed to an important undertaking, Saurians tend to pursue it with full effort. Their pride, aggression, and directness can make them abrasive to outsiders, but established Saurian culture also places substantial weight upon conduct that can be publicly defended as honorable.</p>",
+    "featureType": "ethnic",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "SWBPSTBgpCO2wbQ4",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

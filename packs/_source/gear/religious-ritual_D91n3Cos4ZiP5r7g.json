@@ -1,0 +1,20 @@
+{
+  "_id": "D91n3Cos4ZiP5r7g",
+  "_key": "!folders!D91n3Cos4ZiP5r7g",
+  "name": "Religious & Ritual",
+  "type": "Item",
+  "folder": null,
+  "sorting": "a",
+  "sort": 10,
+  "color": "#3a2a1a",
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

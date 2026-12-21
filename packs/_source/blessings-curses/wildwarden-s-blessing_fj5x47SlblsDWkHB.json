@@ -1,0 +1,40 @@
+{
+  "_id": "fj5x47SlblsDWkHB",
+  "_key": "!items!fj5x47SlblsDWkHB",
+  "name": "Wildwarden’s Blessing",
+  "type": "feature",
+  "img": "icons/svg/angel.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "wildwarden-s-blessing",
+    "quickNotes": "Non-hostile Animals, Beasts, and Vermin are Neutral toward you at worst.",
+    "description": "<p><strong>Domains:</strong> Animal, Blessings, Forest, Friendship, Nature, Protection, Safety, Survival, Vermin, Wild</p><h3>Positive</h3><p>Non-hostile Animals, Beasts, and Vermin are Neutral toward you at worst. Understand Animals and Vermin. Animals guard your campsite during Long Rests from approximately 120 ft. away. Sense hostile Animals, Beasts, or Vermin within 60 ft.</p>",
+    "featureType": "blessing",
+    "category": "Animal, Blessings, Forest, Friendship, Nature, Protection, Safety, Survival, Vermin, Wild",
+    "positive": "Non-hostile Animals, Beasts, and Vermin are Neutral toward you at worst. Understand Animals and Vermin. Animals guard your campsite during Long Rests from approximately 120 ft. away. Sense hostile Animals, Beasts, or Vermin within 60 ft.",
+    "negative": "",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "PwlmRld1dmPoSQO7",
+  "sort": 34,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "_id": "Z6GHjbrAV2mxfOLw",
+  "_key": "!items!Z6GHjbrAV2mxfOLw",
+  "name": "Oathgift II",
+  "type": "feature",
+  "img": "systems/tott/assets/equipment/divine-focus.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "oathgift-ii",
+    "quickNotes": "After each Long Rest, project one of your deity's Domain Auras. (Project two deity Domain Auras)",
+    "description": "<p>Project two deity Domain Auras.</p><p><em>Upgrades Oathgift I:</em> After each Long Rest, project one of your deity's Domain Auras.</p>",
+    "featureType": "class",
+    "category": "Crusader",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Crusader 5",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Crusader: 5"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "TV5EFLAgwkb7C8U9",
+  "sort": 52,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

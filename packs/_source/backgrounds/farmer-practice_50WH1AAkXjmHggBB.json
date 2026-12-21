@@ -1,0 +1,37 @@
+{
+  "_id": "50WH1AAkXjmHggBB",
+  "_key": "!items!50WH1AAkXjmHggBB",
+  "name": "Farmer Practice",
+  "type": "feature",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "farmer-practice",
+    "quickNotes": "When tending land, or performing farm work for the day, you may complete an additional work equal to your Con…",
+    "description": "<p>When tending land, or performing farm work for the day, you may complete an additional work equal to your Constitution modifier in hours within the same time frame.</p>",
+    "featureType": "background",
+    "category": "Farmer",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "eJgvnfsxV7bfSdvK",
+  "sort": 18,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

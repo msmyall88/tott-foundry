@@ -1,0 +1,72 @@
+{
+  "_id": "YGUv0sqALHHcfYGv",
+  "_key": "!items!YGUv0sqALHHcfYGv",
+  "name": "Great Axe",
+  "type": "weapon",
+  "img": "systems/tott/assets/equipment/axe.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "great-axe",
+    "quickNotes": "1d12 Bludgeon · Dual Damage, Heavy, Lethal",
+    "description": "<p><em>Axes</em></p><p>Damage types: Bludgeon, Slashing (choose per attack).</p>",
+    "quantity": 1,
+    "weight": 8.0,
+    "value": 488,
+    "location": "carried",
+    "craftLevel": "common",
+    "identified": true,
+    "durability": 20,
+    "hp": {
+      "value": 96,
+      "max": 96
+    },
+    "slot": "none",
+    "category": "axe",
+    "hands": "two",
+    "grip": "two",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 19,
+    "critFailure": 2,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d12",
+          "type": "bludgeon"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "2d12",
+          "type": "bludgeon"
+        }
+      ]
+    },
+    "keywords": [
+      "Dual Damage",
+      "Heavy",
+      "Lethal"
+    ],
+    "notes": "Damage types: Bludgeon, Slashing (choose per attack).",
+    "range": {
+      "normal": 0,
+      "long": 0,
+      "reach": 5
+    }
+  },
+  "effects": [],
+  "folder": "2UuoHoPei5FidDlU",
+  "sort": 7,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

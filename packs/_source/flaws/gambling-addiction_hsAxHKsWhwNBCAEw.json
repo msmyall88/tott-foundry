@@ -1,0 +1,39 @@
+{
+  "_id": "hsAxHKsWhwNBCAEw",
+  "_key": "!items!hsAxHKsWhwNBCAEw",
+  "name": "Gambling Addiction",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "gambling-addiction",
+    "quickNotes": "After 24 hours without partaking in gambling all of your attributes are reduced by 1.",
+    "description": "<p><strong>Category:</strong> Addiction</p><h3>Negative</h3><ul><li>After 24 hours without partaking in gambling all of your attributes are reduced by 1.</li><li>After 48 hours without partaking in gambling all of your attributes are reduced by 2, and your maximum hit-points are reduced by 10%.</li><li>After 72 hours without partaking in gambling all of your attributes are reduced by 4, and your maximum hit-points are reduced by 25%.</li><li>Whenever you are offered the chance to start gambling, you must roll a 1d10, on a 5 or lower you must start it, on a 1 or lower you must immediately gamble with high stakes.</li></ul><h3>Positive / Recovery</h3><p>After a week of not taking part in gambling you are free of the negative impacts of this addiction.</p>",
+    "featureType": "flaw",
+    "category": "Addiction",
+    "positive": "After a week of not taking part in gambling you are free of the negative impacts of this addiction.",
+    "negative": "• After 24 hours without partaking in gambling all of your attributes are reduced by 1. • After 48 hours without partaking in gambling all of your attributes are reduced by 2, and your maximum hit-points are reduced by 10%. • After 72 hours without partaking in gambling all of your attributes are reduced by 4, and your maximum hit-points are reduced by 25%. • Whenever you are offered the chance to start gambling, you must roll a 1d10, on a 5 or lower you must start it, on a 1 or lower you must immediately gamble with high stakes.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "FSwF0XxquUlUUHO6",
+  "sort": 3,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

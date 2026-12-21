@@ -1,0 +1,56 @@
+{
+  "_id": "oCBR5juGI0AwQwcn",
+  "_key": "!items!oCBR5juGI0AwQwcn",
+  "name": "Orphan",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "orphan",
+    "quickNotes": "Parentless Sense: You have an innate sense if someone is or was an orphan within 30 feet.",
+    "description": "<p>You grew up without knowing or being raised by your parents. Survival depended upon strangers, institutions, the streets, or your own resourcefulness, leaving unanswered questions about where you came from.</p><p><strong>Skills:</strong> Streetwise (Knowledge), Panhandling (Gathering), Hide (Covert)</p><p><strong>Parentless Sense:</strong> You have an innate sense if someone is or was an orphan within 30 feet. Usable a number of times per day equal to your Charisma modifier, minimum of one.</p><p><strong>Uses Attribute:</strong> Charisma</p>",
+    "category": "Childhood, Birth & Family",
+    "subSkills": [
+      {
+        "category": "knowledge",
+        "name": "Streetwise"
+      },
+      {
+        "category": "gathering",
+        "name": "Panhandling"
+      },
+      {
+        "category": "covert",
+        "name": "Hide"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Streetwise (Knowledge), Panhandling (Gathering), Hide (Covert)",
+    "feature": "Parentless Sense: You have an innate sense if someone is or was an orphan within 30 feet. Usable a number of times per day equal to your Charisma modifier, minimum of one.",
+    "attribute": "cha",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.FNSq859jpenfGdqn",
+        "name": "Parentless Sense",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "qAZSRN9ySuXl0iwz",
+  "sort": 10,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

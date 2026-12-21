@@ -1,0 +1,42 @@
+{
+  "_id": "PUQEcl4OItkLUCxv",
+  "_key": "!items!PUQEcl4OItkLUCxv",
+  "name": "Temple Service",
+  "type": "feature",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "temple-service",
+    "quickNotes": "When determining the purpose or pantheon a ritual belongs to, you are granted a +1d4 bonus.",
+    "description": "<p>When determining the purpose or pantheon a ritual belongs to, you are granted a +1d4 bonus. Usable a number of times per day equal to your Wisdom modifier, minimum of one.</p>",
+    "featureType": "background",
+    "category": "Temple Servant",
+    "durationText": "Permanent",
+    "activationMode": "limited",
+    "uses": {
+      "value": 1,
+      "max": "max(1, @wis)",
+      "per": "day"
+    },
+    "activation": {
+      "type": "special",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "eJgvnfsxV7bfSdvK",
+  "sort": 42,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

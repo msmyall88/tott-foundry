@@ -1,0 +1,40 @@
+{
+  "_id": "pndnUHEF7KGkVYc2",
+  "_key": "!items!pndnUHEF7KGkVYc2",
+  "name": "Tinderbox",
+  "type": "equipment",
+  "img": "icons/svg/light.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "tinderbox",
+    "quickNotes": "Protects and stores fire-starting materials.",
+    "description": "<p>Protects and stores fire-starting materials.</p><p><em>Light &amp; Fire</em> · Listed price: 11 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 11.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "lFpxiuDTGqT2a4ie",
+  "sort": 93,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

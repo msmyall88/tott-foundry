@@ -1,0 +1,71 @@
+{
+  "_id": "7nkk89Bbkv2zT3ob",
+  "_key": "!items!7nkk89Bbkv2zT3ob",
+  "name": "Short Spear",
+  "type": "weapon",
+  "img": "systems/tott/assets/equipment/spear.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "short-spear",
+    "quickNotes": "1d6 Piercing · Light, Thrown Short",
+    "description": "<p><em>Spears</em></p>",
+    "quantity": 1,
+    "weight": 2.8,
+    "value": 126,
+    "location": "carried",
+    "craftLevel": "common",
+    "identified": true,
+    "durability": 9,
+    "hp": {
+      "value": 17,
+      "max": 17
+    },
+    "slot": "none",
+    "category": "spear",
+    "hands": "one",
+    "grip": "one",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 18,
+    "critFailure": 1,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d6",
+          "type": "piercing"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "2d6",
+          "type": "piercing"
+        }
+      ]
+    },
+    "keywords": [
+      "Light",
+      "Thrown Short"
+    ],
+    "notes": "",
+    "range": {
+      "normal": 0,
+      "long": 0,
+      "reach": 5
+    }
+  },
+  "effects": [],
+  "folder": "z3pC2b8hQGMGQcBN",
+  "sort": 62,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

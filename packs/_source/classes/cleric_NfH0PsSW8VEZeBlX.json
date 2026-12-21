@@ -1,0 +1,296 @@
+{
+  "_id": "NfH0PsSW8VEZeBlX",
+  "_key": "!items!NfH0PsSW8VEZeBlX",
+  "name": "Cleric",
+  "type": "class",
+  "img": "icons/svg/holy-shield.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "cleric",
+    "quickNotes": "Divine class · d6 Hit-Die · Favor",
+    "description": "<p>Clerics are formal servants of a deity who act as spiritual authorities, teachers, healers, ritualists, and representatives of their faith.</p><p>Their supernatural abilities are inseparable from their chosen deity and its Domains.</p><h3>Statistics</h3><ul><li><strong>Hit-Die:</strong> d6</li><li><strong>Resources:</strong> Favor</li><li><strong>Armor Proficiencies:</strong> 3</li><li><strong>Weapon Proficiencies:</strong> 2</li></ul><h3>Class Skills</h3><ul><li>Assist: Treat Disease, Spirit Healing</li><li>Knowledge: Religion, Theology</li><li>Magical: Prayer, Consecration, Ritual, Communion</li><li>Personal: Meditation, Creative Thinking</li><li>Social: Proselytizing, Public Speaking</li></ul><h3>Starting Equipment</h3><p>A. Scripture, Dalmatic, Hose, Wimple, Cincture, Leather Turnshoes, Holy Symbol, Prayer Beads, Healers Kit, Hooded Lantern, Hand Mirror, Hemp Rope (25 ft.).</p><p>B. Mace, Holy Symbol, Dalmatic, Hose, Cincture, Leather Turnshoes, Brigandine Set, Heater Shield, Small Tent, Rations (3).</p><h3>Action Progression</h3><ul><li>Attack Action: 1 + 1 at 7th Level</li><li>Bonus Action: 2 + 1 at 3rd Level</li><li>Reaction: 1 + 1 at 6th Level</li><li>Move Action: 1 + 1 at 7th Level</li></ul>",
+    "classType": "divine",
+    "levels": 1,
+    "maxLevel": 10,
+    "hitDie": "d6",
+    "hpRolls": [],
+    "primary": false,
+    "resources": {
+      "stamina": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "mana": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "favor": {
+        "access": true,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "spellpower": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "ki": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "influence": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      }
+    },
+    "resourcesText": "Favor",
+    "armorProficiencies": 3,
+    "weaponProficiencies": 2,
+    "subSkills": [
+      {
+        "category": "assist",
+        "name": "Treat Disease"
+      },
+      {
+        "category": "assist",
+        "name": "Spirit Healing"
+      },
+      {
+        "category": "knowledge",
+        "name": "Religion"
+      },
+      {
+        "category": "knowledge",
+        "name": "Theology"
+      },
+      {
+        "category": "magical",
+        "name": "Prayer"
+      },
+      {
+        "category": "magical",
+        "name": "Consecration"
+      },
+      {
+        "category": "magical",
+        "name": "Ritual"
+      },
+      {
+        "category": "magical",
+        "name": "Communion"
+      },
+      {
+        "category": "personal",
+        "name": "Meditation"
+      },
+      {
+        "category": "personal",
+        "name": "Creative Thinking"
+      },
+      {
+        "category": "social",
+        "name": "Proselytizing"
+      },
+      {
+        "category": "social",
+        "name": "Public Speaking"
+      }
+    ],
+    "skillChoices": [],
+    "classSkills": "Assist: Treat Disease, Spirit Healing; Knowledge: Religion, Theology; Magical: Prayer, Consecration, Ritual, Communion; Personal: Meditation, Creative Thinking; Social: Proselytizing, Public Speaking",
+    "startingEquipment": "A: Scripture, Dalmatic, Hose, Wimple, Cincture, Leather Turnshoes, Holy Symbol, Prayer Beads, Healers Kit, Hooded Lantern, Hand Mirror, Hemp Rope (25 ft.). | B: Mace, Holy Symbol, Dalmatic, Hose, Cincture, Leather Turnshoes, Brigandine Set, Heater Shield, Small Tent, Rations (3).",
+    "progression": "<table><thead><tr><th>Level</th><th>Features</th></tr></thead><tbody><tr><td>1</td><td>@UUID[Compendium.tott.classes.Item.hS7aMECPpc0eF9VJ]{Ordained Servant I}, @UUID[Compendium.tott.classes.Item.4zRYTB9CTLbHEgnH]{Religious Authority I}, @UUID[Compendium.tott.classes.Item.aBmc7IPHi910QZwI]{Sacred Ritualist I}</td></tr><tr><td>2</td><td>@UUID[Compendium.tott.classes.Item.uJOibXYo7VpqfPQZ]{Liturgical Flexibility I}</td></tr><tr><td>3</td><td>@UUID[Compendium.tott.classes.Item.SMxbDmjmsqZ5G773]{Ecclesiastical Network I}, @UUID[Compendium.tott.classes.Item.3zZrIrY1nChAIwFH]{Divine Recall I}</td></tr><tr><td>4</td><td>@UUID[Compendium.tott.classes.Item.MVR68SKSCsfKVr1A]{Liturgical Flexibility II}</td></tr><tr><td>5</td><td>@UUID[Compendium.tott.classes.Item.ruHYecAEvnZVqUla]{Ordained Servant II}, @UUID[Compendium.tott.classes.Item.etWz8zRmOpjoTMk2]{Religious Authority II}, @UUID[Compendium.tott.classes.Item.wb08RNdq0u3roleE]{Sacred Ritualist II}</td></tr><tr><td>6</td><td>@UUID[Compendium.tott.classes.Item.5sd8VNLByfLSwkU2]{Ecclesiastical Network II}, @UUID[Compendium.tott.classes.Item.dH5crWO4TEGlC70a]{Divine Recall II}</td></tr><tr><td>7</td><td>@UUID[Compendium.tott.classes.Item.KAncshP1vUadO7SR]{General Advancement (Cleric)}</td></tr><tr><td>8</td><td>@UUID[Compendium.tott.classes.Item.I0tsGssjPnKSyxwe]{Liturgical Flexibility III}</td></tr><tr><td>9</td><td>@UUID[Compendium.tott.classes.Item.HTdnM5nSi9jEYVog]{Ecclesiastical Network III}, @UUID[Compendium.tott.classes.Item.18dVWF5ikn4xnTj7]{Divine Recall III}</td></tr><tr><td>10</td><td>@UUID[Compendium.tott.classes.Item.YXyJCoXNSmL1A4mK]{Ordained Servant III}, @UUID[Compendium.tott.classes.Item.3LUiqgrmbbtP8VHh]{Religious Authority III}, @UUID[Compendium.tott.classes.Item.zBMt7HwMBSlSOt1U]{Sacred Ritualist III}</td></tr></tbody></table>",
+    "actions": {
+      "attack": {
+        "base": 0,
+        "per": 0,
+        "at": 7
+      },
+      "bonus": {
+        "base": 1,
+        "per": 0,
+        "at": 3
+      },
+      "move": {
+        "base": 0,
+        "per": 0,
+        "at": 7
+      },
+      "reaction": {
+        "base": 0,
+        "per": 0,
+        "at": 6
+      },
+      "free": {
+        "base": 0,
+        "per": 0,
+        "at": 0
+      },
+      "legendary": {
+        "base": 0,
+        "per": 0,
+        "at": 0
+      },
+      "legendaryReaction": {
+        "base": 0,
+        "per": 0,
+        "at": 0
+      }
+    },
+    "focus": false,
+    "grants": [
+      {
+        "uuid": "Compendium.tott.classes.Item.hS7aMECPpc0eF9VJ",
+        "name": "Ordained Servant I",
+        "level": 1,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.4zRYTB9CTLbHEgnH",
+        "name": "Religious Authority I",
+        "level": 1,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.aBmc7IPHi910QZwI",
+        "name": "Sacred Ritualist I",
+        "level": 1,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.uJOibXYo7VpqfPQZ",
+        "name": "Liturgical Flexibility I",
+        "level": 2,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.SMxbDmjmsqZ5G773",
+        "name": "Ecclesiastical Network I",
+        "level": 3,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.3zZrIrY1nChAIwFH",
+        "name": "Divine Recall I",
+        "level": 3,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.MVR68SKSCsfKVr1A",
+        "name": "Liturgical Flexibility II",
+        "level": 4,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.ruHYecAEvnZVqUla",
+        "name": "Ordained Servant II",
+        "level": 5,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.etWz8zRmOpjoTMk2",
+        "name": "Religious Authority II",
+        "level": 5,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.wb08RNdq0u3roleE",
+        "name": "Sacred Ritualist II",
+        "level": 5,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.5sd8VNLByfLSwkU2",
+        "name": "Ecclesiastical Network II",
+        "level": 6,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.dH5crWO4TEGlC70a",
+        "name": "Divine Recall II",
+        "level": 6,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.KAncshP1vUadO7SR",
+        "name": "General Advancement (Cleric)",
+        "level": 7,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.I0tsGssjPnKSyxwe",
+        "name": "Liturgical Flexibility III",
+        "level": 8,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.HTdnM5nSi9jEYVog",
+        "name": "Ecclesiastical Network III",
+        "level": 9,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.18dVWF5ikn4xnTj7",
+        "name": "Divine Recall III",
+        "level": 9,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.YXyJCoXNSmL1A4mK",
+        "name": "Ordained Servant III",
+        "level": 10,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.3LUiqgrmbbtP8VHh",
+        "name": "Religious Authority III",
+        "level": 10,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.zBMt7HwMBSlSOt1U",
+        "name": "Sacred Ritualist III",
+        "level": 10,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "TAH2RmWp1hv30tIl",
+  "sort": 2,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

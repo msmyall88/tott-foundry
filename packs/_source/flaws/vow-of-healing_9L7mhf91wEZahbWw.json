@@ -1,0 +1,39 @@
+{
+  "_id": "9L7mhf91wEZahbWw",
+  "_key": "!items!9L7mhf91wEZahbWw",
+  "name": "Vow of Healing",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "vow-of-healing",
+    "quickNotes": "You can no longer deny healing to the injured or dying.",
+    "description": "<p><strong>Category:</strong> Vow</p><h3>Negative</h3><ul><li>You can no longer deny healing to the injured or dying.</li><li>You can no longer deny medicine to the sick or poisoned.</li><li>You can no longer walk away from the injured, dying, sickened, or poisoned without offering aid in any way you can.</li><li>If you break this vow, take 3d6 points of exhaustion damage for each offense.</li><li>If you break this vow one attribute is permanently reduced by 1 at random each offense.</li></ul>",
+    "featureType": "flaw",
+    "category": "Vow",
+    "positive": "",
+    "negative": "• You can no longer deny healing to the injured or dying. • You can no longer deny medicine to the sick or poisoned. • You can no longer walk away from the injured, dying, sickened, or poisoned without offering aid in any way you can. • If you break this vow, take 3d6 points of exhaustion damage for each offense. • If you break this vow one attribute is permanently reduced by 1 at random each offense.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "SJupsjPNuCBOqck7",
+  "sort": 71,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

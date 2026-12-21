@@ -1,0 +1,39 @@
+{
+  "_id": "6eyapB8Ewpqx5onI",
+  "_key": "!items!6eyapB8Ewpqx5onI",
+  "name": "Agrizoophobia",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "agrizoophobia",
+    "quickNotes": "Whenever there is a visible animal or beast you may not actively move within 30ft of it.",
+    "description": "<p><strong>Category:</strong> Phobia</p><h3>Negative</h3><ul><li>Whenever there is a visible animal or beast you may not actively move within 30ft of it.</li><li>You make saving throws against animals or beasts with disadvantage.</li><li>When you are critically struck by an animal or beast you become stunned until the end of your next turn.</li><li>Whenever you are within 30ft of an animal or beast you cannot maintain concentration, and any active concentration effects immediately end.</li></ul><h3>Positive / Recovery</h3><p>• You are granted an additional 5ft of movement if used to move away from an animal or beast. • When making attack or damage rolls against an animal or beast, you do so with advantage if you are unable to move away from them. • If an animal or beast enters a space within 5ft of you, you may expend a reaction to move 5ft away from them.</p>",
+    "featureType": "flaw",
+    "category": "Phobia",
+    "positive": "• You are granted an additional 5ft of movement if used to move away from an animal or beast. • When making attack or damage rolls against an animal or beast, you do so with advantage if you are unable to move away from them. • If an animal or beast enters a space within 5ft of you, you may expend a reaction to move 5ft away from them.",
+    "negative": "• Whenever there is a visible animal or beast you may not actively move within 30ft of it. • You make saving throws against animals or beasts with disadvantage. • When you are critically struck by an animal or beast you become stunned until the end of your next turn. • Whenever you are within 30ft of an animal or beast you cannot maintain concentration, and any active concentration effects immediately end.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "jbdBnpfVqlNZzOkG",
+  "sort": 47,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

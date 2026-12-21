@@ -1,0 +1,49 @@
+{
+  "_id": "mO0uaao6FCCDQex4",
+  "_key": "!items!mO0uaao6FCCDQex4",
+  "name": "Trapwise III",
+  "type": "feature",
+  "img": "icons/svg/padlock.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "trapwise-iii",
+    "quickNotes": "+1d4 to rolls made to avoid, disarm, or notice traps; +1 Saving Throws against… (+1d12 and +3 trap Saves)",
+    "description": "<p>+1d12 and +3 trap Saves.</p><p><em>Upgrades Trapwise II:</em> +1d4 to rolls made to avoid, disarm, or notice traps; +1 Saving Throws against traps. Bonus becomes +1d8 and +2 trap Saves.</p>",
+    "featureType": "class",
+    "category": "Thief",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Thief 10",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Thief: 10"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "bXaE4JviBjHldi9s",
+  "sort": 100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

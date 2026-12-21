@@ -1,0 +1,46 @@
+{
+  "_id": "Kzgwycig07mqPVkS",
+  "_key": "!items!Kzgwycig07mqPVkS",
+  "name": "Stoneplate Set",
+  "type": "armor",
+  "img": "systems/tott/assets/equipment/heavy-armor.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "stoneplate-set",
+    "quickNotes": "Heavy Armor · AC 9.1, DP 3.66, CP 4.76",
+    "description": "<p>Heavy Armor set of 4 pieces.</p>",
+    "quantity": 1,
+    "weight": 71.0,
+    "value": 3880,
+    "location": "carried",
+    "identified": true,
+    "hp": {
+      "value": 582,
+      "max": 582
+    },
+    "slot": "set",
+    "category": "heavy",
+    "pieces": 4,
+    "ac": 9.1,
+    "dp": 3.66,
+    "dr": 1.68,
+    "cp": 4.76,
+    "mac": 0,
+    "cover": 0
+  },
+  "effects": [],
+  "folder": "8rT0oAER8oBLToMb",
+  "sort": 25,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

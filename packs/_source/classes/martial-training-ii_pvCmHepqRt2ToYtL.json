@@ -1,0 +1,49 @@
+{
+  "_id": "pvCmHepqRt2ToYtL",
+  "_key": "!items!pvCmHepqRt2ToYtL",
+  "name": "Martial Training II",
+  "type": "feature",
+  "img": "systems/tott/assets/equipment/axe.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "martial-training-ii",
+    "quickNotes": "Learn Martial Maneuvers equal to Discipline Modifier. (Learn additional Maneuvers equal to Discipline Modifier)",
+    "description": "<p>Learn additional Maneuvers equal to Discipline Modifier.</p><p><em>Upgrades Martial Training I:</em> Learn Martial Maneuvers equal to Discipline Modifier.</p>",
+    "featureType": "class",
+    "category": "Berserker",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Berserker 5",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Berserker: 5"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "Y4nw9eOoKrTPTpI0",
+  "sort": 50,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

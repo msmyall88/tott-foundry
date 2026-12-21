@@ -1,0 +1,40 @@
+{
+  "_id": "Rzzpqh3aQtGcgLvN",
+  "_key": "!items!Rzzpqh3aQtGcgLvN",
+  "name": "File Set",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "file-set",
+    "quickNotes": "Shapes metal, weakens bars, smooths components, or performs field repairs.",
+    "description": "<p>Shapes metal, weakens bars, smooths components, or performs field repairs.</p><p><em>Exploration &amp; Delving</em> · Listed price: ~22 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 22.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "ulSn2oegM6varpGp",
+  "sort": 55,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

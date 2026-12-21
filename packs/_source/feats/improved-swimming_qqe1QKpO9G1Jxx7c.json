@@ -1,0 +1,56 @@
+{
+  "_id": "qqe1QKpO9G1Jxx7c",
+  "_key": "!items!qqe1QKpO9G1Jxx7c",
+  "name": "Improved Swimming",
+  "type": "feature",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "improved-swimming",
+    "quickNotes": "On successful swim checks you are granted minimum movement equal to half your movement speed.",
+    "description": "<p>On successful swim checks you are granted minimum movement equal to half your movement speed.</p>",
+    "featureType": "feat",
+    "category": "General, Skill",
+    "xpCost": 300,
+    "requirements": {
+      "text": "Strength 16+ or Dexterity 16+",
+      "mode": "any",
+      "enforce": true,
+      "list": [
+        {
+          "type": "attr",
+          "key": "str",
+          "value": "16"
+        },
+        {
+          "type": "attr",
+          "key": "dex",
+          "value": "16"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "91KGrekwHy0nJtda",
+  "sort": 73,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

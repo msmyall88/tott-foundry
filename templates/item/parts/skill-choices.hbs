@@ -1,0 +1,8 @@
+<fieldset><legend>{{localize "TOTT.Class.SkillChoices"}} {{#if editable}}<a data-action="arrayAdd" data-path="system.skillChoices" data-default='{"category":"crafting","count":1}' data-tooltip="TOTT.Skill.Add"><i class="fa-solid fa-plus"></i></a>{{/if}}</legend>
+  <p class="hint">{{localize "TOTT.Class.SkillChoicesHint"}}</p>
+  {{#each source.skillChoices}}<div class="form-group skill-choice">
+    <select name="system.skillChoices.{{@index}}.category">{{selectOptions (tottConfig "skillCategories") selected=category}}</select>
+    <input type="number" name="system.skillChoices.{{@index}}.count" value="{{count}}" min="0" data-tooltip="TOTT.Class.ChoiceCount">
+    {{#if @root.editable}}<a data-action="arrayRemove" data-path="system.skillChoices" data-index="{{@index}}"><i class="fa-solid fa-trash"></i></a>{{/if}}
+  </div>{{else}}<p class="empty">—</p>{{/each}}
+</fieldset>

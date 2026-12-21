@@ -1,0 +1,56 @@
+{
+  "_id": "jI3sFHY0Y9aSXleg",
+  "_key": "!items!jI3sFHY0Y9aSXleg",
+  "name": "Oath Breaker",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "oath-breaker",
+    "quickNotes": "Oath Breaking: When making a magical oath or contract you are granted a +1d4 bonus to rolls made to brea…",
+    "description": "<p>You once swore a sacred or binding oath and later broke it. Whatever forced or tempted you to do so, the consequences continue to follow you through guilt, reputation, divine judgment, or those you betrayed.</p><p><strong>Skills:</strong> Ethics (Academics), Psyche Self (Personal), Espionage (Covert)</p><p><strong>Oath Breaking:</strong> When making a magical oath or contract you are granted a +1d4 bonus to rolls made to break it. Usable a number of times per day equal to your Discipline modifier, minimum of one.</p><p><strong>Uses Attribute:</strong> Discipline</p>",
+    "category": "Religion, Cult & Divine",
+    "subSkills": [
+      {
+        "category": "academics",
+        "name": "Ethics"
+      },
+      {
+        "category": "personal",
+        "name": "Psyche Self"
+      },
+      {
+        "category": "covert",
+        "name": "Espionage"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Ethics (Academics), Psyche Self (Personal), Espionage (Covert)",
+    "feature": "Oath Breaking: When making a magical oath or contract you are granted a +1d4 bonus to rolls made to break it. Usable a number of times per day equal to your Discipline modifier, minimum of one.",
+    "attribute": "dis",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.OqSPTqaArDOz6k0d",
+        "name": "Oath Breaking",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "A4igYBEkWWWQTmvh",
+  "sort": 41,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

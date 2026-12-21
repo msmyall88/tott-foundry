@@ -1,0 +1,56 @@
+{
+  "_id": "BNv8AmtjmIj6o0rJ",
+  "_key": "!items!BNv8AmtjmIj6o0rJ",
+  "name": "Revenge Driven",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "revenge-driven",
+    "quickNotes": "Revenge Served: When pursuing, locating, or confronting the target whom you seek vengeance you are grante…",
+    "description": "<p>Someone wronged you so deeply that revenge became the organizing purpose of your life. You have spent years gathering information, following trails, and preparing for the day you finally reach them.</p><p><strong>Skills:</strong> Tracking (Survival), Intimidation (Social), Stalking (Covert)</p><p><strong>Revenge Served:</strong> When pursuing, locating, or confronting the target whom you seek vengeance you are granted a +1d4 bonus. Usable a number of times per day equal to your Discipline modifier, minimum of one.</p><p><strong>Uses Attribute:</strong> Discipline</p>",
+    "category": "Outcast, Exile & Survival",
+    "subSkills": [
+      {
+        "category": "survival",
+        "name": "Tracking"
+      },
+      {
+        "category": "social",
+        "name": "Intimidation"
+      },
+      {
+        "category": "covert",
+        "name": "Stalking"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Tracking (Survival), Intimidation (Social), Stalking (Covert)",
+    "feature": "Revenge Served: When pursuing, locating, or confronting the target whom you seek vengeance you are granted a +1d4 bonus. Usable a number of times per day equal to your Discipline modifier, minimum of one.",
+    "attribute": "dis",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.iLq10fZUWauBFvhE",
+        "name": "Revenge Served",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "r2bQ4VVsNJPukZOc",
+  "sort": 36,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "_id": "7PUPUdxz4eqvn0uh",
+  "_key": "!items!7PUPUdxz4eqvn0uh",
+  "name": "Executioners Sword",
+  "type": "weapon",
+  "img": "systems/tott/assets/equipment/sword.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "executioners-sword",
+    "quickNotes": "1d12 Slashing · Awkward, Deadly, Unwieldly",
+    "description": "<p><em>Straight Swords</em></p>",
+    "quantity": 1,
+    "weight": 8.0,
+    "value": 813,
+    "location": "carried",
+    "craftLevel": "common",
+    "identified": true,
+    "durability": 20,
+    "hp": {
+      "value": 96,
+      "max": 96
+    },
+    "slot": "none",
+    "category": "straightSword",
+    "hands": "two",
+    "grip": "two",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 19,
+    "critFailure": 2,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d12",
+          "type": "slashing"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "2d12",
+          "type": "slashing"
+        }
+      ]
+    },
+    "keywords": [
+      "Awkward",
+      "Deadly",
+      "Unwieldly"
+    ],
+    "notes": "",
+    "range": {
+      "normal": 0,
+      "long": 0,
+      "reach": 5
+    }
+  },
+  "effects": [],
+  "folder": "0p5wr7nGlpz7qhpx",
+  "sort": 68,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

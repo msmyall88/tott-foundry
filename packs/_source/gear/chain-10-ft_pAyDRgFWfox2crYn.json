@@ -1,0 +1,40 @@
+{
+  "_id": "pAyDRgFWfox2crYn",
+  "_key": "!items!pAyDRgFWfox2crYn",
+  "name": "Chain, 10 ft.",
+  "type": "equipment",
+  "img": "icons/svg/net.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "chain-10-ft",
+    "quickNotes": "Heavy securing, hauling, restraining, or rigging line.",
+    "description": "<p>Heavy securing, hauling, restraining, or rigging line. Heavy restraint or securing equipment.</p><p><em>Climbing &amp; Rigging, Security &amp; Restraint</em> · Listed price: ~32 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 32.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "2UPMfHGBVnl0GDgp",
+  "sort": 19,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

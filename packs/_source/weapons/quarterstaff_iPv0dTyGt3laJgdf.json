@@ -1,0 +1,71 @@
+{
+  "_id": "iPv0dTyGt3laJgdf",
+  "_key": "!items!iPv0dTyGt3laJgdf",
+  "name": "Quarterstaff",
+  "type": "weapon",
+  "img": "systems/tott/assets/equipment/stave.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "quarterstaff",
+    "quickNotes": "1d6 Bludgeon · Reach, Stagger",
+    "description": "<p><em>Staves</em></p>",
+    "quantity": 1,
+    "weight": 3.9,
+    "value": 84,
+    "location": "carried",
+    "craftLevel": "common",
+    "identified": true,
+    "durability": 10,
+    "hp": {
+      "value": 23,
+      "max": 23
+    },
+    "slot": "none",
+    "category": "stave",
+    "hands": "half",
+    "grip": "one",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 19,
+    "critFailure": 1,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d6",
+          "type": "bludgeon"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "1d12",
+          "type": "bludgeon"
+        }
+      ]
+    },
+    "keywords": [
+      "Reach",
+      "Stagger"
+    ],
+    "notes": "",
+    "range": {
+      "normal": 0,
+      "long": 0,
+      "reach": 5
+    }
+  },
+  "effects": [],
+  "folder": "J1tzFpdRUxVd5UTL",
+  "sort": 64,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

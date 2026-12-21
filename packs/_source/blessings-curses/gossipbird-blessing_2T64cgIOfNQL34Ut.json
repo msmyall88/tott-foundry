@@ -1,0 +1,40 @@
+{
+  "_id": "2T64cgIOfNQL34Ut",
+  "_key": "!items!2T64cgIOfNQL34Ut",
+  "name": "Gossipbird Blessing",
+  "type": "feature",
+  "img": "icons/svg/angel.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "gossipbird-blessing",
+    "quickNotes": "Speak with and understand Animals, Beasts, and Magical Beasts with the Avian subtype.",
+    "description": "<p><strong>Domains:</strong> Animal, Blessings, Community, Culture, Fame, Friendship, Nature, Sky, Sound, Survival, Travel, Weather, Wild, Wind, Wisdom</p><h3>Positive</h3><p>Speak with and understand Animals, Beasts, and Magical Beasts with the Avian subtype. Avian creatures do not consider you a threat unless provoked. After each Long Rest, roll 1d10; on 10, birds may leave gifts.</p>",
+    "featureType": "blessing",
+    "category": "Animal, Blessings, Community, Culture, Fame, Friendship, Nature, Sky, Sound, Survival, Travel, Weather, Wild, Wind, Wisdom",
+    "positive": "Speak with and understand Animals, Beasts, and Magical Beasts with the Avian subtype. Avian creatures do not consider you a threat unless provoked. After each Long Rest, roll 1d10; on 10, birds may leave gifts.",
+    "negative": "",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "PwlmRld1dmPoSQO7",
+  "sort": 14,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

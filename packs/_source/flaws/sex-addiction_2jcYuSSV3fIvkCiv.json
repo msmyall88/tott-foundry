@@ -1,0 +1,39 @@
+{
+  "_id": "2jcYuSSV3fIvkCiv",
+  "_key": "!items!2jcYuSSV3fIvkCiv",
+  "name": "Sex Addiction",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "sex-addiction",
+    "quickNotes": "After 24 hours without partaking in romantic encounters all of your attributes are reduced by 1.",
+    "description": "<p><strong>Category:</strong> Addiction</p><h3>Negative</h3><ul><li>After 24 hours without partaking in romantic encounters all of your attributes are reduced by 1.</li><li>After 48 hours without partaking in romantic encounters all of your attributes are reduced by 2, and your maximum hit-points are reduced by 10%.</li><li>After 72 hours without partaking in romantic encounters all of your attributes are reduced by 4, and your maximum hit-points are reduced by 25%.</li><li>Whenever you are offered the chance to start romantic encounters, you must roll a 1d10, on a 7 or lower you must partake, on a 3 or lower you must immediately begin pursuing it even with other persons (This can be triggered by charm effects, and certain skill rolls).</li></ul><h3>Positive / Recovery</h3><p>After a week of not taking part in romantic encounters you are free of the negative impacts of this addiction.</p>",
+    "featureType": "flaw",
+    "category": "Addiction",
+    "positive": "After a week of not taking part in romantic encounters you are free of the negative impacts of this addiction.",
+    "negative": "• After 24 hours without partaking in romantic encounters all of your attributes are reduced by 1. • After 48 hours without partaking in romantic encounters all of your attributes are reduced by 2, and your maximum hit-points are reduced by 10%. • After 72 hours without partaking in romantic encounters all of your attributes are reduced by 4, and your maximum hit-points are reduced by 25%. • Whenever you are offered the chance to start romantic encounters, you must roll a 1d10, on a 7 or lower you must partake, on a 3 or lower you must immediately begin pursuing it even with other persons (This can be triggered by charm effects, and certain skill rolls).",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "FSwF0XxquUlUUHO6",
+  "sort": 4,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

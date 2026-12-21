@@ -1,0 +1,55 @@
+{
+  "_id": "P063nZ0zqIUQ5a8C",
+  "_key": "!items!P063nZ0zqIUQ5a8C",
+  "name": "Alchemist",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "alchemist",
+    "quickNotes": "Distills, calcines, mixes, and studies substances to produce medicines, acids, dyes, powders, metals, and str…",
+    "description": "<p>Distills, calcines, mixes, and studies substances to produce medicines, acids, dyes, powders, metals, and strange reagents.</p><p><strong>Attribute:</strong> Intelligence · <strong>Skills:</strong> Alchemy (Crafting), Experimentation (Academics), Toxicology (Knowledge)</p><p><strong>Wages:</strong> N 38.25 / B 85 / E 170 / M 340 IP/day</p><p><strong>Tools:</strong> A: Alembic, crucible, mortar &amp; pestle; B: Balance scale, reagent vials, furnace tools</p>",
+    "attribute": "int",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Alchemy"
+      },
+      {
+        "category": "academics",
+        "name": "Experimentation"
+      },
+      {
+        "category": "knowledge",
+        "name": "Toxicology"
+      }
+    ],
+    "skills": "Alchemy (Crafting), Experimentation (Academics), Toxicology (Knowledge)",
+    "competency": "base",
+    "wages": {
+      "novice": 38.25,
+      "base": 85.0,
+      "expert": 170.0,
+      "master": 340.0
+    },
+    "toolsA": "Alembic, crucible, mortar & pestle",
+    "toolsB": "Balance scale, reagent vials, furnace tools",
+    "toolChoice": "a",
+    "wage": "N 38.25 / B 85 / E 170 / M 340 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

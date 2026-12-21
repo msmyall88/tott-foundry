@@ -1,0 +1,49 @@
+{
+  "_id": "QNxJ6nfq6cHWlD8V",
+  "_key": "!items!QNxJ6nfq6cHWlD8V",
+  "name": "Campfire Tale III",
+  "type": "feature",
+  "img": "icons/svg/sound.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "campfire-tale-iii",
+    "quickNotes": "During a Short Rest, make a Performance Check; grant Temporary HP equal to (Per… (Temporary HP equals the Performance Result)",
+    "description": "<p>Temporary HP equals the Performance Result.</p><p><em>Upgrades Campfire Tale II:</em> During a Short Rest, make a Performance Check; grant Temporary HP equal to (Performance Result - 10) / 2. Temporary HP becomes Performance Result - 10.</p>",
+    "featureType": "class",
+    "category": "Minstrel",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Minstrel 8",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Minstrel: 8"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "KoehgfaLvk6IEfzr",
+  "sort": 80,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

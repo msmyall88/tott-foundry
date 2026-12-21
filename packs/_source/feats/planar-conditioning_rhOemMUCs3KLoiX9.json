@@ -1,0 +1,45 @@
+{
+  "_id": "rhOemMUCs3KLoiX9",
+  "_key": "!items!rhOemMUCs3KLoiX9",
+  "name": "Planar Conditioning",
+  "type": "feature",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "planar-conditioning",
+    "quickNotes": "Reduces the penalties from existing on planes other than your native one by half.",
+    "description": "<p>Reduces the penalties from existing on planes other than your native one by half. (Round up)</p>",
+    "featureType": "feat",
+    "category": "Magical, General",
+    "xpCost": 500,
+    "requirements": {
+      "text": "",
+      "mode": "any",
+      "enforce": false,
+      "list": []
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "QeVysAZZvq19Zr3N",
+  "sort": 102,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

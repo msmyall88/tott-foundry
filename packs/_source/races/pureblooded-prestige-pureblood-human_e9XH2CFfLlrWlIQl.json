@@ -1,0 +1,36 @@
+{
+  "_id": "e9XH2CFfLlrWlIQl",
+  "_key": "!items!e9XH2CFfLlrWlIQl",
+  "name": "Pureblooded Prestige (Pureblood Human)",
+  "type": "feature",
+  "img": "systems/tott/assets/folk/human.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "pureblooded-prestige-pureblood-human",
+    "quickNotes": "Choose an additional non-1st-Level-Only Feat, an additional Profession, an additional Background, or removal…",
+    "description": "<p><strong>Attribute choice:</strong> +2 any one Primary Attribute; +2 any one Compound Attribute.</p><p>Choose an additional non-1st-Level-Only Feat, an additional Profession, an additional Background, or removal of the Character Flaw requirement.</p>",
+    "featureType": "ethnic",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "SWBPSTBgpCO2wbQ4",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

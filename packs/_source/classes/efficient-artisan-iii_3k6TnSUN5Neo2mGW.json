@@ -1,0 +1,49 @@
+{
+  "_id": "3k6TnSUN5Neo2mGW",
+  "_key": "!items!3k6TnSUN5Neo2mGW",
+  "name": "Efficient Artisan III",
+  "type": "feature",
+  "img": "icons/svg/clockwork.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "efficient-artisan-iii",
+    "quickNotes": "Crafting time reduced by 15%. (Crafting time reduced by 50%)",
+    "description": "<p>Crafting time reduced by 50%.</p><p><em>Upgrades Efficient Artisan II:</em> Crafting time reduced by 15%. Crafting time reduced by 30%.</p>",
+    "featureType": "class",
+    "category": "Craftsman",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Craftsman 9",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Craftsman: 9"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "bpaJg9vSLAdoZX90",
+  "sort": 91,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

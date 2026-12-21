@@ -1,0 +1,46 @@
+{
+  "_id": "9RhtkKqcZ8ogkkZ6",
+  "_key": "!items!9RhtkKqcZ8ogkkZ6",
+  "name": "Jack of Plate Set",
+  "type": "armor",
+  "img": "systems/tott/assets/equipment/medium-armor.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "jack-of-plate-set",
+    "quickNotes": "Medium Armor · AC 3.93, DP 1.38, CP 2.94",
+    "description": "<p>Medium Armor set of 3 pieces.</p>",
+    "quantity": 1,
+    "weight": 31.9,
+    "value": 1596,
+    "location": "carried",
+    "identified": true,
+    "hp": {
+      "value": 195,
+      "max": 195
+    },
+    "slot": "set",
+    "category": "medium",
+    "pieces": 3,
+    "ac": 3.93,
+    "dp": 1.38,
+    "dr": 0.78,
+    "cp": 2.94,
+    "mac": 0,
+    "cover": 0
+  },
+  "effects": [],
+  "folder": "qChtFhUBw4e8wvT6",
+  "sort": 14,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

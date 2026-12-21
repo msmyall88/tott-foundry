@@ -1,0 +1,42 @@
+{
+  "_id": "UOMAxmOM0LBcdF7S",
+  "_key": "!items!UOMAxmOM0LBcdF7S",
+  "name": "Feral Instincts",
+  "type": "feature",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "feral-instincts",
+    "quickNotes": "When you fail a Survival roll, you may roll a +1d4 adding the result to your roll.",
+    "description": "<p>When you fail a Survival roll, you may roll a +1d4 adding the result to your roll. Usable a number of times per day equal to your Constitution modifier, minimum of one.</p>",
+    "featureType": "background",
+    "category": "Feral Raised",
+    "durationText": "Permanent",
+    "activationMode": "limited",
+    "uses": {
+      "value": 1,
+      "max": "max(1, @con)",
+      "per": "day"
+    },
+    "activation": {
+      "type": "special",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "eJgvnfsxV7bfSdvK",
+  "sort": 9,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

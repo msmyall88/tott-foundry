@@ -1,0 +1,49 @@
+{
+  "_id": "QlXETqRTcxmwh3Vp",
+  "_key": "!items!QlXETqRTcxmwh3Vp",
+  "name": "Battlefield Awareness II",
+  "type": "feature",
+  "img": "systems/tott/assets/equipment/sword.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "battlefield-awareness-ii",
+    "quickNotes": "+1 Saving Throws and Initiative when foes outnumber allies. (Bonus becomes +2)",
+    "description": "<p>Bonus becomes +2.</p><p><em>Upgrades Battlefield Awareness I:</em> +1 Saving Throws and Initiative when foes outnumber allies.</p>",
+    "featureType": "class",
+    "category": "Warrior",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Warrior 5",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Warrior: 5"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "qvbK9nGYwwiFhYOP",
+  "sort": 51,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

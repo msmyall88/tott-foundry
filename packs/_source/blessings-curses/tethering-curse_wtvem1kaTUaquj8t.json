@@ -1,0 +1,40 @@
+{
+  "_id": "wtvem1kaTUaquj8t",
+  "_key": "!items!wtvem1kaTUaquj8t",
+  "name": "Tethering Curse",
+  "type": "feature",
+  "img": "systems/tott/assets/conditions/cursed.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "tethering-curse",
+    "quickNotes": "Cannot benefit from teleportation Spells or magical Items with similar effects.",
+    "description": "<p><strong>Domains:</strong> Anti-Magic, Astral, Cessation, Confinement, Curses, Death, Dimensions, Gravity, Law, Oblivion, Space, Spirits, Stagnation, Travel, Weakness</p><h3>Positive</h3><p>Immune to Spells that move you.</p><h3>Negative</h3><p>Cannot benefit from teleportation Spells or magical Items with similar effects. After death, magic cannot return your soul to the living Plane. You cannot pass through illusory walls, Walls of Force, or other permeable magical surfaces.</p>",
+    "featureType": "curse",
+    "category": "Anti-Magic, Astral, Cessation, Confinement, Curses, Death, Dimensions, Gravity, Law, Oblivion, Space, Spirits, Stagnation, Travel, Weakness",
+    "positive": "Immune to Spells that move you.",
+    "negative": "Cannot benefit from teleportation Spells or magical Items with similar effects. After death, magic cannot return your soul to the living Plane. You cannot pass through illusory walls, Walls of Force, or other permeable magical surfaces.",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "HLtYcOPXaIf1GCPN",
+  "sort": 30,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

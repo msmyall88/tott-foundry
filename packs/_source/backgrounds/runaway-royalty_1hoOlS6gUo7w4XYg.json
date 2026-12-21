@@ -1,0 +1,56 @@
+{
+  "_id": "1hoOlS6gUo7w4XYg",
+  "_key": "!items!1hoOlS6gUo7w4XYg",
+  "name": "Runaway Royalty",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "runaway-royalty",
+    "quickNotes": "Hidden Crown: When others attempt to determine your identity, heritage, or upbringing you are granted a…",
+    "description": "<p>You were born into a royal bloodline but deliberately abandoned court and the life expected of you. Whether you fled responsibility, danger, politics, or an unwanted destiny, discovery of your identity could change everything.</p><p><strong>Skills:</strong> Heraldry (Knowledge), Disguise (Covert), Etiquette (Social)</p><p><strong>Hidden Crown:</strong> When others attempt to determine your identity, heritage, or upbringing you are granted a +1d4 bonus on attempts to thwart them. Usable a number of times per day equal to your Discipline modifier, minimum of one..</p><p><strong>Uses Attribute:</strong> Discipline</p>",
+    "category": "Nobility, Royalty & Inheritance",
+    "subSkills": [
+      {
+        "category": "knowledge",
+        "name": "Heraldry"
+      },
+      {
+        "category": "covert",
+        "name": "Disguise"
+      },
+      {
+        "category": "social",
+        "name": "Etiquette"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Heraldry (Knowledge), Disguise (Covert), Etiquette (Social)",
+    "feature": "Hidden Crown: When others attempt to determine your identity, heritage, or upbringing you are granted a +1d4 bonus on attempts to thwart them. Usable a number of times per day equal to your Discipline modifier, minimum of one..",
+    "attribute": "dis",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.HFFF1caoCy9nrFtN",
+        "name": "Hidden Crown",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "Yp3YWnwb6QlqWrOX",
+  "sort": 31,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

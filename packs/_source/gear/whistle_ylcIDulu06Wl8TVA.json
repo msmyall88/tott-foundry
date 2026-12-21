@@ -1,0 +1,40 @@
+{
+  "_id": "ylcIDulu06Wl8TVA",
+  "_key": "!items!ylcIDulu06Wl8TVA",
+  "name": "Whistle",
+  "type": "equipment",
+  "img": "icons/svg/sound.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "whistle",
+    "quickNotes": "Compact audible signal for groups, animals, or emergencies.",
+    "description": "<p>Compact audible signal for groups, animals, or emergencies.</p><p><em>Signaling &amp; Communication</em> · Listed price: 14 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 14.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "object",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "stnHQ1ylhI7FNb79",
+  "sort": 129,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

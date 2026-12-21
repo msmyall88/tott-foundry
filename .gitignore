@@ -1,0 +1,8 @@
+node_modules/
+package-lock.json
+dist/
+.DS_Store
+Thumbs.db
+# Compiled compendium packs are built from packs/_source (npm run build:packs) and shipped in the release zip.
+packs/*
+!packs/_source/

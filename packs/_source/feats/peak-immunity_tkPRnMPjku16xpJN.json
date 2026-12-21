@@ -1,0 +1,54 @@
+{
+  "_id": "tkPRnMPjku16xpJN",
+  "_key": "!items!tkPRnMPjku16xpJN",
+  "name": "Peak Immunity",
+  "type": "feature",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "peak-immunity",
+    "quickNotes": "As long as you are not under the effects of a disease, you gain a +2 bonus on saving throws against diseases.",
+    "description": "<p>As long as you are not under the effects of a disease, you gain a +2 bonus on saving throws against diseases.</p>",
+    "featureType": "feat",
+    "category": "General",
+    "xpCost": 400,
+    "requirements": {
+      "text": "",
+      "mode": "any",
+      "enforce": false,
+      "list": []
+    },
+    "durationText": "Permanent",
+    "modifiers": [
+      {
+        "label": "Peak Immunity (vs. disease, not diseased)",
+        "target": "save.met",
+        "type": "bonus",
+        "value": "2",
+        "optional": true,
+        "enabled": true
+      }
+    ],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "VBl2yunYtNZMbA9Q",
+  "sort": 98,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

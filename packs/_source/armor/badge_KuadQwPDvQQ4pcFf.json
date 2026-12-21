@@ -1,0 +1,44 @@
+{
+  "_id": "KuadQwPDvQQ4pcFf",
+  "_key": "!items!KuadQwPDvQQ4pcFf",
+  "name": "Badge",
+  "type": "armor",
+  "img": "systems/tott/assets/equipment/accessory.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "badge",
+    "quickNotes": "Overlayer accessory",
+    "description": "",
+    "quantity": 1,
+    "weight": 0.1,
+    "value": 18,
+    "location": "carried",
+    "identified": true,
+    "durability": 5,
+    "hp": {
+      "value": 7,
+      "max": 7
+    },
+    "slot": "overlayer",
+    "category": "accessory",
+    "ac": 0.004,
+    "dp": 0.006,
+    "dr": 0.004,
+    "cp": 0.006
+  },
+  "effects": [],
+  "folder": "vZ4xEtrNaKRJcnjT",
+  "sort": 44,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

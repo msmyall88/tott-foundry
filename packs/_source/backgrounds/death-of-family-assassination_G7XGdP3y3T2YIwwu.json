@@ -1,0 +1,56 @@
+{
+  "_id": "G7XGdP3y3T2YIwwu",
+  "_key": "!items!G7XGdP3y3T2YIwwu",
+  "name": "Death of Family (Assassination)",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "death-of-family-assassination",
+    "quickNotes": "Assassin Ward: At the beginning of any combat in which you are ambushed or sneak attacked you may gain a…",
+    "description": "<p>Your family was deliberately murdered, leaving you among the few—or only—survivors. You have reason to believe the killings had a purpose, and discovering who ordered them may have become the central question of your life.</p><p><strong>Skills:</strong> Counter-Surveillance (Covert), Forensics (Academics), Investigation (Sensory)</p><p><strong>Assassin Ward:</strong> At the beginning of any combat in which you are ambushed or sneak attacked you may gain a bonus to AC that round equal to +1d4. Usable a number of times per day equal to your Perception modifier, minimum of one.</p><p><strong>Uses Attribute:</strong> Perception</p>",
+    "category": "Loss, Death & Trauma",
+    "subSkills": [
+      {
+        "category": "covert",
+        "name": "Counter-Surveillance"
+      },
+      {
+        "category": "academics",
+        "name": "Forensics"
+      },
+      {
+        "category": "sensory",
+        "name": "Investigation"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Counter-Surveillance (Covert), Forensics (Academics), Investigation (Sensory)",
+    "feature": "Assassin Ward: At the beginning of any combat in which you are ambushed or sneak attacked you may gain a bonus to AC that round equal to +1d4. Usable a number of times per day equal to your Perception modifier, minimum of one.",
+    "attribute": "per",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.B8Xgcn7ebuNQFdjd",
+        "name": "Assassin Ward",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "PT3PX7vp6BjeaYkP",
+  "sort": 21,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

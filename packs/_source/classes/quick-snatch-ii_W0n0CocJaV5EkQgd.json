@@ -1,0 +1,49 @@
+{
+  "_id": "W0n0CocJaV5EkQgd",
+  "_key": "!items!W0n0CocJaV5EkQgd",
+  "name": "Quick Snatch II",
+  "type": "feature",
+  "img": "icons/svg/padlock.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "quick-snatch-ii",
+    "quickNotes": "Spend 1 Stamina for Advantage on Pickpocket, Disarm, or catching a falling/thro… (Spend Stamina for Double Advantage)",
+    "description": "<p>Spend Stamina for Double Advantage.</p><p><em>Upgrades Quick Snatch I:</em> Spend 1 Stamina for Advantage on Pickpocket, Disarm, or catching a falling/thrown object.</p>",
+    "featureType": "class",
+    "category": "Thief",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Thief 6",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Thief: 6"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "bXaE4JviBjHldi9s",
+  "sort": 60,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

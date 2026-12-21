@@ -1,0 +1,46 @@
+{
+  "_id": "mCO9AblSye5tbw2E",
+  "_key": "!items!mCO9AblSye5tbw2E",
+  "name": "Ringmail Set",
+  "type": "armor",
+  "img": "systems/tott/assets/equipment/heavy-armor.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "ringmail-set",
+    "quickNotes": "Heavy Armor · AC 7.52, DP 2.5, CP 3.98",
+    "description": "<p>Heavy Armor set of 4 pieces.</p>",
+    "quantity": 1,
+    "weight": 37.0,
+    "value": 2259,
+    "location": "carried",
+    "identified": true,
+    "hp": {
+      "value": 318,
+      "max": 318
+    },
+    "slot": "set",
+    "category": "heavy",
+    "pieces": 4,
+    "ac": 7.52,
+    "dp": 2.5,
+    "dr": 1.23,
+    "cp": 3.98,
+    "mac": 0,
+    "cover": 0
+  },
+  "effects": [],
+  "folder": "8rT0oAER8oBLToMb",
+  "sort": 23,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

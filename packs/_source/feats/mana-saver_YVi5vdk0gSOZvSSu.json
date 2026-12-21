@@ -1,0 +1,51 @@
+{
+  "_id": "YVi5vdk0gSOZvSSu",
+  "_key": "!items!YVi5vdk0gSOZvSSu",
+  "name": "Mana Saver",
+  "type": "feature",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "mana-saver",
+    "quickNotes": "Grants you an additional mana per hit-die you possess, or mana investment.",
+    "description": "<p>Grants you an additional mana per hit-die you possess, or mana investment.</p>",
+    "featureType": "feat",
+    "category": "Magical, General",
+    "xpCost": 1000,
+    "requirements": {
+      "text": "Mana",
+      "mode": "any",
+      "enforce": false,
+      "list": [
+        {
+          "type": "custom",
+          "key": "",
+          "value": "Mana"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "QeVysAZZvq19Zr3N",
+  "sort": 85,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

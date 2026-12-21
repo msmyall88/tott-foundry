@@ -1,0 +1,74 @@
+{
+  "_id": "K0SpY6MDSEmGr9MP",
+  "_key": "!items!K0SpY6MDSEmGr9MP",
+  "name": "Longbow",
+  "type": "weapon",
+  "img": "systems/tott/assets/equipment/bow.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "longbow",
+    "quickNotes": "1d10 by ammunition · Ranged Two Handed, Range Long, Deadly, Arrow, Penetration",
+    "description": "<p><em>Bows</em></p>",
+    "quantity": 1,
+    "weight": 3.2,
+    "value": 467,
+    "location": "carried",
+    "craftLevel": "common",
+    "identified": true,
+    "durability": 13,
+    "hp": {
+      "value": 16,
+      "max": 16
+    },
+    "slot": "none",
+    "category": "bow",
+    "hands": "two",
+    "grip": "two",
+    "ranged": true,
+    "attackAttribute": "auto",
+    "critSuccess": 19,
+    "critFailure": 2,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d10",
+          "type": "ammo"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "2d10",
+          "type": "ammo"
+        }
+      ]
+    },
+    "keywords": [
+      "Ranged Two Handed",
+      "Range Long",
+      "Deadly",
+      "Arrow",
+      "Penetration"
+    ],
+    "notes": "",
+    "range": {
+      "normal": 0,
+      "long": 0,
+      "reach": 5
+    }
+  },
+  "effects": [],
+  "folder": "nsaYeFtl0T6oc1NK",
+  "sort": 11,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

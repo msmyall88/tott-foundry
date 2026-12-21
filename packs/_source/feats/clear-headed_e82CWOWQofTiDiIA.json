@@ -1,0 +1,54 @@
+{
+  "_id": "e82CWOWQofTiDiIA",
+  "_key": "!items!e82CWOWQofTiDiIA",
+  "name": "Clear Headed",
+  "type": "feature",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "clear-headed",
+    "quickNotes": "As long as you are not under the effects of an enchantment, you gain a +2 bonus on saving throws against ench…",
+    "description": "<p>As long as you are not under the effects of an enchantment, you gain a +2 bonus on saving throws against enchantments.</p>",
+    "featureType": "feat",
+    "category": "General, Magical, Combat",
+    "xpCost": 600,
+    "requirements": {
+      "text": "",
+      "mode": "any",
+      "enforce": false,
+      "list": []
+    },
+    "durationText": "Permanent",
+    "modifiers": [
+      {
+        "label": "Clear Headed (vs. enchantments)",
+        "target": "save",
+        "type": "bonus",
+        "value": "2",
+        "optional": true,
+        "enabled": true
+      }
+    ],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "QeVysAZZvq19Zr3N",
+  "sort": 24,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

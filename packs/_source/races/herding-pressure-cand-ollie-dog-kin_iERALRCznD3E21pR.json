@@ -1,0 +1,36 @@
+{
+  "_id": "iERALRCznD3E21pR",
+  "_key": "!items!iERALRCznD3E21pR",
+  "name": "Herding Pressure (Cand-Ollie Dog-Kin)",
+  "type": "feature",
+  "img": "systems/tott/assets/folk/paw.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "herding-pressure-cand-ollie-dog-kin",
+    "quickNotes": "Advantage on rolls manipulating another creature's movement, position, or standing status; forced movement in…",
+    "description": "<p>Advantage on rolls manipulating another creature's movement, position, or standing status; forced movement increases by 5 ft.</p>",
+    "featureType": "ethnic",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "SWBPSTBgpCO2wbQ4",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

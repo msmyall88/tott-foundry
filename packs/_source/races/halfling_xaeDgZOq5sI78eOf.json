@@ -1,0 +1,380 @@
+{
+  "_id": "xaeDgZOq5sI78eOf",
+  "_key": "!items!xaeDgZOq5sI78eOf",
+  "name": "Halfling",
+  "type": "race",
+  "img": "systems/tott/assets/folk/human.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "halfling",
+    "quickNotes": "Human Folk · Small · Lifespan 50",
+    "description": "<p>Halfling culture centers heavily upon family and household identity. Traditional households are jointly governed by parents, while older living relatives commonly possess significant authority. Their communities favor smaller settlements over large cities and often build expansive homes beneath hills or heavy vegetation. Halflings may appear emotionally reserved toward strangers while possessing extraordinarily strong family loyalties.</p><ul><li><strong>Resistances:</strong> Fear, Curses</li><li><strong>Immunities:</strong> None</li><li><strong>Weaknesses:</strong> None</li><li><strong>Vulnerability:</strong> None</li><li><strong>Damage Protection:</strong> None</li></ul>",
+    "folk": "human",
+    "playable": true,
+    "attributes": {
+      "str": {
+        "formula": "4d4",
+        "base": 10,
+        "max": null
+      },
+      "dex": {
+        "formula": "6d4",
+        "base": 18,
+        "max": null
+      },
+      "con": {
+        "formula": "5d4",
+        "base": 15,
+        "max": null
+      },
+      "int": {
+        "formula": "4d4",
+        "base": 10,
+        "max": null
+      },
+      "wis": {
+        "formula": "4d4",
+        "base": 15,
+        "max": null
+      },
+      "per": {
+        "formula": "4d4",
+        "base": 10,
+        "max": null
+      },
+      "cha": {
+        "formula": "6d4",
+        "base": 15,
+        "max": null
+      },
+      "dis": {
+        "formula": "5d4",
+        "base": 13,
+        "max": null
+      },
+      "luk": {
+        "formula": "5d4",
+        "base": 13,
+        "max": null
+      }
+    },
+    "compounds": {
+      "agi": {
+        "formula": "5d3",
+        "base": 10,
+        "max": null
+      },
+      "app": {
+        "formula": "3d3",
+        "base": 6,
+        "max": null
+      },
+      "end": {
+        "formula": "3d3",
+        "base": 6,
+        "max": null
+      },
+      "ent": {
+        "formula": "4d3",
+        "base": 8,
+        "max": null
+      },
+      "ini": {
+        "formula": "4d3",
+        "base": 8,
+        "max": null
+      },
+      "met": {
+        "formula": "3d3",
+        "base": 6,
+        "max": null
+      },
+      "poi": {
+        "formula": "3d3",
+        "base": 6,
+        "max": null
+      },
+      "psy": {
+        "formula": "4d3",
+        "base": 8,
+        "max": null
+      },
+      "spi": {
+        "formula": "4d3",
+        "base": 8,
+        "max": null
+      }
+    },
+    "lifespan": 50,
+    "stages": {
+      "baby": "0–1",
+      "child": "3–6",
+      "teenager": "8–11",
+      "youngAdult": "12–18",
+      "adult": "19–27",
+      "matureAdult": "28–35",
+      "senior": "36–43",
+      "elder": "44–50"
+    },
+    "size": "small",
+    "heightWeight": "3'1\"–3'9\", 38–64 lb.; 2'11\"–3'6\", 30–55 lb.",
+    "height": {
+      "male": {
+        "min": 37,
+        "max": 45
+      },
+      "female": {
+        "min": 35,
+        "max": 42
+      }
+    },
+    "bodyWeight": {
+      "male": {
+        "min": 38.0,
+        "max": 64.0
+      },
+      "female": {
+        "min": 30.0,
+        "max": 55.0
+      }
+    },
+    "movement": {
+      "land": 30,
+      "burrow": 0,
+      "climb": 0,
+      "jump": 0,
+      "swim": 0,
+      "fly": 0,
+      "glide": 0
+    },
+    "senses": {
+      "vision": 5,
+      "special": ""
+    },
+    "languages": "Common, Anglish, Hafhaf",
+    "languageKeys": [
+      "anglish",
+      "hafhaf"
+    ],
+    "drTypes": {
+      "curse": 1
+    },
+    "dpTypes": {},
+    "dp": 0,
+    "conditionDefenses": {
+      "frightened": 1,
+      "terrified": 1,
+      "panicked": 1,
+      "shaken": 1
+    },
+    "resourceAccess": {
+      "stamina": false,
+      "mana": false,
+      "favor": false,
+      "spellpower": false,
+      "ki": false,
+      "influence": false
+    },
+    "folkRacial": "<p>Folk Racial — Human Spirit At character creation, gain: one additional Feat for which you qualify. When using Hardcore Rules, you may instead choose to begin with: no mandatory Character Flaw.</p>",
+    "raceRacial": "<p>While inside your: camp, residence, inn room, or another location you prepared for a Long Rest gain +2 Armor Class, +2 Skill Checks, and +2 Saving Throws.</p>",
+    "ethnicities": [
+      {
+        "name": "Bogle",
+        "bonuses": {
+          "str": 0,
+          "dex": 0,
+          "con": 1,
+          "int": 0,
+          "wis": 0,
+          "per": 0,
+          "cha": 0,
+          "dis": 0,
+          "luk": 1,
+          "agi": 0,
+          "app": 0,
+          "end": 0,
+          "ent": 0,
+          "ini": 0,
+          "met": 2,
+          "poi": 0,
+          "psy": 0,
+          "spi": 0
+        },
+        "trait": "Bog Medicine: Raw plants may be used medicinally without first processing them through Herbalism where the plant's normal rule allows such treatment.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.WiMn5nytOYZtt1wg",
+            "name": "Bog Medicine",
+            "level": 0,
+            "optional": false,
+            "replaces": ""
+          }
+        ]
+      },
+      {
+        "name": "Hilling",
+        "bonuses": {
+          "str": 1,
+          "dex": 0,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "per": 0,
+          "cha": 0,
+          "dis": 0,
+          "luk": 1,
+          "agi": 0,
+          "app": 0,
+          "end": 0,
+          "ent": 0,
+          "ini": 2,
+          "met": 0,
+          "poi": 0,
+          "psy": 0,
+          "spi": 0
+        },
+        "trait": "Hill-Sure: Benefits gained from High Ground are doubled. Other creatures gain no High Ground benefit against you.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.MRHiDwErm1tW83J0",
+            "name": "Hill-Sure",
+            "level": 0,
+            "optional": false,
+            "replaces": ""
+          }
+        ]
+      },
+      {
+        "name": "Dunedust",
+        "bonuses": {
+          "str": 0,
+          "dex": 1,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "per": 0,
+          "cha": 0,
+          "dis": 0,
+          "luk": 1,
+          "agi": 0,
+          "app": 2,
+          "end": 0,
+          "ent": 0,
+          "ini": 0,
+          "met": 0,
+          "poi": 0,
+          "psy": 0,
+          "spi": 0
+        },
+        "trait": "Scarce Hospitality: Sharing food, water, shade, or shelter with a hostile or unfriendly Animal or Beast makes it Neutral toward you.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.D859yXxrNx3KMugH",
+            "name": "Scarce Hospitality",
+            "level": 0,
+            "optional": false,
+            "replaces": ""
+          }
+        ]
+      },
+      {
+        "name": "Saltling",
+        "bonuses": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "per": 0,
+          "cha": 0,
+          "dis": 1,
+          "luk": 1,
+          "agi": 0,
+          "app": 0,
+          "end": 0,
+          "ent": 0,
+          "ini": 0,
+          "met": 0,
+          "poi": 2,
+          "psy": 0,
+          "spi": 0
+        },
+        "trait": "Impromptu Traveler: Spend 1 hour building a temporary craft for two Medium, three Short, or four Small creatures. Each additional hour doubles capacity, to a maximum of 3 hours of construction. It lasts for the journey and moves across land or water at your Movement rate.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.k6YKwfYIXfUW6GkC",
+            "name": "Impromptu Traveler",
+            "level": 0,
+            "optional": false,
+            "replaces": ""
+          }
+        ]
+      },
+      {
+        "name": "Vallied",
+        "bonuses": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 0,
+          "wis": 2,
+          "per": 0,
+          "cha": 0,
+          "dis": 0,
+          "luk": 0,
+          "agi": 0,
+          "app": 0,
+          "end": 0,
+          "ent": 0,
+          "ini": 1,
+          "met": 0,
+          "poi": 1,
+          "psy": 0,
+          "spi": 0
+        },
+        "trait": "Nobody Leaves Hungry: You may share a single meal or ration with up to four additional people (no more than medium size). Doing so grants the benefit of being fully fed for the long rest even if it would normally not be enough of a meal. Human Humans are the most broadly adaptable Human Folk Race. Traditional Human societies place substantial weight upon surname, descent, inherited status, family reputation, title, and social mobility. At the same time, Humans are exceptionally willing to invent, borrow, reorganize, and discard institutions when circumstances demand it. Their strength as a Race lies less in one specific biological specialization than in the number of directions an individual Human can develop.",
+        "grants": [
+          {
+            "uuid": "Compendium.tott.races.Item.xw5I087sZi3picYQ",
+            "name": "Nobody Leaves Hungry",
+            "level": 0,
+            "optional": false,
+            "replaces": ""
+          }
+        ]
+      }
+    ],
+    "ethnicity": -1,
+    "grants": [
+      {
+        "uuid": "Compendium.tott.races.Item.SDdc9X6wWTlvNsaX",
+        "name": "Human Spirit (Human Folk)",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.races.Item.CfRtN7jYPa4hth4j",
+        "name": "Hearth Guardian",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "LWQryQ2viZuW5HxZ",
+  "sort": 3,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "_id": "r0FDcqe8ZqxObZ43",
+  "_key": "!items!r0FDcqe8ZqxObZ43",
+  "name": "Cursewarden’s Blessing",
+  "type": "feature",
+  "img": "icons/svg/angel.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "cursewarden-s-blessing",
+    "quickNotes": "Cursed creatures make Attack and Damage Rolls against you with Disadvantage.",
+    "description": "<p><strong>Domains:</strong> Anti-Magic, Arcane, Blessings, Body, Cleansing, Corruption, Curses, Eldritch, Evil, Health, Magic, Protection, Purity, Resilience, Safety, Spirits, Strength, Suffering, Undeath, Wisdom</p><h3>Positive</h3><p>Cursed creatures make Attack and Damage Rolls against you with Disadvantage. Gain +6 Maximum Hit-Points per cursed Item equipped. Freely remove cursed equipment, cannot be damaged by cursed Items, and cursed Items you carry have no Weight.</p>",
+    "featureType": "blessing",
+    "category": "Anti-Magic, Arcane, Blessings, Body, Cleansing, Corruption, Curses, Eldritch, Evil, Health, Magic, Protection, Purity, Resilience, Safety, Spirits, Strength, Suffering, Undeath, Wisdom",
+    "positive": "Cursed creatures make Attack and Damage Rolls against you with Disadvantage. Gain +6 Maximum Hit-Points per cursed Item equipped. Freely remove cursed equipment, cannot be damaged by cursed Items, and cursed Items you carry have no Weight.",
+    "negative": "",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "PwlmRld1dmPoSQO7",
+  "sort": 7,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "_id": "epNp1YjhRaY6L1aC",
+  "_key": "!items!epNp1YjhRaY6L1aC",
+  "name": "Carrion Crown Blessing",
+  "type": "feature",
+  "img": "icons/svg/angel.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "carrion-crown-blessing",
+    "quickNotes": "While wearing armor made from bone, hide, or flesh, creatures with the Carrion trait are non-hostile.",
+    "description": "<p><strong>Domains:</strong> Animal, Blessings, Blood, Body, Creation, Death, Decay, Famine, Filth, Flesh, Nature, Protection, Safety, Survival, Undeath, Vermin, Wild</p><h3>Positive</h3><p>While wearing armor made from bone, hide, or flesh, creatures with the Carrion trait are non-hostile. Bone, hide, and flesh weapons have 0 Equip Weight. Automatically identify Race/species, creature type, sex, and age from meat, bones, or organs.</p>",
+    "featureType": "blessing",
+    "category": "Animal, Blessings, Blood, Body, Creation, Death, Decay, Famine, Filth, Flesh, Nature, Protection, Safety, Survival, Undeath, Vermin, Wild",
+    "positive": "While wearing armor made from bone, hide, or flesh, creatures with the Carrion trait are non-hostile. Bone, hide, and flesh weapons have 0 Equip Weight. Automatically identify Race/species, creature type, sex, and age from meat, bones, or organs.",
+    "negative": "",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "PwlmRld1dmPoSQO7",
+  "sort": 3,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

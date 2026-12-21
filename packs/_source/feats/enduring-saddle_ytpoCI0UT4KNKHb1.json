@@ -1,0 +1,56 @@
+{
+  "_id": "ytpoCI0UT4KNKHb1",
+  "_key": "!items!ytpoCI0UT4KNKHb1",
+  "name": "Enduring Saddle",
+  "type": "feature",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "enduring-saddle",
+    "quickNotes": "You may travel two times as long by mount rest before taking fatigue damage.",
+    "description": "<p>You may travel two times as long by mount rest before taking fatigue damage.</p>",
+    "featureType": "feat",
+    "category": "General, Skill",
+    "xpCost": 300,
+    "requirements": {
+      "text": "Discipline 16+ or Endurance 16+",
+      "mode": "any",
+      "enforce": true,
+      "list": [
+        {
+          "type": "attr",
+          "key": "dis",
+          "value": "16"
+        },
+        {
+          "type": "comp",
+          "key": "end",
+          "value": "16"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "91KGrekwHy0nJtda",
+  "sort": 39,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

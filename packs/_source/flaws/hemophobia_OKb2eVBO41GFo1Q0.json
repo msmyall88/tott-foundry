@@ -1,0 +1,39 @@
+{
+  "_id": "OKb2eVBO41GFo1Q0",
+  "_key": "!items!OKb2eVBO41GFo1Q0",
+  "name": "Hemophobia",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "hemophobia",
+    "quickNotes": "Whenever you see a creature lose hit-points resulting from a slashing or piercing attack, you must make a Psy…",
+    "description": "<p><strong>Category:</strong> Phobia</p><h3>Negative</h3><p>Whenever you see a creature lose hit-points resulting from a slashing or piercing attack, you must make a Psyche saving throw. The DC is equal to twice the hit-point loss. On a failed check you become stunned until the end of your next turn. On a critical failure you fall unconscious for 1 round.</p>",
+    "featureType": "flaw",
+    "category": "Phobia",
+    "positive": "",
+    "negative": "Whenever you see a creature lose hit-points resulting from a slashing or piercing attack, you must make a Psyche saving throw. The DC is equal to twice the hit-point loss. On a failed check you become stunned until the end of your next turn. On a critical failure you fall unconscious for 1 round.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "jbdBnpfVqlNZzOkG",
+  "sort": 51,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

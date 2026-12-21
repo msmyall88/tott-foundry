@@ -1,0 +1,55 @@
+{
+  "_id": "gUfJwHFLztNFfPNU",
+  "_key": "!items!gUfJwHFLztNFfPNU",
+  "name": "Tailor",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "tailor",
+    "quickNotes": "Measures, cuts, fits, sews, alters, and repairs clothing for customers.",
+    "description": "<p>Measures, cuts, fits, sews, alters, and repairs clothing for customers.</p><p><strong>Attribute:</strong> Dexterity · <strong>Skills:</strong> Tailoring (Crafting), Sewing (Crafting), Weaving (Crafting)</p><p><strong>Wages:</strong> N 20.16 / B 28 / E 43.4 / M 64.4 IP/day</p><p><strong>Tools:</strong> A: Cloth shears, needles, measuring cord; B: Tailor's chalk, pins, thimble</p>",
+    "attribute": "dex",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Tailoring"
+      },
+      {
+        "category": "crafting",
+        "name": "Sewing"
+      },
+      {
+        "category": "crafting",
+        "name": "Weaving"
+      }
+    ],
+    "skills": "Tailoring (Crafting), Sewing (Crafting), Weaving (Crafting)",
+    "competency": "base",
+    "wages": {
+      "novice": 20.16,
+      "base": 28.0,
+      "expert": 43.4,
+      "master": 64.4
+    },
+    "toolsA": "Cloth shears, needles, measuring cord",
+    "toolsB": "Tailor's chalk, pins, thimble",
+    "toolChoice": "a",
+    "wage": "N 20.16 / B 28 / E 43.4 / M 64.4 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 90,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

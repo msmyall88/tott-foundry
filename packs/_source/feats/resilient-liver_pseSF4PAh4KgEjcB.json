@@ -1,0 +1,45 @@
+{
+  "_id": "pseSF4PAh4KgEjcB",
+  "_key": "!items!pseSF4PAh4KgEjcB",
+  "name": "Resilient Liver",
+  "type": "feature",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "resilient-liver",
+    "quickNotes": "When you succeed a saving throw against a poison reduce the duration of the poison by an additional 1 round.",
+    "description": "<p>When you succeed a saving throw against a poison reduce the duration of the poison by an additional 1 round.</p>",
+    "featureType": "feat",
+    "category": "General",
+    "xpCost": 200,
+    "requirements": {
+      "text": "",
+      "mode": "any",
+      "enforce": false,
+      "list": []
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "VBl2yunYtNZMbA9Q",
+  "sort": 107,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

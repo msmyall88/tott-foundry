@@ -1,0 +1,41 @@
+<section class="tab skills {{tab.cssClass}}" data-group="primary" data-tab="skills">
+  <p class="hint">{{localize "TOTT.Skill.Hint"}}</p>
+  <div class="skill-grid">
+    {{#each skills}}
+    <div class="panel skill-category collapsible {{#if collapsed}}collapsed{{/if}}">
+      <header class="skill-header">
+        <a class="collapse-toggle" data-action="collapse" data-key="skill-{{key}}"><i class="fa-solid fa-caret-down"></i></a>
+        <a class="skill-name rollable" data-action="roll" data-roll-type="skill" data-key="{{key}}" data-tooltip="{{tooltip}}">{{label}}</a>
+        <span class="skill-die" data-tooltip="TOTT.Skill.RankTooltip">{{die}}</span>
+        <span class="skill-rank">R{{rank}}</span>
+        {{#if @root.editable}}<a class="skill-add" data-action="addSubSkill" data-key="{{key}}" data-tooltip="{{#if @root.isCharacter}}{{#if @root.editMode}}TOTT.Skill.Add{{else}}{{cost}} XP{{/if}}{{else}}TOTT.Skill.Add{{/if}}"><i class="fa-solid fa-plus"></i></a>{{/if}}
+      </header>
+      {{#if (tottOr rollBonus rollPenalty critRange fumbleRange)}}
+      <div class="skill-mods">
+        {{#if rollBonus}}<span class="tag good" data-tooltip="TOTT.Skill.Bonus">+{{rollBonus}}</span>{{/if}}
+        {{#if rollPenalty}}<span class="tag bad" data-tooltip="TOTT.Skill.Penalty">−{{rollPenalty}}</span>{{/if}}
+        {{#if critRange}}<span class="tag good" data-tooltip="TOTT.Skill.Crit">{{localize "TOTT.Skill.CritShort"}} {{critSuccess}}+</span>{{/if}}
+        {{#if fumbleRange}}<span class="tag bad" data-tooltip="TOTT.Skill.Fumble">{{localize "TOTT.Skill.FumbleShort"}} ≤{{critFailure}}</span>{{/if}}
+      </div>
+      {{/if}}
+      <ul class="subskill-list">
+        {{#each list}}
+        <li class="subskill">
+          <a class="rollable" data-action="roll" data-roll-type="subskill" data-key="{{../key}}" data-sub="{{name}}" data-tooltip="{{tooltip}}">{{name}}</a>
+          <span class="attr">{{attrLabel}}</span>
+          {{#if @root.editMode}}<a class="item-control" data-action="removeSubSkill" data-key="{{../key}}" data-index="{{index}}"><i class="fa-solid fa-xmark"></i></a>{{/if}}
+        </li>
+        {{else}}<li class="empty">{{localize "TOTT.Skill.Untrained"}}</li>{{/each}}
+      </ul>
+      {{#if @root.editMode}}
+      <div class="skill-mod-edit">
+        <div class="form-group"><label>{{localize "TOTT.Skill.Bonus"}}</label><input type="number" name="system.skills.{{key}}.rollBonus" value="{{rollBonus}}" min="0"></div>
+        <div class="form-group"><label>{{localize "TOTT.Skill.Penalty"}}</label><input type="number" name="system.skills.{{key}}.rollPenalty" value="{{rollPenalty}}" min="0"></div>
+        <div class="form-group"><label data-tooltip="TOTT.Skill.CritHint">{{localize "TOTT.Skill.Crit"}}</label><input type="number" name="system.skills.{{key}}.critRange" value="{{critRange}}" min="0"></div>
+        <div class="form-group"><label data-tooltip="TOTT.Skill.FumbleHint">{{localize "TOTT.Skill.Fumble"}}</label><input type="number" name="system.skills.{{key}}.fumbleRange" value="{{fumbleRange}}" min="0"></div>
+      </div>
+      {{/if}}
+    </div>
+    {{/each}}
+  </div>
+</section>

@@ -1,0 +1,55 @@
+{
+  "_id": "McAsl39L4bp355ED",
+  "_key": "!items!McAsl39L4bp355ED",
+  "name": "Glover",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "glover",
+    "quickNotes": "Cuts and sews leather, cloth, or fur gloves for labor, warmth, riding, fashion, or ceremony.",
+    "description": "<p>Cuts and sews leather, cloth, or fur gloves for labor, warmth, riding, fashion, or ceremony.</p><p><strong>Attribute:</strong> Dexterity · <strong>Skills:</strong> Leather Working (Crafting), Sewing (Crafting), Tanning (Crafting)</p><p><strong>Wages:</strong> N 18.2 / B 26 / E 37.7 / M 53.3 IP/day</p><p><strong>Tools:</strong> A: Leather shears, fine needles, patterns; B: Awl, waxed thread, stretching form</p>",
+    "attribute": "dex",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Leather Working"
+      },
+      {
+        "category": "crafting",
+        "name": "Sewing"
+      },
+      {
+        "category": "crafting",
+        "name": "Tanning"
+      }
+    ],
+    "skills": "Leather Working (Crafting), Sewing (Crafting), Tanning (Crafting)",
+    "competency": "base",
+    "wages": {
+      "novice": 18.2,
+      "base": 26.0,
+      "expert": 37.7,
+      "master": 53.3
+    },
+    "toolsA": "Leather shears, fine needles, patterns",
+    "toolsB": "Awl, waxed thread, stretching form",
+    "toolChoice": "a",
+    "wage": "N 18.2 / B 26 / E 37.7 / M 53.3 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 41,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

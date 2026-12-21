@@ -1,0 +1,39 @@
+{
+  "_id": "z7jQqxyAcOflixWV",
+  "_key": "!items!z7jQqxyAcOflixWV",
+  "name": "Demonophilia",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "demonophilia",
+    "quickNotes": "Saving throws made against the effects of Abyssals are made with disadvantage.",
+    "description": "<p><strong>Category:</strong> Philia</p><h3>Negative</h3><ul><li>Saving throws made against the effects of Abyssals are made with disadvantage.</li><li>You make damage rolls against Abyssals with disadvantage.</li><li>You cannot perform a short rest, unless you have interacted with an Abyssals that day.</li><li>You gain only half the benefits from a long rest if you have not been intimate in some way involving an Abyssals.</li></ul><h3>Positive / Recovery</h3><p>• You have advantage on Social or Personal rolls towards interacting with Abyssals. • You have advantage on grappling checks made with Abyssals.</p>",
+    "featureType": "flaw",
+    "category": "Philia",
+    "positive": "• You have advantage on Social or Personal rolls towards interacting with Abyssals. • You have advantage on grappling checks made with Abyssals.",
+    "negative": "• Saving throws made against the effects of Abyssals are made with disadvantage. • You make damage rolls against Abyssals with disadvantage. • You cannot perform a short rest, unless you have interacted with an Abyssals that day. • You gain only half the benefits from a long rest if you have not been intimate in some way involving an Abyssals.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "8sFStLeET3g1q2bJ",
+  "sort": 40,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

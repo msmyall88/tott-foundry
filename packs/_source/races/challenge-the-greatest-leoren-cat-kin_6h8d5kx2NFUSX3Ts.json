@@ -1,0 +1,36 @@
+{
+  "_id": "6h8d5kx2NFUSX3Ts",
+  "_key": "!items!6h8d5kx2NFUSX3Ts",
+  "name": "Challenge the Greatest (Leoren Cat-Kin)",
+  "type": "feature",
+  "img": "systems/tott/assets/folk/paw.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "challenge-the-greatest-leoren-cat-kin",
+    "quickNotes": "Your first attack against a target at or above their maximum hit-points makes the attack and damage rolls wit…",
+    "description": "<p>Your first attack against a target at or above their maximum hit-points makes the attack and damage rolls with double advantage.</p>",
+    "featureType": "ethnic",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "SWBPSTBgpCO2wbQ4",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

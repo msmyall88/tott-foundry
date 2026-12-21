@@ -1,0 +1,55 @@
+{
+  "_id": "DYBtZOBcv5NTTpcm",
+  "_key": "!items!DYBtZOBcv5NTTpcm",
+  "name": "Shepherd",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "shepherd",
+    "quickNotes": "Tends sheep, moves flocks, watches lambing, guards against predators, and finds suitable pasture.",
+    "description": "<p>Tends sheep, moves flocks, watches lambing, guards against predators, and finds suitable pasture.</p><p><strong>Attribute:</strong> Wisdom · <strong>Skills:</strong> Animal Handling (Survival), Animal Husbandry (Crafting), Veterinary Aid (Assist)</p><p><strong>Wages:</strong> N 10.92 / B 14 / E 18.2 / M 23.8 IP/day</p><p><strong>Tools:</strong> A: Lead rope, grooming brush, whistle; B: Feed pouch, salve kit, halter</p>",
+    "attribute": "wis",
+    "subSkills": [
+      {
+        "category": "survival",
+        "name": "Animal Handling"
+      },
+      {
+        "category": "crafting",
+        "name": "Animal Husbandry"
+      },
+      {
+        "category": "assist",
+        "name": "Veterinary Aid"
+      }
+    ],
+    "skills": "Animal Handling (Survival), Animal Husbandry (Crafting), Veterinary Aid (Assist)",
+    "competency": "base",
+    "wages": {
+      "novice": 10.92,
+      "base": 14.0,
+      "expert": 18.2,
+      "master": 23.8
+    },
+    "toolsA": "Lead rope, grooming brush, whistle",
+    "toolsB": "Feed pouch, salve kit, halter",
+    "toolChoice": "a",
+    "wage": "N 10.92 / B 14 / E 18.2 / M 23.8 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 84,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "_id": "k83ygg1whzJ5DSV1",
+  "_key": "!items!k83ygg1whzJ5DSV1",
+  "name": "General Advancement (Rogue)",
+  "type": "feature",
+  "img": "systems/tott/assets/equipment/dagger.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "general-advancement-rogue",
+    "quickNotes": "Choose +1 Primary Attribute; +2 Secondary Attribute; +3 Sub-Skills; +2 Stamina; two additional Martial Maneuv…",
+    "description": "<p><strong>Choose one:</strong> Choose +1 Primary Attribute; +2 Secondary Attribute; +3 Sub-Skills; +2 Stamina; two additional Martial Maneuvers; +12 Hit-Points; or one free General Feat.</p>",
+    "featureType": "class",
+    "category": "Rogue",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Rogue 7",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Rogue: 7"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "lcQpjgQ7hwqvTYEs",
+  "sort": 70,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

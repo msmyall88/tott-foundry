@@ -1,0 +1,40 @@
+{
+  "_id": "XqkUw8qU3HpY5SR4",
+  "_key": "!items!XqkUw8qU3HpY5SR4",
+  "name": "Tourniquet",
+  "type": "equipment",
+  "img": "icons/svg/heal.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "tourniquet",
+    "quickNotes": "Emergency control of severe limb bleeding.",
+    "description": "<p>Emergency control of severe limb bleeding.</p><p><em>Medical &amp; Hygiene</em> · Listed price: ~6 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 6.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "qYQjyZmYr33qXM6g",
+  "sort": 99,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

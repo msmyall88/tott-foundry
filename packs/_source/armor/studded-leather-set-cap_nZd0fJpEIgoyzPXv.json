@@ -1,0 +1,46 @@
+{
+  "_id": "nZd0fJpEIgoyzPXv",
+  "_key": "!items!nZd0fJpEIgoyzPXv",
+  "name": "Studded Leather Set - Cap",
+  "type": "armor",
+  "img": "systems/tott/assets/equipment/light-armor.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "studded-leather-set-cap",
+    "quickNotes": "Light Armor · AC 4.06, DP 1.91, CP 3.74",
+    "description": "<p>Light Armor set of 6 pieces.</p>",
+    "quantity": 1,
+    "weight": 19.5,
+    "value": 1095,
+    "location": "carried",
+    "identified": true,
+    "hp": {
+      "value": 175,
+      "max": 175
+    },
+    "slot": "set",
+    "category": "light",
+    "pieces": 6,
+    "ac": 4.06,
+    "dp": 1.91,
+    "dr": 0.825,
+    "cp": 3.74,
+    "mac": 0,
+    "cover": 0
+  },
+  "effects": [],
+  "folder": "LUOWmbTovpKGYjHw",
+  "sort": 6,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

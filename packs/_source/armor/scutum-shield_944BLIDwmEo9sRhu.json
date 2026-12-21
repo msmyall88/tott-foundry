@@ -1,0 +1,53 @@
+{
+  "_id": "944BLIDwmEo9sRhu",
+  "_key": "!items!944BLIDwmEo9sRhu",
+  "name": "Scutum Shield",
+  "type": "armor",
+  "img": "systems/tott/assets/equipment/medium-shield.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "scutum-shield",
+    "quickNotes": "AC 1.96, Cover 32% · 1d3 bash",
+    "description": "<p>Curved body-style shield; particularly effective in deep-cover formations.</p>",
+    "quantity": 1,
+    "weight": 12.5,
+    "value": 420,
+    "location": "carried",
+    "identified": true,
+    "durability": 26,
+    "hp": {
+      "value": 94,
+      "max": 94
+    },
+    "slot": "shield",
+    "category": "shieldMedium",
+    "ac": 1.96,
+    "dp": 0.86,
+    "dr": 0.41,
+    "cp": 1.49,
+    "cover": 32,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d3",
+          "type": "bludgeon"
+        }
+      ]
+    }
+  },
+  "effects": [],
+  "folder": "3rNSNltkWXko7MUO",
+  "sort": 6,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

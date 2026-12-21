@@ -1,0 +1,36 @@
+{
+  "_id": "bro3MkJCqWOYj7ER",
+  "_key": "!items!bro3MkJCqWOYj7ER",
+  "name": "Snorkel Rest (Litsle Kaptle)",
+  "type": "feature",
+  "img": "systems/tott/assets/folk/scale.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "snorkel-rest-litsle-kaptle",
+    "quickNotes": "Gain a 40 foot swim speed.",
+    "description": "<p>Gain a 40 foot swim speed. You may hold your breath up to 3 times longer. Ignore difficult terrain caused by water.</p>",
+    "featureType": "ethnic",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "SWBPSTBgpCO2wbQ4",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

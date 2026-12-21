@@ -1,0 +1,56 @@
+{
+  "_id": "RQszg7qNNG1QbjAh",
+  "_key": "!items!RQszg7qNNG1QbjAh",
+  "name": "Former Slave",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "former-slave",
+    "quickNotes": "Former Slave Practice: You are able to resist the effects of starvation and dehydration an additional number of…",
+    "description": "<p>You once lived in bondage but eventually gained your freedom through release, purchase, escape, revolt, or intervention. The experience taught you survival, caution, and how quickly power can be abused by those who possess it.</p><p><strong>Skills:</strong> Escape Artistry (Covert), Body Language (Personal), Pandering (Social)</p><p><strong>Former Slave Practice:</strong> You are able to resist the effects of starvation and dehydration an additional number of days equal to your Discipline modifier.</p><p><strong>Uses Attribute:</strong> Discipline</p>",
+    "category": "Outcast, Exile & Survival",
+    "subSkills": [
+      {
+        "category": "covert",
+        "name": "Escape Artistry"
+      },
+      {
+        "category": "personal",
+        "name": "Body Language"
+      },
+      {
+        "category": "social",
+        "name": "Pandering"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Escape Artistry (Covert), Body Language (Personal), Pandering (Social)",
+    "feature": "Former Slave Practice: You are able to resist the effects of starvation and dehydration an additional number of days equal to your Discipline modifier.",
+    "attribute": "dis",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.TeaChvuDVxXMKuKT",
+        "name": "Former Slave Practice",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "r2bQ4VVsNJPukZOc",
+  "sort": 34,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

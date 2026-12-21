@@ -1,0 +1,51 @@
+{
+  "_id": "RqcmaQnAZU836VOA",
+  "_key": "!items!RqcmaQnAZU836VOA",
+  "name": "All Poise",
+  "type": "feature",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "all-poise",
+    "quickNotes": "Poise rolls critically succeed on a 19 or 20.",
+    "description": "<p>Poise rolls critically succeed on a 19 or 20.</p>",
+    "featureType": "feat",
+    "category": "General, Skill",
+    "xpCost": 800,
+    "requirements": {
+      "text": "Poise 16+",
+      "mode": "any",
+      "enforce": true,
+      "list": [
+        {
+          "type": "comp",
+          "key": "poi",
+          "value": "16"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "91KGrekwHy0nJtda",
+  "sort": 8,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

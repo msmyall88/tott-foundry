@@ -1,0 +1,55 @@
+{
+  "_id": "KyPticiZoFTpqZTe",
+  "_key": "!items!KyPticiZoFTpqZTe",
+  "name": "Chandler",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "chandler",
+    "quickNotes": "Makes or sells candles, soap, oil, and related household supplies.",
+    "description": "<p>Makes or sells candles, soap, oil, and related household supplies.</p><p><strong>Attribute:</strong> Discipline · <strong>Skills:</strong> Candlemaking (Crafting), Soap Making (Crafting), Appraise (Mercantile)</p><p><strong>Wages:</strong> N 16.8 / B 24 / E 34.8 / M 49.2 IP/day</p><p><strong>Tools:</strong> A: Candle molds, wick shears, melting pot; B: Soap kettle, ladle, scent jars</p>",
+    "attribute": "dis",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Candlemaking"
+      },
+      {
+        "category": "crafting",
+        "name": "Soap Making"
+      },
+      {
+        "category": "mercantile",
+        "name": "Appraise"
+      }
+    ],
+    "skills": "Candlemaking (Crafting), Soap Making (Crafting), Appraise (Mercantile)",
+    "competency": "base",
+    "wages": {
+      "novice": 16.8,
+      "base": 24.0,
+      "expert": 34.8,
+      "master": 49.2
+    },
+    "toolsA": "Candle molds, wick shears, melting pot",
+    "toolsB": "Soap kettle, ladle, scent jars",
+    "toolChoice": "a",
+    "wage": "N 16.8 / B 24 / E 34.8 / M 49.2 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 21,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "_id": "4PfItDVGi7qurrvH",
+  "_key": "!items!4PfItDVGi7qurrvH",
+  "name": "Counterweight Curse",
+  "type": "feature",
+  "img": "systems/tott/assets/conditions/cursed.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "counterweight-curse",
+    "quickNotes": "Whenever you gain a bonus to an Attribute, another Attribute in the same Body, Mind, or Soul group suffers an…",
+    "description": "<p><strong>Domains:</strong> Balance, Cessation, Confinement, Curses, Equality, Gravity, Law, Order, Stagnation, Weakness</p><h3>Negative</h3><p>Whenever you gain a bonus to an Attribute, another Attribute in the same Body, Mind, or Soul group suffers an equal penalty.</p>",
+    "featureType": "curse",
+    "category": "Balance, Cessation, Confinement, Curses, Equality, Gravity, Law, Order, Stagnation, Weakness",
+    "positive": "",
+    "negative": "Whenever you gain a bonus to an Attribute, another Attribute in the same Body, Mind, or Soul group suffers an equal penalty.",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "HLtYcOPXaIf1GCPN",
+  "sort": 8,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

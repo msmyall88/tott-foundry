@@ -1,0 +1,34 @@
+{
+  "_id": "cYACyCQqCWvOMG4T",
+  "_key": "!items!cYACyCQqCWvOMG4T",
+  "name": "Explorer & The Blue Elf",
+  "type": "faction",
+  "img": "icons/svg/temple.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "explorer-the-blue-elf",
+    "quickNotes": "Adventure, Oceans, Travel, Wanderer, Water",
+    "description": "<p><strong>Chosen Skills:</strong> Academics — Statistics; Mercantile — Appraise; Personal — Gambling; Social — Bluffing; Survival — Fire Making.</p><p><strong>Chosen Weapons:</strong> Cutlass; Harpoon.</p><p><strong>Holy Symbol:</strong> A telescope crossed over an anchor.</p><p><strong>Domains:</strong> Adventure, Oceans, Travel, Wanderer, Water.</p><p><strong>Dogma:</strong> The world is meant to be crossed, mapped, sailed, tasted, and feared. Followers must respect rivers, oceans, roads, and strange peoples, seeking discovery without forgetting that every horizon demands humility before it grants wonder.</p>",
+    "factionType": "religious",
+    "deity": "Explorer & The Blue Elf",
+    "domains": "Adventure, Oceans, Travel, Wanderer, Water",
+    "headquarters": "",
+    "leader": "Explorer & The Blue Elf",
+    "member": false
+  },
+  "effects": [],
+  "folder": "1Ar6FTJQvMzRstPO",
+  "sort": 1,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

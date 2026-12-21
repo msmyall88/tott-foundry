@@ -1,0 +1,41 @@
+{
+  "_id": "agAXLtXRsqQNuCqZ",
+  "_key": "!items!agAXLtXRsqQNuCqZ",
+  "name": "Carrion Constitution (Hyhar Dog-Kin)",
+  "type": "feature",
+  "img": "systems/tott/assets/folk/paw.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "carrion-constitution-hyhar-dog-kin",
+    "quickNotes": "Advantage against spoiled meat, Undead flesh, rotten food, bone fragments, and poisoned food.",
+    "description": "<p>Advantage against spoiled meat, Undead flesh, rotten food, bone fragments, and poisoned food. Once per Long Rest, automatically succeed against one Disease or Poison Saving throw.</p>",
+    "featureType": "ethnic",
+    "durationText": "Permanent",
+    "activationMode": "limited",
+    "uses": {
+      "value": 1,
+      "max": "1",
+      "per": "long"
+    },
+    "activation": {
+      "type": "special",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "SWBPSTBgpCO2wbQ4",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

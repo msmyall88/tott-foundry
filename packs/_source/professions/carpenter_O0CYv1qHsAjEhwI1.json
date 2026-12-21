@@ -1,0 +1,55 @@
+{
+  "_id": "O0CYv1qHsAjEhwI1",
+  "_key": "!items!O0CYv1qHsAjEhwI1",
+  "name": "Carpenter",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "carpenter",
+    "quickNotes": "Builds and repairs timber frames, floors, roofs, doors, stairs, scaffolds, furniture, and worksite structures.",
+    "description": "<p>Builds and repairs timber frames, floors, roofs, doors, stairs, scaffolds, furniture, and worksite structures.</p><p><strong>Attribute:</strong> Dexterity · <strong>Skills:</strong> Carpentry (Crafting), Wood Working (Crafting), Wood Carving (Crafting)</p><p><strong>Wages:</strong> N 21.6 / B 30 / E 46.5 / M 69 IP/day</p><p><strong>Tools:</strong> A: Saw, hammer, measuring cord; B: Plane, chisels, auger</p>",
+    "attribute": "dex",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Carpentry"
+      },
+      {
+        "category": "crafting",
+        "name": "Wood Working"
+      },
+      {
+        "category": "crafting",
+        "name": "Wood Carving"
+      }
+    ],
+    "skills": "Carpentry (Crafting), Wood Working (Crafting), Wood Carving (Crafting)",
+    "competency": "base",
+    "wages": {
+      "novice": 21.6,
+      "base": 30.0,
+      "expert": 46.5,
+      "master": 69.0
+    },
+    "toolsA": "Saw, hammer, measuring cord",
+    "toolsB": "Plane, chisels, auger",
+    "toolChoice": "a",
+    "wage": "N 21.6 / B 30 / E 46.5 / M 69 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 18,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "_id": "6QuXGeQOZEiFYGdo",
+  "_key": "!items!6QuXGeQOZEiFYGdo",
+  "name": "Sexton",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "sexton",
+    "quickNotes": "Maintains a church building, graveyard, bells, and burial grounds and prepares the site for worship and funer…",
+    "description": "<p>Maintains a church building, graveyard, bells, and burial grounds and prepares the site for worship and funerals.</p><p><strong>Attribute:</strong> Discipline · <strong>Skills:</strong> Theology (Knowledge), Housekeeping (Personal), Embalming (Crafting)</p><p><strong>Wages:</strong> N 11.2 / B 16 / E 24 / M 35.2 IP/day</p><p><strong>Tools:</strong> A: Bell rope, church keys, cleaning tools; B: Spade, lantern, burial register</p>",
+    "attribute": "dis",
+    "subSkills": [
+      {
+        "category": "knowledge",
+        "name": "Theology"
+      },
+      {
+        "category": "personal",
+        "name": "Housekeeping"
+      },
+      {
+        "category": "crafting",
+        "name": "Embalming"
+      }
+    ],
+    "skills": "Theology (Knowledge), Housekeeping (Personal), Embalming (Crafting)",
+    "competency": "base",
+    "wages": {
+      "novice": 11.2,
+      "base": 16.0,
+      "expert": 24.0,
+      "master": 35.2
+    },
+    "toolsA": "Bell rope, church keys, cleaning tools",
+    "toolsB": "Spade, lantern, burial register",
+    "toolChoice": "a",
+    "wage": "N 11.2 / B 16 / E 24 / M 35.2 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 83,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

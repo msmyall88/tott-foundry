@@ -1,0 +1,56 @@
+{
+  "_id": "4OOx8xsNpDAv93OS",
+  "_key": "!items!4OOx8xsNpDAv93OS",
+  "name": "Sage",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "sage",
+    "quickNotes": "Sages Wisdom: When rolling a skill check which benefits from Wisdom, you may add a +1d4 bonus to those…",
+    "description": "<p>Years of study made you a keeper and interpreter of accumulated knowledge. You are accustomed to libraries, old records, scholarly debate, and being sought out when others need answers buried in forgotten texts.</p><p><strong>Skills:</strong> Study (Academics), Ancient History (Knowledge), Job Coaching (Assist)</p><p><strong>Sages Wisdom:</strong> When rolling a skill check which benefits from Wisdom, you may add a +1d4 bonus to those skill checks. Usable a number of times per day equal to your Wisdom modifier, minimum of one.</p><p><strong>Uses Attribute:</strong> Wisdom</p>",
+    "category": "Apprenticeship, Training & Education",
+    "subSkills": [
+      {
+        "category": "academics",
+        "name": "Study"
+      },
+      {
+        "category": "knowledge",
+        "name": "Ancient History"
+      },
+      {
+        "category": "assist",
+        "name": "Job Coaching"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Study (Academics), Ancient History (Knowledge), Job Coaching (Assist)",
+    "feature": "Sages Wisdom: When rolling a skill check which benefits from Wisdom, you may add a +1d4 bonus to those skill checks. Usable a number of times per day equal to your Wisdom modifier, minimum of one.",
+    "attribute": "wis",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.7TUBx6UjoiCEzVjK",
+        "name": "Sages Wisdom",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "dyFsb98trMNK5bzm",
+  "sort": 5,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

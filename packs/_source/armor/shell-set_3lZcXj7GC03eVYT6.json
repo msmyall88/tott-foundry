@@ -1,0 +1,46 @@
+{
+  "_id": "3lZcXj7GC03eVYT6",
+  "_key": "!items!3lZcXj7GC03eVYT6",
+  "name": "Shell Set",
+  "type": "armor",
+  "img": "systems/tott/assets/equipment/medium-armor.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "shell-set",
+    "quickNotes": "Medium Armor · AC 3.47, DP 1.24, CP 2.62",
+    "description": "<p>Medium Armor set of 3 pieces.</p>",
+    "quantity": 1,
+    "weight": 18.9,
+    "value": 939,
+    "location": "carried",
+    "identified": true,
+    "hp": {
+      "value": 121,
+      "max": 121
+    },
+    "slot": "set",
+    "category": "medium",
+    "pieces": 3,
+    "ac": 3.47,
+    "dp": 1.24,
+    "dr": 0.64,
+    "cp": 2.62,
+    "mac": 0,
+    "cover": 0
+  },
+  "effects": [],
+  "folder": "qChtFhUBw4e8wvT6",
+  "sort": 17,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

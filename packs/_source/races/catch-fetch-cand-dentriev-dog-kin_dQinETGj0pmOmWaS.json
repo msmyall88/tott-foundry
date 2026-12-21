@@ -1,0 +1,36 @@
+{
+  "_id": "dQinETGj0pmOmWaS",
+  "_key": "!items!dQinETGj0pmOmWaS",
+  "name": "Catch & Fetch (Cand-Dentriev Dog-Kin)",
+  "type": "feature",
+  "img": "systems/tott/assets/folk/paw.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "catch-fetch-cand-dentriev-dog-kin",
+    "quickNotes": "Automatically catch thrown objects or weapons; Advantage to catch launched ammunition; picking up objects or…",
+    "description": "<p>Automatically catch thrown objects or weapons; Advantage to catch launched ammunition; picking up objects or changing weapons is a Free Action.</p>",
+    "featureType": "ethnic",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "SWBPSTBgpCO2wbQ4",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

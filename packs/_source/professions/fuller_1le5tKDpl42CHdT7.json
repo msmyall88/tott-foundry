@@ -1,0 +1,55 @@
+{
+  "_id": "1le5tKDpl42CHdT7",
+  "_key": "!items!1le5tKDpl42CHdT7",
+  "name": "Fuller",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "fuller",
+    "quickNotes": "Cleans, thickens, and finishes wool cloth by washing, beating, trampling, and treating it.",
+    "description": "<p>Cleans, thickens, and finishes wool cloth by washing, beating, trampling, and treating it.</p><p><strong>Attribute:</strong> Constitution · <strong>Skills:</strong> Laundry Washing (Personal), Weaving (Crafting), Dying (Crafting)</p><p><strong>Wages:</strong> N 16.8 / B 24 / E 34.8 / M 49.2 IP/day</p><p><strong>Tools:</strong> A: Fulling tub, paddles, soap; B: Tenter hooks, drying line, shears</p>",
+    "attribute": "con",
+    "subSkills": [
+      {
+        "category": "personal",
+        "name": "Laundry Washing"
+      },
+      {
+        "category": "crafting",
+        "name": "Weaving"
+      },
+      {
+        "category": "crafting",
+        "name": "Dying"
+      }
+    ],
+    "skills": "Laundry Washing (Personal), Weaving (Crafting), Dying (Crafting)",
+    "competency": "base",
+    "wages": {
+      "novice": 16.8,
+      "base": 24.0,
+      "expert": 34.8,
+      "master": 49.2
+    },
+    "toolsA": "Fulling tub, paddles, soap",
+    "toolsB": "Tenter hooks, drying line, shears",
+    "toolChoice": "a",
+    "wage": "N 16.8 / B 24 / E 34.8 / M 49.2 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 39,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

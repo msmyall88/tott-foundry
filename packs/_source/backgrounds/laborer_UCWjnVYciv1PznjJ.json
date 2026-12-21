@@ -1,0 +1,56 @@
+{
+  "_id": "UCWjnVYciv1PznjJ",
+  "_key": "!items!UCWjnVYciv1PznjJ",
+  "name": "Laborer",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "laborer",
+    "quickNotes": "Laborer Practice: When performing long days worth of labor, you may perform additional work equal to your S…",
+    "description": "<p>You earned your living through hard physical work such as hauling, digging, construction, loading, and repair. Long days taught you endurance, practical strength, and how to make yourself useful with little more than your hands.</p><p><strong>Skills:</strong> Weight Lifting (Athletics), Construction (Crafting), Home Maintenance (Personal)</p><p><strong>Laborer Practice:</strong> When performing long days worth of labor, you may perform additional work equal to your Strength modifier in hours within the same time frame.</p><p><strong>Uses Attribute:</strong> Strength</p>",
+    "category": "Labor, Trade & Craft",
+    "subSkills": [
+      {
+        "category": "athletics",
+        "name": "Weight Lifting"
+      },
+      {
+        "category": "crafting",
+        "name": "Construction"
+      },
+      {
+        "category": "personal",
+        "name": "Home Maintenance"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Weight Lifting (Athletics), Construction (Crafting), Home Maintenance (Personal)",
+    "feature": "Laborer Practice: When performing long days worth of labor, you may perform additional work equal to your Strength modifier in hours within the same time frame.",
+    "attribute": "str",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.YyxFfPFnVundSM6Y",
+        "name": "Laborer Practice",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "oBGE0QWtT9zcnYFG",
+  "sort": 19,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

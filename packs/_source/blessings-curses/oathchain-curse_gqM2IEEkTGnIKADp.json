@@ -1,0 +1,40 @@
+{
+  "_id": "gqM2IEEkTGnIKADp",
+  "_key": "!items!gqM2IEEkTGnIKADp",
+  "name": "Oathchain Curse",
+  "type": "feature",
+  "img": "systems/tott/assets/conditions/cursed.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "oathchain-curse",
+    "quickNotes": "Every promise must be kept.",
+    "description": "<p><strong>Domains:</strong> Betrayal, Curses, Debt, Guilt, Justice, Law, Loyalty, Obedience, Order, Sacrifice, Shame, Slavery, Subservience, Truth</p><h3>Negative</h3><p>Every promise must be kept. Each failed promise permanently reduces a random Attribute by 1: 1 Strength, 2 Intelligence, 3 Charisma, 4 Wisdom, 5 Dexterity, 6 Discipline, 7 Luck, 8 Constitution, 9 Perception, 10 your choice.</p>",
+    "featureType": "curse",
+    "category": "Betrayal, Curses, Debt, Guilt, Justice, Law, Loyalty, Obedience, Order, Sacrifice, Shame, Slavery, Subservience, Truth",
+    "positive": "",
+    "negative": "Every promise must be kept. Each failed promise permanently reduces a random Attribute by 1: 1 Strength, 2 Intelligence, 3 Charisma, 4 Wisdom, 5 Dexterity, 6 Discipline, 7 Luck, 8 Constitution, 9 Perception, 10 your choice.",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "HLtYcOPXaIf1GCPN",
+  "sort": 22,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "_id": "wENqttOB1K6tFWdg",
+  "_key": "!items!wENqttOB1K6tFWdg",
+  "name": "Festival’s Blessing",
+  "type": "feature",
+  "img": "icons/svg/angel.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "festival-s-blessing",
+    "quickNotes": "When consuming food or a ration, allies within 30 ft.",
+    "description": "<p><strong>Domains:</strong> Abundance, Blessings, Celebration, Community, Compassion, Comfort, Friendship, Generosity, Healing, Joy, Kindness, Life, Mercy, Pleasure, Prosperity, Reunion, Safety, Sound, Trade</p><h3>Positive</h3><p>When consuming food or a ration, allies within 30 ft. receive 50% of the same effect. Whenever you succeed a Saving Throw, allies within 30 ft. gain 6 Temporary Hit-Points. Consuming a potion or curative grants allies within 30 ft. 50% of its effect.</p>",
+    "featureType": "blessing",
+    "category": "Abundance, Blessings, Celebration, Community, Compassion, Comfort, Friendship, Generosity, Healing, Joy, Kindness, Life, Mercy, Pleasure, Prosperity, Reunion, Safety, Sound, Trade",
+    "positive": "When consuming food or a ration, allies within 30 ft. receive 50% of the same effect. Whenever you succeed a Saving Throw, allies within 30 ft. gain 6 Temporary Hit-Points. Consuming a potion or curative grants allies within 30 ft. 50% of its effect.",
+    "negative": "",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "PwlmRld1dmPoSQO7",
+  "sort": 11,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

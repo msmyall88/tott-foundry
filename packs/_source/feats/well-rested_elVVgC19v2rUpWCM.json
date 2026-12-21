@@ -1,0 +1,45 @@
+{
+  "_id": "elVVgC19v2rUpWCM",
+  "_key": "!items!elVVgC19v2rUpWCM",
+  "name": "Well Rested",
+  "type": "feature",
+  "img": "icons/svg/combat.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "well-rested",
+    "quickNotes": "After short rests you are granted 6 temporary hit-points, long rests 12 temporary hit-points, and extended re…",
+    "description": "<p>After short rests you are granted 6 temporary hit-points, long rests 12 temporary hit-points, and extended rests 18 temporary hit-points.</p>",
+    "featureType": "feat",
+    "category": "General, Combat",
+    "xpCost": 800,
+    "requirements": {
+      "text": "",
+      "mode": "any",
+      "enforce": false,
+      "list": []
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "pzOzJdnc9J0bHQoE",
+  "sort": 129,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

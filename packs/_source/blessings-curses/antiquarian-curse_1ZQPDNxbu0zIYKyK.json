@@ -1,0 +1,40 @@
+{
+  "_id": "1ZQPDNxbu0zIYKyK",
+  "_key": "!items!1ZQPDNxbu0zIYKyK",
+  "name": "Antiquarian Curse",
+  "type": "feature",
+  "img": "systems/tott/assets/conditions/cursed.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "antiquarian-curse",
+    "quickNotes": "Crafted Items have Quality reduced by 1d10.",
+    "description": "<p><strong>Domains:</strong> Ancient, Cessation, Civilization, Clay, Creation, Crystal, Culture, Curses, Decay, Earth, Memory, Metal, Obscurity, Stone, Time, Trade, Treasure, Wealth, Wisdom</p><h3>Positive</h3><p>Identify the age from which any old Item originated.</p><h3>Negative</h3><p>Crafted Items have Quality reduced by 1d10. Magical equipment and accessories provide no benefit until possessed for 30 days. You cannot enter ancient ruins, tombs, crypts, dungeons, or ghost towns.</p>",
+    "featureType": "curse",
+    "category": "Ancient, Cessation, Civilization, Clay, Creation, Crystal, Culture, Curses, Decay, Earth, Memory, Metal, Obscurity, Stone, Time, Trade, Treasure, Wealth, Wisdom",
+    "positive": "Identify the age from which any old Item originated.",
+    "negative": "Crafted Items have Quality reduced by 1d10. Magical equipment and accessories provide no benefit until possessed for 30 days. You cannot enter ancient ruins, tombs, crypts, dungeons, or ghost towns.",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "HLtYcOPXaIf1GCPN",
+  "sort": 2,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

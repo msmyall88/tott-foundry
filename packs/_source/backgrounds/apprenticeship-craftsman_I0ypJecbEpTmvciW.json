@@ -1,0 +1,57 @@
+{
+  "_id": "I0ypJecbEpTmvciW",
+  "_key": "!items!I0ypJecbEpTmvciW",
+  "name": "Apprenticeship (Craftsman)",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "apprenticeship-craftsman",
+    "quickNotes": "Craftsman Practice: You may request to use the facilities of another craftsman for the purposes of crafting s…",
+    "description": "<p>A skilled craftsman taught you the discipline of tools, materials, appraisal, and practical workmanship. Whether you completed your training or abandoned it early, you still understand the value of skilled hands and quality work.</p><p><strong>Skills:</strong> Any one of choice (Crafting), Merchanting (Mercantile), Business (Academics)</p><p><strong>Craftsman Practice:</strong> You may request to use the facilities of another craftsman for the purposes of crafting so long as you possess the craft and capabilities. Usable a number of times per day equal to your Discipline modifier, minimum of one.</p><p><strong>Uses Attribute:</strong> Discipline</p>",
+    "category": "Apprenticeship, Training & Education",
+    "subSkills": [
+      {
+        "category": "mercantile",
+        "name": "Merchanting"
+      },
+      {
+        "category": "academics",
+        "name": "Business"
+      }
+    ],
+    "skillChoices": [
+      {
+        "category": "crafting",
+        "count": 1
+      }
+    ],
+    "skills": "Any one of choice (Crafting), Merchanting (Mercantile), Business (Academics)",
+    "feature": "Craftsman Practice: You may request to use the facilities of another craftsman for the purposes of crafting so long as you possess the craft and capabilities. Usable a number of times per day equal to your Discipline modifier, minimum of one.",
+    "attribute": "dis",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.xWPL3OnYj5V7JdE9",
+        "name": "Craftsman Practice",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "dyFsb98trMNK5bzm",
+  "sort": 2,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

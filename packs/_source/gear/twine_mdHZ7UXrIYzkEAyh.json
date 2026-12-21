@@ -1,0 +1,40 @@
+{
+  "_id": "mdHZ7UXrIYzkEAyh",
+  "_key": "!items!mdHZ7UXrIYzkEAyh",
+  "name": "Twine",
+  "type": "equipment",
+  "img": "icons/svg/net.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "twine",
+    "quickNotes": "Light fastening, traps, bundles, repairs, marking, and improvised mechanisms.",
+    "description": "<p>Light fastening, traps, bundles, repairs, marking, and improvised mechanisms.</p><p><em>Climbing &amp; Rigging</em> · Listed price: ~4 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 4.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "2UPMfHGBVnl0GDgp",
+  "sort": 32,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

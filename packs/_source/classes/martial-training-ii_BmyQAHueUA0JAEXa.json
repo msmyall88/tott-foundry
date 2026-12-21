@@ -1,0 +1,49 @@
+{
+  "_id": "BmyQAHueUA0JAEXa",
+  "_key": "!items!BmyQAHueUA0JAEXa",
+  "name": "Martial Training II",
+  "type": "feature",
+  "img": "systems/tott/assets/equipment/dagger.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "martial-training-ii",
+    "quickNotes": "Learn Maneuvers equal to Discipline Modifier. (Learn additional Maneuvers equal to Discipline Modifier)",
+    "description": "<p>Learn additional Maneuvers equal to Discipline Modifier.</p><p><em>Upgrades Martial Training I:</em> Learn Maneuvers equal to Discipline Modifier.</p>",
+    "featureType": "class",
+    "category": "Rogue",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Rogue 5",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Rogue: 5"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "lcQpjgQ7hwqvTYEs",
+  "sort": 50,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

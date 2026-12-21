@@ -1,0 +1,55 @@
+{
+  "_id": "E2SIuMfpeVYJscny",
+  "_key": "!items!E2SIuMfpeVYJscny",
+  "name": "Parchmentier",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "parchmentier",
+    "quickNotes": "Prepares parchment or vellum from animal skins for books, records, and legal documents.",
+    "description": "<p>Prepares parchment or vellum from animal skins for books, records, and legal documents.</p><p><strong>Attribute:</strong> Dexterity · <strong>Skills:</strong> Tanning (Crafting), Paper Making (Crafting), Appraise (Mercantile)</p><p><strong>Wages:</strong> N 24.48 / B 34 / E 52.7 / M 78.2 IP/day</p><p><strong>Tools:</strong> A: Fleshing knife, scraping frame, pumice; B: Stretching cords, chalk, trimming knife</p>",
+    "attribute": "dex",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Tanning"
+      },
+      {
+        "category": "crafting",
+        "name": "Paper Making"
+      },
+      {
+        "category": "mercantile",
+        "name": "Appraise"
+      }
+    ],
+    "skills": "Tanning (Crafting), Paper Making (Crafting), Appraise (Mercantile)",
+    "competency": "base",
+    "wages": {
+      "novice": 24.48,
+      "base": 34.0,
+      "expert": 52.7,
+      "master": 78.2
+    },
+    "toolsA": "Fleshing knife, scraping frame, pumice",
+    "toolsB": "Stretching cords, chalk, trimming knife",
+    "toolChoice": "a",
+    "wage": "N 24.48 / B 34 / E 52.7 / M 78.2 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 69,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

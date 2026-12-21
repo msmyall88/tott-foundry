@@ -1,0 +1,40 @@
+{
+  "_id": "f8YLV4lV0bMqvgjs",
+  "_key": "!items!f8YLV4lV0bMqvgjs",
+  "name": "Homecoming Curse",
+  "type": "feature",
+  "img": "systems/tott/assets/conditions/cursed.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "homecoming-curse",
+    "quickNotes": "You can no longer travel to any town, village, or location where you have taken a Long Rest.",
+    "description": "<p><strong>Domains:</strong> Adventure, Ancestry, Blood, Community, Curses, Empathy, Exile, Family, Friendship, Lineage, Love, Loyalty, Parenthood, Protection, Reunion, Sacrifice, Sorrow, Survival, Travel</p><h3>Negative</h3><p>You can no longer travel to any town, village, or location where you have taken a Long Rest. Each consecutive Social or Mercantile Check against the same person adds another level of Disadvantage, stacking up to 3.</p>",
+    "featureType": "curse",
+    "category": "Adventure, Ancestry, Blood, Community, Curses, Empathy, Exile, Family, Friendship, Lineage, Love, Loyalty, Parenthood, Protection, Reunion, Sacrifice, Sorrow, Survival, Travel",
+    "positive": "",
+    "negative": "You can no longer travel to any town, village, or location where you have taken a Long Rest. Each consecutive Social or Mercantile Check against the same person adds another level of Disadvantage, stacking up to 3.",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "HLtYcOPXaIf1GCPN",
+  "sort": 16,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

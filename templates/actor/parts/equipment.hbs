@@ -1,0 +1,40 @@
+<section class="tab equipment {{tab.cssClass}}" data-group="primary" data-tab="equipment">
+  <div class="panel currency">
+    <h3>{{localize "TOTT.Currency.Title"}} <span class="hint" data-tooltip="TOTT.Currency.WeightHint">({{coinWeight}} lb)</span></h3>
+    <div class="currency-row">
+      {{#each currencies}}
+      <div class="form-group currency-{{key}}" data-tooltip="{{tooltip}}">
+        <label>{{#if img}}<img class="coin-icon" src="{{img}}" alt="">{{/if}}{{abbr}}</label>
+        <input type="number" name="system.currency.{{key}}" value="{{value}}" min="0" step="1">
+      </div>
+      {{/each}}
+    </div>
+  </div>
+  <div class="panel weight-summary">
+    <span data-tooltip="{{system.breakdown.equipMax}}">{{localize "TOTT.Weight.Equip"}}: {{system.weights.equip}} / {{system.weights.equipMax}} lb</span>
+    <span data-tooltip="{{system.breakdown.carryMax}}">{{localize "TOTT.Weight.Carry"}}: {{system.weights.carry}} / {{system.weights.carryMax}} lb</span>
+    {{#if system.weights.encumbered}}<span class="warning">{{localize "TOTT.Weight.Encumbered"}}</span>{{/if}}
+  </div>
+  {{#each inventory}}
+  <div class="panel compact">{{> "systems/tott/templates/actor/parts/item-table.hbs" this}}</div>
+  {{/each}}
+
+  {{#if isCharacter}}
+  <div class="linked-grid">
+    <div class="panel linked">
+      <h3>{{localize "TOTT.Character.Mounts"}}</h3>
+      <ul class="linked-list">
+        {{#each mountsLinked}}<li><img src="{{img}}" alt=""><a data-action="openLinked" data-uuid="{{uuid}}">{{name}}</a>{{#if hp}}<span>{{hp.value}}/{{hp.max}} HP</span>{{/if}}{{#if @root.editable}}<a class="item-control" data-action="unlink" data-path="mounts" data-uuid="{{uuid}}"><i class="fa-solid fa-link-slash"></i></a>{{/if}}</li>
+        {{else}}<li class="empty drop-hint">{{localize "TOTT.Character.DropMount"}}</li>{{/each}}
+      </ul>
+    </div>
+    <div class="panel linked">
+      <h3>{{localize "TOTT.Character.Properties"}}</h3>
+      <ul class="linked-list">
+        {{#each propertiesLinked}}<li><img src="{{img}}" alt=""><a data-action="openLinked" data-uuid="{{uuid}}">{{name}}</a><span>{{type}}</span>{{#if @root.editable}}<a class="item-control" data-action="unlink" data-path="properties" data-uuid="{{uuid}}"><i class="fa-solid fa-link-slash"></i></a>{{/if}}</li>
+        {{else}}<li class="empty drop-hint">{{localize "TOTT.Character.DropStructure"}}</li>{{/each}}
+      </ul>
+    </div>
+  </div>
+  {{/if}}
+</section>

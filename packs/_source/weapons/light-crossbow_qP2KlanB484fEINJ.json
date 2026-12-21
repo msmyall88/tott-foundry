@@ -1,0 +1,75 @@
+{
+  "_id": "qP2KlanB484fEINJ",
+  "_key": "!items!qP2KlanB484fEINJ",
+  "name": "Light Crossbow",
+  "type": "weapon",
+  "img": "systems/tott/assets/equipment/crossbow.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "light-crossbow",
+    "quickNotes": "1d6 by ammunition · Ranged One Handed, Range Short, Bolt, Penetration, Reload, Round 1",
+    "description": "<p><em>Crossbows</em></p>",
+    "quantity": 1,
+    "weight": 6.5,
+    "value": 784,
+    "location": "carried",
+    "craftLevel": "common",
+    "identified": true,
+    "durability": 12,
+    "hp": {
+      "value": 20,
+      "max": 20
+    },
+    "slot": "none",
+    "category": "crossbow",
+    "hands": "one",
+    "grip": "one",
+    "ranged": true,
+    "attackAttribute": "auto",
+    "critSuccess": 19,
+    "critFailure": 2,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d6",
+          "type": "ammo"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "2d6",
+          "type": "ammo"
+        }
+      ]
+    },
+    "keywords": [
+      "Ranged One Handed",
+      "Range Short",
+      "Bolt",
+      "Penetration",
+      "Reload",
+      "Round 1"
+    ],
+    "notes": "",
+    "range": {
+      "normal": 0,
+      "long": 0,
+      "reach": 5
+    }
+  },
+  "effects": [],
+  "folder": "PsUVfvkDFyb39oDb",
+  "sort": 15,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

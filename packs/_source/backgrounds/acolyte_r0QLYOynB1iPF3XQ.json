@@ -1,0 +1,56 @@
+{
+  "_id": "r0QLYOynB1iPF3XQ",
+  "_key": "!items!r0QLYOynB1iPF3XQ",
+  "name": "Acolyte",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "acolyte",
+    "quickNotes": "Acolyte Practice: You are granted access to a number of cantrips equal to your intelligence modifier, minim…",
+    "description": "<p>You spent your formative years serving within a mages conclave as a mage in training. Spending your time assisting various professors, in between learning spells, and the fundamentals of magic.</p><p><strong>Skills:</strong> Inscribe Spell (Magical), Arcanology (Knowledge), Archivist (Academics)</p><p><strong>Acolyte Practice:</strong> You are granted access to a number of cantrips equal to your intelligence modifier, minimum of one.</p><p><strong>Uses Attribute:</strong> Intelligence</p>",
+    "category": "Apprenticeship, Training & Education",
+    "subSkills": [
+      {
+        "category": "magical",
+        "name": "Inscribe Spell"
+      },
+      {
+        "category": "knowledge",
+        "name": "Arcanology"
+      },
+      {
+        "category": "academics",
+        "name": "Archivist"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Inscribe Spell (Magical), Arcanology (Knowledge), Archivist (Academics)",
+    "feature": "Acolyte Practice: You are granted access to a number of cantrips equal to your intelligence modifier, minimum of one.",
+    "attribute": "int",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.YMEPPe79AIYXauVY",
+        "name": "Acolyte Practice",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "dyFsb98trMNK5bzm",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

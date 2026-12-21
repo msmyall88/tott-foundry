@@ -1,0 +1,40 @@
+{
+  "_id": "bxQRefbKsGsRSvXx",
+  "_key": "!items!bxQRefbKsGsRSvXx",
+  "name": "Flask",
+  "type": "equipment",
+  "img": "icons/svg/chest.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "flask",
+    "quickNotes": "Stores liquids, oils, reagents, alcohol, or medicines.",
+    "description": "<p>Stores liquids, oils, reagents, alcohol, or medicines.</p><p><em>Carrying &amp; Containers</em> · Listed price: 16 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 16.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "container",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "F9A9XnfPf2zFBr0W",
+  "sort": 11,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

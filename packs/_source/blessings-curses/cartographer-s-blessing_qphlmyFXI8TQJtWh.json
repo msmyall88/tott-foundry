@@ -1,0 +1,40 @@
+{
+  "_id": "qphlmyFXI8TQJtWh",
+  "_key": "!items!qphlmyFXI8TQJtWh",
+  "name": "Cartographer’s Blessing",
+  "type": "feature",
+  "img": "icons/svg/angel.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "cartographer-s-blessing",
+    "quickNotes": "Any map examined appears perfectly complete and accurate.",
+    "description": "<p><strong>Domains:</strong> Adventure, Blessings, Caverns, Caves, Civilization, Community, Land, Memory, Mountains, Oceans, Obscurity, Safety, Settling, Sky, Space, Survival, Time, Travel, Truth, Wanderer, Wisdom</p><h3>Positive</h3><p>Any map examined appears perfectly complete and accurate. Maps you possess update as you travel. Automatically know names of visible landmarks, towns, villages, and territories.</p>",
+    "featureType": "blessing",
+    "category": "Adventure, Blessings, Caverns, Caves, Civilization, Community, Land, Memory, Mountains, Oceans, Obscurity, Safety, Settling, Sky, Space, Survival, Time, Travel, Truth, Wanderer, Wisdom",
+    "positive": "Any map examined appears perfectly complete and accurate. Maps you possess update as you travel. Automatically know names of visible landmarks, towns, villages, and territories.",
+    "negative": "",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "PwlmRld1dmPoSQO7",
+  "sort": 4,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "_id": "M5h3MtJ32Axjp79G",
+  "_key": "!items!M5h3MtJ32Axjp79G",
+  "name": "Twisted Silk Set",
+  "type": "armor",
+  "img": "systems/tott/assets/equipment/light-armor.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "twisted-silk-set",
+    "quickNotes": "Light Armor · AC 1.86, DP 0.85, CP 1.66",
+    "description": "<p>Light Armor set of 4 pieces.</p>",
+    "quantity": 1,
+    "weight": 7.1,
+    "value": 506,
+    "location": "carried",
+    "identified": true,
+    "hp": {
+      "value": 75,
+      "max": 75
+    },
+    "slot": "set",
+    "category": "light",
+    "pieces": 4,
+    "ac": 1.86,
+    "dp": 0.85,
+    "dr": 0.38,
+    "cp": 1.66,
+    "mac": 0,
+    "cover": 0
+  },
+  "effects": [],
+  "folder": "LUOWmbTovpKGYjHw",
+  "sort": 8,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

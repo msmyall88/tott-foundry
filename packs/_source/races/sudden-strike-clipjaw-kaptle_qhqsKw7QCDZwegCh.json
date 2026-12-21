@@ -1,0 +1,36 @@
+{
+  "_id": "qhqsKw7QCDZwegCh",
+  "_key": "!items!qhqsKw7QCDZwegCh",
+  "name": "Sudden Strike (Clipjaw Kaptle)",
+  "type": "feature",
+  "img": "systems/tott/assets/folk/scale.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "sudden-strike-clipjaw-kaptle",
+    "quickNotes": "Opportunity Attacks are made with Advantage, and may be made against creatures entering your threatened range.",
+    "description": "<p>Opportunity Attacks are made with Advantage, and may be made against creatures entering your threatened range.</p>",
+    "featureType": "ethnic",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "SWBPSTBgpCO2wbQ4",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

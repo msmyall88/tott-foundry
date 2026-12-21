@@ -1,0 +1,49 @@
+{
+  "_id": "yQ0D2ajt3ok9U247",
+  "_key": "!items!yQ0D2ajt3ok9U247",
+  "name": "Field Repair III",
+  "type": "feature",
+  "img": "icons/svg/clockwork.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "field-repair-iii",
+    "quickNotes": "During a Short Rest, repair one non-consumable Item for 2d6 + Intelligence Modifier HP.",
+    "description": "<p>During a Short Rest, repair one non-consumable Item for 2d6 + Intelligence Modifier HP.</p><p><em>Upgrades Field Repair II:</em> During a Long Rest, repair one non-consumable Item for 1d6 + Intelligence Modifier HP with appropriate tools and materials. Restore 1d12 + Intelligence Modifier Item HP during a Long Rest.</p>",
+    "featureType": "class",
+    "category": "Craftsman",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Craftsman 10",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Craftsman: 10"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "bpaJg9vSLAdoZX90",
+  "sort": 102,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

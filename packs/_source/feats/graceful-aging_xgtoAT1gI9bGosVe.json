@@ -1,0 +1,45 @@
+{
+  "_id": "xgtoAT1gI9bGosVe",
+  "_key": "!items!xgtoAT1gI9bGosVe",
+  "name": "Graceful Aging",
+  "type": "feature",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "graceful-aging",
+    "quickNotes": "All attribute loss from aging is reduced by 1.",
+    "description": "<p>All attribute loss from aging is reduced by 1.</p>",
+    "featureType": "feat",
+    "category": "General",
+    "xpCost": 400,
+    "requirements": {
+      "text": "",
+      "mode": "any",
+      "enforce": false,
+      "list": []
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "VBl2yunYtNZMbA9Q",
+  "sort": 59,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "_id": "pVbMq6hSzBhF3sDU",
+  "_key": "!folders!pVbMq6hSzBhF3sDU",
+  "name": "Cooking & Mess",
+  "type": "Item",
+  "folder": null,
+  "sorting": "a",
+  "sort": 3,
+  "color": "#3a2a1a",
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

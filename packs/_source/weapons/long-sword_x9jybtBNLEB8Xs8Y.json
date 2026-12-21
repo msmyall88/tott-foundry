@@ -1,0 +1,70 @@
+{
+  "_id": "x9jybtBNLEB8Xs8Y",
+  "_key": "!items!x9jybtBNLEB8Xs8Y",
+  "name": "Long Sword",
+  "type": "weapon",
+  "img": "systems/tott/assets/equipment/sword.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "long-sword",
+    "quickNotes": "1d8 Slashing · Reliable",
+    "description": "<p><em>Straight Swords</em></p>",
+    "quantity": 1,
+    "weight": 3.0,
+    "value": 243,
+    "location": "carried",
+    "craftLevel": "common",
+    "identified": true,
+    "durability": 11,
+    "hp": {
+      "value": 24,
+      "max": 24
+    },
+    "slot": "none",
+    "category": "straightSword",
+    "hands": "one",
+    "grip": "one",
+    "ranged": false,
+    "attackAttribute": "auto",
+    "critSuccess": 19,
+    "critFailure": 1,
+    "damage": {
+      "parts": [
+        {
+          "formula": "1d8",
+          "type": "slashing"
+        }
+      ],
+      "critParts": [
+        {
+          "formula": "2d8",
+          "type": "slashing"
+        }
+      ]
+    },
+    "keywords": [
+      "Reliable"
+    ],
+    "notes": "",
+    "range": {
+      "normal": 0,
+      "long": 0,
+      "reach": 5
+    }
+  },
+  "effects": [],
+  "folder": "0p5wr7nGlpz7qhpx",
+  "sort": 70,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

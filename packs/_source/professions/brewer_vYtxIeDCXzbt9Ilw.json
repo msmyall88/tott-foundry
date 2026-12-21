@@ -1,0 +1,55 @@
+{
+  "_id": "vYtxIeDCXzbt9Ilw",
+  "_key": "!items!vYtxIeDCXzbt9Ilw",
+  "name": "Brewer",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "brewer",
+    "quickNotes": "Produces ale, beer, and other fermented drinks while managing malt, water, yeast, barrels, and cleanliness.",
+    "description": "<p>Produces ale, beer, and other fermented drinks while managing malt, water, yeast, barrels, and cleanliness.</p><p><strong>Attribute:</strong> Discipline · <strong>Skills:</strong> Brewer (Crafting), Distilling (Crafting), Vinting (Crafting)</p><p><strong>Wages:</strong> N 21.6 / B 30 / E 46.5 / M 69 IP/day</p><p><strong>Tools:</strong> A: Brewing kettle, mash tun, stirring paddle; B: Fermentation cask, strainer, measuring ladle</p>",
+    "attribute": "dis",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Brewer"
+      },
+      {
+        "category": "crafting",
+        "name": "Distilling"
+      },
+      {
+        "category": "crafting",
+        "name": "Vinting"
+      }
+    ],
+    "skills": "Brewer (Crafting), Distilling (Crafting), Vinting (Crafting)",
+    "competency": "base",
+    "wages": {
+      "novice": 21.6,
+      "base": 30.0,
+      "expert": 46.5,
+      "master": 69.0
+    },
+    "toolsA": "Brewing kettle, mash tun, stirring paddle",
+    "toolsB": "Fermentation cask, strainer, measuring ladle",
+    "toolChoice": "a",
+    "wage": "N 21.6 / B 30 / E 46.5 / M 69 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 14,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

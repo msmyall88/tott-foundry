@@ -1,0 +1,40 @@
+{
+  "_id": "HA3ZiJvyZMe4kfua",
+  "_key": "!items!HA3ZiJvyZMe4kfua",
+  "name": "Alarm Bell",
+  "type": "equipment",
+  "img": "icons/svg/sound.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "alarm-bell",
+    "quickNotes": "Camp perimeter, doorway, or sentry warning.",
+    "description": "<p>Camp perimeter, doorway, or sentry warning.</p><p><em>Signaling &amp; Communication</em> · Listed price: 32 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 32.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "object",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "stnHQ1ylhI7FNb79",
+  "sort": 124,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "_id": "j9BGfudIwOKeIikY",
+  "_key": "!items!j9BGfudIwOKeIikY",
+  "name": "Farrier",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "farrier",
+    "quickNotes": "Shoes horses and treats common hoof problems, lameness, and stable injuries.",
+    "description": "<p>Shoes horses and treats common hoof problems, lameness, and stable injuries.</p><p><strong>Attribute:</strong> Wisdom · <strong>Skills:</strong> Animal Husbandry (Crafting), Veterinary Aid (Assist), Blacksmithing (Crafting)</p><p><strong>Wages:</strong> N 27.36 / B 38 / E 58.9 / M 87.4 IP/day</p><p><strong>Tools:</strong> A: Hoof knife, rasp, pincers; B: Portable hammer, tongs, horseshoe nails</p>",
+    "attribute": "wis",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Animal Husbandry"
+      },
+      {
+        "category": "assist",
+        "name": "Veterinary Aid"
+      },
+      {
+        "category": "crafting",
+        "name": "Blacksmithing"
+      }
+    ],
+    "skills": "Animal Husbandry (Crafting), Veterinary Aid (Assist), Blacksmithing (Crafting)",
+    "competency": "base",
+    "wages": {
+      "novice": 27.36,
+      "base": 38.0,
+      "expert": 58.9,
+      "master": 87.4
+    },
+    "toolsA": "Hoof knife, rasp, pincers",
+    "toolsB": "Portable hammer, tongs, horseshoe nails",
+    "toolChoice": "a",
+    "wage": "N 27.36 / B 38 / E 58.9 / M 87.4 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 34,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

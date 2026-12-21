@@ -1,0 +1,475 @@
+<section class="tab details {{tab.cssClass}}" data-group="primary" data-tab="details">
+
+{{!-- ============ RACE ============ --}}
+{{#if (tottEq type "race")}}
+<div class="form-grid">
+  <div class="form-group"><label>{{localize "TOTT.Race.Folk"}}</label>
+    <select name="system.folk"><option value=""></option>
+      {{#each folkGroups}}<optgroup label="{{label}}">{{#each options}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</optgroup>{{/each}}
+      {{#if folkUnknown}}<option value="{{folkUnknown}}" selected>{{folkUnknown}}</option>{{/if}}
+    </select></div>
+  <div class="form-group"><label>{{localize "TOTT.Character.Size"}}</label><select name="system.size">{{selectOptions sizes selected=source.size}}</select></div>
+  <div class="form-group"><label>{{localize "TOTT.Race.Lifespan"}}</label><input type="number" name="system.lifespan" value="{{source.lifespan}}" min="0"></div>
+  <div class="form-group"><label>{{localize "TOTT.Race.Playable"}}</label><input type="checkbox" name="system.playable" {{checked source.playable}}></div>
+</div>
+<fieldset><legend>{{localize "TOTT.Race.HeightWeight"}}</legend>
+  <table class="hw-table">
+    <thead><tr><th></th><th colspan="2">{{localize "TOTT.Race.HeightIn"}}</th><th></th><th colspan="2">{{localize "TOTT.Race.WeightLb"}}</th></tr>
+      <tr><th></th><th>{{localize "TOTT.Race.Min"}}</th><th>{{localize "TOTT.Race.Max"}}</th><th></th><th>{{localize "TOTT.Race.Min"}}</th><th>{{localize "TOTT.Race.Max"}}</th></tr></thead>
+    <tbody>
+      {{#each heightRows}}
+      <tr><td>{{label}}</td>
+        <td><input type="number" name="system.height.{{sex}}.min" value="{{h.min}}" min="0"></td>
+        <td><input type="number" name="system.height.{{sex}}.max" value="{{h.max}}" min="0"></td>
+        <td class="hint">{{hLabel}}</td>
+        <td><input type="number" name="system.bodyWeight.{{sex}}.min" value="{{w.min}}" min="0"></td>
+        <td><input type="number" name="system.bodyWeight.{{sex}}.max" value="{{w.max}}" min="0"></td></tr>
+      {{/each}}
+    </tbody>
+  </table>
+</fieldset>
+<fieldset><legend>{{localize "TOTT.Race.Attributes"}}</legend>
+  <p class="hint">{{localize "TOTT.Race.AttributesHint"}}</p>
+  <table class="race-table">
+    <thead><tr><th></th><th>{{localize "TOTT.Race.Formula"}}</th><th>{{localize "TOTT.Race.Base"}}</th><th>{{localize "TOTT.Attr.Max"}}</th></tr></thead>
+    <tbody>
+      {{#each raceAttributes}}<tr><td>{{label}}</td><td><input type="text" name="system.attributes.{{key}}.formula" value="{{formula}}"></td><td><input type="number" name="system.attributes.{{key}}.base" value="{{base}}"></td><td><input type="number" name="system.attributes.{{key}}.max" value="{{max}}" placeholder="auto"></td></tr>{{/each}}
+      {{#each raceCompounds}}<tr class="compound"><td>{{label}}</td><td><input type="text" name="system.compounds.{{key}}.formula" value="{{formula}}"></td><td><input type="number" name="system.compounds.{{key}}.base" value="{{base}}"></td><td><input type="number" name="system.compounds.{{key}}.max" value="{{max}}" placeholder="auto"></td></tr>{{/each}}
+    </tbody>
+  </table>
+</fieldset>
+<fieldset><legend>{{localize "TOTT.Race.Ethnicities"}} <a data-action="arrayAdd" data-path="system.ethnicities" data-default='{"name":"","trait":""}'><i class="fa-solid fa-plus"></i></a></legend>
+  <div class="form-group"><label>{{localize "TOTT.Race.SelectedEthnicity"}}</label><select name="system.ethnicity" data-dtype="Number">{{selectOptions ethnicityChoices selected=source.ethnicity}}</select></div>
+  {{#each ethnicities}}
+  <div class="ethnicity {{#if selected}}selected{{/if}}">
+    <div class="form-row">
+      <input type="text" name="system.ethnicities.{{index}}.name" value="{{name}}" placeholder="{{localize 'TOTT.Sheet.Name'}}">
+      <input type="text" name="system.ethnicities.{{index}}.trait" value="{{trait}}" placeholder="{{localize 'TOTT.Race.Trait'}}">
+      <a data-action="arrayRemove" data-path="system.ethnicities" data-index="{{index}}"><i class="fa-solid fa-trash"></i></a>
+    </div>
+    <div class="bonus-grid">
+      {{#each bonusList}}<div class="form-group mini"><label>{{label}}</label><input type="number" name="system.ethnicities.{{../index}}.bonuses.{{key}}" value="{{value}}"></div>{{/each}}
+    </div>
+  </div>
+  {{/each}}
+</fieldset>
+<fieldset><legend>{{localize "TOTT.Movement.Title"}}</legend>
+  <div class="form-grid">
+    {{#each raceMovement}}<div class="form-group"><label>{{label}} (ft)</label><input type="number" name="system.movement.{{key}}" value="{{value}}" min="0"></div>{{/each}}
+  </div>
+</fieldset>
+<fieldset><legend>{{localize "TOTT.Senses"}}</legend>
+  <p class="hint">{{localize "TOTT.Sense.RatingHint"}}</p>
+  <div class="form-grid">
+    {{#each raceSenses}}<div class="form-group" data-tooltip="{{desc}}"><label>{{label}}</label><input type="number" step="0.5" name="system.senses.{{key}}" value="{{value}}" min="0"></div>{{/each}}
+    <div class="form-group wide"><label>{{localize "TOTT.Sense.Special"}}</label><input type="text" name="system.senses.special" value="{{source.senses.special}}"></div>
+  </div>
+</fieldset>
+<fieldset><legend>{{localize "TOTT.Race.ResourceAccess"}}</legend>
+  <div class="form-grid">{{#each config.accessResources as |r|}}<div class="form-group"><label>{{lookup (lookup @root.config.resources r) "label"}}</label><input type="checkbox" name="system.resourceAccess.{{r}}" {{checked (lookup @root.source.resourceAccess r)}}></div>{{/each}}</div>
+</fieldset>
+<fieldset><legend>{{localize "TOTT.Race.Defenses"}}</legend>
+  <div class="form-group"><label data-tooltip="TOTT.Defense.DPHint">{{localize "TOTT.Defense.DPFull"}}</label><input type="number" name="system.dp" value="{{source.dp}}" min="0"></div>
+  <div class="dr-columns">
+    <div class="dr-column">
+      <h4>{{localize "TOTT.Defense.DamageTypes"}}</h4>
+      <table class="dr-table">
+        <thead><tr><th></th><th>{{localize "TOTT.Defense.State"}}</th><th data-tooltip="TOTT.Defense.DPHint">DP</th></tr></thead>
+        <tbody>
+          {{#each raceDR}}
+          <tr><td>{{#if img}}<img class="cell-icon" src="{{img}}" alt="">{{/if}} {{label}}</td>
+            <td><select name="system.drTypes.{{key}}" data-dtype="Number">{{#each @root.drStates as |s|}}<option value="{{s.value}}" {{#if (tottEq s.value ../value)}}selected{{/if}}>{{s.label}}</option>{{/each}}</select></td>
+            <td><input type="number" name="system.dpTypes.{{key}}" value="{{dp}}" min="0"></td></tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+    <div class="dr-column">
+      <h4>{{localize "TOTT.Defense.Conditions"}}</h4>
+      <table class="dr-table">
+        <thead><tr><th></th><th>{{localize "TOTT.Defense.State"}}</th></tr></thead>
+        <tbody>
+          {{#each raceConditions}}
+          <tr><td><img class="cell-icon cond-icon" src="{{img}}" alt=""> {{label}}</td>
+            <td><select name="system.conditionDefenses.{{key}}" data-dtype="Number">{{#each @root.drStates as |s|}}<option value="{{s.value}}" {{#if (tottEq s.value ../value)}}selected{{/if}}>{{s.label}}</option>{{/each}}</select></td></tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</fieldset>
+<fieldset><legend>{{localize "TOTT.Language.Title"}}</legend>
+  <p class="hint">{{localize "TOTT.Race.LanguagesHint"}}</p>
+  <div class="checkbox-grid languages">
+    {{#each languageChoices}}<label class="checkbox" data-tooltip="{{speakers}}"><input type="checkbox" name="system.languageKeys" data-array-value="{{key}}" {{checked checked}}> {{label}}</label>{{/each}}
+  </div>
+</fieldset>
+<fieldset><legend>{{localize "TOTT.Race.LifeStages"}}</legend>
+  <div class="form-grid">{{#each lifeStages}}<div class="form-group"><label>{{label}}</label><input type="text" name="system.stages.{{key}}" value="{{value}}" placeholder="0–3"></div>{{/each}}</div>
+</fieldset>
+{{/if}}
+
+{{!-- ============ CLASS ============ --}}
+{{#if (tottEq type "class")}}
+<div class="form-grid">
+  <div class="form-group"><label>{{localize "TOTT.Class.Type"}}</label><input type="text" name="system.classType" value="{{source.classType}}"></div>
+  <div class="form-group"><label>{{localize "TOTT.Level"}}</label><input type="number" name="system.levels" value="{{source.levels}}" min="0" max="10"></div>
+  <div class="form-group"><label>{{localize "TOTT.Class.MaxLevel"}}</label><input type="number" name="system.maxLevel" value="{{source.maxLevel}}"></div>
+  <div class="form-group"><label>{{localize "TOTT.Class.HitDie"}}</label><select name="system.hitDie">{{selectOptions (tottConfig "hitDieOptions") selected=source.hitDie}}</select></div>
+  <div class="form-group"><label data-tooltip="TOTT.Class.PrimaryHint">{{localize "TOTT.Class.Primary"}}</label><input type="checkbox" name="system.primary" {{checked source.primary}}></div>
+  <div class="form-group wide"><label>{{localize "TOTT.Class.Requirements"}}</label><input type="text" name="system.requirements" value="{{source.requirements}}"></div>
+  <div class="form-group wide"><label>{{localize "TOTT.Class.StartingEquipment"}}</label><input type="text" name="system.startingEquipment" value="{{source.startingEquipment}}"></div>
+</div>
+<fieldset><legend>{{localize "TOTT.Class.SubSkills"}} {{#if editable}}<a data-action="subSkillAdd" data-tooltip="TOTT.Skill.AddSubSkill"><i class="fa-solid fa-plus"></i></a>{{/if}}</legend>
+  <p class="hint">{{localize "TOTT.Class.SubSkillsHint"}}</p>
+  {{> "systems/tott/templates/item/parts/subskills.hbs"}}
+</fieldset>
+{{> "systems/tott/templates/item/parts/skill-choices.hbs"}}
+<fieldset><legend>{{localize "TOTT.Class.HPRolls"}}</legend>
+  <div class="hp-rolls">{{#each hpRolls}}<div class="form-group mini"><label>L{{level}}</label><input type="number" name="system.hpRolls.{{index}}" value="{{value}}"><a data-action="rollHP" data-index="{{index}}"><i class="fa-solid fa-dice"></i></a></div>{{/each}}</div>
+</fieldset>
+<fieldset><legend>{{localize "TOTT.Class.Resources"}}</legend>
+  <table><thead><tr><th></th><th>{{localize "TOTT.Resource.Access"}}</th><th>{{localize "TOTT.Attr.Bonus"}}</th><th>{{localize "TOTT.Class.PerLevel"}}</th></tr></thead>
+    <tbody>{{#each classResources}}<tr><td>{{label}}</td><td><input type="checkbox" name="system.resources.{{key}}.access" {{checked access}}></td><td><input type="number" name="system.resources.{{key}}.bonus" value="{{bonus}}"></td><td><input type="checkbox" name="system.resources.{{key}}.perLevel" {{checked perLevel}}></td></tr>{{/each}}</tbody>
+  </table>
+  <div class="form-group wide"><label>{{localize "TOTT.Class.ResourcesText"}}</label><input type="text" name="system.resourcesText" value="{{source.resourcesText}}"></div>
+</fieldset>
+<fieldset><legend>{{localize "TOTT.Class.Actions"}}</legend>
+  <p class="hint">{{localize "TOTT.Class.ActionsHint"}}</p>
+  <table><thead><tr><th></th><th>{{localize "TOTT.Class.ActionBase"}}</th><th>{{localize "TOTT.Class.ActionPer"}}</th><th>{{localize "TOTT.Class.ActionAt"}}</th></tr></thead>
+    <tbody>{{#each classActions}}<tr><td>{{label}}</td><td><input type="number" name="system.actions.{{key}}.base" value="{{base}}"></td><td><input type="number" name="system.actions.{{key}}.per" value="{{per}}" min="0"></td><td><input type="number" name="system.actions.{{key}}.at" value="{{at}}" min="0" max="10"></td></tr>{{/each}}</tbody>
+  </table>
+  <div class="form-group"><label data-tooltip="TOTT.Class.FocusHint">{{localize "TOTT.Class.Focus"}}</label><input type="checkbox" name="system.focus" {{checked source.focus}}></div>
+</fieldset>
+{{/if}}
+
+{{!-- ============ BACKGROUND ============ --}}
+{{#if (tottEq type "background")}}
+<div class="form-grid">
+  <div class="form-group"><label>{{localize "TOTT.Background.Category"}}</label><input type="text" name="system.category" value="{{source.category}}"></div>
+  <div class="form-group"><label>{{localize "TOTT.Background.Attribute"}}</label><input type="text" name="system.attribute" value="{{source.attribute}}"></div>
+  <div class="form-group wide"><label>{{localize "TOTT.Background.Feature"}}</label><input type="text" name="system.feature" value="{{source.feature}}"></div>
+  <div class="form-group wide"><label>{{localize "TOTT.Background.Equipment"}}</label><input type="text" name="system.equipment" value="{{source.equipment}}"></div>
+  <div class="form-group"><label data-tooltip="TOTT.Background.BasePayHint">{{localize "TOTT.Background.BasePay"}}</label><input type="number" name="system.basePay" value="{{source.basePay}}" min="0" step="0.01"><span class="unit">IP</span></div>
+  <div class="form-group wide"><p class="hint">{{localize "TOTT.Background.WealthHint"}}{{#if wealthExample}} — {{wealthExample}} IP{{/if}}</p></div>
+</div>
+<fieldset><legend>{{localize "TOTT.Background.Skills"}} {{#if editable}}<a data-action="subSkillAdd" data-tooltip="TOTT.Skill.AddSubSkill"><i class="fa-solid fa-plus"></i></a>{{/if}}</legend>
+  <p class="hint">{{localize "TOTT.Background.SkillsHint"}}</p>
+  {{> "systems/tott/templates/item/parts/subskills.hbs"}}
+</fieldset>
+{{> "systems/tott/templates/item/parts/skill-choices.hbs"}}
+<fieldset><legend>{{localize "TOTT.Language.Title"}}</legend>
+  <div class="checkbox-grid languages">
+    {{#each languageChoices}}<label class="checkbox" data-tooltip="{{speakers}}"><input type="checkbox" name="system.languageKeys" data-array-value="{{key}}" {{checked checked}}> {{label}}</label>{{/each}}
+  </div>
+</fieldset>
+{{/if}}
+
+{{!-- ============ PROFESSION ============ --}}
+{{#if (tottEq type "profession")}}
+<div class="form-grid">
+  <div class="form-group"><label data-tooltip="TOTT.Profession.AttributeHint">{{localize "TOTT.Profession.Attribute"}}</label><select name="system.attribute">{{selectOptions primaryAttributes selected=source.attribute}}</select></div>
+  <div class="form-group"><label>{{localize "TOTT.Profession.Competency"}}</label><select name="system.competency">{{selectOptions competencies selected=source.competency}}</select></div>
+  <div class="form-group"><label data-tooltip="TOTT.Profession.PrimaryHint">{{localize "TOTT.Profession.Primary"}}</label><input type="checkbox" name="system.primary" {{checked source.primary}}></div>
+  {{#if wageDice}}<div class="form-group"><label>{{localize "TOTT.Profession.WageDice"}}</label><span class="value">{{wageDice}}d2</span></div>{{/if}}
+</div>
+<fieldset><legend>{{localize "TOTT.Profession.Wages"}}</legend>
+  <table class="wage-table">
+    <thead><tr><th>{{localize "TOTT.Profession.Competency"}}</th><th>{{localize "TOTT.Profession.DailyWage"}}</th><th>{{localize "TOTT.Profession.BonusDice"}}</th><th>{{localize "TOTT.Profession.Typical"}}</th></tr></thead>
+    <tbody>
+      {{#each wageRows}}<tr class="{{#if active}}active{{/if}}"><td>{{label}}</td><td><input type="number" name="system.wages.{{key}}" value="{{value}}" min="0" step="0.01"> IP</td><td>+{{bonus}}</td><td class="hint">{{dice}}</td></tr>{{/each}}
+    </tbody>
+  </table>
+  <p class="hint">{{localize "TOTT.Profession.WageHint"}} {{#if system.dailyWage}}<strong>{{system.dailyWage}} IP/day · {{system.hourlyWage}} IP/hour · {{system.monthlyWage}} IP/month</strong>{{/if}}</p>
+</fieldset>
+<fieldset><legend>{{localize "TOTT.Profession.Tools"}}</legend>
+  <div class="form-grid">
+    <div class="form-group wide"><label><input type="radio" name="system.toolChoice" value="a" {{checked (tottEq source.toolChoice "a")}}> A</label><input type="text" name="system.toolsA" value="{{source.toolsA}}"></div>
+    <div class="form-group wide"><label><input type="radio" name="system.toolChoice" value="b" {{checked (tottEq source.toolChoice "b")}}> B</label><input type="text" name="system.toolsB" value="{{source.toolsB}}"></div>
+  </div>
+</fieldset>
+<fieldset><legend>{{localize "TOTT.Background.Skills"}} {{#if editable}}<a data-action="subSkillAdd" data-tooltip="TOTT.Skill.AddSubSkill"><i class="fa-solid fa-plus"></i></a>{{/if}}</legend>
+  <p class="hint">{{localize "TOTT.Profession.SkillsHint"}}</p>
+  {{> "systems/tott/templates/item/parts/subskills.hbs"}}
+</fieldset>
+{{/if}}
+
+{{!-- ============ WEAPON ============ --}}
+{{#if (tottEq type "weapon")}}
+<div class="form-grid">
+  <div class="form-group"><label>{{localize "TOTT.Weapon.Category"}}</label><select name="system.category">{{selectOptions config.weaponCategories selected=source.category}}</select></div>
+  <div class="form-group"><label>{{localize "TOTT.Weapon.Hands"}}</label><select name="system.hands">{{selectOptions config.weaponHands selected=source.hands}}</select></div>
+  {{#if (tottEq source.hands "half")}}<div class="form-group"><label>{{localize "TOTT.Weapon.Grip"}}</label><select name="system.grip">{{selectOptions config.weaponHands selected=source.grip}}</select></div>{{/if}}
+  <div class="form-group"><label>{{localize "TOTT.Weapon.Ranged"}}</label><input type="checkbox" name="system.ranged" {{checked source.ranged}}></div>
+  <div class="form-group"><label>{{localize "TOTT.Attack.Attribute"}}</label><select name="system.attackAttribute">{{selectOptions config.attackAttributes selected=source.attackAttribute}}</select></div>
+  <div class="form-group"><label>{{localize "TOTT.Weapon.ProfOverride"}}</label><select name="system.proficiencyOverride"><option value="">—</option>{{selectOptions config.weaponCategories selected=source.proficiencyOverride}}</select></div>
+  <div class="form-group"><label>{{localize "TOTT.Attack.Bonus"}}</label><input type="text" name="system.attackBonus" value="{{source.attackBonus}}"></div>
+  <div class="form-group"><label>{{localize "TOTT.Weapon.DamageBonus"}}</label><input type="text" name="system.damageBonus" value="{{source.damageBonus}}"></div>
+  <div class="form-group"><label>{{localize "TOTT.Attack.CritSuccess"}}</label><input type="number" name="system.critSuccess" value="{{source.critSuccess}}" min="1" max="20"></div>
+  <div class="form-group"><label>{{localize "TOTT.Attack.CritFailure"}}</label><input type="number" name="system.critFailure" value="{{source.critFailure}}" min="0" max="20"></div>
+  <div class="form-group"><label>{{localize "TOTT.Weapon.Range"}}</label><input type="number" name="system.range.normal" value="{{source.range.normal}}"> / <input type="number" name="system.range.long" value="{{source.range.long}}"></div>
+  <div class="form-group"><label>{{localize "TOTT.Weapon.Reach"}}</label><input type="number" name="system.range.reach" value="{{source.range.reach}}"></div>
+  <div class="form-group"><label data-tooltip="TOTT.Weapon.AmmoHint">{{localize "TOTT.Weapon.Ammo"}}</label><input type="text" name="system.ammo.type" value="{{source.ammo.type}}" placeholder="{{localize 'TOTT.Weapon.AmmoType'}}"> <input type="number" name="system.ammo.loaded" value="{{source.ammo.loaded}}" data-tooltip="TOTT.Weapon.Loaded"> / <input type="number" name="system.ammo.capacity" value="{{source.ammo.capacity}}" data-tooltip="TOTT.Weapon.Capacity"></div>
+  <div class="form-group"><label data-tooltip="TOTT.Weapon.AmmunitionHint">{{localize "TOTT.Weapon.Ammunition"}}</label>
+    {{#if item.actor}}<select name="system.ammo.itemId"><option value="">{{#if usesAmmunition}}—{{else}}{{localize "TOTT.Weapon.NoAmmo"}}{{/if}}</option>{{selectOptions ammunition selected=source.ammo.itemId}}</select>
+    {{else}}<span class="hint">{{localize "TOTT.Weapon.AmmunitionOwned"}}</span>{{/if}}</div>
+</div>
+<p class="hint">{{localize "TOTT.Weapon.ACTargetHint"}}</p>
+<fieldset><legend>{{localize "TOTT.Damage.Title"}}</legend>{{> "systems/tott/templates/item/parts/damage.hbs" path="system.damage.parts" list=source.damage.parts}}</fieldset>
+<fieldset><legend>{{localize "TOTT.Damage.Critical"}}</legend><p class="hint">{{localize "TOTT.Damage.CriticalHint"}}</p>{{> "systems/tott/templates/item/parts/damage.hbs" path="system.damage.critParts" list=source.damage.critParts}}</fieldset>
+<fieldset><legend>{{localize "TOTT.Weapon.Keywords"}}</legend>
+  <p class="hint">{{localize "TOTT.Weapon.KeywordsHint"}}</p>
+  <div class="keyword-picker">{{#each keywordList}}<a class="keyword {{#if active}}active{{/if}}" data-action="keywordToggle" data-key="{{key}}" data-tooltip="{{desc}}">{{key}}</a>{{/each}}</div>
+  <div class="form-group wide"><label>{{localize "TOTT.Item.Notes"}}</label><input type="text" name="system.notes" value="{{source.notes}}"></div>
+</fieldset>
+{{> "systems/tott/templates/item/parts/physical.hbs"}}
+{{/if}}
+
+{{!-- ============ ARMOR ============ --}}
+{{#if (tottEq type "armor")}}
+<div class="form-grid">
+  <div class="form-group"><label>{{localize "TOTT.Armor.Category"}}</label><select name="system.category">{{selectOptions config.armorCategories selected=source.category}}</select></div>
+  <div class="form-group"><label>{{localize "TOTT.Armor.Pieces"}}</label><input type="number" name="system.pieces" value="{{source.pieces}}"></div>
+  <div class="form-group"><label>AC</label><input type="number" step="0.01" name="system.ac" value="{{source.ac}}">{{#if (tottNe system.final.ac source.ac)}}<span class="final">→ {{system.final.ac}}</span>{{/if}}</div>
+  <div class="form-group"><label data-tooltip="TOTT.Defense.DPHint">DP</label><input type="number" name="system.dp" value="{{source.dp}}"></div>
+  <div class="form-group"><label data-tooltip="TOTT.Armor.DRHint">DR</label><input type="number" step="0.5" name="system.dr" value="{{source.dr}}"></div>
+  <div class="form-group"><label data-tooltip="TOTT.Defense.MACHint">MAC</label><input type="number" name="system.mac" value="{{source.mac}}"></div>
+  <div class="form-group"><label data-tooltip="TOTT.Defense.CPHint">CP</label><input type="number" name="system.cp" value="{{source.cp}}"></div>
+  <div class="form-group"><label>{{localize "TOTT.Defense.Cover"}}</label><input type="number" name="system.cover" value="{{source.cover}}"></div>
+  <div class="form-group"><label>{{localize "TOTT.Armor.StrReq"}}</label><input type="number" name="system.strengthRequirement" value="{{source.strengthRequirement}}"></div>
+</div>
+<fieldset><legend>{{localize "TOTT.Armor.TypedDR"}}</legend>
+  <div class="dr-grid">{{#each armorDR}}<div class="form-group mini"><label>{{#if img}}<img class="cell-icon" src="{{img}}" alt="">{{/if}}{{label}}</label><select name="system.drTypes.{{key}}" data-dtype="Number">{{#each @root.drStates as |s|}}<option value="{{s.value}}" {{#if (tottEq s.value ../value)}}selected{{/if}}>{{s.label}}</option>{{/each}}</select></div>{{/each}}</div>
+</fieldset>
+<fieldset><legend>{{localize "TOTT.Armor.Damage"}}</legend>{{> "systems/tott/templates/item/parts/damage.hbs" path="system.damage.parts" list=source.damage.parts}}</fieldset>
+<fieldset><legend>{{localize "TOTT.Weapon.Keywords"}}</legend>
+  <div class="keyword-picker">{{#each keywordList}}<a class="keyword {{#if active}}active{{/if}}" data-action="keywordToggle" data-key="{{key}}" data-tooltip="{{desc}}">{{key}}</a>{{/each}}</div>
+  <div class="form-group wide"><label>{{localize "TOTT.Item.Notes"}}</label><input type="text" name="system.notes" value="{{source.notes}}"></div>
+</fieldset>
+{{> "systems/tott/templates/item/parts/physical.hbs"}}
+{{/if}}
+
+{{!-- ============ EQUIPMENT ============ --}}
+{{#if (tottEq type "equipment")}}
+<div class="form-grid">
+  <div class="form-group"><label>{{localize "TOTT.Equipment.Type"}}</label><select name="system.equipmentType">{{selectOptions config.equipmentTypes selected=source.equipmentType}}</select></div>
+  <div class="form-group"><label>{{localize "TOTT.Equipment.Consumable"}}</label><input type="checkbox" name="system.consumable" {{checked source.consumable}}></div>
+  <div class="form-group"><label>{{localize "TOTT.Equipment.DestroyOnEmpty"}}</label><input type="checkbox" name="system.destroyOnEmpty" {{checked source.destroyOnEmpty}}></div>
+  <div class="form-group"><label>{{localize "TOTT.Equipment.Capacity"}}</label><input type="number" name="system.capacity" value="{{source.capacity}}"></div>
+</div>
+{{> "systems/tott/templates/item/parts/physical.hbs"}}
+{{> "systems/tott/templates/item/parts/activation.hbs"}}
+{{> "systems/tott/templates/item/parts/resolution.hbs"}}
+{{> "systems/tott/templates/item/parts/extra-actions.hbs" path="system.actions" list=source.actions title=(localize "TOTT.Item.ExtraActions") hint=(localize "TOTT.Item.ExtraActionsHint")}}
+{{/if}}
+
+{{!-- ============ MATERIAL ============ --}}
+{{#if (tottEq type "material")}}
+<div class="form-grid">
+  <div class="form-group"><label>{{localize "TOTT.Material.Category"}}</label><select name="system.category">{{selectOptions config.materialCategories selected=source.category}}</select></div>
+  <div class="form-group"><label data-tooltip="TOTT.Material.DifficultyHint">{{localize "TOTT.Material.Difficulty"}}</label><input type="number" name="system.craftDifficulty" value="{{source.craftDifficulty}}"></div>
+  <div class="form-group"><label>{{localize "TOTT.Material.Magical"}}</label><input type="checkbox" name="system.magical" {{checked source.magical}}></div>
+  <div class="form-group"><label>{{localize "TOTT.Item.Quantity"}}</label><input type="number" name="system.quantity" value="{{source.quantity}}" min="0"></div>
+  <div class="form-group"><label>{{localize "TOTT.Item.Weight"}}</label><input type="number" step="0.01" name="system.weight" value="{{source.weight}}" min="0"></div>
+  <div class="form-group"><label>{{localize "TOTT.Item.Value"}}</label><input type="number" name="system.value" value="{{source.value}}" min="0"></div>
+  <div class="form-group"><label>{{localize "TOTT.Item.Location"}}</label><select name="system.location">{{selectOptions config.itemLocations selected=source.location}}</select></div>
+  {{#if isGM}}<div class="form-group"><label>{{localize "TOTT.Item.Identified"}} <i class="fa-solid fa-user-secret"></i></label><input type="checkbox" name="system.identified" {{checked source.identified}}></div>{{/if}}
+</div>
+<p class="hint">{{localize "TOTT.Material.Hint"}}</p>
+{{#each materialKinds}}
+<fieldset><legend>{{label}}</legend>
+  <div class="form-grid">
+    <div class="form-group"><label>{{localize "TOTT.Item.Weight"}} %</label><input type="number" name="system.mods.{{key}}.weight" value="{{mods.weight}}"></div>
+    <div class="form-group"><label>{{localize "TOTT.Item.Value"}} %</label><input type="number" name="system.mods.{{key}}.value" value="{{mods.value}}"></div>
+    <div class="form-group"><label>{{localize "TOTT.Item.ItemHP"}} %</label><input type="number" name="system.mods.{{key}}.hp" value="{{mods.hp}}"></div>
+    <div class="form-group"><label>{{localize "TOTT.Item.Durability"}}</label><input type="number" name="system.mods.{{key}}.durability" value="{{mods.durability}}"></div>
+    {{#if isWeapon}}
+    <div class="form-group"><label>{{localize "TOTT.Attack.Bonus"}}</label><input type="number" name="system.mods.weapon.attack" value="{{mods.attack}}"></div>
+    <div class="form-group"><label>{{localize "TOTT.Material.ExtraDamage"}}</label><input type="text" name="system.mods.weapon.damage" value="{{mods.damage}}" placeholder="1d4"></div>
+    <div class="form-group"><label>{{localize "TOTT.Damage.Type"}}</label><select name="system.mods.weapon.damageType">{{selectOptions @root.damageTypes selected=mods.damageType}}</select></div>
+    <div class="form-group"><label data-tooltip="TOTT.Material.ThresholdHint">{{localize "TOTT.Material.Threshold"}} %</label><input type="number" name="system.mods.weapon.damageThreshold" value="{{mods.damageThreshold}}" min="0"></div>
+    {{/if}}
+    {{#if isArmor}}
+    <div class="form-group"><label>AC %</label><input type="number" name="system.mods.armor.ac" value="{{mods.ac}}"></div>
+    <div class="form-group"><label>DP</label><input type="number" name="system.mods.armor.dp" value="{{mods.dp}}"></div>
+    <div class="form-group"><label>CP</label><input type="number" name="system.mods.armor.cp" value="{{mods.cp}}"></div>
+    <div class="form-group"><label>MAC</label><input type="number" name="system.mods.armor.mac" value="{{mods.mac}}"></div>
+    {{/if}}
+  </div>
+</fieldset>
+{{/each}}
+<fieldset><legend>{{localize "TOTT.Material.Resistances"}}</legend>
+  <p class="hint">{{localize "TOTT.Material.ResistancesHint"}}</p>
+  <div class="dr-grid">{{#each materialDR}}<div class="form-group mini"><label>{{#if img}}<img class="cell-icon" src="{{img}}" alt="">{{/if}}{{label}}</label><select name="system.drTypes.{{key}}" data-dtype="Number">{{#each @root.drStates as |s|}}<option value="{{s.value}}" {{#if (tottEq s.value ../value)}}selected{{/if}}>{{s.label}}</option>{{/each}}</select></div>{{/each}}</div>
+</fieldset>
+{{/if}}
+
+{{!-- ============ FEATURE ============ --}}
+{{#if (tottEq type "feature")}}
+<div class="form-grid">
+  <div class="form-group"><label>{{localize "TOTT.Feature.Type"}}</label><select name="system.featureType">{{selectOptions config.featureTypes selected=source.featureType}}</select></div>
+  <div class="form-group"><label>{{localize "TOTT.Feature.Category"}}</label><input type="text" name="system.category" value="{{source.category}}"></div>
+  <div class="form-group"><label>{{localize "TOTT.Feature.XPCost"}}</label><input type="number" name="system.xpCost" value="{{source.xpCost}}" min="0"></div>
+  <div class="form-group"><label>{{localize "TOTT.Feature.Mode"}}</label><select name="system.activationMode">{{selectOptions activationModes selected=source.activationMode}}</select></div>
+  <div class="form-group"><label>{{localize "TOTT.Feature.Duration"}}</label><input type="text" name="system.durationText" value="{{source.durationText}}"></div>
+  <div class="form-group"><label>{{localize "TOTT.Feature.Ranks"}}</label><input type="number" name="system.ranks.value" value="{{source.ranks.value}}"> / <input type="number" name="system.ranks.max" value="{{source.ranks.max}}"></div>
+  <div class="form-group"><label>{{localize "TOTT.Feature.Repeatable"}}</label><input type="checkbox" name="system.repeatable" {{checked source.repeatable}}></div>
+  <div class="form-group"><label>{{localize "TOTT.Feature.Disabled"}}</label><input type="checkbox" name="system.disabled" {{checked source.disabled}}></div>
+</div>
+{{#if (tottOr source.positive source.negative (tottEq source.featureType "blessing") (tottEq source.featureType "curse") (tottEq source.featureType "flaw"))}}
+<fieldset><legend>{{localize "TOTT.Feature.Effects"}}</legend>
+  <div class="form-group wide"><label>{{localize "TOTT.Feature.Positive"}}</label><input type="text" name="system.positive" value="{{source.positive}}"></div>
+  <div class="form-group wide"><label>{{localize "TOTT.Feature.Negative"}}</label><input type="text" name="system.negative" value="{{source.negative}}"></div>
+</fieldset>
+{{/if}}
+<fieldset><legend>{{localize "TOTT.Feature.Requirements"}} {{#if editable}}<a data-action="arrayAdd" data-path="system.requirements.list" data-default='{"type":"attr","key":"str","value":"16"}' data-tooltip="TOTT.Feature.AddRequirement"><i class="fa-solid fa-plus"></i></a>{{/if}}</legend>
+  <div class="form-grid">
+    <div class="form-group wide"><label>{{localize "TOTT.Feature.RequirementsText"}}</label><input type="text" name="system.requirements.text" value="{{source.requirements.text}}"></div>
+    <div class="form-group"><label>{{localize "TOTT.Feature.ReqMode"}}</label><select name="system.requirements.mode">{{selectOptions config.requirementModes selected=source.requirements.mode}}</select></div>
+    <div class="form-group"><label data-tooltip="TOTT.Feature.EnforceHint">{{localize "TOTT.Feature.Enforce"}}</label><input type="checkbox" name="system.requirements.enforce" {{checked source.requirements.enforce}}></div>
+  </div>
+  <table class="requirement-table">
+    {{#each requirementRows}}
+    <tr>
+      <td><select name="system.requirements.list.{{index}}.type">{{selectOptions @root.config.requirementTypes selected=type}}</select></td>
+      <td>{{#unless noKey}}{{#if keyChoices}}<select name="system.requirements.list.{{index}}.key"><option value=""></option>{{selectOptions keyChoices selected=key}}</select>{{else}}<input type="text" name="system.requirements.list.{{index}}.key" value="{{key}}">{{/if}}{{/unless}}</td>
+      <td>{{#unless noValue}}<input type="text" name="system.requirements.list.{{index}}.value" value="{{value}}" placeholder="{{placeholder}}">{{/unless}}</td>
+      <td><a data-action="arrayRemove" data-path="system.requirements.list" data-index="{{index}}"><i class="fa-solid fa-trash"></i></a></td>
+    </tr>
+    {{else}}<tr><td class="hint">{{localize "TOTT.Feature.RequirementsHint"}}</td></tr>{{/each}}
+  </table>
+</fieldset>
+{{#if system.showActivation}}
+{{> "systems/tott/templates/item/parts/activation.hbs"}}
+{{> "systems/tott/templates/item/parts/resolution.hbs"}}
+{{else}}
+{{#if system.showUses}}
+<fieldset><legend>{{localize "TOTT.Activation.Uses"}}</legend>
+  <div class="form-grid">
+    <div class="form-group"><label>{{localize "TOTT.Activation.Uses"}}</label><input type="number" name="system.uses.value" value="{{source.uses.value}}"> / <input type="text" name="system.uses.max" value="{{source.uses.max}}"></div>
+    <div class="form-group"><label>{{localize "TOTT.Activation.Per"}}</label><select name="system.uses.per">{{selectOptions config.usePeriods selected=source.uses.per}}</select></div>
+  </div>
+</fieldset>
+{{/if}}
+{{/if}}
+{{#if system.showTrigger}}
+<fieldset><legend>{{localize "TOTT.Activation.Trigger"}}</legend>
+  <div class="form-group wide"><label>{{localize "TOTT.Activation.TriggerText"}}</label><input type="text" name="system.trigger" value="{{source.trigger}}"></div>
+</fieldset>
+{{/if}}
+<fieldset><legend>{{localize "TOTT.Race.ResourceAccess"}}</legend>
+  <div class="form-grid">{{#each config.accessResources as |r|}}<div class="form-group"><label>{{lookup (lookup @root.config.resources r) "label"}}</label><input type="checkbox" name="system.resourceAccess.{{r}}" {{checked (lookup @root.source.resourceAccess r)}}></div>{{/each}}</div>
+</fieldset>
+{{/if}}
+
+{{!-- ============ MANEUVER ============ --}}
+{{#if (tottEq type "maneuver")}}
+<div class="form-grid">
+  <div class="form-group"><label>{{localize "TOTT.Maneuver.School"}}</label><select name="system.school">{{selectOptions config.maneuverSchools selected=source.school}}</select></div>
+  <div class="form-group"><label>{{localize "TOTT.Level"}}</label><input type="number" name="system.level" value="{{source.level}}" min="0"></div>
+  <div class="form-group"><label>{{localize "TOTT.Maneuver.StaminaCost"}}</label><input type="number" name="system.staminaCost" value="{{source.staminaCost}}"></div>
+  <div class="form-group"><label>{{localize "TOTT.Maneuver.EnhancedCost"}}</label><input type="number" name="system.enhancedCost" value="{{source.enhancedCost}}"></div>
+  <div class="form-group"><label>{{localize "TOTT.Maneuver.EnhancedDamage"}}</label><input type="text" name="system.enhancedDamage" value="{{source.enhancedDamage}}"></div>
+  <div class="form-group"><label>{{localize "TOTT.Maneuver.UsesWeapon"}}</label><input type="checkbox" name="system.usesWeapon" {{checked source.usesWeapon}}></div>
+  <div class="form-group wide"><label>{{localize "TOTT.Maneuver.WeaponReq"}}</label><multi-select name="system.weaponRequirement">{{#each config.weaponCategories as |label k|}}<option value="{{k}}" {{#if (tottIncludes @root.source.weaponRequirement k)}}selected{{/if}}>{{label}}</option>{{/each}}</multi-select></div>
+  <div class="form-group wide"><label>{{localize "TOTT.Maneuver.NoStaminaEffect"}}</label><input type="text" name="system.noStaminaEffect" value="{{source.noStaminaEffect}}"></div>
+  <div class="form-group"><label>{{localize "TOTT.Maneuver.Progress"}}</label><input type="number" name="system.training.progress" value="{{source.training.progress}}"> / <input type="number" name="system.training.required" value="{{source.training.required}}"></div>
+  <div class="form-group"><label>{{localize "TOTT.Maneuver.Mastered"}}</label><input type="checkbox" name="system.training.mastered" {{checked source.training.mastered}}></div>
+</div>
+{{> "systems/tott/templates/item/parts/activation.hbs"}}
+{{> "systems/tott/templates/item/parts/resolution.hbs"}}
+{{> "systems/tott/templates/item/parts/extra-actions.hbs" path="system.effects" list=source.effects title=(localize "TOTT.Maneuver.ExtraEffects") hint=(localize "TOTT.Maneuver.ExtraEffectsHint")}}
+{{/if}}
+
+{{!-- ============ SPELL ============ --}}
+{{#if (tottEq type "spell")}}
+<div class="form-grid">
+  <div class="form-group"><label>{{localize "TOTT.Spell.Type"}}</label><select name="system.spellType">{{selectOptions config.spellTypes selected=source.spellType}}</select></div>
+  <div class="form-group"><label>{{localize "TOTT.Level"}}</label><select name="system.level" data-dtype="Number">{{selectOptions config.spellLevels selected=source.level}}</select></div>
+  <div class="form-group"><label>{{localize "TOTT.Spell.School"}}</label>{{#if schoolImg}}<img class="cell-icon" src="{{schoolImg}}" alt="">{{/if}}<select name="system.school"><option value=""></option>{{selectOptions schools selected=source.school}}</select></div>
+  {{#if source.school}}<div class="form-group"><label>{{localize "TOTT.Spell.Subschool"}}</label><select name="system.subschool"><option value=""></option>{{selectOptions subschools selected=source.subschool}}</select></div>{{/if}}
+  <div class="form-group"><label>{{localize "TOTT.Spell.Domain"}}</label><input type="text" name="system.domain" value="{{source.domain}}"></div>
+  <div class="form-group"><label>{{localize "TOTT.Spell.Prepared"}}</label><input type="checkbox" name="system.prepared" {{checked source.prepared}}></div>
+  <div class="form-group"><label>{{localize "TOTT.Spell.Resource"}}</label><span>{{system.resource}}</span></div>
+</div>
+<fieldset><legend>{{localize "TOTT.Spell.Components"}}</legend>
+  <div class="form-grid components">
+    <div class="form-group"><label data-tooltip="TOTT.Spell.Verbal">V</label><input type="checkbox" name="system.components.verbal" {{checked source.components.verbal}}></div>
+    <div class="form-group"><label data-tooltip="TOTT.Spell.Somatic">S</label><input type="checkbox" name="system.components.somatic" {{checked source.components.somatic}}></div>
+    <div class="form-group"><label data-tooltip="TOTT.Spell.MaterialC">M</label><input type="checkbox" name="system.components.material" {{checked source.components.material}}></div>
+    <div class="form-group"><label data-tooltip="TOTT.Spell.FocusC">F</label><input type="checkbox" name="system.components.focus" {{checked source.components.focus}}></div>
+    <div class="form-group"><label>{{localize "TOTT.Spell.Ritual"}}</label><input type="checkbox" name="system.components.ritual" {{checked source.components.ritual}}></div>
+    <div class="form-group"><label>{{localize "TOTT.Spell.Concentration"}}</label><input type="checkbox" name="system.components.concentration" {{checked source.components.concentration}}></div>
+    {{#if source.components.material}}
+    <div class="form-group wide"><label>{{localize "TOTT.Spell.Material"}}</label><input type="text" name="system.components.materialText" value="{{source.components.materialText}}"></div>
+    <div class="form-group"><label>{{localize "TOTT.Spell.Consumed"}}</label><input type="checkbox" name="system.components.consumed" {{checked source.components.consumed}}></div>
+    <div class="form-group"><label>{{localize "TOTT.Item.Value"}}</label><input type="number" name="system.components.cost" value="{{source.components.cost}}"></div>
+    {{/if}}
+  </div>
+</fieldset>
+<fieldset><legend>{{localize "TOTT.Spell.Upcasting"}}</legend>
+  <div class="form-grid">
+    <div class="form-group"><label>{{localize "TOTT.Spell.UpcastAllowed"}}</label><input type="checkbox" name="system.upcasting.allowed" {{checked source.upcasting.allowed}}></div>
+    {{#if source.upcasting.allowed}}
+    <div class="form-group"><label data-tooltip="TOTT.Spell.UpcastStepHint">{{localize "TOTT.Spell.UpcastStep"}}</label><input type="number" name="system.upcasting.step" value="{{source.upcasting.step}}" min="1"></div>
+    <div class="form-group"><label>{{localize "TOTT.Spell.DamagePerStep"}}</label><input type="text" name="system.upcasting.damagePerLevel" value="{{source.upcasting.damagePerLevel}}"></div>
+    <div class="form-group"><label>{{localize "TOTT.Spell.HealingPerStep"}}</label><input type="text" name="system.upcasting.healingPerLevel" value="{{source.upcasting.healingPerLevel}}"></div>
+    {{/if}}
+  </div>
+</fieldset>
+<fieldset><legend>{{localize "TOTT.Spell.Channeling"}}</legend>
+  <div class="form-grid">
+    <div class="form-group"><label>{{localize "TOTT.Spell.Channel"}}</label><input type="checkbox" name="system.channeling.enabled" {{checked source.channeling.enabled}}></div>
+    {{#if source.channeling.enabled}}
+    <div class="form-group"><label>{{localize "TOTT.Spell.ChannelRounds"}}</label><input type="number" name="system.channeling.rounds" value="{{source.channeling.rounds}}" min="0"></div>
+    <div class="form-group"><label>{{localize "TOTT.Spell.DamagePerChannel"}}</label><input type="text" name="system.channeling.damagePerRound" value="{{source.channeling.damagePerRound}}" placeholder="1d6"></div>
+    <div class="form-group"><label>{{localize "TOTT.Damage.Type"}}</label><select name="system.channeling.damageType"><option value=""></option>{{selectOptions damageTypes selected=source.channeling.damageType}}</select></div>
+    <div class="form-group"><label>{{localize "TOTT.Spell.HealingPerChannel"}}</label><input type="text" name="system.channeling.healingPerRound" value="{{source.channeling.healingPerRound}}" placeholder="1d4"></div>
+    {{/if}}
+  </div>
+</fieldset>
+{{> "systems/tott/templates/item/parts/activation.hbs"}}
+{{> "systems/tott/templates/item/parts/resolution.hbs"}}
+{{/if}}
+
+{{!-- ============ ABILITY ============ --}}
+{{#if (tottEq type "ability")}}
+<div class="form-grid">
+  <div class="form-group"><label>{{localize "TOTT.Level"}}</label><input type="number" name="system.level" value="{{source.level}}" min="0"></div>
+  <div class="form-group"><label>{{localize "TOTT.Ability.Classification"}}</label><select name="system.classification">{{selectOptions config.abilityClassifications selected=source.classification}}</select></div>
+  <div class="form-group"><label>{{localize "TOTT.Ability.Nature"}}</label><select name="system.nature">{{selectOptions config.abilityNature selected=source.nature}}</select></div>
+  <div class="form-group"><label>{{localize "TOTT.Ability.Charges"}}</label><input type="number" name="system.charges.value" value="{{source.charges.value}}"> / <input type="text" name="system.charges.max" value="{{source.charges.max}}"></div>
+  <div class="form-group"><label>{{localize "TOTT.Ability.Recharge"}}</label><select name="system.charges.recharge">{{selectOptions config.usePeriods selected=source.charges.recharge}}</select></div>
+  <div class="form-group"><label>{{localize "TOTT.Ability.Sustained"}}</label><input type="checkbox" name="system.sustained" {{checked source.sustained}}></div>
+  <div class="form-group wide"><label>{{localize "TOTT.Ability.Scaling"}}</label><input type="text" name="system.scaling" value="{{source.scaling}}"></div>
+  <div class="form-group wide"><label>{{localize "TOTT.Feature.Requirements"}}</label><input type="text" name="system.requirementsText" value="{{source.requirementsText}}"></div>
+</div>
+{{> "systems/tott/templates/item/parts/activation.hbs"}}
+{{> "systems/tott/templates/item/parts/resolution.hbs"}}
+{{/if}}
+
+{{!-- ============ FACTION ============ --}}
+{{#if (tottEq type "faction")}}
+<div class="form-grid">
+  <div class="form-group"><label>{{localize "TOTT.Faction.Type"}}</label><select name="system.factionType">{{selectOptions config.factionTypes selected=source.factionType}}</select></div>
+  <div class="form-group"><label>{{localize "TOTT.Faction.HQ"}}</label><input type="text" name="system.headquarters" value="{{source.headquarters}}"></div>
+  <div class="form-group"><label>{{localize "TOTT.Faction.Leader"}}</label><input type="text" name="system.leader" value="{{source.leader}}"></div>
+  <div class="form-group"><label>{{localize "TOTT.Character.Deity"}}</label><input type="text" name="system.deity" value="{{source.deity}}"></div>
+  <div class="form-group"><label>{{localize "TOTT.Faction.Member"}}</label><input type="checkbox" name="system.member" {{checked source.member}}></div>
+  <div class="form-group"><label>{{localize "TOTT.Faction.Rank"}}</label><input type="number" name="system.rank" value="{{source.rank}}" min="0"> <span>{{system.rankName}}</span></div>
+  <div class="form-group"><label>{{localize "TOTT.Faction.Points"}}</label><input type="number" name="system.points" value="{{source.points}}"></div>
+  {{#if system.nextRank}}<div class="form-group"><label>{{localize "TOTT.Faction.NextRank"}}</label><span>{{system.nextRank}}</span></div>{{/if}}
+</div>
+<fieldset><legend>{{localize "TOTT.Faction.Ranks"}} <a data-action="arrayAdd" data-path="system.ranks" data-default='{"name":"","requirement":"","points":0,"benefits":""}'><i class="fa-solid fa-plus"></i></a></legend>
+  <table>{{#each source.ranks}}<tr><td>{{@index}}</td><td><input type="text" name="system.ranks.{{@index}}.name" value="{{name}}"></td><td><input type="number" name="system.ranks.{{@index}}.points" value="{{points}}"></td><td><input type="text" name="system.ranks.{{@index}}.benefits" value="{{benefits}}"></td><td><a data-action="arrayRemove" data-path="system.ranks" data-index="{{@index}}"><i class="fa-solid fa-trash"></i></a></td></tr>{{/each}}</table>
+</fieldset>
+<fieldset><legend>{{localize "TOTT.Reputation.Title"}}</legend>
+  <div class="form-grid">
+    <div class="form-group"><label>{{localize "TOTT.Reputation.Notoriety"}}</label><input type="number" name="system.standing.notoriety" value="{{source.standing.notoriety}}"></div>
+    <div class="form-group"><label>{{localize "TOTT.Reputation.Renown"}}</label><input type="number" name="system.standing.renown" value="{{source.standing.renown}}"></div>
+    <div class="form-group"><label>{{localize "TOTT.Reputation.Reputation"}}</label><input type="number" name="system.standing.reputation" value="{{source.standing.reputation}}"></div>
+    <div class="form-group"><label>{{localize "TOTT.Reputation.Standing"}}</label><input type="number" name="system.standing.standing" value="{{source.standing.standing}}"></div>
+  </div>
+</fieldset>
+{{/if}}
+</section>

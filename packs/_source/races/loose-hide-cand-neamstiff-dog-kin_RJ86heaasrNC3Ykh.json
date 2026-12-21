@@ -1,0 +1,36 @@
+{
+  "_id": "RJ86heaasrNC3Ykh",
+  "_key": "!items!RJ86heaasrNC3Ykh",
+  "name": "Loose Hide (Cand-Neamstiff Dog-Kin)",
+  "type": "feature",
+  "img": "systems/tott/assets/folk/paw.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "loose-hide-cand-neamstiff-dog-kin",
+    "quickNotes": "Creatures attempting to Grapple, Pin, Restrain, or Swallow you make their Checks with Disadvantage.",
+    "description": "<p>Creatures attempting to Grapple, Pin, Restrain, or Swallow you make their Checks with Disadvantage.</p>",
+    "featureType": "ethnic",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "SWBPSTBgpCO2wbQ4",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

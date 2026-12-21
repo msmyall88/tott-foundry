@@ -1,0 +1,55 @@
+{
+  "_id": "KxixXJbl4wZ9fdzW",
+  "_key": "!items!KxixXJbl4wZ9fdzW",
+  "name": "Barber",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "barber",
+    "quickNotes": "Cuts hair, shaves faces, trims beards, and may perform practical medicine such as bleeding and tooth pulling.",
+    "description": "<p>Cuts hair, shaves faces, trims beards, and may perform practical medicine such as bleeding and tooth pulling.</p><p><strong>Attribute:</strong> Dexterity · <strong>Skills:</strong> Grooming (Personal), Cosmetician (Crafting), Dentistry (Assist)</p><p><strong>Wages:</strong> N 15.4 / B 22 / E 31.9 / M 45.1 IP/day</p><p><strong>Tools:</strong> A: Razor, shears, comb; B: Lancet, tooth key, bandages</p>",
+    "attribute": "dex",
+    "subSkills": [
+      {
+        "category": "personal",
+        "name": "Grooming"
+      },
+      {
+        "category": "crafting",
+        "name": "Cosmetician"
+      },
+      {
+        "category": "assist",
+        "name": "Dentistry"
+      }
+    ],
+    "skills": "Grooming (Personal), Cosmetician (Crafting), Dentistry (Assist)",
+    "competency": "base",
+    "wages": {
+      "novice": 15.4,
+      "base": 22.0,
+      "expert": 31.9,
+      "master": 45.1
+    },
+    "toolsA": "Razor, shears, comb",
+    "toolsB": "Lancet, tooth key, bandages",
+    "toolChoice": "a",
+    "wage": "N 15.4 / B 22 / E 31.9 / M 45.1 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 8,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

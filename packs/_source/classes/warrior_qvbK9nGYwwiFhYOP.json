@@ -1,0 +1,20 @@
+{
+  "_id": "qvbK9nGYwwiFhYOP",
+  "_key": "!folders!qvbK9nGYwwiFhYOP",
+  "name": "Warrior",
+  "type": "Item",
+  "folder": "cJmylwrZxtJpjPaR",
+  "sorting": "a",
+  "sort": 6,
+  "color": "#3a2a1a",
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

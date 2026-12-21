@@ -1,0 +1,36 @@
+{
+  "_id": "oZEOhjOoVK9oMwWU",
+  "_key": "!items!oZEOhjOoVK9oMwWU",
+  "name": "Fox’s Retreat (Vulpuon Dog-Kin)",
+  "type": "feature",
+  "img": "systems/tott/assets/folk/paw.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "fox-s-retreat-vulpuon-dog-kin",
+    "quickNotes": "Whenever a creature enters your threatened area, or fails an attack roll against you; you may use your reacti…",
+    "description": "<p>Whenever a creature enters your threatened area, or fails an attack roll against you; you may use your reaction to move up to 10 feet without provoking an attack of opportunity.</p>",
+    "featureType": "ethnic",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "SWBPSTBgpCO2wbQ4",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

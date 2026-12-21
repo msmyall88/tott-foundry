@@ -1,0 +1,55 @@
+{
+  "_id": "0BOO5KInkQyblJyp",
+  "_key": "!items!0BOO5KInkQyblJyp",
+  "name": "Mason",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "mason",
+    "quickNotes": "Cuts, lays, and shapes stone for walls, churches, bridges, castles, foundations, and monuments.",
+    "description": "<p>Cuts, lays, and shapes stone for walls, churches, bridges, castles, foundations, and monuments.</p><p><strong>Attribute:</strong> Strength · <strong>Skills:</strong> Masonry (Crafting), Construction (Crafting), Weight Lifting (Athletics)</p><p><strong>Wages:</strong> N 28.8 / B 40 / E 62 / M 92 IP/day</p><p><strong>Tools:</strong> A: Trowel, stone chisel, mallet; B: Plumb bob, mason's line, level</p>",
+    "attribute": "str",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Masonry"
+      },
+      {
+        "category": "crafting",
+        "name": "Construction"
+      },
+      {
+        "category": "athletics",
+        "name": "Weight Lifting"
+      }
+    ],
+    "skills": "Masonry (Crafting), Construction (Crafting), Weight Lifting (Athletics)",
+    "competency": "base",
+    "wages": {
+      "novice": 28.8,
+      "base": 40.0,
+      "expert": 62.0,
+      "master": 92.0
+    },
+    "toolsA": "Trowel, stone chisel, mallet",
+    "toolsB": "Plumb bob, mason's line, level",
+    "toolChoice": "a",
+    "wage": "N 28.8 / B 40 / E 62 / M 92 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 57,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

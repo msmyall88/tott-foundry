@@ -1,0 +1,46 @@
+{
+  "_id": "dvkhzJlXkWPwjZjx",
+  "_key": "!items!dvkhzJlXkWPwjZjx",
+  "name": "Lorica Set",
+  "type": "armor",
+  "img": "systems/tott/assets/equipment/medium-armor.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "lorica-set",
+    "quickNotes": "Medium Armor · AC 2.69, DP 0.99, CP 2.04",
+    "description": "<p>Medium Armor set of 2 pieces.</p>",
+    "quantity": 1,
+    "weight": 24.3,
+    "value": 1142,
+    "location": "carried",
+    "identified": true,
+    "hp": {
+      "value": 141,
+      "max": 141
+    },
+    "slot": "set",
+    "category": "medium",
+    "pieces": 2,
+    "ac": 2.69,
+    "dp": 0.99,
+    "dr": 0.56,
+    "cp": 2.04,
+    "mac": 0,
+    "cover": 0
+  },
+  "effects": [],
+  "folder": "qChtFhUBw4e8wvT6",
+  "sort": 16,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

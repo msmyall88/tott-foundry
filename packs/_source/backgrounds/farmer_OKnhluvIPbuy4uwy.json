@@ -1,0 +1,56 @@
+{
+  "_id": "OKnhluvIPbuy4uwy",
+  "_key": "!items!OKnhluvIPbuy4uwy",
+  "name": "Farmer",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "farmer",
+    "quickNotes": "Farmer Practice: When tending land, or performing farm work for the day, you may complete an additional wo…",
+    "description": "<p>You were raised or worked upon cultivated land, tending crops, animals, soil, and seasonal labor. You understand how much effort stands behind a full granary and how quickly bad weather can ruin an entire year's work.</p><p><strong>Skills:</strong> Agriculture (Crafting), Weather Sense (Survival), Fitness (Athletics)</p><p><strong>Farmer Practice:</strong> When tending land, or performing farm work for the day, you may complete an additional work equal to your Constitution modifier in hours within the same time frame.</p><p><strong>Uses Attribute:</strong> Constitution</p>",
+    "category": "Labor, Trade & Craft",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Agriculture"
+      },
+      {
+        "category": "survival",
+        "name": "Weather Sense"
+      },
+      {
+        "category": "athletics",
+        "name": "Fitness"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Agriculture (Crafting), Weather Sense (Survival), Fitness (Athletics)",
+    "feature": "Farmer Practice: When tending land, or performing farm work for the day, you may complete an additional work equal to your Constitution modifier in hours within the same time frame.",
+    "attribute": "con",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.50WH1AAkXjmHggBB",
+        "name": "Farmer Practice",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "oBGE0QWtT9zcnYFG",
+  "sort": 18,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "_id": "GcdhEX4EYCo3y6k1",
+  "_key": "!items!GcdhEX4EYCo3y6k1",
+  "name": "Elemental Conduit III",
+  "type": "feature",
+  "img": "systems/tott/assets/schools/evocation.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "elemental-conduit-iii",
+    "quickNotes": "After casting a Fire, Water, Earth, Ice, Wind, or Lightning Spell, gain Damage… (Damage Protection increases to 6)",
+    "description": "<p>Damage Protection increases to 6.</p><p><em>Upgrades Elemental Conduit II:</em> After casting a Fire, Water, Earth, Ice, Wind, or Lightning Spell, gain Damage Protection 2 to that Domain and appropriate Damage Types. Damage Protection increases to 4.</p>",
+    "featureType": "class",
+    "category": "Elementalist",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Elementalist 8",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Elementalist: 8"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "w9I9FA3CDK7hATrS",
+  "sort": 80,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

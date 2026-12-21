@@ -1,0 +1,40 @@
+{
+  "_id": "cupc4ZZl50SBpRdv",
+  "_key": "!items!cupc4ZZl50SBpRdv",
+  "name": "Perfume",
+  "type": "equipment",
+  "img": "icons/svg/cowled.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "perfume",
+    "quickNotes": "Grooming, masking odors, social presentation, or scent-related improvisation.",
+    "description": "<p>Grooming, masking odors, social presentation, or scent-related improvisation.</p><p><em>Social &amp; Investigative</em> · Listed price: 32 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 32.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "object",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "MKKi7uEKwoZqyCWE",
+  "sort": 134,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

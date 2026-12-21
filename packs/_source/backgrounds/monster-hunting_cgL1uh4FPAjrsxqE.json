@@ -1,0 +1,42 @@
+{
+  "_id": "cgL1uh4FPAjrsxqE",
+  "_key": "!items!cgL1uh4FPAjrsxqE",
+  "name": "Monster Hunting",
+  "type": "feature",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "monster-hunting",
+    "quickNotes": "When making a saving throw against a creature's non-magical ability you may add a +1d4 bonus.",
+    "description": "<p>When making a saving throw against a creature's non-magical ability you may add a +1d4 bonus. Usable a number of times per day equal to your Dexterity modifier, minimum of one.</p>",
+    "featureType": "background",
+    "category": "Monster Hunter",
+    "durationText": "Permanent",
+    "activationMode": "limited",
+    "uses": {
+      "value": 1,
+      "max": "max(1, @dex)",
+      "per": "day"
+    },
+    "activation": {
+      "type": "special",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "eJgvnfsxV7bfSdvK",
+  "sort": 56,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

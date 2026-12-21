@@ -1,0 +1,36 @@
+{
+  "_id": "epFsJwQdwrK8VgmZ",
+  "_key": "!items!epFsJwQdwrK8VgmZ",
+  "name": "Ebon Density (Pinolgre Orc)",
+  "type": "feature",
+  "img": "systems/tott/assets/folk/green.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "ebon-density-pinolgre-orc",
+    "quickNotes": "Gain a weakness to fall damage.",
+    "description": "<p>Gain a weakness to fall damage. Count as two Sizes larger against Grapples, Pushes, Shoves, Trips, and Knockdowns made against you, and one Size larger when performing them against others.</p>",
+    "featureType": "ethnic",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "SWBPSTBgpCO2wbQ4",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "_id": "K0CALcs7Yr1XRN7N",
+  "_key": "!items!K0CALcs7Yr1XRN7N",
+  "name": "Abacus",
+  "type": "equipment",
+  "img": "icons/svg/cowled.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "abacus",
+    "quickNotes": "Accounting, trade calculations, inventory, and arithmetic.",
+    "description": "<p>Accounting, trade calculations, inventory, and arithmetic. Calculation and accounting.</p><p><em>Social &amp; Investigative, Trade &amp; Appraisal</em> · Listed price: 24 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 24.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "object",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "MKKi7uEKwoZqyCWE",
+  "sort": 130,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "_id": "0MsUamkhpdFO5t0Q",
+  "_key": "!items!0MsUamkhpdFO5t0Q",
+  "name": "Average Joe",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "average-joe",
+    "quickNotes": "Unremarkable Competence: You may choose one additional feat for which you qualify.",
+    "description": "<p>Nothing about your upbringing marked you as destined for greatness. You lived an ordinary life among ordinary people, learning practical habits and quiet adaptability rather than extraordinary privilege or specialized training.</p><p><strong>Skills:</strong> Any 3 Personal Skills</p><p><strong>Unremarkable Competence:</strong> You may choose one additional feat for which you qualify.</p><p><strong>Uses Attribute:</strong> Luck</p>",
+    "category": "Outcast, Exile & Survival",
+    "subSkills": [],
+    "skillChoices": [
+      {
+        "category": "personal",
+        "count": 3
+      }
+    ],
+    "skills": "Any 3 Personal Skills",
+    "feature": "Unremarkable Competence: You may choose one additional feat for which you qualify.",
+    "attribute": "luk",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.4sQwS9OGLh3qA1OF",
+        "name": "Unremarkable Competence",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "r2bQ4VVsNJPukZOc",
+  "sort": 32,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

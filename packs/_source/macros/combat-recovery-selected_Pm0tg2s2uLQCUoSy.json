@@ -1,0 +1,24 @@
+{
+  "_id": "Pm0tg2s2uLQCUoSy",
+  "_key": "!macros!Pm0tg2s2uLQCUoSy",
+  "name": "Combat Recovery (Selected)",
+  "type": "script",
+  "img": "icons/svg/regen.svg",
+  "command": "for (const t of canvas.tokens.controlled) await t.actor?.combatRecovery();",
+  "scope": "global",
+  "author": null,
+  "folder": null,
+  "sort": 6,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

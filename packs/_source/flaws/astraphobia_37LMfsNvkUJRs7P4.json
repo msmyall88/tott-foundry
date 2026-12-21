@@ -1,0 +1,39 @@
+{
+  "_id": "37LMfsNvkUJRs7P4",
+  "_key": "!items!37LMfsNvkUJRs7P4",
+  "name": "Astraphobia",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "astraphobia",
+    "quickNotes": "When a storm or bad weather is approaching you make skill checks, attack rolls, and saving throws outside of…",
+    "description": "<p><strong>Category:</strong> Phobia</p><h3>Negative</h3><ul><li>When a storm or bad weather is approaching you make skill checks, attack rolls, and saving throws outside of cover with disadvantage unless they are made within shelter or to seek shelter.</li><li>While actively in a storm or bad weather you make skill checks, attack rolls, and saving throws with disadvantage unless you are in a shelter.</li><li>While actively in a storm or bad weather while in shelter you make skill checks, attack rolls, and saving throws with a -1 penalty.</li><li>During a storm or bad weather outside of shelter you cannot maintain concentration, and any active concentration effects immediately end.</li></ul><h3>Positive / Recovery</h3><p>• Whenever you make skill checks to find shelter from a storm, or bad weather you do so with advantage. • When attempting to make it to a visible shelter during a storm or bad weather your movement increases by 10ft.</p>",
+    "featureType": "flaw",
+    "category": "Phobia",
+    "positive": "• Whenever you make skill checks to find shelter from a storm, or bad weather you do so with advantage. • When attempting to make it to a visible shelter during a storm or bad weather your movement increases by 10ft.",
+    "negative": "• When a storm or bad weather is approaching you make skill checks, attack rolls, and saving throws outside of cover with disadvantage unless they are made within shelter or to seek shelter. • While actively in a storm or bad weather you make skill checks, attack rolls, and saving throws with disadvantage unless you are in a shelter. • While actively in a storm or bad weather while in shelter you make skill checks, attack rolls, and saving throws with a -1 penalty. • During a storm or bad weather outside of shelter you cannot maintain concentration, and any active concentration effects immediately end.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "jbdBnpfVqlNZzOkG",
+  "sort": 48,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

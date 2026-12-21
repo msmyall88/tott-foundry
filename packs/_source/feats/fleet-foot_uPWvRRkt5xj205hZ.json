@@ -1,0 +1,54 @@
+{
+  "_id": "uPWvRRkt5xj205hZ",
+  "_key": "!items!uPWvRRkt5xj205hZ",
+  "name": "Fleet Foot",
+  "type": "feature",
+  "img": "icons/svg/combat.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "fleet-foot",
+    "quickNotes": "Your base movement speed increases by 5ft.",
+    "description": "<p>Your base movement speed increases by 5ft.</p>",
+    "featureType": "feat",
+    "category": "General, Combat",
+    "xpCost": 300,
+    "requirements": {
+      "text": "",
+      "mode": "any",
+      "enforce": false,
+      "list": []
+    },
+    "durationText": "Permanent",
+    "modifiers": [
+      {
+        "label": "Fleet Foot",
+        "target": "stat.move.land",
+        "type": "bonus",
+        "value": "5",
+        "optional": false,
+        "enabled": true
+      }
+    ],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "pzOzJdnc9J0bHQoE",
+  "sort": 55,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

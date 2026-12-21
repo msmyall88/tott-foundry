@@ -1,0 +1,40 @@
+{
+  "_id": "v9X29yoHW2hPJLLn",
+  "_key": "!items!v9X29yoHW2hPJLLn",
+  "name": "Crowbar",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "crowbar",
+    "quickNotes": "Heavy leverage, forcing doors or crates, and Sunder work.",
+    "description": "<p>Heavy leverage, forcing doors or crates, and Sunder work.</p><p><em>Exploration &amp; Delving</em> · Listed price: 50 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 50.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "ulSn2oegM6varpGp",
+  "sort": 54,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

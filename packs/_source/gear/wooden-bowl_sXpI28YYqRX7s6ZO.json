@@ -1,0 +1,40 @@
+{
+  "_id": "sXpI28YYqRX7s6ZO",
+  "_key": "!items!sXpI28YYqRX7s6ZO",
+  "name": "Wooden Bowl",
+  "type": "equipment",
+  "img": "icons/svg/tankard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "wooden-bowl",
+    "quickNotes": "Eating, mixing, collecting, or measuring.",
+    "description": "<p>Eating, mixing, collecting, or measuring.</p><p><em>Cooking &amp; Mess</em> · Listed price: ~6 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 6.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "pVbMq6hSzBhF3sDU",
+  "sort": 49,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

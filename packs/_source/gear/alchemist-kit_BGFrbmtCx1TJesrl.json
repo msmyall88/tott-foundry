@@ -1,0 +1,40 @@
+{
+  "_id": "BGFrbmtCx1TJesrl",
+  "_key": "!items!BGFrbmtCx1TJesrl",
+  "name": "Alchemist Kit",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "alchemist-kit",
+    "quickNotes": "Portable equipment for basic alchemical work.",
+    "description": "<p>Portable equipment for basic alchemical work.</p><p><em>Field Kits</em> · Listed price: 194 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 194.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "plXoR8SrisIPlKWq",
+  "sort": 69,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

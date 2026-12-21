@@ -1,0 +1,55 @@
+{
+  "_id": "dPs0rPNY0vvIgvjx",
+  "_key": "!items!dPs0rPNY0vvIgvjx",
+  "name": "Carrier",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "carrier",
+    "quickNotes": "Transports parcels, loads, tools, or goods by hand, pack animal, cart, or short route.",
+    "description": "<p>Transports parcels, loads, tools, or goods by hand, pack animal, cart, or short route.</p><p><strong>Attribute:</strong> Constitution · <strong>Skills:</strong> Weight Lifting (Athletics), Wagoneering (Personal), Fitness (Athletics)</p><p><strong>Wages:</strong> N 12.8 / B 16 / E 20 / M 24 IP/day</p><p><strong>Tools:</strong> A: Harness tools, rope, cargo hooks; B: Map case, spare tack, grease pot</p>",
+    "attribute": "con",
+    "subSkills": [
+      {
+        "category": "athletics",
+        "name": "Weight Lifting"
+      },
+      {
+        "category": "personal",
+        "name": "Wagoneering"
+      },
+      {
+        "category": "athletics",
+        "name": "Fitness"
+      }
+    ],
+    "skills": "Weight Lifting (Athletics), Wagoneering (Personal), Fitness (Athletics)",
+    "competency": "base",
+    "wages": {
+      "novice": 12.8,
+      "base": 16.0,
+      "expert": 20.0,
+      "master": 24.0
+    },
+    "toolsA": "Harness tools, rope, cargo hooks",
+    "toolsB": "Map case, spare tack, grease pot",
+    "toolChoice": "a",
+    "wage": "N 12.8 / B 16 / E 20 / M 24 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 19,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}
