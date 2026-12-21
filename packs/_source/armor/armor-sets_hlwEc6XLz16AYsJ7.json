@@ -1,0 +1,20 @@
+{
+  "_id": "hlwEc6XLz16AYsJ7",
+  "_key": "!folders!hlwEc6XLz16AYsJ7",
+  "name": "Armor Sets",
+  "type": "Item",
+  "folder": null,
+  "sorting": "a",
+  "sort": 0,
+  "color": "#3a2a1a",
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

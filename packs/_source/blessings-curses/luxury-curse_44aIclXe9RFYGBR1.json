@@ -1,0 +1,40 @@
+{
+  "_id": "44aIclXe9RFYGBR1",
+  "_key": "!items!44aIclXe9RFYGBR1",
+  "name": "Luxury Curse",
+  "type": "feature",
+  "img": "systems/tott/assets/conditions/cursed.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "luxury-curse",
+    "quickNotes": "Short and Long Rests require alcohol and a full meal; rations do not qualify.",
+    "description": "<p><strong>Domains:</strong> Abundance, Beauty, Celebration, Comfort, Curses, Desire, Greed, Indulgence, Joy, Leisure, Pleasure, Prosperity, Temptation, Treasure, Vanity, Wealth</p><h3>Negative</h3><p>Short and Long Rests require alcohol and a full meal; rations do not qualify. Long Rests require a bed. Healing Spells and Abilities are halved unless you are drunk. Unless you bathe for 30 minutes before and after a Long Rest, it provides only half benefit.</p>",
+    "featureType": "curse",
+    "category": "Abundance, Beauty, Celebration, Comfort, Curses, Desire, Greed, Indulgence, Joy, Leisure, Pleasure, Prosperity, Temptation, Treasure, Vanity, Wealth",
+    "positive": "",
+    "negative": "Short and Long Rests require alcohol and a full meal; rations do not qualify. Long Rests require a bed. Healing Spells and Abilities are halved unless you are drunk. Unless you bathe for 30 minutes before and after a Long Rest, it provides only half benefit.",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "HLtYcOPXaIf1GCPN",
+  "sort": 18,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

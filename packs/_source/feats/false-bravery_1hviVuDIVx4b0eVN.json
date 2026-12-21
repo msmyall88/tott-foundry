@@ -1,0 +1,60 @@
+{
+  "_id": "1hviVuDIVx4b0eVN",
+  "_key": "!items!1hviVuDIVx4b0eVN",
+  "name": "False Bravery",
+  "type": "feature",
+  "img": "icons/svg/combat.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "false-bravery",
+    "quickNotes": "Whenever you and your allies outnumber your foes, you are granted a +1 bonus to saving throws.",
+    "description": "<p>Whenever you and your allies outnumber your foes, you are granted a +1 bonus to saving throws.</p>",
+    "featureType": "feat",
+    "category": "General, Combat",
+    "xpCost": 300,
+    "requirements": {
+      "text": "Enthusiasm 16+",
+      "mode": "any",
+      "enforce": true,
+      "list": [
+        {
+          "type": "comp",
+          "key": "ent",
+          "value": "16"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [
+      {
+        "label": "False Bravery (your side outnumbers foes)",
+        "target": "save",
+        "type": "bonus",
+        "value": "1",
+        "optional": true,
+        "enabled": true
+      }
+    ],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "pzOzJdnc9J0bHQoE",
+  "sort": 54,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

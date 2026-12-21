@@ -1,0 +1,34 @@
+{
+  "_id": "VPuCYFy5CwbX5a0w",
+  "_key": "!items!VPuCYFy5CwbX5a0w",
+  "name": "",
+  "type": "faction",
+  "img": "icons/svg/temple.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "",
+    "quickNotes": "Chaos, Famine, Poison, Sickness, Venom, War",
+    "description": "<p><strong>Chosen Skills:</strong> Personal — Airmanship; Social — Rapport; Survival — Astrogration, Navigation, Trekking.</p><p><strong>Chosen Weapons:</strong> Ranseur; Net.</p><p><strong>Holy Symbol:</strong> A spiral formed from a snake.</p><p><strong>Domains:</strong> Chaos, Famine, Poison, Sickness, Venom, War.</p><p><strong>Dogma:</strong> Disaster is the judge of all false strength. Followers honor poison, disease, war, domination, and calamity, believing that what cannot survive catastrophe never deserved permanence.</p>",
+    "factionType": "religious",
+    "deity": "",
+    "domains": "Chaos, Famine, Poison, Sickness, Venom, War",
+    "headquarters": "",
+    "leader": "",
+    "member": false
+  },
+  "effects": [],
+  "folder": "sPLb4N22vZfRfwEY",
+  "sort": 20,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

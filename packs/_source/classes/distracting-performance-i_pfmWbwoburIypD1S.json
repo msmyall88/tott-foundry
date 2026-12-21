@@ -1,0 +1,49 @@
+{
+  "_id": "pfmWbwoburIypD1S",
+  "_key": "!items!pfmWbwoburIypD1S",
+  "name": "Distracting Performance I",
+  "type": "feature",
+  "img": "icons/svg/sound.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "distracting-performance-i",
+    "quickNotes": "Spend 1 Influence as a Bonus Action to force creatures equal to the result to look and listen.",
+    "description": "<p>Spend 1 Influence as a Bonus Action to force creatures equal to the result to look and listen.</p>",
+    "featureType": "class",
+    "category": "Minstrel",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Minstrel 1",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Minstrel: 1"
+        }
+      ]
+    },
+    "activationMode": "activated",
+    "activation": {
+      "type": "bonus",
+      "cost": 1,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "KoehgfaLvk6IEfzr",
+  "sort": 10,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

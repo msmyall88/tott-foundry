@@ -3,15 +3,23 @@
   "_key": "!items!3Yh8hg7D9VC3cuDp",
   "name": "Inherited Senses (Half-Paw Human)",
   "type": "feature",
-  "img": "icons/svg/aura.svg",
+  "img": "systems/tott/assets/folk/human.webp",
   "system": {
-    "description": "<p>Scent 30 ft.; Advantage on smell- and hearing-related Sensory Checks.</p>",
     "source": "ToTT Players Guide",
+    "identifier": "inherited-senses-half-paw-human",
+    "quickNotes": "Scent 30 ft.; Advantage on smell- and hearing-related Sensory Checks.",
+    "description": "<p>Scent 30 ft.; Advantage on smell- and hearing-related Sensory Checks.</p>",
     "featureType": "ethnic",
-    "durationText": "Permanent"
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
   },
   "effects": [],
-  "folder": "cSEhWw0LLuV9I9vY",
+  "folder": "SWBPSTBgpCO2wbQ4",
   "sort": 0,
   "ownership": {
     "default": 0
@@ -20,7 +28,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

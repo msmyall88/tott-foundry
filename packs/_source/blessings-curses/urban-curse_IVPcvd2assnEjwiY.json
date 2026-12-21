@@ -1,0 +1,40 @@
+{
+  "_id": "IVPcvd2assnEjwiY",
+  "_key": "!items!IVPcvd2assnEjwiY",
+  "name": "Urban Curse",
+  "type": "feature",
+  "img": "systems/tott/assets/conditions/cursed.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "urban-curse",
+    "quickNotes": "Humanoids are Unfriendly toward you at best.",
+    "description": "<p><strong>Domains:</strong> Abundance, Civilization, Community, Crime, Culture, Curses, Debt, Exile, Fame, Labor, Law, Leadership, Order, Poverty, Protection, Safety, Settling, Technology, Trade, Travel, Wealth</p><h3>Negative</h3><p>Humanoids are Unfriendly toward you at best. Hostile Humanoids target you first and deal one additional Damage Die. Mercantile and Social Checks against Humanoids have Disadvantage. Quests, deals, and contracts magically alter themselves to favor the other party.</p>",
+    "featureType": "curse",
+    "category": "Abundance, Civilization, Community, Crime, Culture, Curses, Debt, Exile, Fame, Labor, Law, Leadership, Order, Poverty, Protection, Safety, Settling, Technology, Trade, Travel, Wealth",
+    "positive": "",
+    "negative": "Humanoids are Unfriendly toward you at best. Hostile Humanoids target you first and deal one additional Damage Die. Mercantile and Social Checks against Humanoids have Disadvantage. Quests, deals, and contracts magically alter themselves to favor the other party.",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "HLtYcOPXaIf1GCPN",
+  "sort": 32,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "_id": "FKDGrAxtZkO0rhaU",
+  "_key": "!folders!FKDGrAxtZkO0rhaU",
+  "name": "Fist Weapons",
+  "type": "Item",
+  "folder": null,
+  "sorting": "a",
+  "sort": 9,
+  "color": "#3a2a1a",
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

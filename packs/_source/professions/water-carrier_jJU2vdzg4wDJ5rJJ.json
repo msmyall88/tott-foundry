@@ -1,0 +1,55 @@
+{
+  "_id": "jJU2vdzg4wDJ5rJJ",
+  "_key": "!items!jJU2vdzg4wDJ5rJJ",
+  "name": "Water Carrier",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "water-carrier",
+    "quickNotes": "Hauls water from wells, rivers, fountains, or cisterns to homes, shops, kitchens, and worksites.",
+    "description": "<p>Hauls water from wells, rivers, fountains, or cisterns to homes, shops, kitchens, and worksites.</p><p><strong>Attribute:</strong> Constitution · <strong>Skills:</strong> Weight Lifting (Athletics), Fitness (Athletics), Navigation (Survival)</p><p><strong>Wages:</strong> N 9.6 / B 12 / E 15 / M 18 IP/day</p><p><strong>Tools:</strong> A: Yoke, buckets, rope; B: Handcart, waterskins, ladle</p>",
+    "attribute": "con",
+    "subSkills": [
+      {
+        "category": "athletics",
+        "name": "Weight Lifting"
+      },
+      {
+        "category": "athletics",
+        "name": "Fitness"
+      },
+      {
+        "category": "survival",
+        "name": "Navigation"
+      }
+    ],
+    "skills": "Weight Lifting (Athletics), Fitness (Athletics), Navigation (Survival)",
+    "competency": "base",
+    "wages": {
+      "novice": 9.6,
+      "base": 12.0,
+      "expert": 15.0,
+      "master": 18.0
+    },
+    "toolsA": "Yoke, buckets, rope",
+    "toolsB": "Handcart, waterskins, ladle",
+    "toolChoice": "a",
+    "wage": "N 9.6 / B 12 / E 15 / M 18 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 95,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

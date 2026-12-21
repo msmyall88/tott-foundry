@@ -1,0 +1,49 @@
+{
+  "_id": "V8iQrKJhohXt3iXz",
+  "_key": "!items!V8iQrKJhohXt3iXz",
+  "name": "Improvised Scheme III",
+  "type": "feature",
+  "img": "systems/tott/assets/equipment/dagger.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "improvised-scheme-iii",
+    "quickNotes": "After failing a Skill Check while possessing an appropriate Sub-Skill, immediat… (Follow-up Skill Roll has no penalty)",
+    "description": "<p>Follow-up Skill Roll has no penalty.</p><p><em>Upgrades Improvised Scheme II:</em> After failing a Skill Check while possessing an appropriate Sub-Skill, immediately make another Skill Roll at -4 as part of the same Action. Follow-up penalty becomes -2.</p>",
+    "featureType": "class",
+    "category": "Rogue",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Rogue 9",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Rogue: 9"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "lcQpjgQ7hwqvTYEs",
+  "sort": 90,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "_id": "nxa27WTqVuiK2O79",
+  "_key": "!items!nxa27WTqVuiK2O79",
+  "name": "Kleptomania",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "kleptomania",
+    "quickNotes": "Whenever you encounter an item with a value equal to twice your profession's yearly salary, you must make an…",
+    "description": "<p><strong>Category:</strong> Mania</p><h3>Negative</h3><ul><li>Whenever you encounter an item with a value equal to twice your profession's yearly salary, you must make an attempt to take it.</li><li>If you take a short rest without taking an item with a value equal to or greater than your profession's daily salary, you only gain half the benefits of the rest.</li><li>If you take a long rest without taking an item with a value equal to or greater than your profession's daily salary, you only gain a quarter of the benefits of the rest.</li></ul><h3>Positive / Recovery</h3><p>• Whenever you are attempting to take items which do not belong to you apply the following benefit– • Items greater than your daily salary receive +1 bonus to skill checks. • Items greater than your weekly salary receive a +2 bonus to skill checks. • Items greater than your monthly salary are made with advantage. • These bonuses stack with one another for each that applies.</p>",
+    "featureType": "flaw",
+    "category": "Mania",
+    "positive": "• Whenever you are attempting to take items which do not belong to you apply the following benefit– • Items greater than your daily salary receive +1 bonus to skill checks. • Items greater than your weekly salary receive a +2 bonus to skill checks. • Items greater than your monthly salary are made with advantage. • These bonuses stack with one another for each that applies.",
+    "negative": "• Whenever you encounter an item with a value equal to twice your profession's yearly salary, you must make an attempt to take it. • If you take a short rest without taking an item with a value equal to or greater than your profession's daily salary, you only gain half the benefits of the rest. • If you take a long rest without taking an item with a value equal to or greater than your profession's daily salary, you only gain a quarter of the benefits of the rest.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "yltS5hd1qGyQKtbv",
+  "sort": 27,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

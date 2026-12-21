@@ -1,0 +1,40 @@
+{
+  "_id": "ho9V6i9ZeXjZMsiX",
+  "_key": "!items!ho9V6i9ZeXjZMsiX",
+  "name": "Manacles",
+  "type": "equipment",
+  "img": "icons/svg/padlock.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "manacles",
+    "quickNotes": "Restrains prisoners or captives.",
+    "description": "<p>Restrains prisoners or captives.</p><p><em>Security &amp; Restraint</em> · Listed price: 41 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 41.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "2L1mivTd5GQ6LMin",
+  "sort": 122,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

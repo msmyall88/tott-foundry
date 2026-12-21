@@ -2,15 +2,16 @@
   <legend>{{localize "TOTT.Item.Physical"}}</legend>
   <div class="form-grid">
     <div class="form-group"><label>{{localize "TOTT.Item.Quantity"}}</label><input type="number" name="system.quantity" value="{{source.quantity}}" min="0"></div>
-    <div class="form-group"><label>{{localize "TOTT.Item.Weight"}}</label><input type="number" step="0.01" name="system.weight" value="{{source.weight}}" min="0"></div>
-    <div class="form-group"><label>{{localize "TOTT.Item.Value"}}</label><input type="number" name="system.value" value="{{source.value}}" min="0" data-tooltip="TOTT.Item.ValueHint"></div>
+    <div class="form-group"><label>{{localize "TOTT.Item.Weight"}}</label><input type="number" step="0.01" name="system.weight" value="{{source.weight}}" min="0">{{#if system.final}}{{#if (tottNe system.final.weight source.weight)}}<span class="final" data-tooltip="TOTT.Craft.FinalHint">→ {{system.final.weight}}</span>{{/if}}{{/if}}</div>
+    <div class="form-group"><label>{{localize "TOTT.Item.Value"}}</label><input type="number" name="system.value" value="{{source.value}}" min="0" data-tooltip="TOTT.Item.ValueHint">{{#if system.final}}{{#if (tottNe system.final.value source.value)}}<span class="final" data-tooltip="TOTT.Craft.FinalHint">→ {{system.final.value}}</span>{{/if}}{{/if}}</div>
     <div class="form-group"><label>{{localize "TOTT.Item.Location"}}</label><select name="system.location">{{selectOptions config.itemLocations selected=source.location}}</select></div>
-    <div class="form-group"><label>{{localize "TOTT.Item.CraftLevel"}}</label><select name="system.craftLevel">{{selectOptions craftLevels selected=source.craftLevel}}</select></div>
-    <div class="form-group"><label>{{localize "TOTT.Item.Material"}}</label><input type="text" name="system.material" value="{{source.material}}"></div>
-    <div class="form-group"><label>{{localize "TOTT.Item.Durability"}}</label><input type="number" name="system.durability" value="{{source.durability}}"></div>
-    <div class="form-group"><label>{{localize "TOTT.Item.ItemHP"}}</label><input type="number" name="system.hp.value" value="{{source.hp.value}}"> / <input type="number" name="system.hp.max" value="{{source.hp.max}}"></div>
+    {{#if isCraftable}}
+    <div class="form-group"><label>{{localize "TOTT.Item.CraftLevel"}}</label>
+      <select name="system.craftLevel" class="craft-select" style="color: {{system.craftColor}}">{{#each craftLevelList}}<option value="{{key}}" style="color: {{color}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></div>
+    <div class="form-group"><label>{{localize "TOTT.Item.Durability"}}</label><input type="number" name="system.durability" value="{{source.durability}}">{{#if (tottNe system.final.durability source.durability)}}<span class="final">→ {{system.final.durability}}</span>{{/if}}</div>
+    <div class="form-group"><label data-tooltip="TOTT.Item.ItemHPHint">{{localize "TOTT.Item.ItemHP"}}</label><input type="number" name="system.hp.value" value="{{source.hp.value}}"> / <input type="number" name="system.hp.max" value="{{source.hp.max}}">{{#if (tottNe system.final.hpMax source.hp.max)}}<span class="final">→ {{system.hpValue}}/{{system.final.hpMax}}</span>{{/if}}</div>
     <div class="form-group"><label>{{localize "TOTT.Item.Slot"}}</label><select name="system.slot">{{selectOptions config.equipSlots selected=source.slot}}</select></div>
-    <div class="form-group"><label>{{localize "TOTT.Item.Attuned"}}</label><input type="checkbox" name="system.attuned" {{checked source.attuned}}></div>
-    <div class="form-group"><label>{{localize "TOTT.Item.Identified"}}</label><input type="checkbox" name="system.identified" {{checked source.identified}}></div>
+    {{/if}}
+    {{#if isGM}}<div class="form-group" data-tooltip="TOTT.Item.IdentifiedHint"><label>{{localize "TOTT.Item.Identified"}} <i class="fa-solid fa-user-secret"></i></label><input type="checkbox" name="system.identified" {{checked source.identified}}></div>{{/if}}
   </div>
 </fieldset>

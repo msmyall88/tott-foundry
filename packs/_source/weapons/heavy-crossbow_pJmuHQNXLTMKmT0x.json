@@ -3,16 +3,18 @@
   "_key": "!items!pJmuHQNXLTMKmT0x",
   "name": "Heavy Crossbow",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/tott/assets/equipment/crossbow.webp",
   "system": {
-    "description": "<p><em>Crossbows</em></p>",
     "source": "ToTT Players Guide",
     "identifier": "heavy-crossbow",
+    "quickNotes": "1d8 by ammunition · Ranged Two Handed, Range Medium, Bolt, Heavy, Penetration, Reload, Round 1",
+    "description": "<p><em>Crossbows</em></p>",
     "quantity": 1,
     "weight": 14.0,
     "value": 1107,
     "location": "carried",
     "craftLevel": "common",
+    "identified": true,
     "durability": 22,
     "hp": {
       "value": 56,
@@ -50,10 +52,14 @@
       "Round 1"
     ],
     "notes": "",
-    "acTarget": "gac"
+    "range": {
+      "normal": 0,
+      "long": 0,
+      "reach": 5
+    }
   },
   "effects": [],
-  "folder": "E3QN01yjKJyDSuPq",
+  "folder": "PsUVfvkDFyb39oDb",
   "sort": 14,
   "ownership": {
     "default": 0
@@ -62,7 +68,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

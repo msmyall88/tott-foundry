@@ -1,0 +1,34 @@
+{
+  "_id": "RnhFPBoECiMPGIVj",
+  "_key": "!items!RnhFPBoECiMPGIVj",
+  "name": "Ovottlog, Immortal of Beginnings",
+  "type": "faction",
+  "img": "icons/svg/temple.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "ovottlog-immortal-of-beginnings",
+    "quickNotes": "Creation, Death, Fate, Life, Miracle, Rebirth",
+    "description": "<p><strong>Chosen Skills:</strong> Assist — Treat Disease, Treat Poison; Combat — Siege Engineering; Crafting — Poisonmaking; Knowledge — Toxicology.</p><p><strong>Chosen Weapons:</strong> Ida; Javelin.</p><p><strong>Holy Symbol:</strong> An egg resting within a nest.</p><p><strong>Domains:</strong> Creation, Death, Fate, Life, Miracle, Rebirth.</p><p><strong>Dogma:</strong> Every ending curls around an egg. Followers honor life, death, rebirth, fate, and beginnings, seeing creation as a cycle that never asks mortal permission.</p>",
+    "factionType": "religious",
+    "deity": "Ovottlog, Immortal of Beginnings",
+    "domains": "Creation, Death, Fate, Life, Miracle, Rebirth",
+    "headquarters": "",
+    "leader": "Ovottlog, Immortal of Beginnings",
+    "member": false
+  },
+  "effects": [],
+  "folder": "sPLb4N22vZfRfwEY",
+  "sort": 19,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

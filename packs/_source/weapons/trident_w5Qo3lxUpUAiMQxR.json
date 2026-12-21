@@ -3,16 +3,18 @@
   "_key": "!items!w5Qo3lxUpUAiMQxR",
   "name": "Trident",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/tott/assets/equipment/spear.webp",
   "system": {
-    "description": "<p><em>Spears</em></p><p>Damage types: Piercing, Slashing (choose per attack).</p>",
     "source": "ToTT Players Guide",
     "identifier": "trident",
+    "quickNotes": "3d4 Piercing · Deadly, Disarm, Versatile",
+    "description": "<p><em>Spears</em></p><p>Damage types: Piercing, Slashing (choose per attack).</p>",
     "quantity": 1,
     "weight": 3.6,
     "value": 206,
     "location": "carried",
     "craftLevel": "common",
+    "identified": true,
     "durability": 16,
     "hp": {
       "value": 43,
@@ -46,10 +48,14 @@
       "Versatile"
     ],
     "notes": "Damage types: Piercing, Slashing (choose per attack).",
-    "acTarget": "gac"
+    "range": {
+      "normal": 0,
+      "long": 0,
+      "reach": 5
+    }
   },
   "effects": [],
-  "folder": "n69NVyxr7bfQyyJ2",
+  "folder": "z3pC2b8hQGMGQcBN",
   "sort": 63,
   "ownership": {
     "default": 0
@@ -58,7 +64,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

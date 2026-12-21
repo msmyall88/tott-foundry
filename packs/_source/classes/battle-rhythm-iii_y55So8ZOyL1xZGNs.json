@@ -1,0 +1,49 @@
+{
+  "_id": "y55So8ZOyL1xZGNs",
+  "_key": "!items!y55So8ZOyL1xZGNs",
+  "name": "Battle Rhythm III",
+  "type": "feature",
+  "img": "systems/tott/assets/equipment/sword.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "battle-rhythm-iii",
+    "quickNotes": "Each Round of combat gain stacking +1 Combat Initiative, maximum +2. (Maximum stacking Initiative bonus becomes +6)",
+    "description": "<p>Maximum stacking Initiative bonus becomes +6.</p><p><em>Upgrades Battle Rhythm II:</em> Each Round of combat gain stacking +1 Combat Initiative, maximum +2. Maximum stacking Initiative bonus becomes +4.</p>",
+    "featureType": "class",
+    "category": "Warrior",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Warrior 9",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Warrior: 9"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "qvbK9nGYwwiFhYOP",
+  "sort": 90,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "_id": "AmrViJQOBNZwrlCb",
+  "_key": "!items!AmrViJQOBNZwrlCb",
+  "name": "Moonveil Blessing",
+  "type": "feature",
+  "img": "icons/svg/angel.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "moonveil-blessing",
+    "quickNotes": "Gain Duskvision if you do not already possess it.",
+    "description": "<p><strong>Domains:</strong> Astral, Blessings, Darkness, Illusion, Light, Magic, Moon, Night, Obscurity, Silence, Sky, Stealth</p><h3>Positive</h3><p>Gain Duskvision if you do not already possess it. Hide in moonlight as though it were darkness and gain Advantage on Covert Checks to hide. See in moonlight as though it were daylight. Spells requiring the moon or moonlight may be cast without that requirement.</p>",
+    "featureType": "blessing",
+    "category": "Astral, Blessings, Darkness, Illusion, Light, Magic, Moon, Night, Obscurity, Silence, Sky, Stealth",
+    "positive": "Gain Duskvision if you do not already possess it. Hide in moonlight as though it were darkness and gain Advantage on Covert Checks to hide. See in moonlight as though it were daylight. Spells requiring the moon or moonlight may be cast without that requirement.",
+    "negative": "",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "PwlmRld1dmPoSQO7",
+  "sort": 26,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

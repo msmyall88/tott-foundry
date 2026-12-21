@@ -1,0 +1,40 @@
+{
+  "_id": "wFt47IzEwNX76Tav",
+  "_key": "!items!wFt47IzEwNX76Tav",
+  "name": "Padlock",
+  "type": "equipment",
+  "img": "icons/svg/padlock.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "padlock",
+    "quickNotes": "Portable lock for chains, chests, cages, or doors.",
+    "description": "<p>Portable lock for chains, chests, cages, or doors.</p><p><em>Security &amp; Restraint</em> · Listed price: ~32 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 32.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "2L1mivTd5GQ6LMin",
+  "sort": 123,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

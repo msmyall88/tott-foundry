@@ -1,0 +1,20 @@
+{
+  "_id": "Cj9Dizs3nTzlvWXe",
+  "_key": "!folders!Cj9Dizs3nTzlvWXe",
+  "name": "Light Shields",
+  "type": "Item",
+  "folder": "PX4jBz4ohvYQaAEO",
+  "sorting": "a",
+  "sort": 0,
+  "color": "#3a2a1a",
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

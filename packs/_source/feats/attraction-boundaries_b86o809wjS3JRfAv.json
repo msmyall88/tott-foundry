@@ -1,0 +1,51 @@
+{
+  "_id": "b86o809wjS3JRfAv",
+  "_key": "!items!b86o809wjS3JRfAv",
+  "name": "Attraction Boundaries",
+  "type": "feature",
+  "img": "icons/svg/cowled.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "attraction-boundaries",
+    "quickNotes": "When making appearance checks against the same sex or those who would normally not be attracted to you, you n…",
+    "description": "<p>When making appearance checks against the same sex or those who would normally not be attracted to you, you no longer make the check with disadvantage, instead you make them with a -3 penalty.</p>",
+    "featureType": "feat",
+    "category": "General, Roleplay",
+    "xpCost": 100,
+    "requirements": {
+      "text": "Appearance 16+",
+      "mode": "any",
+      "enforce": true,
+      "list": [
+        {
+          "type": "comp",
+          "key": "app",
+          "value": "16"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "Z5811sxrqiyhSxsx",
+  "sort": 14,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

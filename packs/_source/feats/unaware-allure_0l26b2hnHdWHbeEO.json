@@ -1,0 +1,56 @@
+{
+  "_id": "0l26b2hnHdWHbeEO",
+  "_key": "!items!0l26b2hnHdWHbeEO",
+  "name": "Unaware Allure",
+  "type": "feature",
+  "img": "icons/svg/cowled.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "unaware-allure",
+    "quickNotes": "When making appearance checks against intelligent non-humanoid creatures you no longer make checks with disad…",
+    "description": "<p>When making appearance checks against intelligent non-humanoid creatures you no longer make checks with disadvantage, instead you make them with a -4 penalty.</p>",
+    "featureType": "feat",
+    "category": "General, Roleplay",
+    "xpCost": 100,
+    "requirements": {
+      "text": "Appearance 16+ or Enthusiasm 16+",
+      "mode": "any",
+      "enforce": true,
+      "list": [
+        {
+          "type": "comp",
+          "key": "app",
+          "value": "16"
+        },
+        {
+          "type": "comp",
+          "key": "ent",
+          "value": "16"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "Z5811sxrqiyhSxsx",
+  "sort": 124,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

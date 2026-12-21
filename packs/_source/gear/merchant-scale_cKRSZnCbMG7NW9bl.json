@@ -1,0 +1,40 @@
+{
+  "_id": "cKRSZnCbMG7NW9bl",
+  "_key": "!items!cKRSZnCbMG7NW9bl",
+  "name": "Merchant Scale",
+  "type": "equipment",
+  "img": "icons/svg/cowled.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "merchant-scale",
+    "quickNotes": "Weighs coinage, precious materials, ingredients, and trade goods.",
+    "description": "<p>Weighs coinage, precious materials, ingredients, and trade goods. Verifies weight and value of trade goods.</p><p><em>Social &amp; Investigative, Trade &amp; Appraisal</em> · Listed price: 44 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 44.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "object",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "MKKi7uEKwoZqyCWE",
+  "sort": 133,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

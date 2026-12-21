@@ -1,0 +1,49 @@
+{
+  "_id": "TUTyEcb3CIxq3iYv",
+  "_key": "!items!TUTyEcb3CIxq3iYv",
+  "name": "Tools of the Trade III",
+  "type": "feature",
+  "img": "icons/svg/clockwork.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "tools-of-the-trade-iii",
+    "quickNotes": "Lacking a workshop no longer causes Disadvantage; instead take -4 if appropriat… (No workshop penalty when using appropriate portable tools)",
+    "description": "<p>No workshop penalty when using appropriate portable tools.</p><p><em>Upgrades Tools of the Trade II:</em> Lacking a workshop no longer causes Disadvantage; instead take -4 if appropriate portable tools are available. Workshop penalty becomes -2.</p>",
+    "featureType": "class",
+    "category": "Craftsman",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Craftsman 10",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Craftsman: 10"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "bpaJg9vSLAdoZX90",
+  "sort": 101,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

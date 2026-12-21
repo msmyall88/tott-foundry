@@ -1,0 +1,39 @@
+{
+  "_id": "VONHJ2rX09s4JQxz",
+  "_key": "!items!VONHJ2rX09s4JQxz",
+  "name": "Entomophilia",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "entomophilia",
+    "quickNotes": "Saving throws made against the effects of Vermin with the insect sub type are made with disadvantage.",
+    "description": "<p><strong>Category:</strong> Philia</p><h3>Negative</h3><ul><li>Saving throws made against the effects of Vermin with the insect sub type are made with disadvantage.</li><li>You make damage rolls against Vermin of the insect sub type with disadvantage.</li><li>You cannot perform a short rest, unless you have interacted with a Vermin of the insect sub type that day.</li><li>You gain only half the benefits from a long rest if you have not been intimate in some way involving a Vermin of the insect sub type.</li></ul><h3>Positive / Recovery</h3><p>• You have advantage on Social or Personal rolls towards interacting with Vermin of the insect sub type. • You have advantage on grappling checks made with Vermin with the insect sub type.</p>",
+    "featureType": "flaw",
+    "category": "Philia",
+    "positive": "• You have advantage on Social or Personal rolls towards interacting with Vermin of the insect sub type. • You have advantage on grappling checks made with Vermin with the insect sub type.",
+    "negative": "• Saving throws made against the effects of Vermin with the insect sub type are made with disadvantage. • You make damage rolls against Vermin of the insect sub type with disadvantage. • You cannot perform a short rest, unless you have interacted with a Vermin of the insect sub type that day. • You gain only half the benefits from a long rest if you have not been intimate in some way involving a Vermin of the insect sub type.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "8sFStLeET3g1q2bJ",
+  "sort": 42,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "_id": "Iz84k5risSmv17H0",
+  "_key": "!items!Iz84k5risSmv17H0",
+  "name": "Map, World",
+  "type": "equipment",
+  "img": "icons/svg/eye.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "map-world",
+    "quickNotes": "Large-scale geographic reference.",
+    "description": "<p>Large-scale geographic reference.</p><p><em>Navigation &amp; Observation</em> · Listed price: 264 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 264.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "h7Bb9k3YZDcrROS6",
+  "sort": 105,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

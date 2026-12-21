@@ -1,0 +1,54 @@
+{
+  "_id": "7V3G3aluS3p4LVb2",
+  "_key": "!items!7V3G3aluS3p4LVb2",
+  "name": "Combat Drills II",
+  "type": "feature",
+  "img": "systems/tott/assets/equipment/sword.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "combat-drills-ii",
+    "quickNotes": "Once per Long Rest, automatically succeed a Combat Skill Roll when possessing t… (Twice per Long Rest)",
+    "description": "<p>Twice per Long Rest.</p><p><em>Upgrades Combat Drills I:</em> Once per Long Rest, automatically succeed a Combat Skill Roll when possessing the appropriate Sub-Skill.</p>",
+    "featureType": "class",
+    "category": "Warrior",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Warrior 4",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Warrior: 4"
+        }
+      ]
+    },
+    "activationMode": "limited",
+    "uses": {
+      "value": 2,
+      "max": "2",
+      "per": "long"
+    },
+    "activation": {
+      "type": "special",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "qvbK9nGYwwiFhYOP",
+  "sort": 40,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

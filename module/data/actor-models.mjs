@@ -47,10 +47,15 @@ function resourceSchema() {
 
 function defenseSchema() {
   const d = () => obj({ bonus: num(0), override: nullNum() });
+  const condDef = {};
+  for (const k of Object.keys(CONFIG.TOTT.conditions)) condDef[k] = num(0);
   return obj({
     gac: d(), fac: d(), dac: d(), mac: d(), cp: d(), dp: d(),
+    /** Damage defense step per type: 2 Immunity, 1 Resistance, 0 Normal, −1 Weakness, −2 Vulnerability. */
     dr: damageTypeMap(0),
     dpTypes: damageTypeMap(0),
+    /** Condition defense step per condition (same scale as damage). Immunity blocks the condition. */
+    conditionDefenses: obj(condDef),
     conditionImmunities: strArr(),
     cover: num(0, { min: 0, max: 100 })
   });
@@ -66,7 +71,11 @@ function skillSchema() {
   const s = {};
   for (const k of Object.keys(CONFIG.TOTT.skillCategories)) {
     s[k] = obj({
-      bonus: int(0),
+      /** Flat roll bonus and penalty, and how far the critical success / fumble ranges are widened. */
+      rollBonus: int(0),
+      rollPenalty: int(0, { min: 0 }),
+      critRange: int(0, { min: 0 }),
+      fumbleRange: int(0, { min: 0 }),
       list: arr(obj({ name: str(""), attr: str(""), source: str("") }))
     });
   }
@@ -75,7 +84,7 @@ function skillSchema() {
 
 function actionSchema() {
   const s = {};
-  for (const k of Object.keys(CONFIG.TOTT.actionTypes)) s[k] = obj({ value: int(CONFIG.TOTT.actionTypes[k].start, { min: 0 }), bonus: int(0), override: nullNum() });
+  for (const k of Object.keys(CONFIG.TOTT.actionTypes)) s[k] = obj({ value: int(CONFIG.TOTT.actionTypes[k].start, { min: 0 }), bonus: int(0), purchased: int(0, { min: 0 }), override: nullNum() });
   return obj(s);
 }
 
@@ -89,7 +98,7 @@ export function creatureSchema() {
     defenses: defenseSchema(),
     movement: movementSchema(),
     movementUsed: num(0, { min: 0 }),
-    senses: obj({ vision: num(5), lowlight: num(0), duskvision: num(0), darkvision: num(0), special: str("") }),
+    senses: obj({ ...Object.fromEntries(Object.keys(CONFIG.TOTT.allSenses).map(k => [k, num(0)])), special: str("") }),
     size: str("medium"),
     skills: skillSchema(),
     proficiencies: obj({
@@ -97,11 +106,34 @@ export function creatureSchema() {
       armor: keyedNumbers(Object.keys(CONFIG.TOTT.armorProficiencies))
     }),
     actions: actionSchema(),
+    /** Manual action adjustments with a reason (bonuses and penalties). */
+    actionAdjustments: arr(obj({ label: str(""), action: str("attack"), value: int(0) })),
     critical: obj({ success: int(0), failure: int(0) }),
     currency: keyedNumbers(Object.keys(CONFIG.TOTT.currencies)),
-    languages: str(""),
+    languages: obj({ spoken: strArr(), written: strArr(), other: str("") }),
     weightBonus: obj({ equip: num(0), carry: num(0) })
   };
+}
+
+/** Upgrade data stored by earlier versions of the system. */
+function migrateCreature(source) {
+  if (typeof source.languages === "string") source.languages = { spoken: [], written: [], other: source.languages };
+  for (const sk of Object.values(source.skills ?? {})) {
+    if (sk && "bonus" in sk) delete sk.bonus;
+  }
+  const def = source.defenses;
+  if (def && Array.isArray(def.conditionImmunities) && def.conditionImmunities.length) {
+    def.conditionDefenses ??= {};
+    for (const c of def.conditionImmunities) def.conditionDefenses[c] ??= 2;
+    def.conditionImmunities = [];
+  }
+  const armor = source.proficiencies?.armor;
+  if (armor && "shield" in armor) {
+    for (const k of ["shieldLight", "shieldMedium", "shieldHeavy"]) armor[k] ??= armor.shield;
+    delete armor.shield;
+  }
+  if (source.senses && source.senses.vision === undefined) source.senses.vision = 0;
+  return source;
 }
 
 /* -------------------------------------------- */
@@ -109,6 +141,11 @@ export function creatureSchema() {
 /* -------------------------------------------- */
 
 class CreatureData extends foundry.abstract.TypeDataModel {
+  static migrateData(source) {
+    migrateCreature(source);
+    return super.migrateData(source);
+  }
+
   /** @override */
   prepareDerivedData() {
     computeCreatureData(this);
@@ -120,16 +157,40 @@ class CreatureData extends foundry.abstract.TypeDataModel {
 /* -------------------------------------------- */
 
 export class CharacterData extends CreatureData {
+  static migrateData(source) {
+    const d = source.details;
+    if (d) {
+      if (typeof d.height === "string") {
+        const m = d.height.match(/(\d+)\s*(?:'|ft)\s*(\d+(?:\.\d+)?)?/);
+        d.height = m ? { ft: Number(m[1]), in: Number(m[2] || 0) } : { ft: 0, in: 0 };
+      }
+      if (d.location && !d.birthPlace) d.birthPlace = d.location;
+      if (typeof d.sex === "string" && d.sex && !CONFIG.TOTT.sexes[d.sex]) {
+        const v = d.sex.toLowerCase();
+        d.sex = v.startsWith("m") ? "male" : v.startsWith("f") ? "female" : "other";
+      }
+    }
+    for (const r of source.relationships ?? []) {
+      if (r && r.standing === undefined && typeof r.attitude === "number") r.standing = Math.clamp(Math.round(r.attitude), -3, 3);
+    }
+    return super.migrateData(source);
+  }
+
   static defineSchema() {
     return {
       ...creatureSchema(),
       details: obj({
         xp: obj({ pending: num(0), available: num(0), spent: num(0) }),
-        age: num(0), sex: str(""), height: str(""), weight: num(0), alignment: str(""), deity: str(""),
-        location: str(""), homeland: str(""), title: str(""), birthday: str(""), lifeStage: str(""),
-        biography: html(), appearance: html(), personality: html(), goals: html(), notes: html(),
-        ideals: str(""), bonds: str(""), flaws: str(""), finalized: bool(false)
+        age: num(0), sex: str(""), sexuality: str(""),
+        /** Height in feet and inches; weight in pounds (used by Safe Fall, Hardcore carry weight, Total Weight). */
+        height: obj({ ft: int(0, { min: 0 }), in: num(0, { min: 0, max: 11.99 }) }),
+        weight: num(0, { min: 0 }), alignment: str(""), deity: str(""),
+        birthPlace: str(""), homeland: str(""), title: str(""), birthday: str(""), lifeStage: str(""),
+        biography: html(), appearance: html(), personality: html(), notes: html(),
+        finalized: bool(false)
       }),
+      /** Attribute generation: the owner may generate once; a GM can reopen it. */
+      generation: obj({ used: bool(false), unlocked: bool(false) }),
       needs: obj({
         food: obj({ value: num(0), max: num(2) }),
         water: obj({ value: num(0), max: num(2) }),
@@ -137,7 +198,13 @@ export class CharacterData extends CreatureData {
         daysWithoutFood: int(0), daysWithoutWater: int(0), daysWithoutSleep: int(0)
       }),
       reputation: obj({ notoriety: num(0), renown: num(0), reputation: num(0), standing: num(0) }),
-      relationships: arr(obj({ name: str(""), uuid: str(""), type: str("friend"), attitude: num(0), notes: str("") })),
+      /** Relationships with actors and factions; each tracks its own Standing and fame values (Chapter 15.9). */
+      relationships: arr(obj({
+        name: str(""), uuid: str(""), img: str(""), kind: str("actor"), type: str("friend"),
+        standing: int(0, { min: -3, max: 3 }), notoriety: num(0, { min: 0, max: 100 }), renown: num(0, { min: 0, max: 100 }), reputation: num(0, { min: 0, max: 100 }),
+        attitude: num(0), notes: str("")
+      })),
+      erp: obj({ notes: html() }),
       mounts: strArr(),
       properties: strArr(),
       history: arr(obj({ date: str(""), label: str(""), prev: str(""), next: str(""), cost: num(0), source: str(""), user: str(""), reversed: bool(false), data: anyObj() }))

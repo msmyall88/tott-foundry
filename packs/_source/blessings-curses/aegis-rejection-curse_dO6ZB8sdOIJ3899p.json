@@ -1,0 +1,40 @@
+{
+  "_id": "dO6ZB8sdOIJ3899p",
+  "_key": "!items!dO6ZB8sdOIJ3899p",
+  "name": "Aegis Rejection Curse",
+  "type": "feature",
+  "img": "systems/tott/assets/conditions/cursed.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "aegis-rejection-curse",
+    "quickNotes": "Gain only half the benefit of worn armor and accessories.",
+    "description": "<p><strong>Domains:</strong> Anti-Magic, Armor, Blessings, Cessation, Curses, Magic, Protection, Resilience, Safety, Surrender, Weakness</p><h3>Negative</h3><p>Gain only half the benefit of worn armor and accessories. Cannot benefit from Abjuration Spells. Allies within 15 ft. gain only half the benefit of worn armor/accessories and lose the benefits of Abjuration Spells.</p>",
+    "featureType": "curse",
+    "category": "Anti-Magic, Armor, Blessings, Cessation, Curses, Magic, Protection, Resilience, Safety, Surrender, Weakness",
+    "positive": "",
+    "negative": "Gain only half the benefit of worn armor and accessories. Cannot benefit from Abjuration Spells. Allies within 15 ft. gain only half the benefit of worn armor/accessories and lose the benefits of Abjuration Spells.",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "HLtYcOPXaIf1GCPN",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

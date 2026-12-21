@@ -3,15 +3,17 @@
   "_key": "!items!22L0cE0AkQQM7c9Q",
   "name": "Rondache Shield",
   "type": "armor",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/tott/assets/equipment/medium-shield.webp",
   "system": {
-    "description": "<p>Round shield with a stout rim and spikes along its edges.</p>",
     "source": "ToTT Players Guide",
     "identifier": "rondache-shield",
+    "quickNotes": "AC 1.4, Cover 28% · 1d3 bash",
+    "description": "<p>Round shield with a stout rim and spikes along its edges.</p>",
     "quantity": 1,
     "weight": 9.5,
     "value": 360,
     "location": "carried",
+    "identified": true,
     "durability": 24,
     "hp": {
       "value": 86,
@@ -34,7 +36,7 @@
     }
   },
   "effects": [],
-  "folder": "BHUPO41DdGZ9UH7P",
+  "folder": "3rNSNltkWXko7MUO",
   "sort": 5,
   "ownership": {
     "default": 0
@@ -43,7 +45,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

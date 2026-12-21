@@ -1,0 +1,49 @@
+{
+  "_id": "ruHYecAEvnZVqUla",
+  "_key": "!items!ruHYecAEvnZVqUla",
+  "name": "Ordained Servant II",
+  "type": "feature",
+  "img": "icons/svg/holy-shield.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "ordained-servant-ii",
+    "quickNotes": "After each Short Rest, beseech for Domain Spells equal to twice Discipline Modifier; Levels 1st–6th.",
+    "description": "<p>After each Short Rest, beseech for Domain Spells equal to twice Discipline Modifier; Levels 1st–6th. Gain continuous access to the deity's 1st–3rd-Level unique Spells.</p><p><em>Upgrades Ordained Servant I:</em> After each Long Rest, beseech your deity for Spells matching its Domains equal to Discipline Modifier; Spells may be 1st–3rd Level. Gain continuous access to the deity’s 1st-Level unique Spells.</p>",
+    "featureType": "class",
+    "category": "Cleric",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Cleric 5",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Cleric: 5"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "0z9LBFQznXBUOAys",
+  "sort": 50,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

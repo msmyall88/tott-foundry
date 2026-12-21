@@ -1,0 +1,56 @@
+{
+  "_id": "gQa4loLAqkPTiowU",
+  "_key": "!items!gQa4loLAqkPTiowU",
+  "name": "Improved Fertility",
+  "type": "feature",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "improved-fertility",
+    "quickNotes": "You may double your constitution scores benefit to fertility rolls.",
+    "description": "<p>You may double your constitution scores benefit to fertility rolls.</p>",
+    "featureType": "feat",
+    "category": "General",
+    "xpCost": 100,
+    "requirements": {
+      "text": "Constitution 16+ or Luck 16+",
+      "mode": "any",
+      "enforce": true,
+      "list": [
+        {
+          "type": "attr",
+          "key": "con",
+          "value": "16"
+        },
+        {
+          "type": "attr",
+          "key": "luk",
+          "value": "16"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "VBl2yunYtNZMbA9Q",
+  "sort": 70,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

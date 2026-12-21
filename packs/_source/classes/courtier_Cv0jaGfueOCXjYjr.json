@@ -1,0 +1,304 @@
+{
+  "_id": "Cv0jaGfueOCXjYjr",
+  "_key": "!items!Cv0jaGfueOCXjYjr",
+  "name": "Courtier",
+  "type": "class",
+  "img": "systems/tott/assets/attributes/influence.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "courtier",
+    "quickNotes": "Social class · d3 Hit-Die · Influence",
+    "description": "<p>Courtiers manipulate hierarchy, status, presentation, reputation, rumor, favors, and networks. A Courtier treats a social environment as a structure to be read and influenced.</p><h3>Statistics</h3><ul><li><strong>Hit-Die:</strong> d3</li><li><strong>Resources:</strong> Influence</li><li><strong>Armor Proficiencies:</strong> 1</li><li><strong>Weapon Proficiencies:</strong> 1</li></ul><h3>Class Skills</h3><ul><li>Academics: Government, Political Science</li><li>Knowledge: Heraldry, Politics</li><li>Mercantile: Appraise, Contacts</li><li>Performance: Costuming, Modeling</li><li>Personal: Grooming</li><li>Social: Etiquette, Gossip, Mingling</li><li>Sensory: Insight, Room Reading</li></ul><h3>Starting Equipment</h3><p>A. Rapier, Regalia, Hose, Twisted Silk Sleeves, Coronet, Girdle, Makeup Kit, Leather Coinpurse, Inkwell, Logbook, Backpack, Soap.</p><p>B. Stiletto, Cotehardie, Hose, Twisted Silk Sleeves, Circlet, Girdle, Mask, Makeup Kit, Leather Coinpurse, Logbook, Perfume.</p><h3>Action Progression</h3><ul><li>Attack Action: 1 + 1 at 7th Level</li><li>Bonus Action: 1 + 1 at 7th Level</li><li>Reaction: 1 + 1 at 7th Level</li><li>Move Action: 1 + 1 at 7th Level</li></ul>",
+    "classType": "social",
+    "levels": 1,
+    "maxLevel": 10,
+    "hitDie": "d3",
+    "hpRolls": [],
+    "primary": false,
+    "resources": {
+      "stamina": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "mana": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "favor": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "spellpower": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "ki": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "influence": {
+        "access": true,
+        "bonus": 0,
+        "perLevel": false
+      }
+    },
+    "resourcesText": "Influence",
+    "armorProficiencies": 1,
+    "weaponProficiencies": 1,
+    "subSkills": [
+      {
+        "category": "academics",
+        "name": "Government"
+      },
+      {
+        "category": "academics",
+        "name": "Political Science"
+      },
+      {
+        "category": "knowledge",
+        "name": "Heraldry"
+      },
+      {
+        "category": "knowledge",
+        "name": "Politics"
+      },
+      {
+        "category": "mercantile",
+        "name": "Appraise"
+      },
+      {
+        "category": "mercantile",
+        "name": "Contacts"
+      },
+      {
+        "category": "performance",
+        "name": "Costuming"
+      },
+      {
+        "category": "performance",
+        "name": "Modeling"
+      },
+      {
+        "category": "personal",
+        "name": "Grooming"
+      },
+      {
+        "category": "social",
+        "name": "Etiquette"
+      },
+      {
+        "category": "social",
+        "name": "Gossip"
+      },
+      {
+        "category": "social",
+        "name": "Mingling"
+      },
+      {
+        "category": "sensory",
+        "name": "Insight"
+      },
+      {
+        "category": "sensory",
+        "name": "Room Reading"
+      }
+    ],
+    "skillChoices": [],
+    "classSkills": "Academics: Government, Political Science; Knowledge: Heraldry, Politics; Mercantile: Appraise, Contacts; Performance: Costuming, Modeling; Personal: Grooming; Social: Etiquette, Gossip, Mingling; Sensory: Insight, Room Reading",
+    "startingEquipment": "A: Rapier, Regalia, Hose, Twisted Silk Sleeves, Coronet, Girdle, Makeup Kit, Leather Coinpurse, Inkwell, Logbook, Backpack, Soap. | B: Stiletto, Cotehardie, Hose, Twisted Silk Sleeves, Circlet, Girdle, Mask, Makeup Kit, Leather Coinpurse, Logbook, Perfume.",
+    "progression": "<table><thead><tr><th>Level</th><th>Features</th></tr></thead><tbody><tr><td>1</td><td>@UUID[Compendium.tott.classes.Item.YEuzqNpUAzptgnUq]{Whisper Network I}, @UUID[Compendium.tott.classes.Item.pSPtIuz1iEt1AV0e]{Favor Ledger I}, @UUID[Compendium.tott.classes.Item.VESXSxInHBtEwo4J]{Scandalous Rumor I}</td></tr><tr><td>2</td><td>@UUID[Compendium.tott.classes.Item.pNJEN1rJoUm6HrXp]{Behind Closed Doors I}</td></tr><tr><td>3</td><td>@UUID[Compendium.tott.classes.Item.87sliNjGHMxwn75W]{Social Momentum I}, @UUID[Compendium.tott.classes.Item.xZCkJYAZAUKJK0cm]{Courtly Introduction I}</td></tr><tr><td>4</td><td>@UUID[Compendium.tott.classes.Item.nCz1AGUZWUea5W0K]{Behind Closed Doors II}</td></tr><tr><td>5</td><td>@UUID[Compendium.tott.classes.Item.8N2WRQPyPO6jC7Oh]{Whisper Network II}, @UUID[Compendium.tott.classes.Item.PkqQEs5kCoOjFw8w]{Favor Ledger II}, @UUID[Compendium.tott.classes.Item.Oc5M8UqPHVRJwUIy]{Scandalous Rumor II}</td></tr><tr><td>6</td><td>@UUID[Compendium.tott.classes.Item.osFSKDp7bGZKV3bK]{Social Momentum II}, @UUID[Compendium.tott.classes.Item.NEDZndBr4iKCHohB]{Courtly Introduction II}</td></tr><tr><td>7</td><td>@UUID[Compendium.tott.classes.Item.3MTefwmqGbM3TQNR]{General Advancement (Courtier)}</td></tr><tr><td>8</td><td>@UUID[Compendium.tott.classes.Item.Fb0uke36UXzxc7B1]{Behind Closed Doors III}</td></tr><tr><td>9</td><td>@UUID[Compendium.tott.classes.Item.hJPfzsAod267tdDp]{Social Momentum III}, @UUID[Compendium.tott.classes.Item.ipzR3WBHScOEC1w2]{Courtly Introduction III}</td></tr><tr><td>10</td><td>@UUID[Compendium.tott.classes.Item.HP7TvgAlAj5jLnsL]{Whisper Network III}, @UUID[Compendium.tott.classes.Item.iCgCDWaLuOeViuRD]{Favor Ledger III}, @UUID[Compendium.tott.classes.Item.82VuyBmgFteiFEhK]{Scandalous Rumor III}</td></tr></tbody></table>",
+    "actions": {
+      "attack": {
+        "base": 0,
+        "per": 0,
+        "at": 7
+      },
+      "bonus": {
+        "base": 0,
+        "per": 0,
+        "at": 7
+      },
+      "move": {
+        "base": 0,
+        "per": 0,
+        "at": 7
+      },
+      "reaction": {
+        "base": 0,
+        "per": 0,
+        "at": 7
+      },
+      "free": {
+        "base": 0,
+        "per": 0,
+        "at": 0
+      },
+      "legendary": {
+        "base": 0,
+        "per": 0,
+        "at": 0
+      },
+      "legendaryReaction": {
+        "base": 0,
+        "per": 0,
+        "at": 0
+      }
+    },
+    "focus": false,
+    "grants": [
+      {
+        "uuid": "Compendium.tott.classes.Item.YEuzqNpUAzptgnUq",
+        "name": "Whisper Network I",
+        "level": 1,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.pSPtIuz1iEt1AV0e",
+        "name": "Favor Ledger I",
+        "level": 1,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.VESXSxInHBtEwo4J",
+        "name": "Scandalous Rumor I",
+        "level": 1,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.pNJEN1rJoUm6HrXp",
+        "name": "Behind Closed Doors I",
+        "level": 2,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.87sliNjGHMxwn75W",
+        "name": "Social Momentum I",
+        "level": 3,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.xZCkJYAZAUKJK0cm",
+        "name": "Courtly Introduction I",
+        "level": 3,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.nCz1AGUZWUea5W0K",
+        "name": "Behind Closed Doors II",
+        "level": 4,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.8N2WRQPyPO6jC7Oh",
+        "name": "Whisper Network II",
+        "level": 5,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.PkqQEs5kCoOjFw8w",
+        "name": "Favor Ledger II",
+        "level": 5,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.Oc5M8UqPHVRJwUIy",
+        "name": "Scandalous Rumor II",
+        "level": 5,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.osFSKDp7bGZKV3bK",
+        "name": "Social Momentum II",
+        "level": 6,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.NEDZndBr4iKCHohB",
+        "name": "Courtly Introduction II",
+        "level": 6,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.3MTefwmqGbM3TQNR",
+        "name": "General Advancement (Courtier)",
+        "level": 7,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.Fb0uke36UXzxc7B1",
+        "name": "Behind Closed Doors III",
+        "level": 8,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.hJPfzsAod267tdDp",
+        "name": "Social Momentum III",
+        "level": 9,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.ipzR3WBHScOEC1w2",
+        "name": "Courtly Introduction III",
+        "level": 9,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.HP7TvgAlAj5jLnsL",
+        "name": "Whisper Network III",
+        "level": 10,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.iCgCDWaLuOeViuRD",
+        "name": "Favor Ledger III",
+        "level": 10,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.82VuyBmgFteiFEhK",
+        "name": "Scandalous Rumor III",
+        "level": 10,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "TAH2RmWp1hv30tIl",
+  "sort": 7,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

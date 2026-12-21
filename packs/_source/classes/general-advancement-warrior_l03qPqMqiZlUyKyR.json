@@ -1,0 +1,49 @@
+{
+  "_id": "l03qPqMqiZlUyKyR",
+  "_key": "!items!l03qPqMqiZlUyKyR",
+  "name": "General Advancement (Warrior)",
+  "type": "feature",
+  "img": "systems/tott/assets/equipment/sword.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "general-advancement-warrior",
+    "quickNotes": "Choose +1 Primary Attribute; +3 Stamina; four additional Martial Maneuvers; +12 Hit-Points; or one free Gener…",
+    "description": "<p><strong>Choose one:</strong> Choose +1 Primary Attribute; +3 Stamina; four additional Martial Maneuvers; +12 Hit-Points; or one free General Feat.</p>",
+    "featureType": "class",
+    "category": "Warrior",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Warrior 7",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Warrior: 7"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "qvbK9nGYwwiFhYOP",
+  "sort": 70,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

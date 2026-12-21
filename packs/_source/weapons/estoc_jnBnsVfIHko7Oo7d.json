@@ -3,16 +3,18 @@
   "_key": "!items!jnBnsVfIHko7Oo7d",
   "name": "Estoc",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/tott/assets/equipment/sword.webp",
   "system": {
-    "description": "<p><em>Straight Swords</em></p><p>Damage types: Slashing, Piercing (choose per attack).</p>",
     "source": "ToTT Players Guide",
     "identifier": "estoc",
+    "quickNotes": "1d6 Slashing · Sturdy, Versatile",
+    "description": "<p><em>Straight Swords</em></p><p>Damage types: Slashing, Piercing (choose per attack).</p>",
     "quantity": 1,
     "weight": 4.0,
     "value": 245,
     "location": "carried",
     "craftLevel": "common",
+    "identified": true,
     "durability": 10,
     "hp": {
       "value": 24,
@@ -45,10 +47,14 @@
       "Versatile"
     ],
     "notes": "Damage types: Slashing, Piercing (choose per attack).",
-    "acTarget": "gac"
+    "range": {
+      "normal": 0,
+      "long": 0,
+      "reach": 5
+    }
   },
   "effects": [],
-  "folder": "kwrw09dZpK2wJDZk",
+  "folder": "0p5wr7nGlpz7qhpx",
   "sort": 67,
   "ownership": {
     "default": 0
@@ -57,7 +63,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

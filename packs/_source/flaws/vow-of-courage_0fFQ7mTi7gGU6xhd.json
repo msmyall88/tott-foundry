@@ -1,0 +1,39 @@
+{
+  "_id": "0fFQ7mTi7gGU6xhd",
+  "_key": "!items!0fFQ7mTi7gGU6xhd",
+  "name": "Vow of Courage",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "vow-of-courage",
+    "quickNotes": "You can no longer flee combat from a creature as a result of fear.",
+    "description": "<p><strong>Category:</strong> Vow</p><h3>Negative</h3><ul><li>You can no longer flee combat from a creature as a result of fear.</li><li>You can no longer abandon a helpless or prone (neutral, friendly, or allied) creature in combat.</li><li>If you break this vow, take 3d6 points of exhaustion damage for each offense.</li><li>If you break this vow one attribute is permanently reduced by 1 at random each offense.</li></ul><h3>Positive / Recovery</h3><p>You make saving throws against fear based effects with advantage..</p>",
+    "featureType": "flaw",
+    "category": "Vow",
+    "positive": "You make saving throws against fear based effects with advantage..",
+    "negative": "• You can no longer flee combat from a creature as a result of fear. • You can no longer abandon a helpless or prone (neutral, friendly, or allied) creature in combat. • If you break this vow, take 3d6 points of exhaustion damage for each offense. • If you break this vow one attribute is permanently reduced by 1 at random each offense.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "SJupsjPNuCBOqck7",
+  "sort": 69,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

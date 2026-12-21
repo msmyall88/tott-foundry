@@ -1,0 +1,453 @@
+{
+  "_id": "yFDbbIxEOXPaXaL3",
+  "_key": "!journal!yFDbbIxEOXPaXaL3",
+  "name": "Skill Categories",
+  "pages": [
+    {
+      "_id": "1yeGloo40PNYnjap",
+      "_key": "!journal.pages!yFDbbIxEOXPaXaL3.1yeGloo40PNYnjap",
+      "name": "Academics",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>Academics represents structured intellectual study, formal analysis, research methods, administration, mathematics, language theory, political systems, scientific reasoning, and other disciplined scholarly pursuits. Academics differs from Knowledge primarily in application. Knowledge asks: “Does the character know or remember this?” Academics more commonly asks: “Can the character analyze, calculate, organize, interpret, research, or systematically apply this information?”</p><h3>Sub-Skills</h3><p>Acoustics, Accounting, Administration, Aerodynamics, Analysis, Archivist, Art Studies, Astrophysics, Attendant, Biomechanics, Bureaucracy, Business, Civics, Criminology, Cryptography, Demography, Ergonomics, Ethics, Ethnography, Evolutionary Biology, Experimentation, Finance, Forensics, Government, Iconography, Lawyering, Lexicography, Linguistics, Literature, Logistics, Mathematics, Numismatics, Optics, Phonetics, Philosophy, Physics, Political Science, Psychoanalysis, Puzzle Solving, Runic Studies, Sociology, Statistics, Strategic Planning, Study, Swift Reading, Taxonomy, Translation, Urbanization</p>"
+      },
+      "sort": 100000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.2.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "pEYCdsjClTdHhrrs",
+      "_key": "!journal.pages!yFDbbIxEOXPaXaL3.pEYCdsjClTdHhrrs",
+      "name": "Acrobatics",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>Acrobatics represents balance, flexibility, controlled movement, aerial maneuvering, bodily coordination, and physical stunts. Where Athletics emphasizes strength and endurance, Acrobatics emphasizes precision, mobility, balance, and controlled movement.</p><h3>Sub-Skills</h3><p>Aerobatics, Aerogliding, Aquabatics, Brachiation, Cartwheeling, Cheerleading, Cliff Diving, Contortion, Diving, Flipping, Free Fall, Freerunning, Gymnastics, Hand Stand, Ice Skating, Kite Surfing, Kiteboarding, Parachuting, Parkour, Pole-Vaulting, Slacklining, Snowboarding, Surfing, Trapeze, Tumbling, Vaulting, Wall Running</p>"
+      },
+      "sort": 200000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.2.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "owPp4tzK2979sR75",
+      "_key": "!journal.pages!yFDbbIxEOXPaXaL3.owPp4tzK2979sR75",
+      "name": "Assist",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>Assist represents medicine, therapeutic care, rehabilitation, counseling, emergency treatment, veterinary medicine, and other methods of directly helping another creature recover or function. Assist covers both immediate treatment and longer-term care.</p><h3>Sub-Skills</h3><p>Acupuncture, Aromatherapy, Autopsy, Bone Setting, Childcare, Chiropractor, Combat Medicine, Dentistry, Detoxification, Diagnosis, Dietician, Emotional Therapy, First Aid, Geriatrics, Homeopathy, Hot Stone Massage, Hypnotherapy, Internal Medicine, Job Coaching, Life Coaching, Massage, Midwifing, Nursing, Pediatrics, Phlebotomy, Physical Therapy, Psychological Therapy, Reiki Healing, Spirit Healing, Surgical Aid, Trauma Counseling, Treat Disease, Treat Poison, Treat Radiation, Veterinary Aid, Veterinary Surgery, Wound Care</p>"
+      },
+      "sort": 300000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.2.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "vlDsMJhUIhIFrema",
+      "_key": "!journal.pages!yFDbbIxEOXPaXaL3.vlDsMJhUIhIFrema",
+      "name": "Athletics",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>Athletics represents strength, endurance, sustained physical effort, climbing, running, swimming, jumping, and physical competition. It is the Skill Category most concerned with what the body can accomplish through force, conditioning, and endurance.</p><h3>Sub-Skills</h3><p>Body Building, Climbing, Deepwater Diving, Exercise, Fitness, Free Climbing, High Jump, Hiking, Ice Climbing, Long Jump, Marathon Running, Mountain Climbing, Rafting, Sport, Sprinting, Swimming, Throwing, Tree Climbing, Tug-O-War, Weight Lifting</p>"
+      },
+      "sort": 400000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.2.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "Krpd5xwOR0YIrySg",
+      "_key": "!journal.pages!yFDbbIxEOXPaXaL3.Krpd5xwOR0YIrySg",
+      "name": "Combat",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>Combat represents specialized fighting methods that are not merely ordinary weapon Proficiency. These Sub-Skills cover grappling, tactical movement, mounted fighting, weapon manipulation, non-lethal attacks, defensive techniques, and other trained combat actions.</p><h3>Sub-Skills</h3><p>Blind Fighting, Boxing, Brawling, Bull Rushing, Charging, Disarming, Feinting, Grappling, Guard, Harrying, Jousting, Martial Arts, Mounted Archery, Mounted Melee, Non-Lethal Strike, Overbear, Parry, Quick Draw, Riposte, Siege Engineering, Skirmish, Strafing, Sunder, Tackle, Tripping, Wrestling</p>"
+      },
+      "sort": 500000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.2.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "AMFFPlJsxUuHDuaO",
+      "_key": "!journal.pages!yFDbbIxEOXPaXaL3.AMFFPlJsxUuHDuaO",
+      "name": "Covert",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>Covert represents stealth, espionage, infiltration, concealment, criminal methods, sabotage, clandestine intelligence, and avoidance of detection. It is the principal Skill Category for characters attempting to solve a problem without others realizing what occurred.</p><h3>Sub-Skills</h3><p>Burglary, Casing, Concealment, Counter-Surveillance, Counterfeiting, Cyphering, Demolition, Disarm Traps, Disguise, Escape Artistry, Espionage, Forced Entry, Hide, Infiltration, Keister, Lockpicking, Move Silently, Pickpocketing, Poisoning, Propaganda, Reconnaissance, Sabotage, Safe Cracking, Scouting, Shadowing, Sleight of Hand, Smuggling, Stalking, Subterfuge, Surveillance</p>"
+      },
+      "sort": 600000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.2.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "QIv3p2iodlhzRM5l",
+      "_key": "!journal.pages!yFDbbIxEOXPaXaL3.QIv3p2iodlhzRM5l",
+      "name": "Crafting",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>Crafting represents the creation, repair, improvement, alteration, and manufacture of physical or magical objects. It is one of the largest Skill Categories because working different materials requires genuinely different methods. A skilled Baker does not automatically know how to forge plate armor merely because both activities involve making something.</p><h3>Sub-Skills</h3><p>Agriculture, Alchemy, Animal Husbandry, Architect, Armor Smithing, Artificing, Baking, Beekeeping, Blacksmithing, Book Binding, Bowyer, Brewer, Calligraphy, Candlemaking, Carpentry, Cartwright, Cheesemaking, Clockmaking, Cobbler, Construction, Cooking, Cosmetician, Distilling, Dying, Embalming, Embroidery, Enchanting, Engraving, Farming, Fletching, Floristry, Foresting, Gemcutting, Glass Etching, Glassblowing, Gunsmithing, Herbalism, Illumination, Inkmaking, Inventing, Jewler, Knitwork, Lapidary, Leather Working, Locksmith, Masonry, Metallurgy, Miller, Painting, Paper Making, Perfuming, Playwright, Plumbing, Poetry, Poisonmaking, Pottery, Quilting, Rope Making, Rune Carving, Saddle Making, Scrimshaw, Sculpting, Sewing, Ship Building, Soap Making, Tailoring, Tanning, Tattooing, Taxidermy, Tinkering, Toy Making, Trapcraft, Vinting, Weapon Smithing, Weaving, Wicker Work, Wood Carving, Wood Working</p>"
+      },
+      "sort": 700000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.2.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "gqbD5UNJ30Pu3PJO",
+      "_key": "!journal.pages!yFDbbIxEOXPaXaL3.gqbD5UNJ30Pu3PJO",
+      "name": "Gathering",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>Gathering represents locating, harvesting, collecting, extracting, and preparing natural or discarded resources. Where Crafting transforms materials into finished goods, Gathering obtains those materials.</p><h3>Sub-Skills</h3><p>Bark Harvesting, Berry Picking, Bone Collecting, Bottom Fishing, Bug Catching, Butchering, Clay Digging, Coral Harvesting, Egg Collecting, Field Dressing, Fishing, Flower Picking, Foraging, Freshwater Fishing, Fruit Picking, Gemstone Mining, Gongfarming, Herb Gathering, Ice Fishing, Kelp Gathering, Lumbering, Mining, Net Fishing, Noodling, Oystering, Panhandling, Prospecting, Resin Tapping, Saltwater Fishing, Salvaging, Scrounging, Shearing, Shell Collecting, Shrooming, Silk Harvesting, Skinning, Spear Fishing, Stone Quarrying, Vine Harvesting, Water Harvesting, Windfall Gathering, Wood Gathering, Worm Grunting</p>"
+      },
+      "sort": 800000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.2.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "SIhdQLwtPPNeu84K",
+      "_key": "!journal.pages!yFDbbIxEOXPaXaL3.SIhdQLwtPPNeu84K",
+      "name": "Knowledge",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>Knowledge represents accumulated information, lore, history, cultural familiarity, scholarly specialization, and the ability to recall facts about specific subjects. Knowledge usually asks: “What does my character know about this?” Academics more commonly asks: “Can my character analyze or apply this information?”</p><h3>Sub-Skills</h3><p>Ancient History, Ancient Religion, Anthropology, Arcanology, Archaeology, Architecture, Art History, Astrocartography, Astrology, Astronomy, Biology, Botany, Cryptoanthropology, Culture, Demonology, Ecology, Entomology, Eschatology, Folklore, Genealogy, Geology, Heraldry, Herpetology, History, Ichthyology, Mammology, Meteorology, Mysticism, Mythology, Occultism, Ornithology, Paleontology, Parasitology, Politics, Psychology, Religion, Runelore, Sociology, Spectrology, Streetwise, Symbology, Theology, Toxicology, Trivia, Urban Legends, Warfare, Xenobiology, Xenolinguistics, Zoology</p>"
+      },
+      "sort": 900000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.2.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "OU8SCk08HEJardQ9",
+      "_key": "!journal.pages!yFDbbIxEOXPaXaL3.OU8SCk08HEJardQ9",
+      "name": "Magical",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>Magical represents specialized methods for understanding, manipulating, modifying, resisting, and deliberately altering magic. Many Magical Sub-Skills do more than identify Spells. They represent advanced methods such as Counterspelling, extending Spells, hiding Components, cooperative casting, ritual practice, divination, and modifying magical effects.</p><h3>Sub-Skills</h3><p>Aura Reading, Chain Spell, Communion, Consecration, Conserve Spell, Contingent Spell, Cooperative Spell, Counterspell, Delay Spell, Disguise Spell, Enhance Spell, Eschew Spell, Exorcism, Extend Spell, Focus Magic, Fortune Telling, Inscribe Spell, Invisible Spell, Lingering Spell, Maximize Spell, Minimize Spell, Mirror Spell, Non-Lethal Spell, Omen Reading, Pact Ritual, Palmistry, Piercing Spell, Prayer, Reach Spell, Ritual, Seance, Selective Spell, Sense Magic, Silent Spell, Spell Absorption, Still Spell, Vision Quest</p>"
+      },
+      "sort": 1000000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.2.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "oHaGuxJ60b1RJVaB",
+      "_key": "!journal.pages!yFDbbIxEOXPaXaL3.oHaGuxJ60b1RJVaB",
+      "name": "Mercantile",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>Mercantile represents trade, valuation, business relationships, markets, commerce, finance, brokerage, bargaining, and specialized forms of buying and selling. Mercantile is not merely persuasion. It represents understanding and manipulating the economic circumstances surrounding an exchange.</p><h3>Sub-Skills</h3><p>Antique Dealing, Apothecary, Appraise, Arms Dealer, Assets, Auctioneering, Audit, Banking, Barter, Book Dealer, Brokerage, Clothier, Commissioning, Commodities, Contacts, Contracting, Currency, Customs, Dairy Merchant, Dickering, Evaluation, Exotic Goods, Fencing, Fishmonger, Furnisher, Furrier, Grocer, Haggling, Horse Trader, Identify, Importing, Investing, Liaison, Marketing, Merchanting, Mountebank, Pawn Brokering, Peddling, Real Estate, Slave Trading, Smithery, Spice Trader, Trading</p>"
+      },
+      "sort": 1100000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.2.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "3m9ztHkWVBEA2CTa",
+      "_key": "!journal.pages!yFDbbIxEOXPaXaL3.3m9ztHkWVBEA2CTa",
+      "name": "Performance",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>Performance represents deliberate entertainment, spectacle, artistic presentation, showmanship, music, dance, acting, mimicry, and physical exhibition. Performance differs from Social because its primary goal is generally to: captivate, entertain, impress, distract, or emotionally move an audience through an act.</p><h3>Sub-Skills</h3><p>Acting, Belly Dancing, Body Painting, Clowning, Contortion, Costuming, Cycling, Dancing, Fan Dancing, Fire Dancing, Foot Archery, Foot Juggling, Hand Shadows, Impersonation, Jestering, Juggling, Keyed Instrument, Lap Dance, Make-Up Artistry, Marionette Puppetry, Mask Performance, Modeling, Pantomime, Percussion Instrument, Pole Dancing, Puppetry, Ribbon Dancing, Singing, Snake Charming, Sound Mimicry, Stand-Up Comedy, Story Telling, String Instrument, Strip Dancing, Stunts, Sword Dancing, Sword Eating, Synchronized Swimming, Throw Voice, Tumbling, Ventriloquism, Weapon Juggling, Wood Wind Instrument</p>"
+      },
+      "sort": 1200000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.2.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "lxKUHp9IsvF6IAyM",
+      "_key": "!journal.pages!yFDbbIxEOXPaXaL3.lxKUHp9IsvF6IAyM",
+      "name": "Personal",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>Personal represents self-management, intimate and interpersonal familiarity, transportation skills, domestic competence, concentration, memory, discipline, and other individually practiced life skills. It is intentionally broad because these abilities are useful to individual characters without fitting neatly into academic, occupational, social, or wilderness Categories.</p><h3>Sub-Skills</h3><p>Airmanship, Animal Training, Boating, Body Control, Body Language, Breath Control, Carnal, Charioteering, Clear Mind, Concentration, Creative Thinking, Cunnilinguis, Deep Cleaning, Dishwashing, Dog Sledding, Driving, Eidetic Memory, Fellatio, Foreplay, Gambling, Grooming, Home Maintenance, Housekeeping, Hygiene, Intercourse, Intimacy, Kissing, Laundry Washing, Libido, Lucid Dreaming, Meditation, Memory, Menage a Trois, Paizuri, Pedal Play, Piloting, Psyche Self, Reflection, Riding, Sailing, Seamanship, Submarining, Wagoneering</p>"
+      },
+      "sort": 1300000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.2.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "7omc54GM66CeCjtj",
+      "_key": "!journal.pages!yFDbbIxEOXPaXaL3.7omc54GM66CeCjtj",
+      "name": "Sensory",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>Sensory represents deliberate perception, interpretation of sensory information, intuition, investigation, pattern recognition, and reading subtle signs within creatures or environments. Perception determines the fundamental strength of the character's senses. Sensory Skills determine how effectively the character has learned to interpret what those senses reveal.</p><h3>Sub-Skills</h3><p>Apophenia, Awareness, Body Reading, Detect Hidden, Detect Lies, Eavesdrop, Empathy, Hindsight, Insight, Instinct, Intuition, Investigation, Kinesis, Lip Reading, Listen, Mirror Reading, Observation, Pareidolia, Remote Hearing, Room Reading, Scent, Search, Synesthesia, Taste, Time Telling, Wild Empathy</p>"
+      },
+      "sort": 1400000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.2.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "Fe690g8nxe2VrKHZ",
+      "_key": "!journal.pages!yFDbbIxEOXPaXaL3.Fe690g8nxe2VrKHZ",
+      "name": "Social",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>Social represents conversation, persuasion, deception, diplomacy, coercion, leadership, etiquette, relationship building, and social manipulation. A successful Social Check does not automatically override another creature's agency. It determines how: persuasive, believable, intimidating, appealing, or socially effective the character's approach is. The target's beliefs, interests, Standing, leverage, culture, relationships, and circumstances remain relevant.</p><h3>Sub-Skills</h3><p>Arbitration, Blackmail, Bluffing, Bootlicking, Bribery, Debating, Deception, Deflection, Diplomacy, Etiquette, Flattery, Flaunt, Flirting, Goading, Gossip, Inquiry, Insult, Interrogation, Intimidation, Innuendo, Leadership, Lying, Mingling, Negotiation, Pandering, Parley, Patronizing, Persuasion, Placating, Proselytizing, Provoke, Public Speaking, Rapport, Seduction</p>"
+      },
+      "sort": 1500000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.2.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "W7mwoC9QDtLU9Z7W",
+      "_key": "!journal.pages!yFDbbIxEOXPaXaL3.W7mwoC9QDtLU9Z7W",
+      "name": "Survival",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>Survival represents enduring, navigating, and functioning within dangerous or unfamiliar environments. It includes wilderness travel but is intentionally broader, also encompassing urban survival, sewer navigation, dungeoneering, signals, navigation, rationing, tracking, and shelter construction.</p><h3>Sub-Skills</h3><p>Animal Call, Animal Handling, Astrogration, Back-Tracking, Bushcraft, Camouflage, Camping, City Navigation, Dead Reckoning, Direction Sense, Dumpster Diving, Dungeoneering, Fire Making, Fording, Hiking, Ice Walking, Knot Tying, Lantern Signals, Map Reading, Mountaineering, Navigation, Rationing, Sewer Navigation, Shelter Building, Smoke Signals, Snare Setting, Spelunking, Squatting, Tracking, Trap Setting, Trekking, Urbaneering, Water Dowsing, Water Purification, Wave Reading, Weather Sense, Wind Navigation</p>"
+      },
+      "sort": 1600000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.2.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    }
+  ],
+  "folder": null,
+  "sort": 2,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

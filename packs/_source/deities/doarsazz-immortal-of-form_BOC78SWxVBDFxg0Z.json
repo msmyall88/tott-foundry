@@ -1,0 +1,34 @@
+{
+  "_id": "BOC78SWxVBDFxg0Z",
+  "_key": "!items!BOC78SWxVBDFxg0Z",
+  "name": "Doarsazz, Immortal of Form",
+  "type": "faction",
+  "img": "icons/svg/temple.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "doarsazz-immortal-of-form",
+    "quickNotes": "Animal, Body, Flesh, Healing, Survival, Wisdom",
+    "description": "<p><strong>Chosen Skills:</strong> Academics — Physics; Crafting — Metallurgy; Knowledge — Geology, Meteorology; Survival — Weather Sense.</p><p><strong>Chosen Weapons:</strong> Macuahuitl; Khopesh.</p><p><strong>Holy Symbol:</strong> A lizard's foot.</p><p><strong>Domains:</strong> Animal, Body, Flesh, Healing, Survival, Wisdom.</p><p><strong>Dogma:</strong> The body is the first fortress and the last scripture. Followers must preserve form, heal damage, survive death's attempts, and learn wisdom from flesh that refuses to fail.</p>",
+    "factionType": "religious",
+    "deity": "Doarsazz, Immortal of Form",
+    "domains": "Animal, Body, Flesh, Healing, Survival, Wisdom",
+    "headquarters": "",
+    "leader": "Doarsazz, Immortal of Form",
+    "member": false
+  },
+  "effects": [],
+  "folder": "sPLb4N22vZfRfwEY",
+  "sort": 16,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

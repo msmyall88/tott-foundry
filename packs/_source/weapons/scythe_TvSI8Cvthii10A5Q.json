@@ -3,16 +3,18 @@
   "_key": "!items!TvSI8Cvthii10A5Q",
   "name": "Scythe",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/tott/assets/equipment/sickle.webp",
   "system": {
-    "description": "<p><em>Sickles</em></p>",
     "source": "ToTT Players Guide",
     "identifier": "scythe",
+    "quickNotes": "1d12 Slashing · Awkward, Deadly, Heavy, Sweep, Lethal, Trip, Unwieldly",
+    "description": "<p><em>Sickles</em></p>",
     "quantity": 1,
     "weight": 6.5,
     "value": 279,
     "location": "carried",
     "craftLevel": "common",
+    "identified": true,
     "durability": 19,
     "hp": {
       "value": 78,
@@ -50,10 +52,14 @@
       "Unwieldly"
     ],
     "notes": "",
-    "acTarget": "gac"
+    "range": {
+      "normal": 0,
+      "long": 0,
+      "reach": 5
+    }
   },
   "effects": [],
-  "folder": "qIY7IrWHv4isO5Db",
+  "folder": "88PSFg16OUPgL8JJ",
   "sort": 58,
   "ownership": {
     "default": 0
@@ -62,7 +68,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

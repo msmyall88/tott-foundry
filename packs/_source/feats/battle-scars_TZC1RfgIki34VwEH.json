@@ -1,0 +1,51 @@
+{
+  "_id": "TZC1RfgIki34VwEH",
+  "_key": "!items!TZC1RfgIki34VwEH",
+  "name": "Battle Scars",
+  "type": "feature",
+  "img": "icons/svg/cowled.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "battle-scars",
+    "quickNotes": "Grants you a +1 bonus to your appearance score for each permanent injury you possess.",
+    "description": "<p>Grants you a +1 bonus to your appearance score for each permanent injury you possess.</p>",
+    "featureType": "feat",
+    "category": "General, Roleplay",
+    "xpCost": 500,
+    "requirements": {
+      "text": "Appearance 16+",
+      "mode": "any",
+      "enforce": true,
+      "list": [
+        {
+          "type": "comp",
+          "key": "app",
+          "value": "16"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "Z5811sxrqiyhSxsx",
+  "sort": 16,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

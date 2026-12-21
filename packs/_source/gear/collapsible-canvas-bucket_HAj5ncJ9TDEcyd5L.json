@@ -1,0 +1,40 @@
+{
+  "_id": "HAj5ncJ9TDEcyd5L",
+  "_key": "!items!HAj5ncJ9TDEcyd5L",
+  "name": "Collapsible Canvas Bucket",
+  "type": "equipment",
+  "img": "icons/svg/barrel.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "collapsible-canvas-bucket",
+    "quickNotes": "Lightweight water transport and camp utility.",
+    "description": "<p>Lightweight water transport and camp utility.</p><p><em>Water &amp; Liquids</em> · Listed price: ~18 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 18.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "container",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "EreONTU1t9Ibry0T",
+  "sort": 141,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

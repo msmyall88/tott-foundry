@@ -1,20 +1,27 @@
-import { fixArrays, signed } from "../helpers/utils.mjs";
+import { signed } from "../helpers/utils.mjs";
 import { performRoll } from "../dice/rolls.mjs";
+import { postInfoCard } from "../chat/cards.mjs";
+import { TotTSheetMixin, plainText } from "./sheet-mixin.mjs";
+import { skillInfo } from "../data/skill-info.mjs";
 
 const { HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
 const TE = () => foundry.applications.ux.TextEditor.implementation;
 const T = "systems/tott/templates/actor";
+const L = (k) => game.i18n.localize(k);
+
+/** Sort by level, then name. */
+const byLevelName = (a, b) => (Number(a.system.level) || 0) - (Number(b.system.level) || 0) || a.name.localeCompare(b.name, game.i18n.lang);
 
 /**
  * Shared ToTT creature sheet (Characters, NPCs, Mounts).
+ * Every input saves only its own field (see TotTSheetMixin); the lock icon in the title bar toggles Edit Mode.
  */
-export class TotTActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
+export class TotTActorSheet extends TotTSheetMixin(HandlebarsApplicationMixin(ActorSheetV2)) {
   static DEFAULT_OPTIONS = {
     classes: ["tott", "sheet", "actor"],
-    position: { width: 880, height: 860 },
+    position: { width: 900, height: 880 },
     window: { resizable: true },
-    form: { submitOnChange: true },
     actions: {
       tottTab: TotTActorSheet.#onTab,
       roll: TotTActorSheet.#onRoll,
@@ -27,17 +34,23 @@ export class TotTActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       itemQuantity: TotTActorSheet.#onItemQuantity,
       itemPrepare: TotTActorSheet.#onItemPrepare,
       itemDamage: TotTActorSheet.#onItemDamage,
+      itemUses: TotTActorSheet.#onItemUses,
       toggleCondition: TotTActorSheet.#onToggleCondition,
+      conditionStack: TotTActorSheet.#onConditionStack,
       effectCreate: TotTActorSheet.#onEffectCreate,
       effectEdit: TotTActorSheet.#onEffectEdit,
       effectDelete: TotTActorSheet.#onEffectDelete,
       effectToggle: TotTActorSheet.#onEffectToggle,
       rest: TotTActorSheet.#onRest,
       purchase: TotTActorSheet.#onPurchase,
+      purchaseLanguage: TotTActorSheet.#onPurchaseLanguage,
+      purchaseFeat: TotTActorSheet.#onPurchaseFeat,
       reverse: TotTActorSheet.#onReverse,
       addSubSkill: TotTActorSheet.#onAddSubSkill,
       removeSubSkill: TotTActorSheet.#onRemoveSubSkill,
       generateAttributes: TotTActorSheet.#onGenerateAttributes,
+      successDialog: TotTActorSheet.#onSuccessDialog,
+      miscCard: TotTActorSheet.#onMiscCard,
       adjust: TotTActorSheet.#onAdjust,
       actionPip: TotTActorSheet.#onActionPip,
       arrayAdd: TotTActorSheet.#onArrayAdd,
@@ -45,7 +58,7 @@ export class TotTActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       openLinked: TotTActorSheet.#onOpenLinked,
       unlink: TotTActorSheet.#onUnlink,
       awardXP: TotTActorSheet.#onAwardXP,
-      toggleEdit: TotTActorSheet.#onToggleEdit,
+      openBrowser: TotTActorSheet.#onOpenBrowser,
       collapse: TotTActorSheet.#onCollapse
     }
   };
@@ -54,7 +67,6 @@ export class TotTActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   static TAB_LIST = [];
 
   tabGroups = { primary: this.constructor.TAB_LIST[0]?.id ?? "overview" };
-  editMode = false;
   collapsed = new Set();
 
   /* -------------------------------------------- */
@@ -66,47 +78,126 @@ export class TotTActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     const actor = this.actor;
     const sys = actor.system;
     const C = CONFIG.TOTT;
+    const isChar = actor.type === "character";
+    const editMode = this.isEditMode;
     Object.assign(context, {
-      actor, system: sys, source: actor.toObject().system, config: C, isGM: game.user.isGM,
-      editable: this.isEditable, owner: actor.isOwner, editMode: this.editMode && this.isEditable,
+      actor, system: sys, source: actor.toObject().system, config: C, isGM: game.user.isGM, isCharacter: isChar,
+      editable: this.isEditable, owner: actor.isOwner, editMode,
       cssClass: this.isEditable ? "editable" : "locked",
       ruleset: C.rulesets[game.settings.get("tott", "ruleset")] ?? "",
-      tabs: this.#tabs()
+      tabs: this.#tabs(),
+      art: C.art
     });
+
+    /* Attributes */
     context.attributes = Object.entries(C.primaryAttributes).map(([k, cfg]) => ({
       key: k, ...cfg, ...sys.attributes[k], modLabel: signed(sys.attributes[k].mod), tooltip: sys.breakdown?.[k] ?? "",
-      cost: actor.type === "character" ? actor.advancementCost("attribute", k) : 0
+      img: C.art.attributes[k], cost: isChar ? actor.advancementCost("attribute", k) : 0
     }));
     context.attributeGroups = Object.entries(C.attributeGroups).map(([g, label]) => ({ key: g, label, attributes: context.attributes.filter(a => a.group === g) }));
     context.compounds = Object.entries(C.compoundAttributes).map(([k, cfg]) => ({
-      key: k, ...cfg, ...sys.compounds[k], modLabel: signed(sys.compounds[k].mod), tooltip: `${sys.breakdown?.[k] ?? ""}<hr>${cfg.save}`
+      key: k, ...cfg, ...sys.compounds[k], modLabel: signed(sys.compounds[k].mod), img: C.art.attributes[k],
+      tooltip: [sys.breakdown?.[k], cfg.save].filter(Boolean).join("<hr>")
     }));
     context.resources = this.#resources();
+
+    /* Generation button: visible to GM and owner; the owner may use it once (a GM can reopen it). */
+    const gen = sys.generation ?? { used: false, unlocked: false };
+    context.generation = {
+      visible: isChar && (game.user.isGM || actor.isOwner),
+      disabled: !game.user.isGM && gen.used && !gen.unlocked,
+      used: gen.used, unlocked: gen.unlocked
+    };
+
+    /* Action economy */
     context.actions = Object.entries(C.actionTypes).map(([k, cfg]) => {
       const max = sys.actionMax?.[k] ?? 0;
       const value = sys.actions[k].value;
-      return { key: k, ...cfg, value, max, pips: Array.from({ length: max }, (_, i) => ({ i, filled: i < value })) };
-    }).filter(a => a.max > 0 || a.value > 0);
-    context.conditions = Object.entries(C.conditions).map(([id, c]) => ({ id, ...c, active: actor.statuses.has(id) }));
+      return {
+        key: k, ...cfg, value, max, purchased: sys.actions[k].purchased || 0, bonus: sys.actions[k].bonus || 0,
+        sources: (sys.actionSources?.[k] ?? []).join("<br>"), canBuy: C.actionPurchase.types.includes(k),
+        pips: Array.from({ length: Math.max(max, value) }, (_, i) => ({ i, filled: i < value }))
+      };
+    });
+    context.actionsBar = context.actions.filter(a => a.max > 0 || a.value > 0);
+
+    /* Conditions */
+    context.conditions = Object.entries(C.conditions).map(([id, c]) => ({
+      id, ...c, active: actor.statuses.has(id), stacks: c.stacks ? actor.getConditionStacks?.(id) ?? 0 : 0,
+      tooltip: `<strong>${c.name}</strong><br>${c.desc ?? ""}`, defense: sys.defenses.conditionFinal?.[id] ?? 0
+    }));
     context.activeConditions = context.conditions.filter(c => c.active);
+
+    /* Skills */
     context.skills = Object.entries(C.skillCategories).map(([k, label]) => ({
-      key: k, label, ...sys.skills[k], cost: actor.type === "character" ? actor.advancementCost("subSkill", k) : 0,
-      list: sys.skills[k].list.map((s, i) => ({ ...s, index: i, attrLabel: C.primaryAttributes[s.attr]?.abbr ?? "" })),
+      key: k, label, ...sys.skills[k], cost: isChar ? actor.advancementCost("subSkill", k) : 0,
+      list: sys.skills[k].list.map((s, i) => {
+        const info = skillInfo(s.name);
+        const attrs = String(s.attr || "").split(",").map(a => a.trim()).filter(Boolean);
+        const def = (C.subSkills[k] ?? []).find(([n]) => n.toLowerCase() === s.name.toLowerCase());
+        const allAttrs = [...new Set([...attrs, ...(def?.[1] ?? [])])].filter(a => C.primaryAttributes[a]);
+        return {
+          ...s, index: i, attrLabel: allAttrs.map(a => C.primaryAttributes[a].abbr).join("/"),
+          tooltip: [`<strong>${s.name}</strong>`, info?.desc, info?.uses ? `<em>${L("TOTT.Skill.Uses")}:</em> ${info.uses}` : null, s.source && s.source !== "manual" ? `<small>${L("TOTT.Skill.Source")}: ${s.source}</small>` : null].filter(Boolean).join("<br>")
+        };
+      }),
+      tooltip: [`${label}: 1d20 + ${sys.skills[k].die ?? "—"}`, sys.skills[k].flat ? `${L("TOTT.Skill.Flat")} ${signed(sys.skills[k].flat)}` : null, `${L("TOTT.Combat.CritRatio")} ${sys.skills[k].critSuccess}–20 / 1–${sys.skills[k].critFailure}`].filter(Boolean).join("<br>"),
       collapsed: this.collapsed.has(`skill-${k}`)
     }));
-    context.weaponProfs = Object.entries(C.weaponCategories).map(([k, label]) => ({ key: k, label, rank: sys.proficiencies.weapons[k] || 0, die: sys.profDice?.weapons?.[k], cost: actor.type === "character" ? actor.advancementCost("weaponProf", k) : 0 }));
-    context.armorProfs = Object.entries(C.armorProficiencies).map(([k, label]) => ({ key: k, label, rank: sys.proficiencies.armor[k] || 0, die: sys.profDice?.armor?.[k], cost: actor.type === "character" ? actor.advancementCost("armorProf", k) : 0 }));
-    context.movement = Object.entries(C.movementTypes).map(([k, label]) => ({ key: k, label, base: sys.movement[k].base, bonus: sys.movement[k].bonus, final: sys.movementFinal?.[k] ?? 0 })).filter(m => m.final || m.base || this.editMode);
+
+    /* Proficiencies */
+    context.weaponProfs = Object.entries(C.weaponCategories).map(([k, label]) => ({ key: k, label, rank: sys.proficiencies.weapons[k] || 0, die: sys.profDice?.weapons?.[k], cost: isChar ? actor.advancementCost("weaponProf", k) : 0 }));
+    context.armorProfs = Object.entries(C.armorProficiencies).map(([k, label]) => ({
+      key: k, label, rank: sys.proficiencies.armor[k] || 0, reduction: sys.profDice?.armorReduction?.[k] ?? 0,
+      cost: isChar ? actor.advancementCost("armorProf", k) : 0
+    }));
+
+    /* Movement & senses */
+    context.movement = Object.entries(C.movementTypes).map(([k, label]) => ({
+      key: k, label, base: sys.movement[k].base, bonus: sys.movement[k].bonus, final: sys.movementFinal?.[k] ?? 0,
+      tooltip: sys.breakdown?.movementTypes?.[k] ?? ""
+    })).filter(m => m.final || m.base || editMode);
+    context.senses = sys.sensesList ?? [];
+    context.senseEdit = Object.entries(C.allSenses).map(([k, label]) => ({ key: k, label, value: context.source.senses?.[k] ?? 0, desc: C.senseDescriptions?.[k] ?? "", vision: k in C.senseKeys }));
+
+    /* Resistances: two columns (damage types / conditions) with a state select. */
+    const drStates = Object.entries(C.drStates).map(([v, label]) => ({ value: Number(v), label })).sort((a, b) => b.value - a.value);
+    context.drStates = drStates;
+    context.damageDefenses = Object.entries(C.damageTypes).filter(([k, v]) => !v.healing && k !== "ammo").map(([k, v]) => ({
+      key: k, label: v.label, img: C.art.damage[k], value: Number(context.source.defenses.dr?.[k]) || 0,
+      final: sys.defenses.drFinal?.[k] ?? 0, dp: Number(context.source.defenses.dpTypes?.[k]) || 0,
+      stateLabel: C.drStates[String(Math.clamp(Math.round(sys.defenses.drFinal?.[k] ?? 0), -2, 2))]
+    }));
+    context.conditionDefenses = Object.entries(C.conditions).filter(([k]) => !["dead", "dying", "stable"].includes(k)).map(([k, c]) => ({
+      key: k, label: c.name, img: c.img, value: Number(context.source.defenses.conditionDefenses?.[k]) || 0,
+      final: sys.defenses.conditionFinal?.[k] ?? 0,
+      stateLabel: C.drStates[String(Math.clamp(Math.round(sys.defenses.conditionFinal?.[k] ?? 0), -2, 2))]
+    }));
     context.drList = sys.defenses.drList ?? [];
-    context.currencies = Object.entries(C.currencies).map(([k, c]) => ({ key: k, label: c.label, abbr: c.abbr, value: sys.currency[k] || 0 }));
+    context.conditionList = sys.defenses.conditionList ?? [];
+
+    /* Currency */
+    context.currencies = Object.entries(C.currencies).map(([k, c]) => ({
+      key: k, label: c.label, abbr: c.abbr, value: sys.currency[k] || 0, img: C.art.currency[k],
+      weight: Math.round((sys.currency[k] || 0) * c.weight * 1000) / 1000, tooltip: `${c.label}: ${c.weight} lb ${L("TOTT.Currency.PerCoin")}`
+    }));
+    context.coinWeight = sys.weights?.coins ?? 0;
+
+    /* Misc box */
+    context.misc = Object.entries(C.miscStats).map(([k, cfg]) => {
+      const m = sys.misc?.[k] ?? {};
+      const tbd = cfg.formula === null || m.value === null || m.value === undefined;
+      return { key: k, label: cfg.label, units: cfg.units, value: tbd ? null : m.value, tbd, formula: cfg.formula, tooltip: [cfg.formula ? `<strong>${cfg.formula}</strong>` : `<strong>${L("TOTT.Misc.TBD")}</strong>`, m.tooltip].filter(Boolean).join("<hr>") };
+    });
+
     this.#prepareItems(context);
     context.effects = this.#prepareEffects();
     context.enriched = {};
-    for (const path of ["details.biography", "details.appearance", "details.personality", "details.goals", "details.notes", "mount.notes"]) {
+    for (const path of ["details.biography", "details.appearance", "details.personality", "details.notes", "mount.notes", "erp.notes"]) {
       const v = foundry.utils.getProperty(sys, path);
       if (typeof v === "string") context.enriched[path.split(".").pop()] = await TE().enrichHTML(v, { relativeTo: actor, secrets: actor.isOwner });
     }
-    if (actor.type === "character") await this.#prepareCharacter(context);
+    if (isChar) await this.#prepareCharacter(context);
     return context;
   }
 
@@ -116,11 +207,24 @@ export class TotTActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     return context;
   }
 
+  /** Which tabs are shown (the ERP tab only when the world setting is on). */
+  _getTabList() {
+    return this.constructor.TAB_LIST.filter(t => !t.setting || game.settings.get("tott", t.setting));
+  }
+
+  _configureRenderParts(options) {
+    const parts = super._configureRenderParts(options);
+    for (const t of this.constructor.TAB_LIST) if (t.setting && !game.settings.get("tott", t.setting)) delete parts[t.id];
+    return parts;
+  }
+
   #tabs() {
     const tabs = {};
-    for (const t of this.constructor.TAB_LIST) {
+    const list = this._getTabList();
+    if (!list.some(t => t.id === this.tabGroups.primary)) this.tabGroups.primary = list[0]?.id;
+    for (const t of list) {
       const active = this.tabGroups.primary === t.id;
-      tabs[t.id] = { id: t.id, group: "primary", icon: t.icon, label: game.i18n.localize(t.label), active, cssClass: active ? "active" : "" };
+      tabs[t.id] = { id: t.id, group: "primary", icon: t.icon, label: L(t.label), active, cssClass: active ? "active" : "" };
     }
     return tabs;
   }
@@ -129,61 +233,184 @@ export class TotTActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     const sys = this.actor.system;
     const C = CONFIG.TOTT;
     const r = sys.resources;
-    const out = [{ key: "hp", label: C.resources.hp.label, abbr: "HP", value: r.hp.value, max: r.hp.max, temp: r.hp.temp, pct: r.hp.pct, state: r.hp.state, cls: "hp", tooltip: `Max = CON ${sys.attributes.con.score} + class rolls + purchased + bonus${r.exhaustion.value ? ` − Exhaustion ${r.exhaustion.value}` : ""}` }];
+    const out = [{
+      key: "hp", label: C.resources.hp.label, abbr: "HP", img: C.art.resources.hp, value: r.hp.value, max: r.hp.max, temp: r.hp.temp, pct: r.hp.pct, state: r.hp.state, cls: "hp",
+      tooltip: sys.breakdown?.hp ?? `Max = CON ${sys.attributes.con.score} + class rolls + purchased + bonus${r.exhaustion.value ? ` − Exhaustion ${r.exhaustion.value}` : ""}`
+    }];
     for (const k of C.accessResources) {
-      if (!sys.access?.[k] && !this.editMode) continue;
+      if (!sys.access?.[k] && !this.isEditMode) continue;
       const res = r[k];
       const max = k === "favor" ? null : res.max;
       out.push({
-        key: k, label: C.resources[k].label, abbr: C.resources[k].abbr, value: res.value, max, min: res.min,
+        key: k, label: C.resources[k].label, abbr: C.resources[k].abbr, img: C.art.resources[k], value: res.value, max, min: res.min,
         pct: max ? Math.clamp(Math.round((res.value / max) * 100), 0, 100) : 100, cls: k, tooltip: sys.breakdown?.[k] ?? "",
         die: k === "influence" ? res.die : null, burn: k === "mana" ? res.burn + res.permBurn : 0, committed: k === "spellpower" ? res.committed : 0
       });
     }
-    out.push({ key: "fatigue", label: "Fatigue", abbr: "FTG", value: r.fatigue.value, max: r.fatigue.max, pct: r.fatigue.max ? Math.clamp(Math.round((r.fatigue.value / r.fatigue.max) * 100), 0, 100) : 0, cls: "fatigue", tooltip: "Fatigue above max HP causes unconsciousness" });
-    out.push({ key: "exhaustion", label: "Exhaustion", abbr: "EXH", value: r.exhaustion.value, max: null, pct: 0, cls: "exhaustion", tooltip: "Exhaustion reduces maximum Hit-Points" });
+    out.push({ key: "fatigue", label: L("TOTT.Resource.Fatigue"), abbr: "FTG", value: r.fatigue.value, max: r.fatigue.max, pct: r.fatigue.max ? Math.clamp(Math.round((r.fatigue.value / r.fatigue.max) * 100), 0, 100) : 0, cls: "fatigue", tooltip: L("TOTT.Resource.FatigueHint") });
+    out.push({ key: "exhaustion", label: L("TOTT.Resource.Exhaustion"), abbr: "EXH", value: r.exhaustion.value, max: null, pct: 0, cls: "exhaustion", tooltip: L("TOTT.Resource.ExhaustionHint") });
     return out;
+  }
+
+  /* -------------------------------------------- */
+  /*  Items                                       */
+  /* -------------------------------------------- */
+
+  /** Description tooltip for an item row: quick notes + description text. */
+  #itemTooltip(i) {
+    const s = i.system;
+    const desc = plainText(s.description, 420);
+    const parts = [`<strong>${i.name}</strong>`];
+    if (s.quickNotes) parts.push(`<em>${s.quickNotes}</em>`);
+    if (desc) parts.push(desc);
+    if (i.type === "maneuver") {
+      const n = plainText(s.baseEffect, 200); const st = plainText(s.staminaEffect, 200);
+      if (n) parts.push(`<strong>${L("TOTT.Maneuver.Normal")}:</strong> ${n}`);
+      if (st) parts.push(`<strong>${L("TOTT.Maneuver.Stamina")}:</strong> ${st}`);
+    }
+    return parts.join("<br>");
+  }
+
+  #row(i) {
+    const C = CONFIG.TOTT;
+    const s = i.system;
+    const isPhysical = C.physicalTypes.includes(i.type);
+    const classes = [];
+    if (s.location === "equipped") classes.push("equipped");
+    if (s.damaged) classes.push("item-damaged");
+    if (s.broken) classes.push("item-broken");
+    if (s.disabled) classes.push("disabled");
+    return {
+      id: i.id, uuid: i.uuid, name: i.name, img: i.img, type: i.type, system: s,
+      granted: !!i.getFlag("tott", "sourceId"), sourceName: this.actor.items.get(i.getFlag("tott", "sourceId"))?.name ?? "",
+      equipped: s.location === "equipped", locationLabel: C.itemLocations[s.location] ?? "",
+      uses: s.uses?.max ? { value: s.uses.value, max: s.uses.max } : null,
+      note: s.quickNotes ?? "", tooltip: this.#itemTooltip(i),
+      nameStyle: isPhysical && s.craftColor && s.craftLevel !== "common" ? `color: ${s.craftColor}` : "",
+      craftLabel: isPhysical ? s.craftLabel : "",
+      rowClass: classes.join(" "), physical: isPhysical,
+      cells: this.#cells(i),
+      subtitle: this.#itemSubtitle(i)
+    };
+  }
+
+  /** Column cells per item type (5e: each list shows what that kind of item needs). */
+  #cells(i) {
+    const C = CONFIG.TOTT;
+    const s = i.system;
+    const act = (a) => a?.type && a.type !== "none" ? `${a.cost > 1 ? `${a.cost} ` : ""}${C.activationTypes[a.type] ?? a.type}` : "—";
+    const cost = (c) => c?.resource && c.resource !== "none" ? `${c.amount} ${C.resources[c.resource]?.abbr ?? c.resource}` : "—";
+    switch (i.type) {
+      case "feature": return [
+        { value: C.featureTypes[s.featureType] ?? "" },
+        { value: s.activationMode === "passive" ? L("TOTT.Feature.Passive") : act(s.activation) }
+      ];
+      case "ability": return [
+        { value: s.level || "—", cls: "num" },
+        { value: C.abilityClassifications[s.classification] ?? "" },
+        { value: act(s.activation) },
+        { value: cost(s.cost) }
+      ];
+      case "maneuver": return [
+        { value: s.level || "—", cls: "num" },
+        { value: C.maneuverSchools[s.school] ?? s.school },
+        { value: `${s.staminaCost}`, cls: "num", tooltip: L("TOTT.Maneuver.StaminaCost") },
+        { value: act(s.activation) }
+      ];
+      case "spell": return [
+        { value: s.levelLabel ?? s.level, cls: "num" },
+        { value: [s.schoolLabel, s.subschoolLabel].filter(Boolean).join(" · "), img: C.art.schools[s.school] },
+        { value: s.componentLabel || "—", tooltip: s.components?.materialText || "" },
+        { value: act(s.activation) },
+        { value: s.range?.value ? `${s.range.value} ${s.range.units}` : (C.rangeTypes?.[s.range?.type] ?? "—") }
+      ];
+      case "weapon": return [
+        { value: s.damageLabel || "—" },
+        { value: s.critLabel ?? "" },
+        { value: C.weaponHands[s.hands] ?? "" },
+        { value: s.final?.hpMax ? `${s.hpValue}/${s.final.hpMax}` : "—", cls: "num", tooltip: L("TOTT.Item.HP") }
+      ];
+      case "armor": return [
+        { value: C.armorCategories[s.category] ?? "" },
+        { value: s.final?.ac ?? s.ac ?? 0, cls: "num" },
+        { value: s.final?.dp ?? 0, cls: "num" },
+        { value: s.final?.hpMax ? `${s.hpValue}/${s.final.hpMax}` : "—", cls: "num" }
+      ];
+      case "equipment": case "material": return [
+        { value: i.type === "material" ? (C.materialCategories[s.category] ?? "") : (C.equipmentTypes[s.equipmentType] ?? "") },
+        { value: `<input class="item-qty" type="number" value="${Number(s.quantity) || 0}" data-item-field="system.quantity" min="0">`, cls: "num", html: true },
+        { value: Math.round(((s.final?.weight ?? s.weight) * (s.quantity || 0)) * 100) / 100, cls: "num" }
+      ];
+    }
+    return [];
+  }
+
+  /** Header labels for each list's extra columns. */
+  static COLUMNS = {
+    feature: ["TOTT.Column.Type", "TOTT.Column.Activation"],
+    ability: ["TOTT.Column.Level", "TOTT.Column.Type", "TOTT.Column.Activation", "TOTT.Column.Cost"],
+    maneuver: ["TOTT.Column.Level", "TOTT.Column.School", "TOTT.Column.Stamina", "TOTT.Column.Activation"],
+    spell: ["TOTT.Column.Level", "TOTT.Column.School", "TOTT.Column.Components", "TOTT.Column.Activation", "TOTT.Column.Range"],
+    weapon: ["TOTT.Column.Damage", "TOTT.Column.Crit", "TOTT.Column.Hands", "TOTT.Column.HP"],
+    armor: ["TOTT.Column.Category", "TOTT.Column.AC", "TOTT.Column.DP", "TOTT.Column.HP"],
+    equipment: ["TOTT.Column.Type", "TOTT.Column.Qty", "TOTT.Column.Weight"],
+    material: ["TOTT.Column.Category", "TOTT.Column.Qty", "TOTT.Column.Weight"]
+  };
+
+  /** A list block for the item-table partial. */
+  #table(type, label, rows, extra = {}) {
+    return {
+      type, label, rows, create: this.isEditable, columns: (TotTActorSheet.COLUMNS[type] ?? []).map(l => L(l)),
+      showUses: rows.some(r => r.uses), ...extra,
+      get span() { return 4 + this.columns.length + (this.showUses ? 1 : 0); }
+    };
   }
 
   #prepareItems(context) {
     const C = CONFIG.TOTT;
-    const items = [...this.actor.items].sort((a, b) => (a.sort || 0) - (b.sort || 0));
+    const items = [...this.actor.items];
     const by = (t) => items.filter(i => i.type === t);
-    const row = (i) => ({
-      id: i.id, uuid: i.uuid, name: i.name, img: i.img, type: i.type, system: i.system,
-      granted: !!i.getFlag("tott", "sourceId"), sourceName: this.actor.items.get(i.getFlag("tott", "sourceId"))?.name ?? "",
-      equipped: i.system.location === "equipped", locationLabel: C.itemLocations[i.system.location] ?? "",
-      uses: i.system.uses?.max ? `${i.system.uses.value}/${i.system.uses.max}` : "",
-      subtitle: this.#itemSubtitle(i)
-    });
+    const row = (i) => this.#row(i);
+    const sortName = (a, b) => a.name.localeCompare(b.name, game.i18n.lang);
     context.race = by("race")[0] ? row(by("race")[0]) : null;
-    context.classes = by("class").map(row);
+    context.classes = by("class").sort(sortName).map(row);
     context.backgrounds = by("background").map(row);
     context.professions = by("profession").map(row);
     context.factions = by("faction").map(row);
-    context.weapons = by("weapon").map(row);
-    context.armor = by("armor").map(row);
-    context.equipment = by("equipment").map(row);
+    const weapons = by("weapon").sort(sortName).map(row);
+    const armor = by("armor").sort(sortName).map(row);
+    const equipment = by("equipment").sort(sortName).map(row);
+    const materials = by("material").sort(sortName).map(row);
+    context.weapons = weapons;
+    context.armor = armor;
+    context.weaponTable = this.#table("weapon", L("TOTT.Combat.Weapons"), weapons, { weapon: true });
+    context.armorTable = this.#table("armor", L("TOTT.Combat.Armor"), armor);
     context.inventory = [
-      { key: "weapon", label: "TYPES.Item.weapon", items: context.weapons },
-      { key: "armor", label: "TYPES.Item.armor", items: context.armor },
-      { key: "equipment", label: "TYPES.Item.equipment", items: context.equipment }
+      this.#table("weapon", L("TYPES.Item.weapon"), weapons),
+      this.#table("armor", L("TYPES.Item.armor"), armor),
+      this.#table("equipment", L("TYPES.Item.equipment"), equipment),
+      this.#table("material", L("TYPES.Item.material"), materials)
     ];
-    context.equippedWeapons = context.weapons.filter(w => w.equipped);
-    context.equippedArmor = context.armor.filter(w => w.equipped);
-    const features = by("feature").map(row);
-    context.featureGroups = Object.entries(C.featureTypes).map(([k, label]) => ({ key: k, label, items: features.filter(f => f.system.featureType === k) })).filter(g => g.items.length);
-    context.features = features;
-    context.maneuvers = by("maneuver").map(row);
-    context.abilities = by("ability").map(row);
-    const spells = by("spell").map(row);
-    context.spellGroups = Object.entries(C.spellTypes).map(([k, label]) => {
+    context.equippedWeapons = weapons.filter(w => w.equipped);
+
+    const features = by("feature").sort(sortName).map(row);
+    context.featureTables = Object.entries(C.featureTypes).map(([k, label]) => {
+      const list = features.filter(f => f.system.featureType === k);
+      return list.length ? this.#table("feature", label, list, { create: false }) : null;
+    }).filter(Boolean);
+    context.featureCount = features.length;
+    const maneuvers = by("maneuver").sort(byLevelName).map(row);
+    const abilities = by("ability").sort(byLevelName).map(row);
+    const spells = by("spell").sort(byLevelName).map(row);
+    context.abilityTable = this.#table("ability", L("TOTT.Powers.Abilities"), abilities);
+    context.maneuverTable = this.#table("maneuver", L("TOTT.Powers.Maneuvers"), maneuvers);
+    context.spellTables = Object.entries(C.spellTypes).map(([k, label]) => {
       const list = spells.filter(s => s.system.spellType === k);
-      const levels = [...new Set(list.map(s => s.system.level))].sort((a, b) => a - b).map(l => ({ level: l, label: C.spellLevels[l], spells: list.filter(s => s.system.level === l) }));
-      return { key: k, label, levels, count: list.length };
-    }).filter(g => g.count);
-    context.spells = spells;
-    context.usable = [...context.equippedWeapons, ...context.maneuvers, ...context.abilities.filter(a => a.system.classification !== "passive"), ...spells.filter(s => s.system.spellType !== "eldritch" || s.system.prepared)];
+      return list.length ? this.#table("spell", label, list, { create: false, eldritch: k === "eldritch" }) : null;
+    }).filter(Boolean);
+    context.spellCount = spells.length;
+    context.usable = [...context.equippedWeapons, ...maneuvers, ...abilities.filter(a => a.system.classification !== "passive"),
+      ...features.filter(f => f.system.activationMode !== "passive"), ...spells.filter(s => s.system.spellType !== "eldritch" || s.system.prepared)];
   }
 
   #itemSubtitle(i) {
@@ -191,11 +418,13 @@ export class TotTActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     const s = i.system;
     switch (i.type) {
       case "weapon": return [s.damageLabel, `Crit ${s.critLabel}`, C.weaponHands[s.hands]].filter(Boolean).join(" · ");
-      case "armor": return [C.armorCategories[s.category], s.ac ? `AC ${s.ac}` : null, s.dp ? `DP ${s.dp}` : null, s.cp ? `CP ${s.cp}` : null].filter(Boolean).join(" · ");
-      case "spell": return [C.spellTypes[s.spellType], s.levelLabel, s.componentLabel].filter(Boolean).join(" · ");
+      case "armor": return [C.armorCategories[s.category], s.final?.ac ? `AC ${s.final.ac}` : null, s.final?.dp ? `DP ${s.final.dp}` : null].filter(Boolean).join(" · ");
+      case "spell": return [s.levelLabel, s.schoolLabel, s.componentLabel].filter(Boolean).join(" · ");
       case "maneuver": return [C.maneuverSchools[s.school], `${s.staminaCost} STA`].join(" · ");
       case "class": return s.summary;
       case "race": return s.summary;
+      case "background": return C.backgroundCategories?.[s.category] ?? s.category ?? "";
+      case "profession": return [C.professionCompetency[s.competency]?.label, s.dailyWage ? `${s.dailyWage} IP/day` : null].filter(Boolean).join(" · ");
       case "feature": return C.featureTypes[s.featureType] ?? "";
       case "ability": return [C.abilityClassifications[s.classification], C.activationTypes[s.activation?.type]].filter(Boolean).join(" · ");
       case "equipment": return C.equipmentTypes[s.equipmentType] ?? "";
@@ -207,6 +436,7 @@ export class TotTActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   #prepareEffects() {
     const cats = { temporary: [], passive: [], inactive: [] };
     for (const e of this.actor.allApplicableEffects()) {
+      if (e.statuses?.size && [...e.statuses].some(s => CONFIG.TOTT.conditions[s]) && e.parent === this.actor && !e.changes?.length) continue;
       const d = { id: e.id, uuid: e.uuid, name: e.name, img: e.img, disabled: e.disabled, suppressed: e.isSuppressed, source: e.parent === this.actor ? "" : e.parent?.name, parentId: e.parent === this.actor ? "" : e.parent?.id };
       if (e.disabled || e.isSuppressed) cats.inactive.push(d);
       else if (e.isTemporary) cats.temporary.push(d);
@@ -225,11 +455,42 @@ export class TotTActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       tiers: r.tiers.map((t, i) => ({ value: t, owned: i < (sys.invest[k] || 0) }))
     }));
     context.classAdvance = context.classes.map(c => ({ ...c, cost: actor.advancementCost("classLevel", c.id), canLevel: c.system.levels < c.system.maxLevel }));
+    context.actionAdvance = C.actionPurchase.types.map(k => ({ key: k, label: C.actionTypes[k].label, purchased: sys.actions[k].purchased || 0, max: sys.actionMax?.[k] ?? 0, cost: C.actionPurchase.cost }));
     context.history = (sys.history ?? []).map((h, i) => ({ ...h, index: i })).reverse();
     context.mountsLinked = (await Promise.all((sys.mounts ?? []).map(u => fromUuid(u)))).filter(Boolean).map(a => ({ uuid: a.uuid, name: a.name, img: a.img, hp: a.system.resources?.hp }));
     context.propertiesLinked = (await Promise.all((sys.properties ?? []).map(u => fromUuid(u)))).filter(Boolean).map(a => ({ uuid: a.uuid, name: a.name, img: a.img, type: C.structureTypes[a.system.structureType] }));
-    context.lifeStages = Object.fromEntries(C.lifeStages.map(k => [k, C.lifeStageLabels[k]]));
+
+    /* Character details */
+    context.sexes = C.sexes;
+    context.sexualities = C.sexualities;
+    context.alignments = C.alignments;
+    context.lifeStageLabel = sys.lifeStageLabel ?? "";
+    context.lifeStageDead = sys.lifeStage === "dead";
+    context.sexRulesOn = game.settings.get("tott", "sexModifiers");
+
+    /* Languages: native (race / background) are free; others cost 100 XP each to speak and to read/write. */
+    const native = new Set(sys.languageInfo?.native ?? []);
+    const spoken = new Set(sys.languages?.spoken ?? []);
+    const written = new Set(sys.languages?.written ?? []);
+    context.languages = Object.entries(C.languages).map(([k, l]) => ({
+      key: k, label: l.label, speakers: l.speakers, native: native.has(k),
+      spoken: native.has(k) || spoken.has(k), written: native.has(k) || written.has(k),
+      boughtSpoken: spoken.has(k), boughtWritten: written.has(k)
+    }));
+    context.knownLanguages = context.languages.filter(l => l.spoken || l.written);
+    context.languageCost = C.languageCost;
+    context.langFree = game.user.isGM && this.isEditMode;
+    context.languageInfo = sys.languageInfo ?? { extraSpoken: 0, extraWritten: 0 };
+
+    /* Fame and relationships (Chapter 15.9) */
+    context.fame = Object.entries(C.fame).map(([k, f]) => ({ key: k, ...f, value: context.source.reputation?.[k] ?? 0 }));
+    context.standings = Object.entries(C.standings).map(([v, s]) => ({ value: Number(v), label: `${Number(v) > 0 ? "+" : ""}${v} ${s.label}`, desc: s.desc })).sort((a, b) => b.value - a.value);
+    context.relationships = (context.source.relationships ?? []).map((r, i) => ({
+      ...r, index: i, standingDesc: C.standings[String(r.standing)]?.desc ?? "", isFaction: r.kind === "faction",
+      img: r.img || (r.kind === "faction" ? "icons/svg/castle.svg" : "icons/svg/mystery-man.svg")
+    }));
     context.relationshipTypes = C.relationshipTypes;
+    context.erpEnabled = game.settings.get("tott", "erp");
   }
 
   /* -------------------------------------------- */
@@ -262,13 +523,6 @@ export class TotTActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     ];
   }
 
-  /** Arrays submitted from the form arrive as numeric-keyed objects. */
-  _processFormData(event, form, formData) {
-    const data = super._processFormData(event, form, formData);
-    fixArrays(data, this.actor.toObject());
-    return data;
-  }
-
   /* -------------------------------------------- */
   /*  Drag & Drop                                 */
   /* -------------------------------------------- */
@@ -277,16 +531,18 @@ export class TotTActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     if (!this.actor.isOwner) return null;
     if (this.actor.uuid === item.parent?.uuid) return super._onDropItem?.(event, item) ?? null;
     const actor = this.actor;
+    // Factions dropped on a character become relationships (Roleplay tab).
+    if (item.type === "faction" && actor.type === "character") return this.#addRelationship(item, "faction");
     const allowed = this.constructor.ALLOWED_ITEMS;
     if (allowed && !allowed.includes(item.type)) {
-      ui.notifications.warn(game.i18n.format("TOTT.Warn.ItemNotAllowed", { type: game.i18n.localize(CONFIG.Item.typeLabels[item.type]) }));
+      ui.notifications.warn(game.i18n.format("TOTT.Warn.ItemNotAllowed", { type: L(CONFIG.Item.typeLabels[item.type]) }));
       return null;
     }
     // Race: replace existing.
     if (item.type === "race") {
       const existing = actor.items.find(i => i.type === "race");
       if (existing) {
-        const ok = await DialogV2.confirm({ window: { title: game.i18n.localize("TOTT.Race.Replace") }, content: `<p>${game.i18n.format("TOTT.Race.ReplaceText", { old: existing.name, new: item.name })}</p>` });
+        const ok = await DialogV2.confirm({ window: { title: L("TOTT.Race.Replace") }, content: `<p>${game.i18n.format("TOTT.Race.ReplaceText", { old: existing.name, new: item.name })}</p>` });
         if (!ok) return null;
         await existing.delete();
       }
@@ -299,13 +555,19 @@ export class TotTActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
         return same.levelUp();
       }
     }
+    // Feats bought from a compendium by players go through the XP purchase.
+    if (item.type === "feature" && item.system.featureType === "feat" && actor.type === "character" && !game.user.isGM && item.pack && item.system.xpCost) {
+      return actor.purchaseAdvancement("feat", item.uuid);
+    }
     const data = item.toObject();
-    if (CONFIG.TOTT.physicalTypes.includes(item.type)) data.system.location = "carried";
+    const C = CONFIG.TOTT;
+    if (C.physicalTypes.includes(item.type)) data.system.location = "carried";
     if (item.type === "class" && actor.type === "character") { data.system.levels = 1; data.system.hpRolls = []; }
+    foundry.utils.setProperty(data, "_stats.compendiumSource", item.uuid);
     // Stack identical physical items.
-    if (CONFIG.TOTT.physicalTypes.includes(item.type)) {
-      const stack = actor.items.find(i => i.type === item.type && i.name === item.name && i.system.location !== "equipped" && i.getFlag("core", "sourceId") === item.uuid);
-      if (stack && item.type === "equipment") return stack.update({ "system.quantity": stack.system.quantity + (data.system.quantity || 1) });
+    if (["equipment", "material"].includes(item.type)) {
+      const stack = actor.items.find(i => i.type === item.type && i.name === item.name && i.system.location !== "equipped" && (i._stats?.compendiumSource === item.uuid || i.getFlag("core", "sourceId") === item.uuid));
+      if (stack) return stack.update({ "system.quantity": stack.system.quantity + (data.system.quantity || 1) });
     }
     return Item.implementation.create(data, { parent: actor });
   }
@@ -322,9 +584,16 @@ export class TotTActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       list.add(dropped.uuid);
       return this.actor.update({ "system.properties": [...list] });
     }
-    // Relationship with another character/NPC.
-    const rel = foundry.utils.deepClone(this.actor.system.relationships);
-    if (!rel.some(r => r.uuid === dropped.uuid)) rel.push({ name: dropped.name, uuid: dropped.uuid, type: "contact", attitude: 0, notes: "" });
+    return this.#addRelationship(dropped, "actor");
+  }
+
+  /** Link an actor or faction as a relationship with its own Standing and fame values. */
+  async #addRelationship(doc, kind) {
+    if (doc.uuid === this.actor.uuid) return null;
+    const rel = foundry.utils.deepClone(this.actor.toObject().system.relationships ?? []);
+    if (rel.some(r => r.uuid === doc.uuid)) return ui.notifications.info(game.i18n.format("TOTT.Relationships.Already", { name: doc.name }));
+    rel.push({ name: doc.name, uuid: doc.uuid, img: doc.img, kind, type: kind === "faction" ? "ally" : "contact", standing: 0, notoriety: 0, renown: 0, reputation: 0, attitude: 0, notes: "" });
+    this.tabGroups.primary = "roleplay";
     return this.actor.update({ "system.relationships": rel });
   }
 
@@ -341,7 +610,7 @@ export class TotTActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     if (!item) return;
     const children = this.actor.grantedBy(item.id);
     const extra = children.length ? `<p>${game.i18n.format("TOTT.Item.DeleteChildren", { n: children.length })}</p><ul>${children.map(c => `<li>${c.name}</li>`).join("")}</ul>` : "";
-    const ok = await DialogV2.confirm({ window: { title: `${game.i18n.localize("TOTT.Item.Delete")}: ${item.name}` }, content: `<p>${game.i18n.localize("TOTT.Item.DeleteConfirm")}</p>${extra}` });
+    const ok = await DialogV2.confirm({ window: { title: `${L("TOTT.Item.Delete")}: ${item.name}` }, content: `<p>${L("TOTT.Item.DeleteConfirm")}</p>${extra}` });
     if (ok) await item.delete();
   }
 
@@ -351,7 +620,6 @@ export class TotTActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
 
   static #onTab(event, target) {
     this.tabGroups.primary = target.dataset.tab;
-    this.changeTab?.(target.dataset.tab, "primary", { force: true });
     this.render();
   }
 
@@ -366,14 +634,30 @@ export class TotTActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       case "subskill": return a.rollSkill(key, { subSkill: sub, event });
       case "hitDie": return a.rollHitDie(Number(key) || null);
       case "initiative": return a.rollInitiative({ createCombatants: true, rerollInitiative: true });
-      case "success": return a.rollSuccess(Number(key) || 1, { event });
+      case "success": return a.successDialog();
       case "influence": {
         const die = a.system.resources.influence.die;
         if (!die) return ui.notifications.warn(game.i18n.format("TOTT.Warn.NotEnough", { resource: "Influence" }));
-        return performRoll({ actor: a, parts: [die], rollType: "generic", isD20: false, skipDialog: !event.ctrlKey, title: game.i18n.localize("TOTT.Resource.InfluenceDie") });
+        return performRoll({ actor: a, parts: [die], rollType: "generic", isD20: false, skipDialog: !event.ctrlKey, title: L("TOTT.Resource.InfluenceDie") });
       }
       case "formula": return performRoll({ actor: a, parts: [key], rollType: "generic", title: target.dataset.label ?? key, event });
     }
+  }
+
+  static #onSuccessDialog() { return this.actor.successDialog(); }
+
+  /** Post a Misc statistic to chat. */
+  static #onMiscCard(event, target) {
+    const k = target.dataset.key;
+    const cfg = CONFIG.TOTT.miscStats[k];
+    const m = this.actor.system.misc?.[k] ?? {};
+    if (!cfg) return;
+    const tbd = cfg.formula === null || m.value === null || m.value === undefined;
+    const value = tbd ? L("TOTT.Misc.TBD") : `${m.value}${cfg.units ? ` ${cfg.units}` : ""}`;
+    return postInfoCard({
+      actor: this.actor, title: cfg.label, subtitle: value,
+      description: `<p><strong>${L("TOTT.Misc.Formula")}:</strong> ${cfg.formula ?? L("TOTT.Misc.NoFormula")}</p>${m.tooltip ? `<p>${m.tooltip}</p>` : ""}<p class="hint">${cfg.source}</p>`
+    });
   }
 
   static #onItemUse(event, target) { return this.#item(target)?.use({ event }); }
@@ -383,9 +667,17 @@ export class TotTActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   static #onItemDelete(event, target) { return this.#deleteItem(this.#item(target)); }
   static #onItemPrepare(event, target) { return this.#item(target)?.togglePrepared(); }
 
+  /** Click a uses counter: −1 (right-click or shift: +1). */
+  static async #onItemUses(event, target) {
+    const item = this.#item(target);
+    if (!item?.system.uses?.max) return;
+    const delta = event.shiftKey ? 1 : -1;
+    return item.update({ "system.uses.value": Math.clamp(item.system.uses.value + delta, 0, item.system.uses.max) });
+  }
+
   static async #onItemCreate(event, target) {
     const type = target.dataset.type;
-    const data = { name: game.i18n.format("TOTT.Item.New", { type: game.i18n.localize(CONFIG.Item.typeLabels[type]) }), type, system: {} };
+    const data = { name: game.i18n.format("TOTT.Item.New", { type: L(CONFIG.Item.typeLabels[type]) }), type, system: {} };
     if (target.dataset.subtype) foundry.utils.setProperty(data.system, target.dataset.subfield, target.dataset.subtype);
     const [item] = await this.actor.createEmbeddedDocuments("Item", [data]);
     item?.sheet.render(true);
@@ -410,8 +702,15 @@ export class TotTActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     return this.actor.toggleStatusEffect(target.dataset.condition);
   }
 
+  static async #onConditionStack(event, target) {
+    const id = target.dataset.condition;
+    const delta = Number(target.dataset.delta) || 0;
+    const cur = this.actor.getConditionStacks(id);
+    return this.actor.setConditionStacks(id, Math.max(0, cur + delta));
+  }
+
   static async #onEffectCreate(event, target) {
-    const [e] = await this.actor.createEmbeddedDocuments("ActiveEffect", [{ name: game.i18n.localize("TOTT.Effect.New"), img: "icons/svg/aura.svg", origin: this.actor.uuid, disabled: target.dataset.category === "inactive" }]);
+    const [e] = await this.actor.createEmbeddedDocuments("ActiveEffect", [{ name: L("TOTT.Effect.New"), img: "icons/svg/aura.svg", origin: this.actor.uuid, disabled: target.dataset.category === "inactive" }]);
     e?.sheet.render(true);
   }
 
@@ -437,12 +736,44 @@ export class TotTActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   static async #onPurchase(event, target) {
     const { kind, key } = target.dataset;
     const cost = this.actor.advancementCost(kind, key);
-    const ok = event.shiftKey || await DialogV2.confirm({ window: { title: game.i18n.localize("TOTT.Advancement.Purchase") }, content: `<p>${game.i18n.format("TOTT.Advancement.Confirm", { cost, available: this.actor.system.details.xp.available })}</p>` });
+    const ok = event.shiftKey || await DialogV2.confirm({ window: { title: L("TOTT.Advancement.Purchase") }, content: `<p>${game.i18n.format("TOTT.Advancement.Confirm", { cost, available: this.actor.system.details.xp.available })}</p>` });
     if (ok) return this.actor.purchaseAdvancement(kind, key);
   }
 
+  /** Buy a language: speaking and reading/writing are bought separately (100 XP each). */
+  static async #onPurchaseLanguage(event, target) {
+    const { key, mode } = target.dataset;
+    const actor = this.actor;
+    const C = CONFIG.TOTT;
+    if (game.user.isGM && this.isEditMode) {
+      const list = new Set(actor.system.languages?.[mode] ?? []);
+      if (list.has(key)) list.delete(key); else list.add(key);
+      return actor.update({ [`system.languages.${mode}`]: [...list] });
+    }
+    const label = `${C.languages[key]?.label} (${L(mode === "written" ? "TOTT.Language.Written" : "TOTT.Language.Spoken")})`;
+    const ok = event.shiftKey || await DialogV2.confirm({
+      window: { title: L("TOTT.Language.Buy") },
+      content: `<p><strong>${label}</strong></p><p>${game.i18n.format("TOTT.Advancement.Confirm", { cost: C.languageCost, available: actor.system.details.xp.available })}</p>`
+    });
+    if (ok) return actor.purchaseAdvancement("language", key, { name: mode });
+  }
+
+  /** Open the compendium browser in purchase mode, preset to feats. */
+  static async #onPurchaseFeat() {
+    const { default: CompendiumBrowser } = await import("../apps/compendium-browser.mjs");
+    return CompendiumBrowser.open({ actor: this.actor, mode: "purchase", preset: {
+      docType: "Item", itemType: "feature",
+      criteria: [{ path: "system.featureType", op: "eq", value: "feat" }, { path: "system.xpCost", op: "gt", value: "0" }]
+    } });
+  }
+
+  static async #onOpenBrowser(event, target) {
+    const { default: CompendiumBrowser } = await import("../apps/compendium-browser.mjs");
+    return CompendiumBrowser.open({ preset: { docType: "Item", itemType: target.dataset.type ?? "" } });
+  }
+
   static async #onReverse(event, target) {
-    const ok = await DialogV2.confirm({ window: { title: game.i18n.localize("TOTT.Advancement.Reverse") }, content: `<p>${game.i18n.localize("TOTT.Advancement.ReverseConfirm")}</p>` });
+    const ok = await DialogV2.confirm({ window: { title: L("TOTT.Advancement.Reverse") }, content: `<p>${L("TOTT.Advancement.ReverseConfirm")}</p>` });
     if (ok) return this.actor.reverseAdvancement(Number(target.dataset.index));
   }
 
@@ -454,32 +785,34 @@ export class TotTActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     const known = new Set(actor.system.skills[cat].list.map(s => s.name.toLowerCase()));
     const options = (C.subSkills[cat] ?? []).filter(([n]) => !known.has(n.toLowerCase())).map(([n, attrs]) => `<option value="${n}">${n} (${attrs.map(a => C.primaryAttributes[a]?.abbr ?? a).join("/")})</option>`).join("");
     const attrOpts = Object.entries(C.primaryAttributes).map(([k, a]) => `<option value="${k}">${a.label}</option>`).join("");
-    const isPurchase = actor.type === "character" && !this.editMode;
+    const isPurchase = actor.type === "character" && !this.isEditMode;
     const cost = actor.type === "character" ? actor.advancementCost("subSkill", cat) : 0;
     const result = await DialogV2.prompt({
-      window: { title: `${C.skillCategories[cat]}: ${game.i18n.localize("TOTT.Skill.Add")}` },
-      content: `<div class="form-group"><label>${game.i18n.localize("TOTT.Skill.Choose")}</label><select name="name"><option value="">—</option>${options}</select></div>
-        <div class="form-group"><label>${game.i18n.localize("TOTT.Skill.Custom")}</label><input type="text" name="custom"></div>
-        <div class="form-group"><label>${game.i18n.localize("TOTT.Skill.Attribute")}</label><select name="attr"><option value="">${game.i18n.localize("TOTT.Skill.Default")}</option>${attrOpts}</select></div>
+      window: { title: `${C.skillCategories[cat]}: ${L("TOTT.Skill.Add")}` },
+      content: `<div class="form-group"><label>${L("TOTT.Skill.Choose")}</label><select name="name"><option value="">—</option>${options}</select></div>
+        <div class="form-group"><label>${L("TOTT.Skill.Custom")}</label><input type="text" name="custom"></div>
+        <div class="form-group"><label>${L("TOTT.Skill.Attribute")}</label><select name="attr"><option value="">${L("TOTT.Skill.Default")}</option>${attrOpts}</select></div>
         ${isPurchase ? `<p class="hint">${game.i18n.format("TOTT.Advancement.Cost", { cost, available: actor.system.details.xp.available })}</p>` : ""}`,
-      ok: { label: game.i18n.localize(isPurchase ? "TOTT.Advancement.Purchase" : "TOTT.Skill.Add"), callback: (ev, btn) => ({ name: btn.form.elements.custom.value.trim() || btn.form.elements.name.value, attr: btn.form.elements.attr.value }) },
+      ok: { label: L(isPurchase ? "TOTT.Advancement.Purchase" : "TOTT.Skill.Add"), callback: (ev, btn) => ({ name: btn.form.elements.custom.value.trim() || btn.form.elements.name.value, attr: btn.form.elements.attr.value }) },
       rejectClose: false
     });
     if (!result?.name) return;
     if (isPurchase) return actor.purchaseAdvancement("subSkill", cat, { name: result.name, attr: result.attr });
     const def = (C.subSkills[cat] ?? []).find(([n]) => n === result.name);
-    const list = [...actor.system.skills[cat].list, { name: result.name, attr: result.attr || def?.[1]?.[0] || "", source: "manual" }];
+    const list = [...actor.toObject().system.skills[cat].list, { name: result.name, attr: result.attr || def?.[1]?.join(",") || "", source: "manual" }];
     return actor.update({ [`system.skills.${cat}.list`]: list });
   }
 
   static async #onRemoveSubSkill(event, target) {
     const cat = target.dataset.key;
     const idx = Number(target.dataset.index);
-    const list = this.actor.system.skills[cat].list.filter((_, i) => i !== idx);
+    const list = this.actor.toObject().system.skills[cat].list.filter((_, i) => i !== idx);
     return this.actor.update({ [`system.skills.${cat}.list`]: list });
   }
 
   static async #onGenerateAttributes() {
+    const gen = this.actor.system.generation;
+    if (!game.user.isGM && gen?.used && !gen?.unlocked) return ui.notifications.warn(L("TOTT.Generation.Once"));
     const { default: AttributeGenerator } = await import("../apps/attribute-generator.mjs");
     return new AttributeGenerator({ actor: this.actor }).render({ force: true });
   }
@@ -531,18 +864,13 @@ export class TotTActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   static async #onAwardXP() {
     if (!game.user.isGM) return;
     const result = await DialogV2.prompt({
-      window: { title: game.i18n.localize("TOTT.XP.Award") },
-      content: `<div class="form-group"><label>${game.i18n.localize("TOTT.XP.Amount")}</label><input type="number" name="amount" value="100" autofocus></div>
-        <div class="form-group"><label>${game.i18n.localize("TOTT.XP.Pending")}</label><input type="checkbox" name="pending" checked></div>`,
+      window: { title: L("TOTT.XP.Award") },
+      content: `<div class="form-group"><label>${L("TOTT.XP.Amount")}</label><input type="number" name="amount" value="100" autofocus></div>
+        <div class="form-group"><label>${L("TOTT.XP.Pending")}</label><input type="checkbox" name="pending" checked></div>`,
       ok: { callback: (ev, btn) => ({ amount: Number(btn.form.elements.amount.value) || 0, pending: btn.form.elements.pending.checked }) },
       rejectClose: false
     });
     if (result?.amount) return this.actor.awardXP(result.amount, { pending: result.pending });
-  }
-
-  static #onToggleEdit() {
-    this.editMode = !this.editMode;
-    this.render();
   }
 
   static #onCollapse(event, target) {
@@ -568,7 +896,8 @@ export class TotTCharacterSheet extends TotTActorSheet {
     { id: "character", icon: "fa-solid fa-id-card", label: "TOTT.Tab.Character" },
     { id: "roleplay", icon: "fa-solid fa-masks-theater", label: "TOTT.Tab.Roleplay" },
     { id: "advancement", icon: "fa-solid fa-arrow-trend-up", label: "TOTT.Tab.Advancement" },
-    { id: "effects", icon: "fa-solid fa-bolt", label: "TOTT.Tab.Effects" }
+    { id: "effects", icon: "fa-solid fa-bolt", label: "TOTT.Tab.Effects" },
+    { id: "erp", icon: "fa-solid fa-heart", label: "TOTT.Tab.ERP", setting: "erp" }
   ];
   static PARTS = {
     header: { template: `${T}/parts/header.hbs` },
@@ -582,7 +911,8 @@ export class TotTCharacterSheet extends TotTActorSheet {
     character: { template: `${T}/parts/character.hbs`, scrollable: [""] },
     roleplay: { template: `${T}/parts/roleplay.hbs`, scrollable: [""] },
     advancement: { template: `${T}/parts/advancement.hbs`, scrollable: [""] },
-    effects: { template: `${T}/parts/effects.hbs`, scrollable: [""] }
+    effects: { template: `${T}/parts/effects.hbs`, scrollable: [""] },
+    erp: { template: `${T}/parts/erp.hbs`, scrollable: [""] }
   };
 }
 
@@ -591,7 +921,7 @@ export class TotTCharacterSheet extends TotTActorSheet {
 /* -------------------------------------------- */
 
 export class TotTNPCSheet extends TotTActorSheet {
-  static DEFAULT_OPTIONS = { classes: ["npc"], position: { width: 800, height: 780 } };
+  static DEFAULT_OPTIONS = { classes: ["npc"], position: { width: 820, height: 800 } };
   static TAB_LIST = [
     { id: "npc", icon: "fa-solid fa-skull", label: "TOTT.Tab.Main" },
     { id: "attributes", icon: "fa-solid fa-dumbbell", label: "TOTT.Tab.Attributes" },
@@ -612,6 +942,14 @@ export class TotTNPCSheet extends TotTActorSheet {
     equipment: { template: `${T}/parts/equipment.hbs`, scrollable: [""] },
     effects: { template: `${T}/parts/effects.hbs`, scrollable: [""] }
   };
+
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
+    const C = CONFIG.TOTT;
+    context.creatureTypeOptions = { ...Object.fromEntries(Object.entries(C.folkTypes).sort((a, b) => a[1].localeCompare(b[1]))), ...Object.fromEntries(Object.entries(C.creatureTypes).sort((a, b) => a[1].localeCompare(b[1]))) };
+    context.alignments = C.alignments;
+    return context;
+  }
 }
 
 /* -------------------------------------------- */
@@ -619,8 +957,8 @@ export class TotTNPCSheet extends TotTActorSheet {
 /* -------------------------------------------- */
 
 export class TotTMountSheet extends TotTActorSheet {
-  static DEFAULT_OPTIONS = { classes: ["mount"], position: { width: 780, height: 760 } };
-  static ALLOWED_ITEMS = ["weapon", "armor", "equipment", "feature", "ability", "maneuver", "race"];
+  static DEFAULT_OPTIONS = { classes: ["mount"], position: { width: 800, height: 780 } };
+  static ALLOWED_ITEMS = ["weapon", "armor", "equipment", "material", "feature", "ability", "maneuver", "race"];
   static TAB_LIST = [
     { id: "mount", icon: "fa-solid fa-horse", label: "TOTT.Tab.Main" },
     { id: "attributes", icon: "fa-solid fa-dumbbell", label: "TOTT.Tab.Attributes" },

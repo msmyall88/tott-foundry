@@ -3,16 +3,18 @@
   "_key": "!items!mfMEL93pPOjFxyXC",
   "name": "Butterfly Dagger",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/tott/assets/equipment/dagger.webp",
   "system": {
-    "description": "<p><em>Daggers</em></p>",
     "source": "ToTT Players Guide",
     "identifier": "butterfly-dagger",
+    "quickNotes": "1d4 Slashing · Guard, Handguard",
+    "description": "<p><em>Daggers</em></p>",
     "quantity": 1,
     "weight": 0.5,
     "value": 87,
     "location": "carried",
     "craftLevel": "common",
+    "identified": true,
     "durability": 4,
     "hp": {
       "value": 4,
@@ -45,10 +47,14 @@
       "Handguard"
     ],
     "notes": "",
-    "acTarget": "gac"
+    "range": {
+      "normal": 0,
+      "long": 0,
+      "reach": 5
+    }
   },
   "effects": [],
-  "folder": "x0vWBePt98J9SNQV",
+  "folder": "nznIrKWOe1rgcgVM",
   "sort": 28,
   "ownership": {
     "default": 0
@@ -57,7 +63,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

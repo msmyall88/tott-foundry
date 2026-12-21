@@ -1,0 +1,56 @@
+{
+  "_id": "UTbUyw2zoEwPnL3c",
+  "_key": "!items!UTbUyw2zoEwPnL3c",
+  "name": "Adopted",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "adopted",
+    "quickNotes": "Raised Between Tongues: Gain one additional racial language from the folk or race who raised you.",
+    "description": "<p>You were raised by a family other than the one you were born into, possibly among another culture, nation, or folk entirely. Their customs became your customs, leaving you with ties to two worlds even if you know little of your birth family.</p><p><strong>Skills:</strong> Culture (Knowledge), Rapport (Social), Translation (Academics)</p><p><strong>Raised Between Tongues:</strong> Gain one additional racial language from the folk or race who raised you.</p><p><strong>Uses Attribute:</strong> Wisdom</p>",
+    "category": "Childhood, Birth & Family",
+    "subSkills": [
+      {
+        "category": "knowledge",
+        "name": "Culture"
+      },
+      {
+        "category": "social",
+        "name": "Rapport"
+      },
+      {
+        "category": "academics",
+        "name": "Translation"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Culture (Knowledge), Rapport (Social), Translation (Academics)",
+    "feature": "Raised Between Tongues: Gain one additional racial language from the folk or race who raised you.",
+    "attribute": "wis",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.5qvoEZ6c2w4DLA09",
+        "name": "Raised Between Tongues",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "qAZSRN9ySuXl0iwz",
+  "sort": 6,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

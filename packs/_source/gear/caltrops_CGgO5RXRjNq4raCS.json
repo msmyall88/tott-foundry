@@ -1,0 +1,40 @@
+{
+  "_id": "CGgO5RXRjNq4raCS",
+  "_key": "!items!CGgO5RXRjNq4raCS",
+  "name": "Caltrops",
+  "type": "equipment",
+  "img": "icons/svg/padlock.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "caltrops",
+    "quickNotes": "Impedes pursuit or creates a ground hazard.",
+    "description": "<p>Impedes pursuit or creates a ground hazard.</p><p><em>Security &amp; Restraint</em> · Listed price: 15 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 15.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "2L1mivTd5GQ6LMin",
+  "sort": 118,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

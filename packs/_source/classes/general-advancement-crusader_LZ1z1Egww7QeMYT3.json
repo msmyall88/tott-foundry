@@ -1,0 +1,49 @@
+{
+  "_id": "LZ1z1Egww7QeMYT3",
+  "_key": "!items!LZ1z1Egww7QeMYT3",
+  "name": "General Advancement (Crusader)",
+  "type": "feature",
+  "img": "systems/tott/assets/equipment/divine-focus.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "general-advancement-crusader",
+    "quickNotes": "Choose +1 Primary Attribute; +3 Minimum Favor; +12 Hit-Points; one 4th-Level Spell from any deity Domain; two…",
+    "description": "<p><strong>Choose one:</strong> Choose +1 Primary Attribute; +3 Minimum Favor; +12 Hit-Points; one 4th-Level Spell from any deity Domain; two additional Martial Maneuvers; or one free General Feat.</p>",
+    "featureType": "class",
+    "category": "Crusader",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Crusader 7",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Crusader: 7"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "TV5EFLAgwkb7C8U9",
+  "sort": 70,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

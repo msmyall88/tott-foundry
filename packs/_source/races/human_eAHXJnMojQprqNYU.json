@@ -3,12 +3,13 @@
   "_key": "!items!eAHXJnMojQprqNYU",
   "name": "Human",
   "type": "race",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "systems/tott/assets/folk/human.webp",
   "system": {
-    "description": "<p>Humans are the most broadly adaptable Human Folk Race. Traditional Human societies place substantial weight upon surname, descent, inherited status, family reputation, title, and social mobility. At the same time, Humans are exceptionally willing to invent, borrow, reorganize, and discard institutions when circumstances demand it. Their strength as a Race lies less in one specific biological specialization than in the number of directions an individual Human can develop.</p><ul><li><strong>Resistances:</strong> Poison</li><li><strong>Immunities:</strong> Petrified Condition</li><li><strong>Weaknesses:</strong> Curses</li><li><strong>Vulnerability:</strong> None</li><li><strong>Damage Protection:</strong> None</li></ul>",
     "source": "ToTT Players Guide",
     "identifier": "human",
-    "folk": "Human Folk",
+    "quickNotes": "Human Folk · Medium · Lifespan 80",
+    "description": "<p>Humans are the most broadly adaptable Human Folk Race. Traditional Human societies place substantial weight upon surname, descent, inherited status, family reputation, title, and social mobility. At the same time, Humans are exceptionally willing to invent, borrow, reorganize, and discard institutions when circumstances demand it. Their strength as a Race lies less in one specific biological specialization than in the number of directions an individual Human can develop.</p><ul><li><strong>Resistances:</strong> Poison</li><li><strong>Immunities:</strong> Petrified Condition</li><li><strong>Weaknesses:</strong> Curses</li><li><strong>Vulnerability:</strong> None</li><li><strong>Damage Protection:</strong> None</li></ul>",
+    "folk": "human",
     "playable": true,
     "attributes": {
       "str": {
@@ -118,6 +119,26 @@
     },
     "size": "medium",
     "heightWeight": "5'2\"–5'9\", 138–188 lb.; 5'0\"–5'7\", 120–168 lb.",
+    "height": {
+      "male": {
+        "min": 62,
+        "max": 69
+      },
+      "female": {
+        "min": 60,
+        "max": 67
+      }
+    },
+    "bodyWeight": {
+      "male": {
+        "min": 138.0,
+        "max": 188.0
+      },
+      "female": {
+        "min": 120.0,
+        "max": 168.0
+      }
+    },
     "movement": {
       "land": 30,
       "burrow": 0,
@@ -129,18 +150,21 @@
     },
     "senses": {
       "vision": 5,
-      "lowlight": 0,
-      "duskvision": 0,
-      "darkvision": 0,
       "special": ""
     },
-    "languages": "",
+    "languages": "Common, Anglish",
+    "languageKeys": [
+      "anglish"
+    ],
     "drTypes": {
       "poison": 1,
       "curse": -1
     },
     "dpTypes": {},
     "dp": 0,
+    "conditionDefenses": {
+      "petrified": 2
+    },
     "resourceAccess": {
       "stamina": false,
       "mana": false,
@@ -180,7 +204,8 @@
             "uuid": "Compendium.tott.races.Item.e9XH2CFfLlrWlIQl",
             "name": "Pureblooded Prestige",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -212,7 +237,8 @@
             "uuid": "Compendium.tott.races.Item.mvLsCMnSUpNipRaF",
             "name": "Patchwork Heritage",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -244,7 +270,8 @@
             "uuid": "Compendium.tott.races.Item.0x7mB6y6WC4DNbF5",
             "name": "Inherited Longevity",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -276,7 +303,8 @@
             "uuid": "Compendium.tott.races.Item.2G14HAkvJEA8qLEd",
             "name": "Chlorophyll Skin",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -308,7 +336,8 @@
             "uuid": "Compendium.tott.races.Item.2JtPZrMuCq7D0i3r",
             "name": "Giant's Build",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -340,7 +369,8 @@
             "uuid": "Compendium.tott.races.Item.ulV2ve0b75bsPz16",
             "name": "Fey Quirk",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -372,7 +402,8 @@
             "uuid": "Compendium.tott.races.Item.gDQUB4HqGL1HaRQJ",
             "name": "Monstrous Inheritance",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -404,7 +435,8 @@
             "uuid": "Compendium.tott.races.Item.3Yh8hg7D9VC3cuDp",
             "name": "Inherited Senses",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -436,7 +468,8 @@
             "uuid": "Compendium.tott.races.Item.pbeHteEL4IZyXBcv",
             "name": "Cold-Blooded Recovery",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -468,7 +501,8 @@
             "uuid": "Compendium.tott.races.Item.sFdfaTEDF8KVIZJv",
             "name": "Amphibious Heritage",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -500,7 +534,8 @@
             "uuid": "Compendium.tott.races.Item.lNz54rCSLriqaCRk",
             "name": "Normal Is Temporary",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -532,7 +567,8 @@
             "uuid": "Compendium.tott.races.Item.q03QLtIdl7inUTm5",
             "name": "Death-Touched Metabolism",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       }
@@ -543,18 +579,20 @@
         "uuid": "Compendium.tott.races.Item.SDdc9X6wWTlvNsaX",
         "name": "Human Spirit (Human Folk)",
         "level": 0,
-        "optional": false
+        "optional": false,
+        "replaces": ""
       },
       {
         "uuid": "Compendium.tott.races.Item.nqg9aG2gLqb37ioY",
         "name": "Cultural Absorption",
         "level": 0,
-        "optional": false
+        "optional": false,
+        "replaces": ""
       }
     ]
   },
   "effects": [],
-  "folder": "EYkqsJOaVl0ItgfS",
+  "folder": "LWQryQ2viZuW5HxZ",
   "sort": 4,
   "ownership": {
     "default": 0
@@ -563,7 +601,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

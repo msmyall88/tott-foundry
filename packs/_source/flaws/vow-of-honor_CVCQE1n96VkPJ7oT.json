@@ -1,0 +1,39 @@
+{
+  "_id": "CVCQE1n96VkPJ7oT",
+  "_key": "!items!CVCQE1n96VkPJ7oT",
+  "name": "Vow of Honor",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "vow-of-honor",
+    "quickNotes": "You can no longer make attacks against the innocent, or perform actions which will harm them.",
+    "description": "<p><strong>Category:</strong> Vow</p><h3>Negative</h3><ul><li>You can no longer make attacks against the innocent, or perform actions which will harm them.</li><li>You can no longer perform deeds which would negatively shift your reputation or alignment.</li><li>You can no longer claim credit for deeds you have not committed.</li><li>If you break this vow, take 3d6 points of exhaustion damage for each offense.</li><li>If you break this vow one attribute is permanently reduced by 1 at random each offense.</li></ul><h3>Positive / Recovery</h3><p>You are granted advantage on Social checks involving your integrity.</p>",
+    "featureType": "flaw",
+    "category": "Vow",
+    "positive": "You are granted advantage on Social checks involving your integrity.",
+    "negative": "• You can no longer make attacks against the innocent, or perform actions which will harm them. • You can no longer perform deeds which would negatively shift your reputation or alignment. • You can no longer claim credit for deeds you have not committed. • If you break this vow, take 3d6 points of exhaustion damage for each offense. • If you break this vow one attribute is permanently reduced by 1 at random each offense.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "SJupsjPNuCBOqck7",
+  "sort": 72,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

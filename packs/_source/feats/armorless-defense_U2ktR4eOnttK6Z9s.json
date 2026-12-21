@@ -1,0 +1,54 @@
+{
+  "_id": "U2ktR4eOnttK6Z9s",
+  "_key": "!items!U2ktR4eOnttK6Z9s",
+  "name": "Armorless Defense",
+  "type": "feature",
+  "img": "icons/svg/combat.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "armorless-defense",
+    "quickNotes": "While you are wearing nothing or clothes, and do not exceed your carry weight or equip weight, you are grante…",
+    "description": "<p>While you are wearing nothing or clothes, and do not exceed your carry weight or equip weight, you are granted a +2 bonus to your AC.</p>",
+    "featureType": "feat",
+    "category": "General, Combat",
+    "xpCost": 1000,
+    "requirements": {
+      "text": "",
+      "mode": "any",
+      "enforce": false,
+      "list": []
+    },
+    "durationText": "Permanent",
+    "modifiers": [
+      {
+        "label": "Armorless Defense (unarmored, within weight limits)",
+        "target": "stat.gac",
+        "type": "bonus",
+        "value": "2",
+        "optional": false,
+        "enabled": false
+      }
+    ],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "pzOzJdnc9J0bHQoE",
+  "sort": 13,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

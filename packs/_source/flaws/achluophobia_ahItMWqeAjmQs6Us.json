@@ -1,0 +1,39 @@
+{
+  "_id": "ahItMWqeAjmQs6Us",
+  "_key": "!items!ahItMWqeAjmQs6Us",
+  "name": "Achluophobia",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "achluophobia",
+    "quickNotes": "While you are in dim light you make attack rolls, saving throws, and skill checks with a -3 penalty.",
+    "description": "<p><strong>Category:</strong> Phobia</p><h3>Negative</h3><ul><li>While you are in dim light you make attack rolls, saving throws, and skill checks with a -3 penalty.</li><li>While you are in darkness and a light source is visible you make attack rolls, saving throws, and skill checks with disadvantage.</li><li>While you are in darkness and there are no light sources visible you must make a d20 roll each round, on a 1 your character faints and loses consciousness for 1d6 rounds.</li></ul><h3>Positive / Recovery</h3><p>• While in dim light you gain 10ft increased movement speed to move towards/into bright light. (additional movement is lost once you enter brightly lit spaces) • While in darkness you gain 20ft increased movement speed to move towards/into bright light. (additional movement is lost once you enter brightly lit spaces)</p>",
+    "featureType": "flaw",
+    "category": "Phobia",
+    "positive": "• While in dim light you gain 10ft increased movement speed to move towards/into bright light. (additional movement is lost once you enter brightly lit spaces) • While in darkness you gain 20ft increased movement speed to move towards/into bright light. (additional movement is lost once you enter brightly lit spaces)",
+    "negative": "• While you are in dim light you make attack rolls, saving throws, and skill checks with a -3 penalty. • While you are in darkness and a light source is visible you make attack rolls, saving throws, and skill checks with disadvantage. • While you are in darkness and there are no light sources visible you must make a d20 roll each round, on a 1 your character faints and loses consciousness for 1d6 rounds.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "jbdBnpfVqlNZzOkG",
+  "sort": 44,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

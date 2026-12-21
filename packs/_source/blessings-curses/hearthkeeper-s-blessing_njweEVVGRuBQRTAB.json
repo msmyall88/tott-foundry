@@ -1,0 +1,40 @@
+{
+  "_id": "njweEVVGRuBQRTAB",
+  "_key": "!items!njweEVVGRuBQRTAB",
+  "name": "Hearthkeeper’s Blessing",
+  "type": "feature",
+  "img": "icons/svg/angel.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "hearthkeeper-s-blessing",
+    "quickNotes": "Short and Long Rest benefits are 50% greater when resting in a home, inn, or residence.",
+    "description": "<p><strong>Domains:</strong> Blessings, Community, Comfort, Family, Fire, Friendship, Hearth, Kindness, Light, Peace, Protection, Safety, Serenity, Settling, Survival</p><h3>Positive</h3><p>Short and Long Rest benefits are 50% greater when resting in a home, inn, or residence. Campfires beside which you Rest last until first light. Roll an additional 1d6 on Skill Checks made to locate shelter.</p>",
+    "featureType": "blessing",
+    "category": "Blessings, Community, Comfort, Family, Fire, Friendship, Hearth, Kindness, Light, Peace, Protection, Safety, Serenity, Settling, Survival",
+    "positive": "Short and Long Rest benefits are 50% greater when resting in a home, inn, or residence. Campfires beside which you Rest last until first light. Roll an additional 1d6 on Skill Checks made to locate shelter.",
+    "negative": "",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "PwlmRld1dmPoSQO7",
+  "sort": 18,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "_id": "YLV25jISGmrKHMYt",
+  "_key": "!items!YLV25jISGmrKHMYt",
+  "name": "Tavern Keeper",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "tavern-keeper",
+    "quickNotes": "Runs a tavern selling ale, wine, food, lodging, gossip, and a public gathering room.",
+    "description": "<p>Runs a tavern selling ale, wine, food, lodging, gossip, and a public gathering room.</p><p><strong>Attribute:</strong> Charisma · <strong>Skills:</strong> Business (Academics), Rapport (Social), Haggling (Mercantile)</p><p><strong>Wages:</strong> N 27.3 / B 35 / E 50.75 / M 70 IP/day</p><p><strong>Tools:</strong> A: Kettle or pot, knife, ladle; B: Jars or casks, strainer, measuring cup</p>",
+    "attribute": "cha",
+    "subSkills": [
+      {
+        "category": "academics",
+        "name": "Business"
+      },
+      {
+        "category": "social",
+        "name": "Rapport"
+      },
+      {
+        "category": "mercantile",
+        "name": "Haggling"
+      }
+    ],
+    "skills": "Business (Academics), Rapport (Social), Haggling (Mercantile)",
+    "competency": "base",
+    "wages": {
+      "novice": 27.3,
+      "base": 35.0,
+      "expert": 50.75,
+      "master": 70.0
+    },
+    "toolsA": "Kettle or pot, knife, ladle",
+    "toolsB": "Jars or casks, strainer, measuring cup",
+    "toolChoice": "a",
+    "wage": "N 27.3 / B 35 / E 50.75 / M 70 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 92,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

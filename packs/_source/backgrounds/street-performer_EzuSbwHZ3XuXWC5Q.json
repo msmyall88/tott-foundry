@@ -1,0 +1,56 @@
+{
+  "_id": "EzuSbwHZ3XuXWC5Q",
+  "_key": "!items!EzuSbwHZ3XuXWC5Q",
+  "name": "Street Performer",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "street-performer",
+    "quickNotes": "Street Performance: When entertaining or gathering the attention of a crowd you are capable of attracting the…",
+    "description": "<p>You earned coin by entertaining crowds in streets, markets, festivals, and public squares. You learned quickly how to attract attention, read an audience, hold a crowd, and disappear when officials became troublesome.</p><p><strong>Skills:</strong> Acting (Performance), Flaunt (Social), Panhandling (Gathering)</p><p><strong>Street Performance:</strong> When entertaining or gathering the attention of a crowd you are capable of attracting the attention of an additional +1d4 people. Usable a number of times per day equal to your Charisma modifier, minimum of one.</p><p><strong>Uses Attribute:</strong> Charisma</p>",
+    "category": "Performance, Carnival & Vice",
+    "subSkills": [
+      {
+        "category": "performance",
+        "name": "Acting"
+      },
+      {
+        "category": "social",
+        "name": "Flaunt"
+      },
+      {
+        "category": "gathering",
+        "name": "Panhandling"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Acting (Performance), Flaunt (Social), Panhandling (Gathering)",
+    "feature": "Street Performance: When entertaining or gathering the attention of a crowd you are capable of attracting the attention of an additional +1d4 people. Usable a number of times per day equal to your Charisma modifier, minimum of one.",
+    "attribute": "cha",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.WolXue85vaCae5c2",
+        "name": "Street Performance",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "6qkPOF2GYmChR354",
+  "sort": 39,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

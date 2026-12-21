@@ -1,0 +1,56 @@
+{
+  "_id": "bHTe9P2TcbhujFhu",
+  "_key": "!items!bHTe9P2TcbhujFhu",
+  "name": "Beastial Attraction",
+  "type": "feature",
+  "img": "icons/svg/cowled.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "beastial-attraction",
+    "quickNotes": "When making appearance checks against non-intelligent creatures you no longer make checks with disadvantage…",
+    "description": "<p>When making appearance checks against non-intelligent creatures you no longer make checks with disadvantage, instead you make them with a -6 penalty.</p>",
+    "featureType": "feat",
+    "category": "General, Roleplay",
+    "xpCost": 100,
+    "requirements": {
+      "text": "Charisma 16+ or Appearance 16+",
+      "mode": "any",
+      "enforce": true,
+      "list": [
+        {
+          "type": "attr",
+          "key": "cha",
+          "value": "16"
+        },
+        {
+          "type": "comp",
+          "key": "app",
+          "value": "16"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "Z5811sxrqiyhSxsx",
+  "sort": 17,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

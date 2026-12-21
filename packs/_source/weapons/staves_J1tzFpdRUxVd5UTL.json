@@ -1,0 +1,20 @@
+{
+  "_id": "J1tzFpdRUxVd5UTL",
+  "_key": "!folders!J1tzFpdRUxVd5UTL",
+  "name": "Staves",
+  "type": "Item",
+  "folder": null,
+  "sorting": "a",
+  "sort": 16,
+  "color": "#3a2a1a",
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

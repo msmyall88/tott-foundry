@@ -1,0 +1,56 @@
+{
+  "_id": "UvLkdflTBniqpjeh",
+  "_key": "!items!UvLkdflTBniqpjeh",
+  "name": "Heretic",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "heretic",
+    "quickNotes": "Heretic Practice: When making a saving throw against a divine effect you may gain a +1d4 bonus.",
+    "description": "<p>Your religious beliefs contradict the accepted doctrine of the faith or society around you. Whether you discovered forbidden teachings or simply reached your own conclusions, religious authorities may regard your ideas as dangerous.</p><p><strong>Skills:</strong> Theology (Knowledge), Debating (Social), Subterfuge (Covert)</p><p><strong>Heretic Practice:</strong> When making a saving throw against a divine effect you may gain a +1d4 bonus. Usable a number of times per day equal to your Charisma modifier, minimum of one.</p><p><strong>Uses Attribute:</strong> Charisma</p>",
+    "category": "Religion, Cult & Divine",
+    "subSkills": [
+      {
+        "category": "knowledge",
+        "name": "Theology"
+      },
+      {
+        "category": "social",
+        "name": "Debating"
+      },
+      {
+        "category": "covert",
+        "name": "Subterfuge"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Theology (Knowledge), Debating (Social), Subterfuge (Covert)",
+    "feature": "Heretic Practice: When making a saving throw against a divine effect you may gain a +1d4 bonus. Usable a number of times per day equal to your Charisma modifier, minimum of one.",
+    "attribute": "cha",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.DZg2MWKpMAnBzbJB",
+        "name": "Heretic Practice",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "A4igYBEkWWWQTmvh",
+  "sort": 40,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

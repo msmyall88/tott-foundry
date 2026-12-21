@@ -1,0 +1,49 @@
+{
+  "_id": "a7jqbuPUQWgWWqha",
+  "_key": "!items!a7jqbuPUQWgWWqha",
+  "name": "Elemental Confluence III",
+  "type": "feature",
+  "img": "systems/tott/assets/schools/evocation.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "elemental-confluence-iii",
+    "quickNotes": "Targets of those Spells lose Damage Protection against them. (Targets lose Immunity against those effects)",
+    "description": "<p>Targets lose Immunity against those effects.</p><p><em>Upgrades Elemental Confluence II:</em> Targets of those Spells lose Damage Protection against them. Targets lose Resistance against those effects.</p>",
+    "featureType": "class",
+    "category": "Elementalist",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Elementalist 10",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Elementalist: 10"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "w9I9FA3CDK7hATrS",
+  "sort": 101,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

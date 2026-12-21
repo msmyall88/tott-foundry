@@ -1,0 +1,40 @@
+{
+  "_id": "tZTlqWXxZxTRiIWe",
+  "_key": "!items!tZTlqWXxZxTRiIWe",
+  "name": "Festering Curse",
+  "type": "feature",
+  "img": "systems/tott/assets/conditions/cursed.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "festering-curse",
+    "quickNotes": "Receiving a Wound causes an additional 2d6 Damage.",
+    "description": "<p><strong>Domains:</strong> Blood, Body, Curses, Decay, Death, Disease, Filth, Flesh, Fungi, Injury, Pain, Poison, Sickness, Spores, Suffering, Ugliness</p><h3>Negative</h3><p>Receiving a Wound causes an additional 2d6 Damage. Being critically struck also gives you a Wound. Wounds take twice as long to recover from.</p>",
+    "featureType": "curse",
+    "category": "Blood, Body, Curses, Decay, Death, Disease, Filth, Flesh, Fungi, Injury, Pain, Poison, Sickness, Spores, Suffering, Ugliness",
+    "positive": "",
+    "negative": "Receiving a Wound causes an additional 2d6 Damage. Being critically struck also gives you a Wound. Wounds take twice as long to recover from.",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "HLtYcOPXaIf1GCPN",
+  "sort": 12,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

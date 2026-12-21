@@ -1,0 +1,42 @@
+{
+  "_id": "B8Xgcn7ebuNQFdjd",
+  "_key": "!items!B8Xgcn7ebuNQFdjd",
+  "name": "Assassin Ward",
+  "type": "feature",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "assassin-ward",
+    "quickNotes": "At the beginning of any combat in which you are ambushed or sneak attacked you may gain a bonus to AC that ro…",
+    "description": "<p>At the beginning of any combat in which you are ambushed or sneak attacked you may gain a bonus to AC that round equal to +1d4. Usable a number of times per day equal to your Perception modifier, minimum of one.</p>",
+    "featureType": "background",
+    "category": "Death of Family (Assassination)",
+    "durationText": "Permanent",
+    "activationMode": "limited",
+    "uses": {
+      "value": 1,
+      "max": "max(1, @per)",
+      "per": "day"
+    },
+    "activation": {
+      "type": "special",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "eJgvnfsxV7bfSdvK",
+  "sort": 21,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

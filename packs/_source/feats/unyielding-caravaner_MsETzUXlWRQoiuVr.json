@@ -1,0 +1,51 @@
+{
+  "_id": "MsETzUXlWRQoiuVr",
+  "_key": "!items!MsETzUXlWRQoiuVr",
+  "name": "Unyielding Caravaner",
+  "type": "feature",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "unyielding-caravaner",
+    "quickNotes": "Your wagons, chariots, and carriages ignore half the penalties from traveling over difficult terrain.",
+    "description": "<p>Your wagons, chariots, and carriages ignore half the penalties from traveling over difficult terrain.</p>",
+    "featureType": "feat",
+    "category": "General, Skill",
+    "xpCost": 300,
+    "requirements": {
+      "text": "Wisdom 16+",
+      "mode": "any",
+      "enforce": true,
+      "list": [
+        {
+          "type": "attr",
+          "key": "wis",
+          "value": "16"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "91KGrekwHy0nJtda",
+  "sort": 126,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

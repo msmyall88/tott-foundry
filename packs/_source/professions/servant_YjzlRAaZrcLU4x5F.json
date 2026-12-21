@@ -1,0 +1,55 @@
+{
+  "_id": "YjzlRAaZrcLU4x5F",
+  "_key": "!items!YjzlRAaZrcLU4x5F",
+  "name": "Servant",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "servant",
+    "quickNotes": "Performs household, stable, kitchen, errand, or personal duties for an employer.",
+    "description": "<p>Performs household, stable, kitchen, errand, or personal duties for an employer.</p><p><strong>Attribute:</strong> Discipline · <strong>Skills:</strong> Attendant (Academics), Housekeeping (Personal), Etiquette (Social)</p><p><strong>Wages:</strong> N 9 / B 12 / E 16.2 / M 21.6 IP/day</p><p><strong>Tools:</strong> A: Broom, bucket, cloths; B: Serving tray, sewing kit, household keys</p>",
+    "attribute": "dis",
+    "subSkills": [
+      {
+        "category": "academics",
+        "name": "Attendant"
+      },
+      {
+        "category": "personal",
+        "name": "Housekeeping"
+      },
+      {
+        "category": "social",
+        "name": "Etiquette"
+      }
+    ],
+    "skills": "Attendant (Academics), Housekeeping (Personal), Etiquette (Social)",
+    "competency": "base",
+    "wages": {
+      "novice": 9.0,
+      "base": 12.0,
+      "expert": 16.2,
+      "master": 21.6
+    },
+    "toolsA": "Broom, bucket, cloths",
+    "toolsB": "Serving tray, sewing kit, household keys",
+    "toolChoice": "a",
+    "wage": "N 9 / B 12 / E 16.2 / M 21.6 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 82,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

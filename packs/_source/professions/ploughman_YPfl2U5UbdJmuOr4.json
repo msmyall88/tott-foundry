@@ -1,0 +1,55 @@
+{
+  "_id": "YPfl2U5UbdJmuOr4",
+  "_key": "!items!YPfl2U5UbdJmuOr4",
+  "name": "Ploughman",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "ploughman",
+    "quickNotes": "Guides a plough team, breaks soil, cuts furrows, and prepares fields for planting.",
+    "description": "<p>Guides a plough team, breaks soil, cuts furrows, and prepares fields for planting.</p><p><strong>Attribute:</strong> Strength · <strong>Skills:</strong> Farming (Crafting), Animal Handling (Survival), Fitness (Athletics)</p><p><strong>Wages:</strong> N 10.92 / B 14 / E 18.2 / M 23.8 IP/day</p><p><strong>Tools:</strong> A: Plough gear, goad, harness tools; B: Hoe, spade, seed sack</p>",
+    "attribute": "str",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Farming"
+      },
+      {
+        "category": "survival",
+        "name": "Animal Handling"
+      },
+      {
+        "category": "athletics",
+        "name": "Fitness"
+      }
+    ],
+    "skills": "Farming (Crafting), Animal Handling (Survival), Fitness (Athletics)",
+    "competency": "base",
+    "wages": {
+      "novice": 10.92,
+      "base": 14.0,
+      "expert": 18.2,
+      "master": 23.8
+    },
+    "toolsA": "Plough gear, goad, harness tools",
+    "toolsB": "Hoe, spade, seed sack",
+    "toolChoice": "a",
+    "wage": "N 10.92 / B 14 / E 18.2 / M 23.8 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 72,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

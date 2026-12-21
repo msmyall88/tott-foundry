@@ -1,0 +1,39 @@
+{
+  "_id": "AAMriFTXtslfA3do",
+  "_key": "!items!AAMriFTXtslfA3do",
+  "name": "Anorexia Nervosa",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "anorexia-nervosa",
+    "quickNotes": "Whenever you consume a daily ration, roll a 1d10 on a result of 2 or less you do not consume a ration.",
+    "description": "<p><strong>Category:</strong> Mental Disorder</p><h3>Negative</h3><ul><li>Whenever you consume a daily ration, roll a 1d10 on a result of 2 or less you do not consume a ration. If you do not consume the raton.</li><li>Your character loses 1lb of weight every day they do not eat.</li><li>Upon losing 15 or more pounds, you take a reduction to your hit-points equal to your total missing weight from not eating.</li></ul>",
+    "featureType": "flaw",
+    "category": "Mental Disorder",
+    "positive": "",
+    "negative": "• Whenever you consume a daily ration, roll a 1d10 on a result of 2 or less you do not consume a ration. If you do not consume the raton. • Your character loses 1lb of weight every day they do not eat. • Upon losing 15 or more pounds, you take a reduction to your hit-points equal to your total missing weight from not eating.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "3csIzqhLPgtKiiS3",
+  "sort": 31,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

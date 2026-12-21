@@ -1,0 +1,40 @@
+{
+  "_id": "JsaJql3xN44l9tn0",
+  "_key": "!items!JsaJql3xN44l9tn0",
+  "name": "Waterproof Case",
+  "type": "equipment",
+  "img": "icons/svg/chest.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "waterproof-case",
+    "quickNotes": "Protects documents, spell materials, tinder, or other water-sensitive goods.",
+    "description": "<p>Protects documents, spell materials, tinder, or other water-sensitive goods.</p><p><em>Carrying &amp; Containers</em> · Listed price: ~30 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 30.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "container",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "F9A9XnfPf2zFBr0W",
+  "sort": 17,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

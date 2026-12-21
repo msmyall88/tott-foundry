@@ -1,0 +1,56 @@
+{
+  "_id": "4KwIoNpzOFk2sbxO",
+  "_key": "!items!4KwIoNpzOFk2sbxO",
+  "name": "Death of Family (Plague)",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "death-of-family-plague",
+    "quickNotes": "Quarantine Finder: When determining the information related to diseases, you are granted a +1d4 bonus.",
+    "description": "<p>Disease swept through your family and killed most of those closest to you. You survived with painful knowledge of sickness, scarcity, quarantine, and how quickly ordinary life can collapse during an outbreak.</p><p><strong>Skills:</strong> Treat Disease (Assist), Squatting (Survival), Hygiene (Personal)</p><p><strong>Quarantine Finder:</strong> When determining the information related to diseases, you are granted a +1d4 bonus. Usable a number of times per day equal to your Intelligence modifier, minimum of one.</p><p><strong>Uses Attribute:</strong> Intelligence</p>",
+    "category": "Loss, Death & Trauma",
+    "subSkills": [
+      {
+        "category": "assist",
+        "name": "Treat Disease"
+      },
+      {
+        "category": "survival",
+        "name": "Squatting"
+      },
+      {
+        "category": "personal",
+        "name": "Hygiene"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Treat Disease (Assist), Squatting (Survival), Hygiene (Personal)",
+    "feature": "Quarantine Finder: When determining the information related to diseases, you are granted a +1d4 bonus. Usable a number of times per day equal to your Intelligence modifier, minimum of one.",
+    "attribute": "int",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.pDz9T3WhV68GlrNG",
+        "name": "Quarantine Finder",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "PT3PX7vp6BjeaYkP",
+  "sort": 23,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

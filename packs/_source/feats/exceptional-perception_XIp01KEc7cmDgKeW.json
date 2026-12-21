@@ -1,0 +1,45 @@
+{
+  "_id": "XIp01KEc7cmDgKeW",
+  "_key": "!items!XIp01KEc7cmDgKeW",
+  "name": "Exceptional Perception",
+  "type": "feature",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "exceptional-perception",
+    "quickNotes": "Increases your race's maximum possible perception by 4.",
+    "description": "<p>Increases your race's maximum possible perception by 4.</p>",
+    "featureType": "feat",
+    "category": "General",
+    "xpCost": 1200,
+    "requirements": {
+      "text": "",
+      "mode": "any",
+      "enforce": false,
+      "list": []
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "VBl2yunYtNZMbA9Q",
+  "sort": 47,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

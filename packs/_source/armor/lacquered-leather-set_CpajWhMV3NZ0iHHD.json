@@ -3,15 +3,17 @@
   "_key": "!items!CpajWhMV3NZ0iHHD",
   "name": "Lacquered Leather Set",
   "type": "armor",
-  "img": "icons/svg/statue.svg",
+  "img": "systems/tott/assets/equipment/light-armor.webp",
   "system": {
-    "description": "",
     "source": "ToTT Players Guide",
     "identifier": "lacquered-leather-set",
+    "quickNotes": "Light Armor · AC 2.06, DP 1.05, CP 1.88",
+    "description": "<p>Light Armor set of 3 pieces.</p>",
     "quantity": 1,
     "weight": 9.5,
     "value": 507,
     "location": "carried",
+    "identified": true,
     "hp": {
       "value": 91,
       "max": 91
@@ -27,7 +29,7 @@
     "cover": 0
   },
   "effects": [],
-  "folder": "iLv2YCZOJ3PFLXBt",
+  "folder": "LUOWmbTovpKGYjHw",
   "sort": 3,
   "ownership": {
     "default": 0
@@ -36,7 +38,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

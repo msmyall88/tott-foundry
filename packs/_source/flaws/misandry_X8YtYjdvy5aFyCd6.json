@@ -1,0 +1,39 @@
+{
+  "_id": "X8YtYjdvy5aFyCd6",
+  "_key": "!items!X8YtYjdvy5aFyCd6",
+  "name": "Misandry",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "misandry",
+    "quickNotes": "You cannot willingly accept charity or protection from men.",
+    "description": "<p><strong>Category:</strong> Prejudice</p><h3>Negative</h3><ul><li>You cannot willingly accept charity or protection from men.</li><li>You make Social, Mercantile, and Sensory checks against men with disadvantage.</li><li>You have disadvantage on any skill checks or rolls made in service of or defense of men.</li><li>You must take every opportunity to put down, fight, belittle, insult, or dehumanize men. Failing to do this results in 1d8 points of fatigue damage.</li><li>You are incapable of gaining the benefits of a short rest when within 120ft of men.</li><li>Whenever you take a long rest within 300ft of men, you only gain half the benefits.</li></ul>",
+    "featureType": "flaw",
+    "category": "Prejudice",
+    "positive": "",
+    "negative": "• You cannot willingly accept charity or protection from men. • You make Social, Mercantile, and Sensory checks against men with disadvantage. • You have disadvantage on any skill checks or rolls made in service of or defense of men. • You must take every opportunity to put down, fight, belittle, insult, or dehumanize men. Failing to do this results in 1d8 points of fatigue damage. • You are incapable of gaining the benefits of a short rest when within 120ft of men. • Whenever you take a long rest within 300ft of men, you only gain half the benefits.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "4Gwy3Kpy4pJZZmQp",
+  "sort": 62,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

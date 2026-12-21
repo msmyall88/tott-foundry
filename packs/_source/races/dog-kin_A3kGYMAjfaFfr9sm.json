@@ -3,12 +3,13 @@
   "_key": "!items!A3kGYMAjfaFfr9sm",
   "name": "Dog-Kin",
   "type": "race",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "systems/tott/assets/folk/paw.webp",
   "system": {
-    "description": "<p>Dog-Kin society traditionally emphasizes pack hierarchy, defined authority, loyalty, affirmation, and clearly understood social roles. Obedience is frequently interpreted as trust rather than humiliation. Their loyalty can make Dog-Kin extraordinarily dependable companions, although that same instinct can be exploited by poor leaders.</p><ul><li><strong>Vulnerability:</strong> None</li></ul>",
     "source": "ToTT Players Guide",
     "identifier": "dog-kin",
-    "folk": "Paw Folk",
+    "quickNotes": "Paw Folk · Medium · Lifespan 55",
+    "description": "<p>Dog-Kin society traditionally emphasizes pack hierarchy, defined authority, loyalty, affirmation, and clearly understood social roles. Obedience is frequently interpreted as trust rather than humiliation. Their loyalty can make Dog-Kin extraordinarily dependable companions, although that same instinct can be exploited by poor leaders.</p><ul><li><strong>Vulnerability:</strong> None</li></ul>",
+    "folk": "paw",
     "playable": true,
     "attributes": {
       "str": {
@@ -118,6 +119,26 @@
     },
     "size": "medium",
     "heightWeight": "",
+    "height": {
+      "male": {
+        "min": 0,
+        "max": 0
+      },
+      "female": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "bodyWeight": {
+      "male": {
+        "min": 0,
+        "max": 0
+      },
+      "female": {
+        "min": 0,
+        "max": 0
+      }
+    },
     "movement": {
       "land": 30,
       "burrow": 0,
@@ -129,15 +150,17 @@
     },
     "senses": {
       "vision": 5,
-      "lowlight": 0,
       "duskvision": 5.0,
-      "darkvision": 0,
       "special": ""
     },
-    "languages": "",
+    "languages": "Common, Yowlry",
+    "languageKeys": [
+      "yowlry"
+    ],
     "drTypes": {},
     "dpTypes": {},
     "dp": 0,
+    "conditionDefenses": {},
     "resourceAccess": {
       "stamina": false,
       "mana": false,
@@ -177,7 +200,8 @@
             "uuid": "Compendium.tott.races.Item.VrTANq3qgVAhqVOf",
             "name": "Trained Response",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -209,7 +233,8 @@
             "uuid": "Compendium.tott.races.Item.0OKljFDD15VpQ2Hd",
             "name": "Lockjaw",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -241,7 +266,8 @@
             "uuid": "Compendium.tott.races.Item.dQinETGj0pmOmWaS",
             "name": "Catch & Fetch",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -273,7 +299,8 @@
             "uuid": "Compendium.tott.races.Item.QpD4O3S3lVrKL0WJ",
             "name": "Gentle Giant",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -305,7 +332,8 @@
             "uuid": "Compendium.tott.races.Item.fDNKyO6yu6tzgWUL",
             "name": "Personal Guard",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -337,7 +365,8 @@
             "uuid": "Compendium.tott.races.Item.RJ86heaasrNC3Ykh",
             "name": "Loose Hide",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -369,7 +398,8 @@
             "uuid": "Compendium.tott.races.Item.iERALRCznD3E21pR",
             "name": "Herding Pressure",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -401,7 +431,8 @@
             "uuid": "Compendium.tott.races.Item.SDGhO0UM2EenrNci",
             "name": "Snowrunner",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -433,7 +464,8 @@
             "uuid": "Compendium.tott.races.Item.Sn3Tv3euBD2NHWzc",
             "name": "Tricksters Knack",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -465,7 +497,8 @@
             "uuid": "Compendium.tott.races.Item.agAXLtXRsqQNuCqZ",
             "name": "Carrion Constitution",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -497,7 +530,8 @@
             "uuid": "Compendium.tott.races.Item.tkgHcgorLNNcdKNC",
             "name": "Scavenger's Opportunity",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -529,7 +563,8 @@
             "uuid": "Compendium.tott.races.Item.EFLrysl9nkk30cDV",
             "name": "Stubborn Persistence",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -561,7 +596,8 @@
             "uuid": "Compendium.tott.races.Item.oZEOhjOoVK9oMwWU",
             "name": "Fox’s Retreat",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -593,7 +629,8 @@
             "uuid": "Compendium.tott.races.Item.ABBCmfrOZJPz78Ya",
             "name": "Pack Hunting",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       }
@@ -604,18 +641,20 @@
         "uuid": "Compendium.tott.races.Item.vkssgxAVGsoLZvD2",
         "name": "Pack Bond (Paw Folk)",
         "level": 0,
-        "optional": false
+        "optional": false,
+        "replaces": ""
       },
       {
         "uuid": "Compendium.tott.races.Item.vC2TXFf1bW1f8rYZ",
         "name": "Scent Imprint",
         "level": 0,
-        "optional": false
+        "optional": false,
+        "replaces": ""
       }
     ]
   },
   "effects": [],
-  "folder": "EYkqsJOaVl0ItgfS",
+  "folder": "LWQryQ2viZuW5HxZ",
   "sort": 6,
   "ownership": {
     "default": 0
@@ -624,7 +663,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

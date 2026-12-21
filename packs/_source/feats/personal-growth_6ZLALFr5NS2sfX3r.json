@@ -1,0 +1,51 @@
+{
+  "_id": "6ZLALFr5NS2sfX3r",
+  "_key": "!items!6ZLALFr5NS2sfX3r",
+  "name": "Personal Growth",
+  "type": "feature",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "personal-growth",
+    "quickNotes": "Increases the racial maximum for all primary attributes by +1.",
+    "description": "<p>Increases the racial maximum for all primary attributes by +1.</p>",
+    "featureType": "feat",
+    "category": "Attribute, General",
+    "xpCost": 1300,
+    "requirements": {
+      "text": "1st Level Only",
+      "mode": "any",
+      "enforce": true,
+      "list": [
+        {
+          "type": "firstLevel",
+          "key": "",
+          "value": ""
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "PJFp4raTdpg7n1cO",
+  "sort": 100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

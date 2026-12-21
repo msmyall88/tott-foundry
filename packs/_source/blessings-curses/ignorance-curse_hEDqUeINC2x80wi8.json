@@ -1,0 +1,40 @@
+{
+  "_id": "hEDqUeINC2x80wi8",
+  "_key": "!items!hEDqUeINC2x80wi8",
+  "name": "Ignorance Curse",
+  "type": "feature",
+  "img": "systems/tott/assets/conditions/cursed.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "ignorance-curse",
+    "quickNotes": "All Skill Checks critically fail on a natural 5 or lower.",
+    "description": "<p><strong>Domains:</strong> Cessation, Curses, Doubt, Failure, Ignorance, Lies, Madness, Memory, Mind, Mundane, Oblivion, Obscurity, Stagnation, Wisdom</p><h3>Negative</h3><p>All Skill Checks critically fail on a natural 5 or lower. You can no longer invest Experience into additional Skills, Features, Proficiencies, or Languages.</p>",
+    "featureType": "curse",
+    "category": "Cessation, Curses, Doubt, Failure, Ignorance, Lies, Madness, Memory, Mind, Mundane, Oblivion, Obscurity, Stagnation, Wisdom",
+    "positive": "",
+    "negative": "All Skill Checks critically fail on a natural 5 or lower. You can no longer invest Experience into additional Skills, Features, Proficiencies, or Languages.",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "HLtYcOPXaIf1GCPN",
+  "sort": 17,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

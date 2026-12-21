@@ -1,0 +1,37 @@
+{
+  "_id": "sik2R5RPxv8H4cQr",
+  "_key": "!items!sik2R5RPxv8H4cQr",
+  "name": "Conman's Defense",
+  "type": "feature",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "conman-s-defense",
+    "quickNotes": "You innately know when someone knows you are tricking them or lying to them.",
+    "description": "<p>You innately know when someone knows you are tricking them or lying to them.</p>",
+    "featureType": "background",
+    "category": "Criminal Past (Conman)",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "eJgvnfsxV7bfSdvK",
+  "sort": 11,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

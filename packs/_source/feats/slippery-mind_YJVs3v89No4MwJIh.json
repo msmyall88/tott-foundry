@@ -1,0 +1,73 @@
+{
+  "_id": "YJVs3v89No4MwJIh",
+  "_key": "!items!YJVs3v89No4MwJIh",
+  "name": "Slippery Mind",
+  "type": "feature",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "slippery-mind",
+    "quickNotes": "While you are under the effects of an illusion or enchantment, you are granted a temporary +3 bonus to your P…",
+    "description": "<p>While you are under the effects of an illusion or enchantment, you are granted a temporary +3 bonus to your Psyche and Spirit score for as long as you are under the effects.</p>",
+    "featureType": "feat",
+    "category": "Magical, General, Combat",
+    "xpCost": 700,
+    "requirements": {
+      "text": "Spirit 16+ or Psyche 16+",
+      "mode": "any",
+      "enforce": true,
+      "list": [
+        {
+          "type": "comp",
+          "key": "spi",
+          "value": "16"
+        },
+        {
+          "type": "comp",
+          "key": "psy",
+          "value": "16"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [
+      {
+        "label": "Slippery Mind (under illusion / enchantment)",
+        "target": "stat.comp.psy",
+        "type": "bonus",
+        "value": "3",
+        "optional": false,
+        "enabled": false
+      },
+      {
+        "label": "Slippery Mind (under illusion / enchantment)",
+        "target": "stat.comp.spi",
+        "type": "bonus",
+        "value": "3",
+        "optional": false,
+        "enabled": false
+      }
+    ],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "QeVysAZZvq19Zr3N",
+  "sort": 114,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

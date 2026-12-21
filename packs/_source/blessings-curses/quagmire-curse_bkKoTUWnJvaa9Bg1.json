@@ -1,0 +1,40 @@
+{
+  "_id": "bkKoTUWnJvaa9Bg1",
+  "_key": "!items!bkKoTUWnJvaa9Bg1",
+  "name": "Quagmire Curse",
+  "type": "feature",
+  "img": "systems/tott/assets/conditions/cursed.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "quagmire-curse",
+    "quickNotes": "All terrain counts as Difficult Terrain.",
+    "description": "<p><strong>Domains:</strong> Clay, Curses, Decay, Disease, Earth, Filth, Fungi, Gravity, Mist, Mud, Nature, Plant, Poison, Sickness, Spores, Survival, Swamp, Swamps, Travel, Water, Weakness, Weather, Wild</p><h3>Negative</h3><p>All terrain counts as Difficult Terrain. Terrain normally considered Difficult reduces Movement to 5 ft. The Curse extends to mounts and vehicles you ride. You have Disadvantage against effects that root you or reduce Movement.</p>",
+    "featureType": "curse",
+    "category": "Clay, Curses, Decay, Disease, Earth, Filth, Fungi, Gravity, Mist, Mud, Nature, Plant, Poison, Sickness, Spores, Survival, Swamp, Swamps, Travel, Water, Weakness, Weather, Wild",
+    "positive": "",
+    "negative": "All terrain counts as Difficult Terrain. Terrain normally considered Difficult reduces Movement to 5 ft. The Curse extends to mounts and vehicles you ride. You have Disadvantage against effects that root you or reduce Movement.",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "HLtYcOPXaIf1GCPN",
+  "sort": 26,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

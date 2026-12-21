@@ -1,0 +1,55 @@
+{
+  "_id": "5DeTsizMe42RtzO1",
+  "_key": "!items!5DeTsizMe42RtzO1",
+  "name": "Herbalist",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "herbalist",
+    "quickNotes": "Gathers, dries, stores, and applies plants for food, medicine, dyes, charms, and household needs.",
+    "description": "<p>Gathers, dries, stores, and applies plants for food, medicine, dyes, charms, and household needs.</p><p><strong>Attribute:</strong> Wisdom · <strong>Skills:</strong> Herbalism (Crafting), Herb Gathering (Gathering), Botany (Knowledge)</p><p><strong>Wages:</strong> N 18.56 / B 32 / E 60.8 / M 108.8 IP/day</p><p><strong>Tools:</strong> A: Herb knife, basket, drying rack; B: Mortar &amp; pestle, vials, specimen journal</p>",
+    "attribute": "wis",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Herbalism"
+      },
+      {
+        "category": "gathering",
+        "name": "Herb Gathering"
+      },
+      {
+        "category": "knowledge",
+        "name": "Botany"
+      }
+    ],
+    "skills": "Herbalism (Crafting), Herb Gathering (Gathering), Botany (Knowledge)",
+    "competency": "base",
+    "wages": {
+      "novice": 18.56,
+      "base": 32.0,
+      "expert": 60.8,
+      "master": 108.8
+    },
+    "toolsA": "Herb knife, basket, drying rack",
+    "toolsB": "Mortar & pestle, vials, specimen journal",
+    "toolChoice": "a",
+    "wage": "N 18.56 / B 32 / E 60.8 / M 108.8 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 45,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

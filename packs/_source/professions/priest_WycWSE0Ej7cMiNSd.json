@@ -1,0 +1,55 @@
+{
+  "_id": "WycWSE0Ej7cMiNSd",
+  "_key": "!items!WycWSE0Ej7cMiNSd",
+  "name": "Priest",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "priest",
+    "quickNotes": "Performs rites, leads worship, hears confessions, teaches doctrine, and tends the spiritual needs of a parish.",
+    "description": "<p>Performs rites, leads worship, hears confessions, teaches doctrine, and tends the spiritual needs of a parish.</p><p><strong>Attribute:</strong> Wisdom · <strong>Skills:</strong> Theology (Knowledge), Prayer (Magical), Ritual (Magical)</p><p><strong>Wages:</strong> N 26.04 / B 42 / E 71.4 / M 117.6 IP/day</p><p><strong>Tools:</strong> A: Holy symbol, prayer book, incense; B: Ritual bowl, candles, vestments</p>",
+    "attribute": "wis",
+    "subSkills": [
+      {
+        "category": "knowledge",
+        "name": "Theology"
+      },
+      {
+        "category": "magical",
+        "name": "Prayer"
+      },
+      {
+        "category": "magical",
+        "name": "Ritual"
+      }
+    ],
+    "skills": "Theology (Knowledge), Prayer (Magical), Ritual (Magical)",
+    "competency": "base",
+    "wages": {
+      "novice": 26.04,
+      "base": 42.0,
+      "expert": 71.4,
+      "master": 117.6
+    },
+    "toolsA": "Holy symbol, prayer book, incense",
+    "toolsB": "Ritual bowl, candles, vestments",
+    "toolChoice": "a",
+    "wage": "N 26.04 / B 42 / E 71.4 / M 117.6 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 75,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

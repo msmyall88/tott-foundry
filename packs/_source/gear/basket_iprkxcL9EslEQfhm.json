@@ -1,0 +1,40 @@
+{
+  "_id": "iprkxcL9EslEQfhm",
+  "_key": "!items!iprkxcL9EslEQfhm",
+  "name": "Basket",
+  "type": "equipment",
+  "img": "icons/svg/chest.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "basket",
+    "quickNotes": "Carries forage, herbs, salvage, food, and fragile objects.",
+    "description": "<p>Carries forage, herbs, salvage, food, and fragile objects.</p><p><em>Carrying &amp; Containers</em> · Listed price: 13 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 13.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "container",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "F9A9XnfPf2zFBr0W",
+  "sort": 6,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

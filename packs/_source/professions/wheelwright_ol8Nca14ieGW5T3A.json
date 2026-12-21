@@ -1,0 +1,55 @@
+{
+  "_id": "ol8Nca14ieGW5T3A",
+  "_key": "!items!ol8Nca14ieGW5T3A",
+  "name": "Wheelwright",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "wheelwright",
+    "quickNotes": "Makes and repairs wooden wheels for carts, wagons, barrows, mills, and vehicles.",
+    "description": "<p>Makes and repairs wooden wheels for carts, wagons, barrows, mills, and vehicles.</p><p><strong>Attribute:</strong> Dexterity · <strong>Skills:</strong> Cartwright (Crafting), Wood Working (Crafting), Carpentry (Crafting)</p><p><strong>Wages:</strong> N 28.8 / B 40 / E 62 / M 92 IP/day</p><p><strong>Tools:</strong> A: Spokeshave, auger, wheel gauge; B: Adze, mallet, tire-setting tools</p>",
+    "attribute": "dex",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Cartwright"
+      },
+      {
+        "category": "crafting",
+        "name": "Wood Working"
+      },
+      {
+        "category": "crafting",
+        "name": "Carpentry"
+      }
+    ],
+    "skills": "Cartwright (Crafting), Wood Working (Crafting), Carpentry (Crafting)",
+    "competency": "base",
+    "wages": {
+      "novice": 28.8,
+      "base": 40.0,
+      "expert": 62.0,
+      "master": 92.0
+    },
+    "toolsA": "Spokeshave, auger, wheel gauge",
+    "toolsB": "Adze, mallet, tire-setting tools",
+    "toolChoice": "a",
+    "wage": "N 28.8 / B 40 / E 62 / M 92 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 97,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

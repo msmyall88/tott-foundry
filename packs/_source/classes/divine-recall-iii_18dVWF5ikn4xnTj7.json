@@ -1,0 +1,49 @@
+{
+  "_id": "18dVWF5ikn4xnTj7",
+  "_key": "!items!18dVWF5ikn4xnTj7",
+  "name": "Divine Recall III",
+  "type": "feature",
+  "img": "icons/svg/holy-shield.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "divine-recall-iii",
+    "quickNotes": "Countering or losing Concentration because of a failed Check refunds Favor cost.",
+    "description": "<p>Countering or losing Concentration because of a failed Check refunds Favor cost.</p><p><em>Upgrades Divine Recall II:</em> If a granted Spell is Countered, refund half its Favor cost. Countered granted Spells refund full Favor cost.</p>",
+    "featureType": "class",
+    "category": "Cleric",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Cleric 9",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Cleric: 9"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "0z9LBFQznXBUOAys",
+  "sort": 91,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

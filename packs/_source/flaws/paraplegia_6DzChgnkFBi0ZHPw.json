@@ -1,0 +1,39 @@
+{
+  "_id": "6DzChgnkFBi0ZHPw",
+  "_key": "!items!6DzChgnkFBi0ZHPw",
+  "name": "Paraplegia",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "paraplegia",
+    "quickNotes": "You cannot walk or stand without assistance.",
+    "description": "<p><strong>Category:</strong> Disability</p><h3>Negative</h3><ul><li>You cannot walk or stand without assistance.</li><li>Your movement speed is 5ft without mobility aids.</li><li>Athletics, Acrobatics, and Combat based skill checks are made with disadvantage.</li></ul>",
+    "featureType": "flaw",
+    "category": "Disability",
+    "positive": "",
+    "negative": "• You cannot walk or stand without assistance. • Your movement speed is 5ft without mobility aids. • Athletics, Acrobatics, and Combat based skill checks are made with disadvantage.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "UYiYiOARbKPu5fJl",
+  "sort": 14,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -6,9 +6,11 @@
   "scripts": {
     "build:packs": "node tools/build-packs.mjs",
     "extract:packs": "node tools/build-packs.mjs --extract",
-    "package": "python3 tools/package.py"
+    "package": "python3 tools/package.py",
+    "build": "npm run build:packs && python3 tools/package.py"
   },
   "devDependencies": {
     "@foundryvtt/foundryvtt-cli": "^3.0.5"
-  }
+  },
+  "version": "0.2.0"
 }

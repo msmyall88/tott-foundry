@@ -1,0 +1,39 @@
+{
+  "_id": "u0qtkDHtg0l2jOBa",
+  "_key": "!items!u0qtkDHtg0l2jOBa",
+  "name": "Plutomania",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "plutomania",
+    "quickNotes": "You are incapable of resisting hearing out potentially lucrative opportunities (equal to or greater than one…",
+    "description": "<p><strong>Category:</strong> Mania</p><h3>Negative</h3><ul><li>You are incapable of resisting hearing out potentially lucrative opportunities (equal to or greater than one month’s salary).</li><li>You are incapable of saying no to a monetary offer equal to three or more times your professions monthly salary.</li><li>You are incapable of willingly selling or relinquishing ownership of items without monetary compensation equal to the items value.</li></ul><h3>Positive / Recovery</h3><p>You have advantage on Mercantile and Social checks made to negotiate prices.</p>",
+    "featureType": "flaw",
+    "category": "Mania",
+    "positive": "You have advantage on Mercantile and Social checks made to negotiate prices.",
+    "negative": "• You are incapable of resisting hearing out potentially lucrative opportunities (equal to or greater than one month’s salary). • You are incapable of saying no to a monetary offer equal to three or more times your professions monthly salary. • You are incapable of willingly selling or relinquishing ownership of items without monetary compensation equal to the items value.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "yltS5hd1qGyQKtbv",
+  "sort": 28,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

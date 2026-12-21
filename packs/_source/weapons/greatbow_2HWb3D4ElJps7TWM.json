@@ -3,16 +3,18 @@
   "_key": "!items!2HWb3D4ElJps7TWM",
   "name": "Greatbow",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/tott/assets/equipment/bow.webp",
   "system": {
-    "description": "<p><em>Bows</em></p>",
     "source": "ToTT Players Guide",
     "identifier": "greatbow",
+    "quickNotes": "2d6 by ammunition · Ranged Two Handed, Range Medium, Arrow, Deadly, Compound, Lethal, Recoil, Stagger",
+    "description": "<p><em>Bows</em></p>",
     "quantity": 1,
     "weight": 6.0,
     "value": 813,
     "location": "carried",
     "craftLevel": "common",
+    "identified": true,
     "durability": 18,
     "hp": {
       "value": 36,
@@ -51,10 +53,14 @@
       "Stagger"
     ],
     "notes": "",
-    "acTarget": "gac"
+    "range": {
+      "normal": 0,
+      "long": 0,
+      "reach": 5
+    }
   },
   "effects": [],
-  "folder": "gVxBoTsWf877hTR4",
+  "folder": "nsaYeFtl0T6oc1NK",
   "sort": 10,
   "ownership": {
     "default": 0
@@ -63,7 +69,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

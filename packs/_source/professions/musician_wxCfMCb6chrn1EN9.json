@@ -1,0 +1,55 @@
+{
+  "_id": "wxCfMCb6chrn1EN9",
+  "_key": "!items!wxCfMCb6chrn1EN9",
+  "name": "Musician",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "musician",
+    "quickNotes": "Performs with voice or instruments at taverns, ceremonies, courts, festivals, and private gatherings.",
+    "description": "<p>Performs with voice or instruments at taverns, ceremonies, courts, festivals, and private gatherings.</p><p><strong>Attribute:</strong> Dexterity · <strong>Skills:</strong> String Instrument (Performance), Singing (Performance), Memory (Personal)</p><p><strong>Wages:</strong> N 14.3 / B 22 / E 37.4 / M 61.6 IP/day</p><p><strong>Tools:</strong> A: Instrument, tuning tools, music folio; B: Travel case, spare strings, collection bowl</p>",
+    "attribute": "dex",
+    "subSkills": [
+      {
+        "category": "performance",
+        "name": "String Instrument"
+      },
+      {
+        "category": "performance",
+        "name": "Singing"
+      },
+      {
+        "category": "personal",
+        "name": "Memory"
+      }
+    ],
+    "skills": "String Instrument (Performance), Singing (Performance), Memory (Personal)",
+    "competency": "base",
+    "wages": {
+      "novice": 14.3,
+      "base": 22.0,
+      "expert": 37.4,
+      "master": 61.6
+    },
+    "toolsA": "Instrument, tuning tools, music folio",
+    "toolsB": "Travel case, spare strings, collection bowl",
+    "toolChoice": "a",
+    "wage": "N 14.3 / B 22 / E 37.4 / M 61.6 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 64,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

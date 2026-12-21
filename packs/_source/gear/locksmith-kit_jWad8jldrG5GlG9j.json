@@ -1,0 +1,40 @@
+{
+  "_id": "jWad8jldrG5GlG9j",
+  "_key": "!items!jWad8jldrG5GlG9j",
+  "name": "Locksmith Kit",
+  "type": "equipment",
+  "img": "icons/svg/padlock.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "locksmith-kit",
+    "quickNotes": "Full specialized equipment for working with locks.",
+    "description": "<p>Full specialized equipment for working with locks.</p><p><em>Security &amp; Restraint</em> · Listed price: 96 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 96.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "2L1mivTd5GQ6LMin",
+  "sort": 121,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

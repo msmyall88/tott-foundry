@@ -1,0 +1,40 @@
+{
+  "_id": "myfIPbjIQoadwYo7",
+  "_key": "!items!myfIPbjIQoadwYo7",
+  "name": "Everlantern Blessing",
+  "type": "feature",
+  "img": "icons/svg/angel.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "everlantern-blessing",
+    "quickNotes": "Lanterns, torches, campfires, and sconces you ignite remain lit until deliberately extinguished.",
+    "description": "<p><strong>Domains:</strong> Blessings, Comfort, Courage, Darkness, Day, Fire, Hearth, Heat, Hope, Light, Night, Protection, Safety, Smoke, Sun, Survival, Travel</p><h3>Positive</h3><p>Lanterns, torches, campfires, and sconces you ignite remain lit until deliberately extinguished. Flame-based light sources you create provide double illumination.</p>",
+    "featureType": "blessing",
+    "category": "Blessings, Comfort, Courage, Darkness, Day, Fire, Hearth, Heat, Hope, Light, Night, Protection, Safety, Smoke, Sun, Survival, Travel",
+    "positive": "Lanterns, torches, campfires, and sconces you ignite remain lit until deliberately extinguished. Flame-based light sources you create provide double illumination.",
+    "negative": "",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "PwlmRld1dmPoSQO7",
+  "sort": 10,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

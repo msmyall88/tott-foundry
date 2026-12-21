@@ -1,0 +1,37 @@
+{
+  "_id": "5qvoEZ6c2w4DLA09",
+  "_key": "!items!5qvoEZ6c2w4DLA09",
+  "name": "Raised Between Tongues",
+  "type": "feature",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "raised-between-tongues",
+    "quickNotes": "Gain one additional racial language from the folk or race who raised you.",
+    "description": "<p>Gain one additional racial language from the folk or race who raised you.</p>",
+    "featureType": "background",
+    "category": "Adopted",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "eJgvnfsxV7bfSdvK",
+  "sort": 6,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

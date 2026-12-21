@@ -1,0 +1,42 @@
+{
+  "_id": "2SrKD4XxiHlbTw1x",
+  "_key": "!items!2SrKD4XxiHlbTw1x",
+  "name": "Knight Practice",
+  "type": "feature",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "knight-practice",
+    "quickNotes": "While conversing with knights or guards you may add a +1d4 bonus to your Social checks.",
+    "description": "<p>While conversing with knights or guards you may add a +1d4 bonus to your Social checks. Usable a number of times per day equal to your Discipline modifier, minimum of one.</p>",
+    "featureType": "background",
+    "category": "Apprenticeship (Knight)",
+    "durationText": "Permanent",
+    "activationMode": "limited",
+    "uses": {
+      "value": 1,
+      "max": "max(1, @dis)",
+      "per": "day"
+    },
+    "activation": {
+      "type": "special",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "eJgvnfsxV7bfSdvK",
+  "sort": 3,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

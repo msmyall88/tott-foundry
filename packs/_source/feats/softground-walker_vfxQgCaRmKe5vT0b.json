@@ -1,0 +1,45 @@
+{
+  "_id": "vfxQgCaRmKe5vT0b",
+  "_key": "!items!vfxQgCaRmKe5vT0b",
+  "name": "Softground Walker",
+  "type": "feature",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "softground-walker",
+    "quickNotes": "While traveling your travel speed is not reduced by muddy, snowy, sandy, or loose earthen terrain.",
+    "description": "<p>While traveling your travel speed is not reduced by muddy, snowy, sandy, or loose earthen terrain.</p>",
+    "featureType": "feat",
+    "category": "General, Skill",
+    "xpCost": 300,
+    "requirements": {
+      "text": "",
+      "mode": "any",
+      "enforce": false,
+      "list": []
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "91KGrekwHy0nJtda",
+  "sort": 115,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

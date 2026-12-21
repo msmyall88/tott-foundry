@@ -6,6 +6,45 @@
 
 export const abilityMod = (score) => Math.floor(((Number(score) || 0) - 10) / 2);
 
+/** Whether an owned item's modifiers and stat changes currently apply (equipped physical items, enabled features...). */
+export function itemModifiersActive(item) {
+  const sys = item.system;
+  if (CONFIG.TOTT.physicalTypes.includes(item.type) && sys.location !== "equipped") return false;
+  if (item.type === "spell" || item.type === "maneuver") return false;
+  if (item.type === "feature" && sys.disabled) return false;
+  return true;
+}
+
+/**
+ * Collect "stat.*" modifiers from an actor's active items.
+ * @returns {Map<string, {flat:number, pct:number, sources:string[]}>}
+ */
+export function collectStatModifiers(actor) {
+  const out = new Map();
+  const C = CONFIG.TOTT;
+  const add = (key, type, value, source) => {
+    const v = Number(value);
+    if (!Number.isFinite(v) || !v) return;
+    const e = out.get(key) ?? { flat: 0, pct: 0, sources: [] };
+    if (type === "percent") e.pct += v; else e.flat += v;
+    e.sources.push(`${source} ${v >= 0 ? "+" : ""}${v}${type === "percent" ? "%" : ""}`);
+    out.set(key, e);
+  };
+  for (const item of actor.items ?? []) {
+    if (!item.system.modifiers?.length || !itemModifiersActive(item)) continue;
+    for (const m of item.system.modifiers) {
+      if (m.enabled === false || m.optional || !String(m.target).startsWith("stat.")) continue;
+      add(m.target.slice(5), m.type, m.value, m.label || item.name);
+    }
+  }
+  // Conditions with defensive side-effects (Lignified, Petrified, Vitrified, pregnancy).
+  for (const [cond, map] of Object.entries(C.conditionMechanics.dr ?? {})) {
+    if (!actor.statuses?.has(cond)) continue;
+    for (const [t, v] of Object.entries(map)) add(`dr.${t}`, "bonus", v, C.conditions[cond]?.name ?? cond);
+  }
+  return out;
+}
+
 /** Maximum result of a simple dice formula such as "4d4" or "5d4+2". */
 export function formulaMax(formula) {
   if (!formula) return null;
@@ -36,6 +75,20 @@ export function computeCreatureData(sys) {
   const items = actor.items ?? [];
   const statuses = actor.statuses ?? new Set();
   const bd = sys.breakdown = {};
+  const statMods = collectStatModifiers(actor);
+  /** Apply "stat.<key>" modifiers to a value; records the sources for tooltips. */
+  const stat = (key, base, { min = -Infinity, round = Math.floor } = {}) => {
+    const m = statMods.get(key);
+    if (!m) return base;
+    const v = base * (1 + m.pct / 100) + m.flat;
+    return Math.max(min, round(v));
+  };
+  const statNotes = (key) => statMods.get(key)?.sources ?? [];
+  sys.statSources = Object.fromEntries([...statMods].map(([k, v]) => [k, v.sources]));
+  const sexRules = (() => { try { return game.settings.get("tott", "sexModifiers"); } catch { return true; } })();
+  const sex = sexRules ? (sys.details?.sex ?? "") : "";
+  const SX = C.sexModifiers[sex] ?? {};
+  const pctBonus = (base, pct, minimum = 0) => pct ? Math.max(minimum, Math.floor(base * pct / 100)) : 0;
 
   const race = items.find(i => i.type === "race");
   const classes = items.filter(i => i.type === "class");
@@ -51,13 +104,13 @@ export function computeCreatureData(sys) {
     const racial = Number(ethBonus[k]) || 0;
     a.racial = racial;
     a.permanent = a.base;
-    a.score = a.override ?? Math.max(0, a.base + racial + a.bonus - a.damage - a.permDamage);
+    a.score = a.override ?? Math.max(0, stat(`attr.${k}`, a.base + racial + a.bonus - a.damage - a.permDamage));
     a.mod = abilityMod(a.score);
     const raceRoll = raceSys?.attributes?.[k];
     a.racialMax = a.max ?? raceRoll?.max ?? formulaMax(raceRoll?.formula) ?? 20;
     a.label = cfg.label;
     bd[k] = [`Base ${a.base}`, racial ? `Ethnicity ${signed(racial)}` : null, a.bonus ? `Bonuses ${signed(a.bonus)}` : null,
-      a.damage ? `Damage -${a.damage}` : null, a.permDamage ? `Permanent Damage -${a.permDamage}` : null, a.override !== null ? `GM Override ${a.override}` : null]
+      a.damage ? `Damage -${a.damage}` : null, a.permDamage ? `Permanent Damage -${a.permDamage}` : null, ...statNotes(`attr.${k}`), a.override !== null ? `GM Override ${a.override}` : null]
       .filter(Boolean).join("<br>");
   }
   const A = sys.attributes;
@@ -70,12 +123,18 @@ export function computeCreatureData(sys) {
     const mods = cfg.from.reduce((t, p) => t + mod(p), 0);
     c.racial = racial;
     c.fromMods = mods;
-    c.score = c.override ?? Math.max(0, c.base + mods + racial + c.bonus - c.damage);
+    let sexBonus = SX.compounds?.[k] ?? 0;
+    if (sexBonus) {
+      const rollMax = formulaMax(raceSys?.compounds?.[k]?.formula);
+      if (rollMax !== null) sexBonus = Math.max(0, Math.min(sexBonus, rollMax - c.base));
+    }
+    c.sexBonus = sexBonus;
+    c.score = c.override ?? Math.max(0, stat(`comp.${k}`, c.base + mods + racial + c.bonus + sexBonus - c.damage));
     c.mod = abilityMod(c.score);
     c.label = cfg.label;
     bd[k] = [`Racial roll ${c.base}`, ...cfg.from.map(p => `${C.primaryAttributes[p].label} ${signed(mod(p))}`),
-      racial ? `Ethnicity ${signed(racial)}` : null, c.bonus ? `Bonuses ${signed(c.bonus)}` : null, c.damage ? `Damage -${c.damage}` : null,
-      c.override !== null ? `GM Override ${c.override}` : null].filter(Boolean).join("<br>");
+      racial ? `Ethnicity ${signed(racial)}` : null, c.bonus ? `Bonuses ${signed(c.bonus)}` : null, sexBonus ? `Male ${signed(sexBonus)} (up to the racial roll maximum)` : null,
+      c.damage ? `Damage -${c.damage}` : null, ...statNotes(`comp.${k}`), c.override !== null ? `GM Override ${c.override}` : null].filter(Boolean).join("<br>");
   }
   const CP = sys.compounds;
 
@@ -125,7 +184,9 @@ export function computeCreatureData(sys) {
   const hp = sys.resources.hp;
   const classHP = classes.reduce((t, c) => t + (c.system.hpRolls || []).slice(0, c.system.levels).reduce((s, v) => s + (Number(v) || 0), 0), 0);
   const exhaustion = sys.resources.exhaustion.value || 0;
-  const baseHP = A.con.score + classHP + hp.rolled + investSum("hp") + hp.bonus;
+  const rawHP = A.con.score + classHP + hp.rolled + investSum("hp") + hp.bonus;
+  const maleHP = pctBonus(rawHP, SX.hpPct, 1);
+  const baseHP = stat("hp", rawHP + maleHP);
   hp.baseMax = baseHP;
   hp.max = Math.max(0, hp.override ?? (baseHP - exhaustion));
   hp.tempMax = A.con.score;
@@ -133,7 +194,7 @@ export function computeCreatureData(sys) {
   hp.deathAt = -hp.max;
   bd.hp = [`Constitution ${A.con.score}`, classHP ? `Class Hit-Dice ${classHP}` : null, hp.rolled ? `Other Hit-Dice ${hp.rolled}` : null,
     investSum("hp") ? `Experience ${investSum("hp")}` : null, hp.bonus ? `Bonuses ${signed(hp.bonus)}` : null,
-    exhaustion ? `Exhaustion -${exhaustion}` : null].filter(Boolean).join("<br>");
+    maleHP ? `Male +10% (${signed(maleHP)})` : null, ...statNotes("hp"), exhaustion ? `Exhaustion -${exhaustion}` : null].filter(Boolean).join("<br>");
   const pctRaw = hp.max ? (hp.value / hp.max) * 100 : 0;
   hp.state = hp.value < 0 ? "Dying" : hp.value === 0 ? "Unconscious" : (C.visibleHealth.find(h => pctRaw >= h.min)?.label ?? "Bloodied");
   sys.resources.fatigue.max = hp.max;
@@ -141,34 +202,37 @@ export function computeCreatureData(sys) {
   /* ---------- Other Resources ---------- */
   const res = sys.resources;
   const st = res.stamina;
-  st.max = st.override ?? (access.stamina ? Math.max(1, mod("str") + mod("dex") + mod("con")) + classBonus("stamina") + investSum("stamina") + st.bonus : 0);
+  const rawSt = access.stamina ? Math.max(1, mod("str") + mod("dex") + mod("con")) + classBonus("stamina") + investSum("stamina") + st.bonus : 0;
+  st.max = st.override ?? (access.stamina ? stat("stamina", rawSt + pctBonus(rawSt, SX.staminaPct, 1)) : 0);
   bd.stamina = `STR ${signed(mod("str"))} + DEX ${signed(mod("dex"))} + CON ${signed(mod("con"))} (min 1)`;
 
   const mana = res.mana;
-  mana.max = Math.max(0, mana.override ?? (access.mana ? A.luk.score + classBonus("mana") + investSum("mana") + mana.bonus - mana.burn - mana.permBurn : 0));
+  const rawMana = A.luk.score + classBonus("mana") + investSum("mana") + mana.bonus;
+  mana.max = Math.max(0, mana.override ?? (access.mana ? stat("mana", rawMana + pctBonus(rawMana, SX.manaPct, 1)) - mana.burn - mana.permBurn : 0));
   mana.maxCastLevel = Math.max(0, mod("luk"));
   bd.mana = `Luck Score ${A.luk.score}${mana.burn + mana.permBurn ? ` − Mana Burn ${mana.burn + mana.permBurn}` : ""}`;
 
   const sp = res.spellpower;
   const hi = Math.max(A.int.score, A.wis.score);
   const lo = A.int.score >= A.wis.score ? mod("wis") : mod("int");
-  sp.max = sp.override ?? (access.spellpower ? hi + lo + classBonus("spellpower") + investSum("spellpower") + sp.bonus : 0);
+  const rawSp = hi + lo + classBonus("spellpower") + investSum("spellpower") + sp.bonus;
+  sp.max = sp.override ?? (access.spellpower ? stat("spellpower", rawSp + pctBonus(rawSp, SX.spellpowerPct, 1)) : 0);
   sp.maxPrepLevel = Math.max(0, mod("int") + mod("wis"));
   bd.spellpower = `Highest of INT/WIS Score ${hi} + lesser Modifier ${signed(lo)}`;
 
   const ki = res.ki;
   const best = (keys) => Math.max(...keys.map(mod));
   const kiBase = best(["str", "dex", "con"]) + best(["int", "wis", "per"]) + best(["cha", "dis", "luk"]);
-  ki.max = ki.override ?? (access.ki ? Math.max(1, kiBase) + classBonus("ki") + investSum("ki") + ki.bonus : 0);
+  ki.max = ki.override ?? (access.ki ? stat("ki", Math.max(1, kiBase) + classBonus("ki") + investSum("ki") + ki.bonus) : 0);
   bd.ki = `Highest Body + Mind + Soul Modifiers = ${kiBase} (min 1)`;
 
   const inf = res.influence;
-  inf.max = inf.override ?? (access.influence ? Math.max(1, mod("cha")) + classBonus("influence") + investSum("influence") + inf.bonus : 0);
+  inf.max = inf.override ?? (access.influence ? stat("influence", Math.max(1, mod("cha")) + classBonus("influence") + investSum("influence") + inf.bonus + (SX.influence ?? 0)) : 0);
   inf.die = influenceDie(inf.value);
   bd.influence = `Charisma Modifier ${signed(mod("cha"))} (min 1)`;
 
   const fav = res.favor;
-  fav.min = fav.override ?? (access.favor ? A.dis.score + investSum("favor") + classBonus("favor") + fav.bonus : 0);
+  fav.min = fav.override ?? (access.favor ? stat("favor", A.dis.score + investSum("favor") + classBonus("favor") + fav.bonus) : 0);
   fav.max = null;
   bd.favor = `Minimum Favor = Discipline Score ${A.dis.score}`;
 
@@ -178,72 +242,102 @@ export function computeCreatureData(sys) {
   const typedDP = {};
   let equipWeight = 0, carryWeight = 0;
   const armorProf = sys.proficiencies.armor;
+  const armorWeight = [];
   for (const i of items) {
     if (!C.physicalTypes.includes(i.type)) continue;
     const s = i.system;
     const qty = s.quantity ?? 1;
-    let w = (s.weight || 0) * qty;
+    const unitWeight = s.final?.weight ?? s.weight ?? 0;
+    let w = unitWeight * qty;
     const loc = s.location ?? (s.equipped ? "equipped" : "carried");
     if (i.type === "armor" && loc === "equipped") {
+      const f = s.final ?? s;
       const factor = s.condition ?? 1;
       const isShield = s.category?.startsWith("shield");
-      if (isShield) { shieldAC += s.ac * factor; shieldCover = Math.max(shieldCover, s.cover || 0); }
-      else armorAC += s.ac * factor;
-      armorDP += (s.dp || 0) * factor;
-      armorCP += (s.cp || 0) * factor;
-      armorMAC += (s.mac || 0) * factor;
+      if (isShield) { shieldAC += (f.ac ?? 0) * factor; shieldCover = Math.max(shieldCover, s.cover || 0); }
+      else armorAC += (f.ac ?? 0) * factor;
+      armorDP += (f.dp || 0) * factor;
+      armorCP += (f.cp || 0) * factor;
+      armorMAC += (f.mac || 0) * factor;
       physDR += (s.dr || 0) * factor;
       for (const [t, v] of Object.entries(s.drTypes ?? {})) if (v) typedDR[t] = (typedDR[t] || 0) + v * factor;
-      // Armor proficiency reduces effective equip weight.
-      const profKey = isShield ? "shield" : s.category;
-      const red = C.armorProficiencyReduction[s.category]?.[Math.min(10, armorProf[profKey] || 0)] ?? 0;
+      for (const [t, v] of Object.entries(f.drTypes ?? {})) if (v) typedDR[t] = (typedDR[t] || 0) + v * factor;
+      // Armor proficiency reduces effective equip weight (Chapter 14.6). Accessories have no table.
+      const level = Math.clamp(armorProf[s.category] || 0, 0, 10);
+      const red = C.armorProficiencyReduction[s.category]?.[level] ?? 0;
+      if (red) armorWeight.push({ name: i.name, reduction: red, saved: Math.round(w * red) / 100 });
       w = w * (1 - red / 100);
     }
     if (loc === "equipped") equipWeight += w;
-    if (loc !== "stored") carryWeight += (s.weight || 0) * qty;
+    if (loc !== "stored") carryWeight += unitWeight * qty;
   }
-  for (const [k, c] of Object.entries(C.currencies)) carryWeight += (sys.currency[k] || 0) * c.weight;
+  let coinWeight = 0;
+  for (const [k, c] of Object.entries(C.currencies)) coinWeight += (sys.currency[k] || 0) * c.weight;
+  carryWeight += coinWeight;
   // Racial defensive qualities
   for (const [t, v] of Object.entries(raceSys?.drTypes ?? {})) if (v) typedDR[t] = (typedDR[t] || 0) + v;
   for (const [t, v] of Object.entries(raceSys?.dpTypes ?? {})) if (v) typedDP[t] = (typedDP[t] || 0) + v;
+  for (const [k, e] of statMods) if (k.startsWith("dr.")) typedDR[k.slice(3)] = (typedDR[k.slice(3)] || 0) + e.flat;
 
   const def = sys.defenses;
   const acMod = (k) => R.negativeAC ? mod(k) : Math.max(0, mod(k));
   const fl = Math.floor;
   def.armor = { ac: Math.round(armorAC * 100) / 100, shield: Math.round(shieldAC * 100) / 100, dp: armorDP, cp: armorCP, mac: armorMAC, dr: physDR, cover: shieldCover };
-  def.gac.value = def.gac.override ?? fl(acMod("dex") + acMod("per") + acMod("luk") + armorAC + shieldAC + R.gacBase + def.gac.bonus);
-  def.fac.value = def.fac.override ?? fl(acMod("luk") + armorAC + R.facBase + def.fac.bonus);
-  def.dac.value = def.dac.override ?? Math.max(0, Math.max(mod("dex"), mod("per"), mod("luk")) + def.dac.bonus);
-  def.mac.value = def.mac.override ?? fl(armorMAC + def.mac.bonus);
-  def.cp.value = def.cp.override ?? fl(armorCP + def.cp.bonus);
-  def.dp.value = def.dp.override ?? fl(armorDP + (raceSys?.dp || 0) + def.dp.bonus);
+  def.gac.value = def.gac.override ?? stat("gac", fl(acMod("dex") + acMod("per") + acMod("luk") + armorAC + shieldAC + R.gacBase + def.gac.bonus));
+  def.fac.value = def.fac.override ?? stat("fac", fl(acMod("luk") + armorAC + R.facBase + def.fac.bonus));
+  def.dac.value = def.dac.override ?? stat("dac", Math.max(0, Math.max(mod("dex"), mod("per"), mod("luk")) + def.dac.bonus));
+  def.mac.value = def.mac.override ?? stat("mac", fl(armorMAC + def.mac.bonus));
+  def.cp.value = def.cp.override ?? stat("cp", fl(armorCP + def.cp.bonus));
+  def.dp.value = def.dp.override ?? stat("dp", fl(armorDP + (raceSys?.dp || 0) + def.dp.bonus));
   bd.gac = [`DEX ${signed(acMod("dex"))}`, `PER ${signed(acMod("per"))}`, `LUK ${signed(acMod("luk"))}`, `Armor +${def.armor.ac}`, shieldAC ? `Shield +${def.armor.shield}` : null,
-    R.gacBase ? `Ruleset Base +${R.gacBase}` : null, def.gac.bonus ? `Bonuses ${signed(def.gac.bonus)}` : null, "Decimals round down"].filter(Boolean).join("<br>");
-  bd.fac = [`LUK ${signed(acMod("luk"))}`, `Armor +${def.armor.ac}`, R.facBase ? `Ruleset Base +${R.facBase}` : null, def.fac.bonus ? `Bonuses ${signed(def.fac.bonus)}` : null, "No DEX, PER or Shield"].filter(Boolean).join("<br>");
+    R.gacBase ? `Ruleset Base +${R.gacBase}` : null, def.gac.bonus ? `Bonuses ${signed(def.gac.bonus)}` : null, ...statNotes("gac"), "Decimals round down"].filter(Boolean).join("<br>");
+  bd.fac = [`LUK ${signed(acMod("luk"))}`, `Armor +${def.armor.ac}`, R.facBase ? `Ruleset Base +${R.facBase}` : null, def.fac.bonus ? `Bonuses ${signed(def.fac.bonus)}` : null, ...statNotes("fac"), "No DEX, PER or Shield"].filter(Boolean).join("<br>");
   bd.dac = `Highest of DEX/PER/LUK Modifier. Natural attack rolls at or below this value automatically miss.`;
+  bd.cp = ["<strong>Critical Protection</strong>: narrows the range on which attackers critically succeed against you. CP 4 means a 19–20 critical becomes a critical only on a natural 20 (the range can never be narrower than a natural 20).",
+    `Armor +${fl(armorCP)}`, def.cp.bonus ? `Bonuses ${signed(def.cp.bonus)}` : null, ...statNotes("cp")].filter(Boolean).join("<br>");
+  bd.dp = ["<strong>Damage Protection</strong>: subtracted from each damaging hit after Resistance, Weakness or Vulnerability. A successful damaging attack still deals at least 1 Damage unless another rule says otherwise.",
+    `Armor +${fl(armorDP)}`, raceSys?.dp ? `Race +${raceSys.dp}` : null, def.dp.bonus ? `Bonuses ${signed(def.dp.bonus)}` : null, ...statNotes("dp")].filter(Boolean).join("<br>");
+  bd.mac = "<strong>Magic Armor Class</strong>: a d100 percentage that magical damage and effects must exceed.";
 
   // Damage Resistance per type: clamp to −2..+2; fractional values combine before truncation.
   def.drFinal = {};
   def.dpFinal = {};
   for (const [t, cfg] of Object.entries(C.damageTypes)) {
-    if (cfg.healing) continue;
+    if (cfg.healing || t === "ammo") continue;
     let v = (def.dr[t] || 0) + (typedDR[t] || 0) + (cfg.physical ? physDR : 0);
     v = Math.clamp(Math.trunc(v + (v >= 0 ? 1e-9 : -1e-9)), -2, 2);
     def.drFinal[t] = v;
     def.dpFinal[t] = def.dp.value + fl((def.dpTypes[t] || 0) + (typedDP[t] || 0));
   }
   def.drList = Object.entries(def.drFinal).filter(([, v]) => v !== 0).map(([t, v]) => ({ type: t, label: C.damageTypes[t].label, value: v, state: C.drStates[String(v)] }));
+  // Condition defenses: own values plus race.
+  def.conditionFinal = {};
+  for (const k of Object.keys(C.conditions)) {
+    const v = (def.conditionDefenses?.[k] || 0) + (raceSys?.conditionDefenses?.[k] || 0);
+    def.conditionFinal[k] = Math.clamp(v, -2, 2);
+  }
+  def.conditionList = Object.entries(def.conditionFinal).filter(([, v]) => v !== 0).map(([k, v]) => ({ key: k, label: C.conditions[k].name, value: v, state: C.drStates[String(v)] }));
 
   /* ---------- Size, Weight & Encumbrance ---------- */
   sys.sizeLabel = C.sizes[sys.size]?.label ?? sys.size;
   const sizeScore = C.sizes[sys.size]?.score ?? 11.5;
   const wMult = R.carryMult;
   const w = sys.weights = {};
+  const bodyWeight = Number(sys.details?.weight) || 0;
+  const hardcoreBody = ruleset === "hardcore" ? bodyWeight * 0.1 : 0;
   w.equip = Math.round(equipWeight * 10) / 10;
   w.carry = Math.round(carryWeight * 10) / 10;
-  w.equipMax = Math.round(((A.str.score + CP.end.score) * wMult + sys.weightBonus.equip) * 10) / 10;
-  w.carryMax = Math.round(((A.str.score * sizeScore + CP.end.score) * wMult * (sys.mount?.carryMultiplier || 1) + sys.weightBonus.carry) * 10) / 10;
-  const bodyWeight = Number(sys.details?.weight) || 0;
+  w.coins = Math.round(coinWeight * 100) / 100;
+  w.armorReduction = armorWeight;
+  const rawEquip = (A.str.score + CP.end.score) * wMult + sys.weightBonus.equip;
+  const rawCarry = (A.str.score * sizeScore + CP.end.score) * wMult * (sys.mount?.carryMultiplier || 1) + sys.weightBonus.carry + hardcoreBody;
+  w.equipMax = Math.round(stat("equipMax", rawEquip + pctBonus(rawEquip, SX.equipPct, SX.equipMin ?? 0), { round: v => v }) * 10) / 10;
+  w.carryMax = Math.round(stat("carryMax", rawCarry + pctBonus(rawCarry, SX.carryPct, SX.carryMin ?? 0), { round: v => v }) * 10) / 10;
+  bd.equipMax = [`(STR ${A.str.score} + END ${CP.end.score})${wMult !== 1 ? ` × ${wMult}` : ""}`, sys.weightBonus.equip ? `Bonus ${signed(sys.weightBonus.equip)}` : null,
+    SX.equipPct ? `Male +${SX.equipPct}% (min ${SX.equipMin})` : null, ...statNotes("equipMax")].filter(Boolean).join("<br>");
+  bd.carryMax = [`(STR ${A.str.score} × Size ${sizeScore} + END ${CP.end.score})${wMult !== 1 ? ` × ${wMult}` : ""}`, sys.weightBonus.carry ? `Bonus ${signed(sys.weightBonus.carry)}` : null,
+    hardcoreBody ? `Hardcore: 10% of body weight +${Math.round(hardcoreBody * 10) / 10}` : null, SX.carryPct ? `Male +${SX.carryPct}% (min ${SX.carryMin})` : null, ...statNotes("carryMax"),
+    `Coins carried: ${w.coins} lb`].filter(Boolean).join("<br>");
   w.total = Math.round((bodyWeight + carryWeight) * 10) / 10;
   const step = Math.max(1, A.str.score);
   w.equipTier = w.equip <= w.equipMax ? 0 : Math.min(4, Math.ceil((w.equip - w.equipMax) / step));
@@ -254,19 +348,35 @@ export function computeCreatureData(sys) {
   w.tierLabel = ["No penalty", "−25% Movement, Disadvantage", "−50% Movement, Double Disadvantage", "−75% Movement, Triple Disadvantage", "−100% Movement, automatic failure"][w.equipTier];
 
   /* ---------- Movement ---------- */
-  const mvMods = { mult: 1, notes: [] };
+  const mvMods = { mult: 1, notes: [], flat: 0, fixed: null };
   if (w.equipTier) { mvMods.mult *= (1 - 0.25 * w.equipTier); mvMods.notes.push(`Equip Weight −${25 * w.equipTier}%`); }
-  if (w.overloaded) { mvMods.mult = 0; mvMods.notes.push("Overloaded"); }
+  if (w.overloaded) { mvMods.mult = 0; mvMods.notes.push("Overloaded (50%+ over Carry Weight): 0 ft"); }
   else if (w.encumbered || statuses.has("encumbered")) { mvMods.mult *= 0.5; mvMods.notes.push("Encumbered ×½"); }
-  if (C.conditionMechanics.halfMove.some(s => statuses.has(s))) { mvMods.mult *= 0.5; mvMods.notes.push("Condition ×½"); }
-  if (C.conditionMechanics.noMove.some(s => statuses.has(s))) { mvMods.mult = 0; mvMods.notes.push("Condition: no movement"); }
+  const CM = C.conditionMechanics;
+  const halfBy = CM.halfMove.filter(s => statuses.has(s));
+  if (halfBy.length) { mvMods.mult *= 0.5; mvMods.notes.push(`${halfBy.map(s => C.conditions[s].name).join(", ")} ×½`); }
+  for (const [cond, amount] of Object.entries(CM.moveReduction)) {
+    if (!statuses.has(cond)) continue;
+    const stacks = C.conditions[cond]?.stacks ? Math.max(1, actor.getConditionStacks?.(cond) ?? 1) : 1;
+    mvMods.flat -= amount * stacks;
+    mvMods.notes.push(`${C.conditions[cond].name} −${amount * stacks} ft`);
+  }
+  for (const [cond, ft] of Object.entries(CM.fixedMove)) if (statuses.has(cond)) { mvMods.fixed = ft; mvMods.notes.push(`${C.conditions[cond].name}: ${ft} ft`); }
+  const stopBy = CM.noMove.filter(s => statuses.has(s));
+  if (stopBy.length) { mvMods.mult = 0; mvMods.notes.push(`${stopBy.map(s => C.conditions[s].name).join(", ")}: no movement`); }
   sys.movementFinal = {};
+  bd.movementTypes = {};
   for (const k of Object.keys(C.movementTypes)) {
     const m = sys.movement[k];
-    const base = m.base || Number(raceSys?.movement?.[k]) || 0;
-    let v = (base + m.bonus) * mvMods.mult;
-    if (base + m.bonus > 0 && mvMods.mult > 0) v = Math.max(5, Math.floor(v / 5) * 5);
+    const racial = Number(raceSys?.movement?.[k]) || 0;
+    const base = m.base || racial;
+    const notes = [m.base ? `Base ${m.base} ft` : racial ? `${race?.name ?? "Race"} ${racial} ft` : null, m.bonus ? `Bonus ${signed(m.bonus)} ft` : null, ...statNotes(`move.${k}`), ...statNotes("move.all")];
+    let raw = stat("move.all", stat(`move.${k}`, base + m.bonus, { round: v => v }), { round: v => v });
+    let v = raw * mvMods.mult + (raw > 0 ? mvMods.flat : 0);
+    if (raw > 0 && mvMods.mult > 0) v = Math.max(5, Math.floor(v / 5) * 5);
+    if (mvMods.fixed !== null && raw > 0 && mvMods.mult > 0) v = Math.min(v, mvMods.fixed);
     sys.movementFinal[k] = Math.max(0, v);
+    bd.movementTypes[k] = [...notes, ...mvMods.notes].filter(Boolean).join("<br>") || "No modifiers";
   }
   sys.movementFinal.max = Math.max(...Object.keys(C.movementTypes).map(k => sys.movementFinal[k]));
   sys.movementFinal.hustle = Math.max(5, Math.floor(A.dex.score / 5) * 5);
@@ -274,50 +384,84 @@ export function computeCreatureData(sys) {
   bd.movement = mvMods.notes.join("<br>") || "No modifiers";
 
   /* ---------- Senses ---------- */
-  sys.sensesFinal = {
-    vision: Math.round((sys.senses.vision || Number(raceSys?.senses?.vision) || 0) * A.per.score),
-    lowlight: Math.round((sys.senses.lowlight || Number(raceSys?.senses?.lowlight) || 0) * A.per.score),
-    duskvision: Math.round((sys.senses.duskvision || Number(raceSys?.senses?.duskvision) || 0) * A.per.score),
-    darkvision: Math.round((sys.senses.darkvision || Number(raceSys?.senses?.darkvision) || 0) * A.per.score)
-  };
+  sys.sensesFinal = {};
+  sys.sensesList = [];
+  for (const [k, label] of Object.entries(C.allSenses)) {
+    const own = Number(sys.senses[k]) || 0;
+    const racial = Number(raceSys?.senses?.[k]) || 0;
+    const rating = own || racial || (k === "vision" && actor.type !== "structure" ? 5 : 0);
+    const isVision = k in C.senseKeys;
+    let dist = rating * A.per.score;
+    const femaleBonus = isVision ? pctBonus(dist, SX.visionPct) : 0;
+    dist = stat(`sense.${k}`, dist + femaleBonus);
+    sys.sensesFinal[k] = Math.max(0, Math.round(dist));
+    if (rating || statMods.has(`sense.${k}`)) sys.sensesList.push({
+      key: k, label, rating, value: sys.sensesFinal[k], vision: isVision, desc: C.senseDescriptions[k],
+      tooltip: [`${C.senseDescriptions[k]}`, `Rating ${rating}${own ? "" : racial ? " (race)" : ""} × PER ${A.per.score}`, femaleBonus ? `Female +${SX.visionPct}%` : null, ...statNotes(`sense.${k}`)].filter(Boolean).join("<br>")
+    });
+  }
 
   /* ---------- Skills ---------- */
   for (const [k, label] of Object.entries(C.skillCategories)) {
     const s = sys.skills[k];
     s.count = s.list.length;
-    s.rank = Math.max(0, s.count + s.bonus);
+    s.rank = Math.max(0, s.count);
     s.die = C.skillDice[Math.min(10, s.rank)];
     s.label = label;
     s.nextDie = s.rank >= 10 ? null : C.skillDice[s.rank + 1];
+    s.critSuccess = Math.max(2, 20 - (sys.critical.success || 0) - (s.critRange || 0));
+    s.critFailure = Math.min(19, 1 + (sys.critical.failure || 0) + (s.fumbleRange || 0));
+    s.flat = (s.rollBonus || 0) - (s.rollPenalty || 0);
   }
 
   /* ---------- Proficiencies ---------- */
-  sys.profDice = { weapons: {}, armor: {} };
+  sys.profDice = { weapons: {}, armor: {}, armorReduction: {} };
   for (const k of Object.keys(C.weaponCategories)) sys.profDice.weapons[k] = C.skillDice[Math.clamp(sys.proficiencies.weapons[k] || 0, 0, 10)];
-  for (const k of Object.keys(C.armorProficiencies)) sys.profDice.armor[k] = C.skillDice[Math.clamp(sys.proficiencies.armor[k] || 0, 0, 10)];
+  for (const k of Object.keys(C.armorProficiencies)) {
+    const lvl = Math.clamp(sys.proficiencies.armor[k] || 0, 0, 10);
+    sys.profDice.armor[k] = C.skillDice[lvl];
+    sys.profDice.armorReduction[k] = C.armorProficiencyReduction[k]?.[lvl] ?? 0;
+  }
 
   /* ---------- Action Economy ---------- */
   sys.actionMax = {};
-  const halfActions = C.conditionMechanics.halfActions.some(s => statuses.has(s));
-  const noActions = C.conditionMechanics.noActions.some(s => statuses.has(s));
+  sys.actionSources = {};
+  const halfActions = CM.halfActions.some(s => statuses.has(s));
+  const noActions = CM.noActions.some(s => statuses.has(s));
+  const hasFocusClass = classes.filter(c => c.system.focus);
   for (const [k, cfg] of Object.entries(C.actionTypes)) {
     const a = sys.actions[k];
-    let max = cfg.start + a.bonus;
-    for (const c of classes) {
+    const src = [];
+    let max = cfg.start;
+    if (cfg.start) src.push(`Starting ${cfg.start}`);
+    if (k === "focus") {
+      if (hasFocusClass.length) { const f = Math.max(0, mod("per")); max += f; src.push(`${hasFocusClass.map(c => c.name).join(", ")}: PER Modifier ${signed(f)}`); }
+    } else for (const c of classes) {
       const prog = c.system.actions?.[k];
       if (!prog) continue;
-      max += Number(prog.base) || 0;
-      if (prog.per > 0) max += Math.floor((c.system.levels || 0) / prog.per);
+      const lv = c.system.levels || 0;
+      const add = (Number(prog.base) || 0) + (prog.per > 0 ? Math.floor(lv / prog.per) : 0) + (prog.at > 0 && lv >= prog.at ? 1 : 0);
+      const how = [prog.per ? `1 per ${prog.per} levels` : null, prog.at ? `+1 at level ${prog.at}` : null].filter(Boolean).join(", ");
+      if (add) { max += add; src.push(`${c.name} ${signed(add)}${how ? ` (${how})` : ""}`); }
     }
-    if (a.override !== null) max = a.override;
-    if (halfActions && max > 0) max = Math.max(1, Math.ceil(max / 2)); // round up, minimum 1 (Ch. 20 Slowed)
-    if (noActions || (statuses.has("dazed") && k !== "move")) max = 0;
-    if (statuses.has("electrified") && k === "free") max = 0;
+    if (a.bonus) { max += a.bonus; src.push(`Bonus ${signed(a.bonus)}`); }
+    if (a.purchased) { max += a.purchased; src.push(`Purchased with XP ${signed(a.purchased)}`); }
+    for (const adj of sys.actionAdjustments ?? []) if (adj.action === k && adj.value) { max += adj.value; src.push(`${adj.label || "Adjustment"} ${signed(adj.value)}`); }
+    const sm = statMods.get(`action.${k}`);
+    if (sm) { max = stat(`action.${k}`, max); src.push(...sm.sources); }
+    if (a.override !== null) { max = a.override; src.push(`GM Override ${a.override}`); }
+    if (halfActions && max > 0) { max = Math.max(1, Math.ceil(max / 2)); src.push("Condition: halved (round up, min 1)"); }
+    const blocked = noActions || CM.onlyMove.some(s => statuses.has(s)) && k !== "move"
+      || (CM.noAttackBonusReaction.some(s => statuses.has(s)) && ["attack", "bonus", "reaction"].includes(k))
+      || (CM.noReactions.some(s => statuses.has(s)) && k === "reaction")
+      || (CM.noFree.some(s => statuses.has(s)) && k === "free");
+    if (blocked) { max = 0; src.push("Condition: unavailable"); }
     sys.actionMax[k] = Math.max(0, max);
+    sys.actionSources[k] = src;
   }
 
   /* ---------- Critical Ratio ---------- */
-  sys.critRatio = { success: 20 - (sys.critical.success || 0), failure: 1 + (sys.critical.failure || 0) };
+  sys.critRatio = { success: Math.max(2, 20 - stat("critSuccess", sys.critical.success || 0)), failure: Math.min(19, 1 + stat("critFailure", sys.critical.failure || 0)) };
 
   /* ---------- Spellcasting summary ---------- */
   sys.spellcasting = {
@@ -326,11 +470,61 @@ export function computeCreatureData(sys) {
     eldritchMaxPrep: sp.maxPrepLevel,
     prepared: items.filter(i => i.type === "spell" && i.system.spellType === "eldritch" && i.system.prepared).reduce((t, i) => t + (i.system.level || 0), 0)
   };
+
+  /* ---------- Age, Lifespan & Life Stage ---------- */
+  const age = Number(sys.details?.age) || 0;
+  const baseLife = Number(raceSys?.lifespan) || 0;
+  const lifespan = baseLife ? stat("lifespan", baseLife + pctBonus(baseLife, SX.lifespanPct)) : 0;
+  sys.lifespan = lifespan;
+  let stage = null;
+  if (raceSys?.stageRanges) {
+    // Stages scale with the character's own lifespan (female, features).
+    const scale = baseLife ? lifespan / baseLife : 1;
+    for (const k of C.lifeStages) {
+      const r = raceSys.stageRanges[k];
+      if (r && age >= r.min * scale && age <= (r.max === Infinity ? Infinity : (r.max + 1) * scale - 1e-9)) stage = k;
+    }
+    if (!stage && age > 0) {
+      const last = C.lifeStages.slice().reverse().find(k => raceSys.stageRanges[k]);
+      if (last && age < raceSys.stageRanges[last].max * scale) stage = last;
+    }
+  }
+  sys.lifeStage = lifespan && age > lifespan ? "dead" : stage;
+  sys.lifeStageLabel = sys.lifeStage === "dead" ? "Dead" : (C.lifeStageLabels[sys.lifeStage] ?? "");
+  bd.lifespan = [`${race?.name ?? "Race"} lifespan ${baseLife}`, SX.lifespanPct ? `Female +${SX.lifespanPct}%` : null, ...statNotes("lifespan")].filter(Boolean).join("<br>");
+
+  /* ---------- Languages ---------- */
+  const lang = sys.languages ?? { spoken: [], written: [] };
+  const racialLangs = [...(raceSys?.languageKeys ?? [])];
+  for (const b of items.filter(i => i.type === "background")) racialLangs.push(...(b.system.languageKeys ?? []));
+  sys.languageInfo = {
+    native: [...new Set(racialLangs)],
+    extraSpoken: stat("languagesSpoken", Math.max(0, mod("int") - 1)),
+    extraWritten: stat("languagesWritten", Math.max(0, mod("wis") - 1))
+  };
+
+  /* ---------- Miscellaneous statistics ---------- */
+  const heightIn = (Number(sys.details?.height?.ft) || 0) * 12 + (Number(sys.details?.height?.in) || 0);
+  const misc = sys.misc = {};
+  const endMod = CP.end.mod;
+  misc.breath = { value: stat("breath", 6 + mod("con") + Math.max(0, endMod)), tooltip: [`6 + CON Modifier ${signed(mod("con"))}`, `+ positive END Modifier ${signed(Math.max(0, endMod))}`, ...statNotes("breath")].join("<br>") };
+  misc.hunger = { value: stat("hunger", 6 + mod("con") + (SX.hunger ?? 0)), tooltip: [`6 + CON Modifier ${signed(mod("con"))}`, SX.hunger ? `Female +${SX.hunger}` : null, "Starving below half", ...statNotes("hunger")].filter(Boolean).join("<br>") };
+  misc.thirst = { value: stat("thirst", 3 + mod("con")), tooltip: [`3 + CON Modifier ${signed(mod("con"))}`, "Dehydrated below half", ...statNotes("thirst")].join("<br>") };
+  misc.safeFall = { value: heightIn ? Math.floor((heightIn * 2) / 12 * 10) / 10 : null, tooltip: heightIn ? `2 × height (${Math.floor(heightIn / 12)}'${Math.round(heightIn % 12)}")` : "Enter the character's height" };
+  misc.hustle = { value: sys.movementFinal.hustle, tooltip: `DEX Score ${A.dex.score}, rounded down to 5 ft` };
+  misc.vision = { value: sys.sensesFinal.vision, tooltip: sys.sensesList.find(x => x.key === "vision")?.tooltip ?? "" };
+  misc.languages = { value: `${sys.languageInfo.extraSpoken} / ${sys.languageInfo.extraWritten}`, tooltip: `Speak: INT Modifier ${signed(mod("int"))} − 1 = ${sys.languageInfo.extraSpoken}<br>Read & write: WIS Modifier ${signed(mod("wis"))} − 1 = ${sys.languageInfo.extraWritten}` };
+  // No formula in the rules for push, drag or lift yet: only the listed modifiers are shown.
+  const tbd = (key, pctKey) => ({ value: null, tooltip: [SX[pctKey] ? `Male +${SX[pctKey]}%` : null, hardcoreBody ? `Hardcore: +10% body weight (${Math.round(hardcoreBody * 10) / 10} lb)` : null, ...statNotes(key)].filter(Boolean).join("<br>") || "No formula in the rules yet" });
+  misc.push = tbd("pushMax");
+  misc.drag = tbd("dragMax", "dragPct");
+  misc.lift = tbd("liftMax", "liftPct");
 }
 
 /** Influence Die by remaining Influence (Chapter 3.3). */
 export function influenceDie(value) {
   if (value <= 0) return null;
-  if (value <= 2) return "1d2";
+  if (value === 1) return "1";
+  if (value === 2) return "1d2";
   return ({ 3: "1d3", 4: "1d4", 5: "1d6", 6: "1d8", 7: "1d10" })[value] ?? "1d12";
 }

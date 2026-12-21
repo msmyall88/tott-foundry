@@ -1,0 +1,40 @@
+{
+  "_id": "LANorDfc5V0NqykA",
+  "_key": "!items!LANorDfc5V0NqykA",
+  "name": "Carpenter's Kit",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "carpenter-s-kit",
+    "quickNotes": "Portable woodworking, repair, and construction tools.",
+    "description": "<p>Portable woodworking, repair, and construction tools. Field repair of wooden objects and structures.</p><p><em>Field Kits, Repair &amp; Maintenance</em> · Listed price: 74 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 74.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "plXoR8SrisIPlKWq",
+  "sort": 70,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

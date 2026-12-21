@@ -1,0 +1,40 @@
+{
+  "_id": "bjSF3m08SgmrAUax",
+  "_key": "!items!bjSF3m08SgmrAUax",
+  "name": "Venomheart Curse",
+  "type": "feature",
+  "img": "systems/tott/assets/conditions/cursed.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "venomheart-curse",
+    "quickNotes": "Poison Damage against you is doubled.",
+    "description": "<p><strong>Domains:</strong> Antidote, Body, Cleansing, Corruption, Curses, Death, Disease, Filth, Health, Poison, Sickness, Venom, Weakness</p><h3>Positive</h3><p>Poison Damage cannot reduce you below 1 Hit-Point.</p><h3>Negative</h3><p>Poison Damage against you is doubled. When you fail a Poison Saving Throw, the Poison does not count down that Round. Magical Poison cures are only half as effective. While Poisoned, Attack and Damage Rolls have Disadvantage.</p>",
+    "featureType": "curse",
+    "category": "Antidote, Body, Cleansing, Corruption, Curses, Death, Disease, Filth, Health, Poison, Sickness, Venom, Weakness",
+    "positive": "Poison Damage cannot reduce you below 1 Hit-Point.",
+    "negative": "Poison Damage against you is doubled. When you fail a Poison Saving Throw, the Poison does not count down that Round. Magical Poison cures are only half as effective. While Poisoned, Attack and Damage Rolls have Disadvantage.",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "HLtYcOPXaIf1GCPN",
+  "sort": 33,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

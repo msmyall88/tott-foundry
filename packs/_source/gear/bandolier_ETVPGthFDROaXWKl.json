@@ -1,0 +1,40 @@
+{
+  "_id": "ETVPGthFDROaXWKl",
+  "_key": "!items!ETVPGthFDROaXWKl",
+  "name": "Bandolier",
+  "type": "equipment",
+  "img": "icons/svg/chest.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "bandolier",
+    "quickNotes": "Keeps ammunition, tools, flasks, or vials immediately accessible.",
+    "description": "<p>Keeps ammunition, tools, flasks, or vials immediately accessible.</p><p><em>Carrying &amp; Containers</em> · Listed price: 21 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 21.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "container",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "F9A9XnfPf2zFBr0W",
+  "sort": 5,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

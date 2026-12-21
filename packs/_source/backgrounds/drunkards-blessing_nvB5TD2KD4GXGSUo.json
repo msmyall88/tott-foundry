@@ -1,0 +1,42 @@
+{
+  "_id": "nvB5TD2KD4GXGSUo",
+  "_key": "!items!nvB5TD2KD4GXGSUo",
+  "name": "Drunkards Blessing",
+  "type": "feature",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "drunkards-blessing",
+    "quickNotes": "When making a saving throw against alcohol to prevent from becoming drunk, sickened, or poisoned you may roll…",
+    "description": "<p>When making a saving throw against alcohol to prevent from becoming drunk, sickened, or poisoned you may roll a +1d4 bonus. Usable a number of times per day equal to your Constitution modifier, minimum of one.</p>",
+    "featureType": "background",
+    "category": "Drunkard",
+    "durationText": "Permanent",
+    "activationMode": "limited",
+    "uses": {
+      "value": 1,
+      "max": "max(1, @con)",
+      "per": "day"
+    },
+    "activation": {
+      "type": "special",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "eJgvnfsxV7bfSdvK",
+  "sort": 38,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

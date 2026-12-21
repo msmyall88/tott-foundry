@@ -1,0 +1,55 @@
+{
+  "_id": "FPmSkp6VLSFQm1EI",
+  "_key": "!items!FPmSkp6VLSFQm1EI",
+  "name": "Peddler",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "peddler",
+    "quickNotes": "Travels with small goods, notions, tools, cloth, trinkets, and household wares for sale.",
+    "description": "<p>Travels with small goods, notions, tools, cloth, trinkets, and household wares for sale.</p><p><strong>Attribute:</strong> Charisma · <strong>Skills:</strong> Peddling (Mercantile), Haggling (Mercantile), Appraise (Mercantile)</p><p><strong>Wages:</strong> N 12.6 / B 18 / E 29.7 / M 48.6 IP/day</p><p><strong>Tools:</strong> A: Scale, weights, ledger; B: Strongbox, seals, measuring rod</p>",
+    "attribute": "cha",
+    "subSkills": [
+      {
+        "category": "mercantile",
+        "name": "Peddling"
+      },
+      {
+        "category": "mercantile",
+        "name": "Haggling"
+      },
+      {
+        "category": "mercantile",
+        "name": "Appraise"
+      }
+    ],
+    "skills": "Peddling (Mercantile), Haggling (Mercantile), Appraise (Mercantile)",
+    "competency": "base",
+    "wages": {
+      "novice": 12.6,
+      "base": 18.0,
+      "expert": 29.7,
+      "master": 48.6
+    },
+    "toolsA": "Scale, weights, ledger",
+    "toolsB": "Strongbox, seals, measuring rod",
+    "toolChoice": "a",
+    "wage": "N 12.6 / B 18 / E 29.7 / M 48.6 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 70,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

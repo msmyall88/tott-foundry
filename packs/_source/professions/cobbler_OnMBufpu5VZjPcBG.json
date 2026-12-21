@@ -1,0 +1,55 @@
+{
+  "_id": "OnMBufpu5VZjPcBG",
+  "_key": "!items!OnMBufpu5VZjPcBG",
+  "name": "Cobbler",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "cobbler",
+    "quickNotes": "Makes and repairs shoes, boots, soles, seams, and other footwear.",
+    "description": "<p>Makes and repairs shoes, boots, soles, seams, and other footwear.</p><p><strong>Attribute:</strong> Dexterity · <strong>Skills:</strong> Leather Working (Crafting), Tanning (Crafting), Sewing (Crafting)</p><p><strong>Wages:</strong> N 16.8 / B 24 / E 34.8 / M 49.2 IP/day</p><p><strong>Tools:</strong> A: Awl, cobbler's last, leather knife; B: Waxed thread, hammer, sole knife</p>",
+    "attribute": "dex",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Leather Working"
+      },
+      {
+        "category": "crafting",
+        "name": "Tanning"
+      },
+      {
+        "category": "crafting",
+        "name": "Sewing"
+      }
+    ],
+    "skills": "Leather Working (Crafting), Tanning (Crafting), Sewing (Crafting)",
+    "competency": "base",
+    "wages": {
+      "novice": 16.8,
+      "base": 24.0,
+      "expert": 34.8,
+      "master": 49.2
+    },
+    "toolsA": "Awl, cobbler's last, leather knife",
+    "toolsB": "Waxed thread, hammer, sole knife",
+    "toolChoice": "a",
+    "wage": "N 16.8 / B 24 / E 34.8 / M 49.2 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 24,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -3,15 +3,23 @@
   "_key": "!items!G9tOjz0YjOS3aYhO",
   "name": "Alligator Roll (Gatallia Saurian)",
   "type": "feature",
-  "img": "icons/svg/aura.svg",
+  "img": "systems/tott/assets/folk/scale.webp",
   "system": {
-    "description": "<p>While Grappling a creature, whenever that creature fails a Check to escape your Grapple, it takes Bludgeon Damage equal to your Strength Modifier. You may also move yourself and the grappled target up to 10 feet in a chosen direction. You gain a 20 foot swim speed.</p>",
     "source": "ToTT Players Guide",
+    "identifier": "alligator-roll-gatallia-saurian",
+    "quickNotes": "While Grappling a creature, whenever that creature fails a Check to escape your Grapple, it takes Bludgeon Da…",
+    "description": "<p>While Grappling a creature, whenever that creature fails a Check to escape your Grapple, it takes Bludgeon Damage equal to your Strength Modifier. You may also move yourself and the grappled target up to 10 feet in a chosen direction. You gain a 20 foot swim speed.</p>",
     "featureType": "ethnic",
-    "durationText": "Permanent"
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
   },
   "effects": [],
-  "folder": "cSEhWw0LLuV9I9vY",
+  "folder": "SWBPSTBgpCO2wbQ4",
   "sort": 0,
   "ownership": {
     "default": 0
@@ -20,7 +28,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

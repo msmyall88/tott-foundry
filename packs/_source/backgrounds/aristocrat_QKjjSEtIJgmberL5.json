@@ -1,0 +1,56 @@
+{
+  "_id": "QKjjSEtIJgmberL5",
+  "_key": "!items!QKjjSEtIJgmberL5",
+  "name": "Aristocrat",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "aristocrat",
+    "quickNotes": "Aristocratic Intrigue: When dealing with affluent nobles, you may innately know how affluent they are among othe…",
+    "description": "<p>You were raised among the landed or titled classes and learned the customs expected of your station. Your name carries influence and recognition, but also expectations, obligations, and rivals.</p><p><strong>Skills:</strong> Politics (Knowledge), Etiquette (Social), Assets (Mercantile)</p><p><strong>Aristocratic Intrigue:</strong> When dealing with affluent nobles, you may innately know how affluent they are among other nobles. Usable a number of times per day equal to your Luck modifier, minimum of one.</p><p><strong>Uses Attribute:</strong> Luck</p>",
+    "category": "Nobility, Royalty & Inheritance",
+    "subSkills": [
+      {
+        "category": "knowledge",
+        "name": "Politics"
+      },
+      {
+        "category": "social",
+        "name": "Etiquette"
+      },
+      {
+        "category": "mercantile",
+        "name": "Assets"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Politics (Knowledge), Etiquette (Social), Assets (Mercantile)",
+    "feature": "Aristocratic Intrigue: When dealing with affluent nobles, you may innately know how affluent they are among other nobles. Usable a number of times per day equal to your Luck modifier, minimum of one.",
+    "attribute": "luk",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.bzuBnrXh7huG948r",
+        "name": "Aristocratic Intrigue",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "Yp3YWnwb6QlqWrOX",
+  "sort": 27,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

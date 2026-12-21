@@ -1,0 +1,40 @@
+{
+  "_id": "rRpvPHTjSytckYjC",
+  "_key": "!items!rRpvPHTjSytckYjC",
+  "name": "Trade Weights, Set",
+  "type": "equipment",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "trade-weights-set",
+    "quickNotes": "Standard weights for use with scales.",
+    "description": "<p>Standard weights for use with scales.</p><p><em>Trade &amp; Appraisal</em> · Listed price: ~12 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 12.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "awYbBaV6Hkhbg7wK",
+  "sort": 139,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

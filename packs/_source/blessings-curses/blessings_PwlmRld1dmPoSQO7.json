@@ -1,0 +1,20 @@
+{
+  "_id": "PwlmRld1dmPoSQO7",
+  "_key": "!folders!PwlmRld1dmPoSQO7",
+  "name": "Blessings",
+  "type": "Item",
+  "folder": null,
+  "sorting": "a",
+  "sort": 0,
+  "color": "#c9a227",
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

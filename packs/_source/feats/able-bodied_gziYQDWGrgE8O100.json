@@ -1,0 +1,56 @@
+{
+  "_id": "gziYQDWGrgE8O100",
+  "_key": "!items!gziYQDWGrgE8O100",
+  "name": "Able Bodied",
+  "type": "feature",
+  "img": "icons/svg/combat.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "able-bodied",
+    "quickNotes": "Grants you protection from injuries and attribute damage with a value equal to or less than 1.",
+    "description": "<p>Grants you protection from injuries and attribute damage with a value equal to or less than 1. (Any value greater than 1 is taken at full value)</p>",
+    "featureType": "feat",
+    "category": "General, Combat",
+    "xpCost": 900,
+    "requirements": {
+      "text": "Constitution 16+ or Endurance 16+",
+      "mode": "any",
+      "enforce": true,
+      "list": [
+        {
+          "type": "attr",
+          "key": "con",
+          "value": "16"
+        },
+        {
+          "type": "comp",
+          "key": "end",
+          "value": "16"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "pzOzJdnc9J0bHQoE",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

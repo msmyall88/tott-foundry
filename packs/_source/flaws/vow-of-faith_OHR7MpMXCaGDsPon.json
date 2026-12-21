@@ -1,0 +1,39 @@
+{
+  "_id": "OHR7MpMXCaGDsPon",
+  "_key": "!items!OHR7MpMXCaGDsPon",
+  "name": "Vow of Faith",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "vow-of-faith",
+    "quickNotes": "You can no longer desecrate or profane any deities holy site, temple, or church.",
+    "description": "<p><strong>Category:</strong> Vow</p><h3>Negative</h3><ul><li>You can no longer desecrate or profane any deities holy site, temple, or church.</li><li>You can no longer interrupt a religious or divine ritual.</li><li>You can no longer act against the tenets of your chosen faith (excluding those which would violate this vow).</li><li>You can no longer kill a divine member of the faith granted divine powers.</li><li>If you break this vow, take 3d6 points of exhaustion damage for each offense.</li><li>If you break this vow one attribute is permanently reduced by 1 at random each offense.</li></ul>",
+    "featureType": "flaw",
+    "category": "Vow",
+    "positive": "",
+    "negative": "• You can no longer desecrate or profane any deities holy site, temple, or church. • You can no longer interrupt a religious or divine ritual. • You can no longer act against the tenets of your chosen faith (excluding those which would violate this vow). • You can no longer kill a divine member of the faith granted divine powers. • If you break this vow, take 3d6 points of exhaustion damage for each offense. • If you break this vow one attribute is permanently reduced by 1 at random each offense.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "SJupsjPNuCBOqck7",
+  "sort": 70,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

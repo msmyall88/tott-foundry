@@ -1,0 +1,55 @@
+{
+  "_id": "bjoh0cFy3z1UiB3e",
+  "_key": "!items!bjoh0cFy3z1UiB3e",
+  "name": "Enchanter",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "enchanter",
+    "quickNotes": "Places, removes, studies, or maintains magical effects on objects, places, and people.",
+    "description": "<p>Places, removes, studies, or maintains magical effects on objects, places, and people.</p><p><strong>Attribute:</strong> Luck · <strong>Skills:</strong> Enchanting (Crafting), Sense Magic (Magical), Focus Magic (Magical)</p><p><strong>Wages:</strong> N 67.5 / B 150 / E 300 / M 600 IP/day</p><p><strong>Tools:</strong> A: Arcane focus, chalk, reagent pouch; B: Runic tools, candles, warding kit</p>",
+    "attribute": "luk",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Enchanting"
+      },
+      {
+        "category": "magical",
+        "name": "Sense Magic"
+      },
+      {
+        "category": "magical",
+        "name": "Focus Magic"
+      }
+    ],
+    "skills": "Enchanting (Crafting), Sense Magic (Magical), Focus Magic (Magical)",
+    "competency": "base",
+    "wages": {
+      "novice": 67.5,
+      "base": 150.0,
+      "expert": 300.0,
+      "master": 600.0
+    },
+    "toolsA": "Arcane focus, chalk, reagent pouch",
+    "toolsB": "Runic tools, candles, warding kit",
+    "toolChoice": "a",
+    "wage": "N 67.5 / B 150 / E 300 / M 600 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 32,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "_id": "z265miPt3HxcFPPb",
+  "_key": "!items!z265miPt3HxcFPPb",
+  "name": "Divine Armor I",
+  "type": "feature",
+  "img": "systems/tott/assets/equipment/divine-focus.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "divine-armor-i",
+    "quickNotes": "Gain Damage Protection 2 to all of your deity's Domains.",
+    "description": "<p>Gain Damage Protection 2 to all of your deity's Domains.</p>",
+    "featureType": "class",
+    "category": "Crusader",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Crusader 1",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Crusader: 1"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "TV5EFLAgwkb7C8U9",
+  "sort": 11,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

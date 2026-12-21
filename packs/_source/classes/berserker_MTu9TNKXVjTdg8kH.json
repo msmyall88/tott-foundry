@@ -1,0 +1,268 @@
+{
+  "_id": "MTu9TNKXVjTdg8kH",
+  "_key": "!items!MTu9TNKXVjTdg8kH",
+  "name": "Berserker",
+  "type": "class",
+  "img": "systems/tott/assets/equipment/axe.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "berserker",
+    "quickNotes": "Martial class · d12 Hit-Die · Stamina",
+    "description": "<p>Berserkers transform pain, physical exertion, momentum, and aggression into battlefield pressure.</p><p>They excel when forcing combatants out of position, breaking through resistance, and becoming increasingly dangerous as their own condition deteriorates.</p><h3>Statistics</h3><ul><li><strong>Hit-Die:</strong> d12</li><li><strong>Resources:</strong> Stamina</li><li><strong>Armor Proficiencies:</strong> 2</li><li><strong>Weapon Proficiencies:</strong> 5</li></ul><h3>Class Skills</h3><ul><li>Combat: Charging, Bull Rushing, Overbear</li><li>Social: Intimidation</li><li>Athletics: Fitness</li></ul><h3>Starting Equipment</h3><p>A. Great Axe, Tunic, Trousers, Leather Belt, Leather Turnshoes, Animal Pelt Set, Backpack, Small Waterskin, Small Tent, Winter Blanket, Flint and Steel, Whetstone, Healers Kit.</p><p>B. Maul, Shirt, Trousers, Leather Belt, Leather Turnshoes, Ringmail Set, Backpack, Large Waterskin, Hooded Lantern, Hemp Rope (50 ft.), Whetstone, Healers Kit, Soap.</p><h3>Action Progression</h3><ul><li>Attack Action: 2 + 1 per 3rd Level</li><li>Bonus Action: 1 + 1 per 5th Level</li><li>Reaction: 1 + 1 per 3rd Level</li><li>Move Action: 1 + 1 per 5th Level</li></ul>",
+    "classType": "martial",
+    "levels": 1,
+    "maxLevel": 10,
+    "hitDie": "d12",
+    "hpRolls": [],
+    "primary": false,
+    "resources": {
+      "stamina": {
+        "access": true,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "mana": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "favor": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "spellpower": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "ki": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "influence": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      }
+    },
+    "resourcesText": "Stamina",
+    "armorProficiencies": 2,
+    "weaponProficiencies": 5,
+    "subSkills": [
+      {
+        "category": "combat",
+        "name": "Charging"
+      },
+      {
+        "category": "combat",
+        "name": "Bull Rushing"
+      },
+      {
+        "category": "combat",
+        "name": "Overbear"
+      },
+      {
+        "category": "social",
+        "name": "Intimidation"
+      },
+      {
+        "category": "athletics",
+        "name": "Fitness"
+      }
+    ],
+    "skillChoices": [],
+    "classSkills": "Combat: Charging, Bull Rushing, Overbear; Social: Intimidation; Athletics: Fitness",
+    "startingEquipment": "A: Great Axe, Tunic, Trousers, Leather Belt, Leather Turnshoes, Animal Pelt Set, Backpack, Small Waterskin, Small Tent, Winter Blanket, Flint and Steel, Whetstone, Healers Kit. | B: Maul, Shirt, Trousers, Leather Belt, Leather Turnshoes, Ringmail Set, Backpack, Large Waterskin, Hooded Lantern, Hemp Rope (50 ft.), Whetstone, Healers Kit, Soap.",
+    "progression": "<table><thead><tr><th>Level</th><th>Features</th></tr></thead><tbody><tr><td>1</td><td>@UUID[Compendium.tott.classes.Item.BCRSF6khJjc4lOmv]{Martial Training I}, @UUID[Compendium.tott.classes.Item.2uJ5PA1zzFfVSRC1]{Berserk Fury I}, @UUID[Compendium.tott.classes.Item.0hRyNpJ5uD3IjsMh]{Pain Into Power I}</td></tr><tr><td>2</td><td>@UUID[Compendium.tott.classes.Item.GSOnwZ5kz9zCj5R8]{Break Everything I}</td></tr><tr><td>3</td><td>@UUID[Compendium.tott.classes.Item.nSPi6Io9K7iwHnDP]{Bloodied Fury I}, @UUID[Compendium.tott.classes.Item.hjvp0L7FbLu4T3DV]{Savagery I}</td></tr><tr><td>4</td><td>@UUID[Compendium.tott.classes.Item.pjiJGUx70sAVnTXH]{Break Everything II}</td></tr><tr><td>5</td><td>@UUID[Compendium.tott.classes.Item.pvCmHepqRt2ToYtL]{Martial Training II}, @UUID[Compendium.tott.classes.Item.jMos09JtYRnwezlx]{Berserk Fury II}, @UUID[Compendium.tott.classes.Item.1JKsX8omOFaX63Qo]{Pain Into Power II}</td></tr><tr><td>6</td><td>@UUID[Compendium.tott.classes.Item.ovWqEzn7HugVxCTF]{Bloodied Fury II}, @UUID[Compendium.tott.classes.Item.z6vOds38Ss9l2YsY]{Savagery II}</td></tr><tr><td>7</td><td>@UUID[Compendium.tott.classes.Item.s6M4PVy7iOCrH1f6]{General Advancement (Berserker)}</td></tr><tr><td>8</td><td>@UUID[Compendium.tott.classes.Item.TJTunbwZtSEXoLlY]{Break Everything III}</td></tr><tr><td>9</td><td>@UUID[Compendium.tott.classes.Item.EOt61nBWa3qsg615]{Bloodied Fury III}, @UUID[Compendium.tott.classes.Item.AQ35f5OAGgwbX7id]{Savagery III}</td></tr><tr><td>10</td><td>@UUID[Compendium.tott.classes.Item.5vI2xmf5SYAQ6DCe]{Martial Training III}, @UUID[Compendium.tott.classes.Item.npttxIxbWjk0ECEE]{Berserk Fury III}, @UUID[Compendium.tott.classes.Item.GPQM7pPhgdm3KExR]{Pain Into Power III}</td></tr></tbody></table>",
+    "actions": {
+      "attack": {
+        "base": 1,
+        "per": 3,
+        "at": 0
+      },
+      "bonus": {
+        "base": 0,
+        "per": 5,
+        "at": 0
+      },
+      "move": {
+        "base": 0,
+        "per": 5,
+        "at": 0
+      },
+      "reaction": {
+        "base": 0,
+        "per": 3,
+        "at": 0
+      },
+      "free": {
+        "base": 0,
+        "per": 0,
+        "at": 0
+      },
+      "legendary": {
+        "base": 0,
+        "per": 0,
+        "at": 0
+      },
+      "legendaryReaction": {
+        "base": 0,
+        "per": 0,
+        "at": 0
+      }
+    },
+    "focus": false,
+    "grants": [
+      {
+        "uuid": "Compendium.tott.classes.Item.BCRSF6khJjc4lOmv",
+        "name": "Martial Training I",
+        "level": 1,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.2uJ5PA1zzFfVSRC1",
+        "name": "Berserk Fury I",
+        "level": 1,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.0hRyNpJ5uD3IjsMh",
+        "name": "Pain Into Power I",
+        "level": 1,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.GSOnwZ5kz9zCj5R8",
+        "name": "Break Everything I",
+        "level": 2,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.nSPi6Io9K7iwHnDP",
+        "name": "Bloodied Fury I",
+        "level": 3,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.hjvp0L7FbLu4T3DV",
+        "name": "Savagery I",
+        "level": 3,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.pjiJGUx70sAVnTXH",
+        "name": "Break Everything II",
+        "level": 4,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.pvCmHepqRt2ToYtL",
+        "name": "Martial Training II",
+        "level": 5,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.jMos09JtYRnwezlx",
+        "name": "Berserk Fury II",
+        "level": 5,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.1JKsX8omOFaX63Qo",
+        "name": "Pain Into Power II",
+        "level": 5,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.ovWqEzn7HugVxCTF",
+        "name": "Bloodied Fury II",
+        "level": 6,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.z6vOds38Ss9l2YsY",
+        "name": "Savagery II",
+        "level": 6,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.s6M4PVy7iOCrH1f6",
+        "name": "General Advancement (Berserker)",
+        "level": 7,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.TJTunbwZtSEXoLlY",
+        "name": "Break Everything III",
+        "level": 8,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.EOt61nBWa3qsg615",
+        "name": "Bloodied Fury III",
+        "level": 9,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.AQ35f5OAGgwbX7id",
+        "name": "Savagery III",
+        "level": 9,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.5vI2xmf5SYAQ6DCe",
+        "name": "Martial Training III",
+        "level": 10,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.npttxIxbWjk0ECEE",
+        "name": "Berserk Fury III",
+        "level": 10,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.GPQM7pPhgdm3KExR",
+        "name": "Pain Into Power III",
+        "level": 10,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "TAH2RmWp1hv30tIl",
+  "sort": 5,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

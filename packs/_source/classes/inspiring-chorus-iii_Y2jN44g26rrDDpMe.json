@@ -1,0 +1,49 @@
+{
+  "_id": "Y2jN44g26rrDDpMe",
+  "_key": "!items!Y2jN44g26rrDDpMe",
+  "name": "Inspiring Chorus III",
+  "type": "feature",
+  "img": "icons/svg/sound.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "inspiring-chorus-iii",
+    "quickNotes": "Allies affected by songs gain +1 Saving Throws. (Save bonus becomes +3)",
+    "description": "<p>Save bonus becomes +3.</p><p><em>Upgrades Inspiring Chorus II:</em> Allies affected by songs gain +1 Saving Throws. Save bonus becomes +2.</p>",
+    "featureType": "class",
+    "category": "Minstrel",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Minstrel 9",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Minstrel: 9"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "KoehgfaLvk6IEfzr",
+  "sort": 91,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

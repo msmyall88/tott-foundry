@@ -1,0 +1,55 @@
+{
+  "_id": "p9WXAjFyMAqpuKzs",
+  "_key": "!items!p9WXAjFyMAqpuKzs",
+  "name": "Maid",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "maid",
+    "quickNotes": "Performs cleaning, carrying, dressing assistance, errands, and other domestic service in a household or inn.",
+    "description": "<p>Performs cleaning, carrying, dressing assistance, errands, and other domestic service in a household or inn.</p><p><strong>Attribute:</strong> Discipline · <strong>Skills:</strong> Housekeeping (Personal), Deep Cleaning (Personal), Attendant (Academics)</p><p><strong>Wages:</strong> N 6 / B 8 / E 10.4 / M 13.2 IP/day</p><p><strong>Tools:</strong> A: Broom, bucket, cloths; B: Soap, brush, laundry tub</p>",
+    "attribute": "dis",
+    "subSkills": [
+      {
+        "category": "personal",
+        "name": "Housekeeping"
+      },
+      {
+        "category": "personal",
+        "name": "Deep Cleaning"
+      },
+      {
+        "category": "academics",
+        "name": "Attendant"
+      }
+    ],
+    "skills": "Housekeeping (Personal), Deep Cleaning (Personal), Attendant (Academics)",
+    "competency": "base",
+    "wages": {
+      "novice": 6.0,
+      "base": 8.0,
+      "expert": 10.4,
+      "master": 13.2
+    },
+    "toolsA": "Broom, bucket, cloths",
+    "toolsB": "Soap, brush, laundry tub",
+    "toolChoice": "a",
+    "wage": "N 6 / B 8 / E 10.4 / M 13.2 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 56,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

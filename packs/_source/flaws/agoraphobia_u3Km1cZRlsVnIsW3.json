@@ -1,0 +1,39 @@
+{
+  "_id": "u3Km1cZRlsVnIsW3",
+  "_key": "!items!u3Km1cZRlsVnIsW3",
+  "name": "Agoraphobia",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "agoraphobia",
+    "quickNotes": "Whenever you are in a space where the nearest wall or shelter is more than 30ft away you make saving throws…",
+    "description": "<p><strong>Category:</strong> Phobia</p><h3>Negative</h3><ul><li>Whenever you are in a space where the nearest wall or shelter is more than 30ft away you make saving throws, attack rolls, and skill checks with disadvantage.</li><li>After 10 minutes in an exposed or open area where shelter is more than 60ft away, you take 1d6 points of fatigue damage every 10 minutes.</li></ul><h3>Positive / Recovery</h3><p>You are granted an additional 15ft of movement if the purpose is to move towards a shelter, or closed-in area.</p>",
+    "featureType": "flaw",
+    "category": "Phobia",
+    "positive": "You are granted an additional 15ft of movement if the purpose is to move towards a shelter, or closed-in area.",
+    "negative": "• Whenever you are in a space where the nearest wall or shelter is more than 30ft away you make saving throws, attack rolls, and skill checks with disadvantage. • After 10 minutes in an exposed or open area where shelter is more than 60ft away, you take 1d6 points of fatigue damage every 10 minutes.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "jbdBnpfVqlNZzOkG",
+  "sort": 46,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

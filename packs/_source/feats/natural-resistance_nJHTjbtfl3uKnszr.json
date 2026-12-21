@@ -1,0 +1,54 @@
+{
+  "_id": "nJHTjbtfl3uKnszr",
+  "_key": "!items!nJHTjbtfl3uKnszr",
+  "name": "Natural Resistance",
+  "type": "feature",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "natural-resistance",
+    "quickNotes": "As long as you are not under the effects of a poison, you gain a +2 bonus on saving throws against poisons.",
+    "description": "<p>As long as you are not under the effects of a poison, you gain a +2 bonus on saving throws against poisons.</p>",
+    "featureType": "feat",
+    "category": "General",
+    "xpCost": 400,
+    "requirements": {
+      "text": "",
+      "mode": "any",
+      "enforce": false,
+      "list": []
+    },
+    "durationText": "Permanent",
+    "modifiers": [
+      {
+        "label": "Natural Resistance (vs. poison, not poisoned)",
+        "target": "save.met",
+        "type": "bonus",
+        "value": "2",
+        "optional": true,
+        "enabled": true
+      }
+    ],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "VBl2yunYtNZMbA9Q",
+  "sort": 93,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

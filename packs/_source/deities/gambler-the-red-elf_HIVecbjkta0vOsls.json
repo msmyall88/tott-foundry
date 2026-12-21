@@ -1,0 +1,34 @@
+{
+  "_id": "HIVecbjkta0vOsls",
+  "_key": "!items!HIVecbjkta0vOsls",
+  "name": "Gambler & The Red Elf",
+  "type": "faction",
+  "img": "icons/svg/temple.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "gambler-the-red-elf",
+    "quickNotes": "Chance, Fire, Heat, Temptation, Treasure",
+    "description": "<p><strong>Chosen Skills:</strong> Combat — Guard, Parry; Sensory — Observation; Social — Leadership; Survival — Lantern Signals.</p><p><strong>Chosen Weapons:</strong> Long Spear; Lantern Shield.</p><p><strong>Holy Symbol:</strong> Two playing cards and two dice placed side by side.</p><p><strong>Domains:</strong> Chance, Fire, Heat, Temptation, Treasure.</p><p><strong>Dogma:</strong> Fortune favors those willing to place their hand near flame. Followers are taught to take risks, challenge odds, and pursue treasure, but must accept loss as sacred proof that chance is not a servant.</p>",
+    "factionType": "religious",
+    "deity": "Gambler & The Red Elf",
+    "domains": "Chance, Fire, Heat, Temptation, Treasure",
+    "headquarters": "",
+    "leader": "Gambler & The Red Elf",
+    "member": false
+  },
+  "effects": [],
+  "folder": "1Ar6FTJQvMzRstPO",
+  "sort": 2,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

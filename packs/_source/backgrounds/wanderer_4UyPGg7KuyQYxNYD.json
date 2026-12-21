@@ -1,0 +1,56 @@
+{
+  "_id": "4UyPGg7KuyQYxNYD",
+  "_key": "!items!4UyPGg7KuyQYxNYD",
+  "name": "Wanderer",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "wanderer",
+    "quickNotes": "Wandering Pace: When travelling through unfamiliar lands you are granted a +1d4 bonus on skill rolls to a…",
+    "description": "<p>You have spent much of your life moving from settlement to settlement without establishing a permanent home. Roads, maps, rumors, and temporary companions have become more familiar than any single homeland.</p><p><strong>Skills:</strong> Trekking (Survival), Runelore (Knowledge), Scrounging (Gathering)</p><p><strong>Wandering Pace:</strong> When travelling through unfamiliar lands you are granted a +1d4 bonus on skill rolls to avoid or circumvent danger. Usable a number of times per day equal to your Wisdom modifier, minimum of one.</p><p><strong>Uses Attribute:</strong> Wisdom</p>",
+    "category": "Travel, Wilderness & Maritime",
+    "subSkills": [
+      {
+        "category": "survival",
+        "name": "Trekking"
+      },
+      {
+        "category": "knowledge",
+        "name": "Runelore"
+      },
+      {
+        "category": "gathering",
+        "name": "Scrounging"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Trekking (Survival), Runelore (Knowledge), Scrounging (Gathering)",
+    "feature": "Wandering Pace: When travelling through unfamiliar lands you are granted a +1d4 bonus on skill rolls to avoid or circumvent danger. Usable a number of times per day equal to your Wisdom modifier, minimum of one.",
+    "attribute": "wis",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.0Y8m6umgtIrzeQBe",
+        "name": "Wandering Pace",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "YbFYQ9GWgwSmvhAa",
+  "sort": 58,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

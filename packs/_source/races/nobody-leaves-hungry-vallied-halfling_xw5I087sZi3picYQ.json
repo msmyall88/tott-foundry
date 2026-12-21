@@ -3,15 +3,23 @@
   "_key": "!items!xw5I087sZi3picYQ",
   "name": "Nobody Leaves Hungry (Vallied Halfling)",
   "type": "feature",
-  "img": "icons/svg/aura.svg",
+  "img": "systems/tott/assets/folk/human.webp",
   "system": {
-    "description": "<p>You may share a single meal or ration with up to four additional people (no more than medium size). Doing so grants the benefit of being fully fed for the long rest even if it would normally not be enough of a meal. Human Humans are the most broadly adaptable Human Folk Race. Traditional Human societies place substantial weight upon surname, descent, inherited status, family reputation, title, and social mobility. At the same time, Humans are exceptionally willing to invent, borrow, reorganize, and discard institutions when circumstances demand it. Their strength as a Race lies less in one specific biological specialization than in the number of directions an individual Human can develop.</p>",
     "source": "ToTT Players Guide",
+    "identifier": "nobody-leaves-hungry-vallied-halfling",
+    "quickNotes": "You may share a single meal or ration with up to four additional people (no more than medium size).",
+    "description": "<p>You may share a single meal or ration with up to four additional people (no more than medium size). Doing so grants the benefit of being fully fed for the long rest even if it would normally not be enough of a meal. Human Humans are the most broadly adaptable Human Folk Race. Traditional Human societies place substantial weight upon surname, descent, inherited status, family reputation, title, and social mobility. At the same time, Humans are exceptionally willing to invent, borrow, reorganize, and discard institutions when circumstances demand it. Their strength as a Race lies less in one specific biological specialization than in the number of directions an individual Human can develop.</p>",
     "featureType": "ethnic",
-    "durationText": "Permanent"
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
   },
   "effects": [],
-  "folder": "cSEhWw0LLuV9I9vY",
+  "folder": "SWBPSTBgpCO2wbQ4",
   "sort": 0,
   "ownership": {
     "default": 0
@@ -20,7 +28,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

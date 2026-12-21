@@ -1,0 +1,40 @@
+{
+  "_id": "ouZTlMFQ3mGz8hTc",
+  "_key": "!items!ouZTlMFQ3mGz8hTc",
+  "name": "Whetstone",
+  "type": "equipment",
+  "img": "icons/svg/clockwork.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "whetstone",
+    "quickNotes": "Maintains edged weapons and tools.",
+    "description": "<p>Maintains edged weapons and tools.</p><p><em>Repair &amp; Maintenance</em> · Listed price: 14 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 14.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "nQY79yPUogO56XTQ",
+  "sort": 117,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

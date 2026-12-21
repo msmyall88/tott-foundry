@@ -1,0 +1,42 @@
+{
+  "_id": "WolXue85vaCae5c2",
+  "_key": "!items!WolXue85vaCae5c2",
+  "name": "Street Performance",
+  "type": "feature",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "street-performance",
+    "quickNotes": "When entertaining or gathering the attention of a crowd you are capable of attracting the attention of an add…",
+    "description": "<p>When entertaining or gathering the attention of a crowd you are capable of attracting the attention of an additional +1d4 people. Usable a number of times per day equal to your Charisma modifier, minimum of one.</p>",
+    "featureType": "background",
+    "category": "Street Performer",
+    "durationText": "Permanent",
+    "activationMode": "limited",
+    "uses": {
+      "value": 1,
+      "max": "max(1, @cha)",
+      "per": "day"
+    },
+    "activation": {
+      "type": "special",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "eJgvnfsxV7bfSdvK",
+  "sort": 39,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

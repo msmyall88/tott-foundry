@@ -1,0 +1,40 @@
+{
+  "_id": "GcoZXwwuQMOiRSvZ",
+  "_key": "!items!GcoZXwwuQMOiRSvZ",
+  "name": "Candle",
+  "type": "equipment",
+  "img": "icons/svg/light.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "candle",
+    "quickNotes": "Small-scale indoor or camp illumination.",
+    "description": "<p>Small-scale indoor or camp illumination.</p><p><em>Light &amp; Fire</em> · Listed price: 4 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 4.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "consumable",
+    "consumable": true,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "lFpxiuDTGqT2a4ie",
+  "sort": 84,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

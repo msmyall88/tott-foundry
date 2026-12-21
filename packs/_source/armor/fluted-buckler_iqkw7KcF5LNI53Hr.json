@@ -3,15 +3,17 @@
   "_key": "!items!iqkw7KcF5LNI53Hr",
   "name": "Fluted Buckler",
   "type": "armor",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/tott/assets/equipment/light-shield.webp",
   "system": {
-    "description": "<p>Ridged or fluted face stiffens the dish; provides better deflection and Cover.</p>",
     "source": "ToTT Players Guide",
     "identifier": "fluted-buckler",
+    "quickNotes": "AC 1.49, Cover 17% · 1d2 bash",
+    "description": "<p>Ridged or fluted face stiffens the dish; provides better deflection and Cover.</p>",
     "quantity": 1,
     "weight": 3.0,
     "value": 180,
     "location": "carried",
+    "identified": true,
     "durability": 16,
     "hp": {
       "value": 54,
@@ -34,7 +36,7 @@
     }
   },
   "effects": [],
-  "folder": "BHUPO41DdGZ9UH7P",
+  "folder": "Cj9Dizs3nTzlvWXe",
   "sort": 1,
   "ownership": {
     "default": 0
@@ -43,7 +45,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

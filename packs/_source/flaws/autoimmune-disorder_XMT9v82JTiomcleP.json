@@ -1,0 +1,39 @@
+{
+  "_id": "XMT9v82JTiomcleP",
+  "_key": "!items!XMT9v82JTiomcleP",
+  "name": "Autoimmune Disorder",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "autoimmune-disorder",
+    "quickNotes": "You no longer recover attribute damage, hit-points, fatigue damage, or resources of any kind during short res…",
+    "description": "<p><strong>Category:</strong> Health Disorder</p><h3>Negative</h3><ul><li>You no longer recover attribute damage, hit-points, fatigue damage, or resources of any kind during short rests.</li><li>The benefits of a long rest are reduced by half.</li><li>Each time you make a saving throw against a disease, poison, or natural effect you do so with disadvantage.</li></ul>",
+    "featureType": "flaw",
+    "category": "Health Disorder",
+    "positive": "",
+    "negative": "• You no longer recover attribute damage, hit-points, fatigue damage, or resources of any kind during short rests. • The benefits of a long rest are reduced by half. • Each time you make a saving throw against a disease, poison, or natural effect you do so with disadvantage.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "e4LbJzU1Lz2V8PT2",
+  "sort": 23,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

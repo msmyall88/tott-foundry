@@ -1,0 +1,20 @@
+{
+  "_id": "VBl2yunYtNZMbA9Q",
+  "_key": "!folders!VBl2yunYtNZMbA9Q",
+  "name": "General Feats",
+  "type": "Item",
+  "folder": null,
+  "sorting": "a",
+  "sort": 1,
+  "color": "#3a2a1a",
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

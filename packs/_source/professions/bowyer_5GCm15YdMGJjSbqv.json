@@ -1,0 +1,55 @@
+{
+  "_id": "5GCm15YdMGJjSbqv",
+  "_key": "!items!5GCm15YdMGJjSbqv",
+  "name": "Bowyer",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "bowyer",
+    "quickNotes": "Makes and repairs bows by selecting wood, shaping limbs, tillering, and fitting strings or reinforcement.",
+    "description": "<p>Makes and repairs bows by selecting wood, shaping limbs, tillering, and fitting strings or reinforcement.</p><p><strong>Attribute:</strong> Dexterity · <strong>Skills:</strong> Bowyer (Crafting), Wood Working (Crafting), Fletching (Crafting)</p><p><strong>Wages:</strong> N 31.5 / B 42 / E 69.3 / M 109.2 IP/day</p><p><strong>Tools:</strong> A: Drawknife, tillering stick, rasp; B: Bowstring jig, carving knife, glue pot</p>",
+    "attribute": "dex",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Bowyer"
+      },
+      {
+        "category": "crafting",
+        "name": "Wood Working"
+      },
+      {
+        "category": "crafting",
+        "name": "Fletching"
+      }
+    ],
+    "skills": "Bowyer (Crafting), Wood Working (Crafting), Fletching (Crafting)",
+    "competency": "base",
+    "wages": {
+      "novice": 31.5,
+      "base": 42.0,
+      "expert": 69.3,
+      "master": 109.2
+    },
+    "toolsA": "Drawknife, tillering stick, rasp",
+    "toolsB": "Bowstring jig, carving knife, glue pot",
+    "toolChoice": "a",
+    "wage": "N 31.5 / B 42 / E 69.3 / M 109.2 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 13,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

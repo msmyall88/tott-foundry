@@ -1,0 +1,56 @@
+{
+  "_id": "IeAzBhSJihKwkNoc",
+  "_key": "!items!IeAzBhSJihKwkNoc",
+  "name": "Lone Survivor",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "lone-survivor",
+    "quickNotes": "Lone Survivor Practice: Anytime you would roll a saving throw, you may choose to instead take a value equal to yo…",
+    "description": "<p>You survived a disaster, expedition, attack, or other catastrophe that killed everyone else with you. Whatever happened left you with knowledge no one else possesses and questions about why you alone returned.</p><p><strong>Skills:</strong> Rationing (Survival), Psyche Self (Personal), Awareness (Sensory)</p><p><strong>Lone Survivor Practice:</strong> Anytime you would roll a saving throw, you may choose to instead take a value equal to your Constitution Score as the roll result. Usable a number of times per day equal to your Constitution modifier, minimum of one.</p><p><strong>Uses Attribute:</strong> Constitution</p>",
+    "category": "Loss, Death & Trauma",
+    "subSkills": [
+      {
+        "category": "survival",
+        "name": "Rationing"
+      },
+      {
+        "category": "personal",
+        "name": "Psyche Self"
+      },
+      {
+        "category": "sensory",
+        "name": "Awareness"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Rationing (Survival), Psyche Self (Personal), Awareness (Sensory)",
+    "feature": "Lone Survivor Practice: Anytime you would roll a saving throw, you may choose to instead take a value equal to your Constitution Score as the roll result. Usable a number of times per day equal to your Constitution modifier, minimum of one.",
+    "attribute": "con",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.1ogAi1qWvWOXVfxM",
+        "name": "Lone Survivor Practice",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "PT3PX7vp6BjeaYkP",
+  "sort": 25,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

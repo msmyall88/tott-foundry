@@ -1,0 +1,49 @@
+{
+  "_id": "roEEJd4wgkb9zrFO",
+  "_key": "!items!roEEJd4wgkb9zrFO",
+  "name": "Guild Contacts III",
+  "type": "feature",
+  "img": "icons/svg/clockwork.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "guild-contacts-iii",
+    "quickNotes": "+1d4 to applicable Social or Mercantile Checks involving craftsmen, laborers, s… (Bonus becomes +1d8)",
+    "description": "<p>Bonus becomes +1d8.</p><p><em>Upgrades Guild Contacts II:</em> +1d4 to applicable Social or Mercantile Checks involving craftsmen, laborers, suppliers, workshops, guilds, materials, repairs, commissions, or employment. Bonus becomes +1d6.</p>",
+    "featureType": "class",
+    "category": "Craftsman",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Craftsman 10",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Craftsman: 10"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "bpaJg9vSLAdoZX90",
+  "sort": 100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

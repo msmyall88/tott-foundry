@@ -1,0 +1,49 @@
+{
+  "_id": "iCv3u2U0owSYH9In",
+  "_key": "!items!iCv3u2U0owSYH9In",
+  "name": "General Advancement (Warlock & Witch)",
+  "type": "feature",
+  "img": "systems/tott/assets/equipment/eldritch-focus.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "general-advancement-warlock-witch",
+    "quickNotes": "Choose +1 Primary Attribute; +3 Spellpower; +12 Hit-Points; or one free General Feat.",
+    "description": "<p><strong>Choose one:</strong> Choose +1 Primary Attribute; +3 Spellpower; +12 Hit-Points; or one free General Feat.</p>",
+    "featureType": "class",
+    "category": "Warlock & Witch",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Warlock & Witch 7",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Warlock & Witch: 7"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "xhiv2Ec5lwVpDFKz",
+  "sort": 70,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

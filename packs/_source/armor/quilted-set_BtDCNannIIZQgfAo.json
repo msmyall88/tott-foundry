@@ -3,15 +3,17 @@
   "_key": "!items!BtDCNannIIZQgfAo",
   "name": "Quilted Set",
   "type": "armor",
-  "img": "icons/svg/statue.svg",
+  "img": "systems/tott/assets/equipment/light-armor.webp",
   "system": {
-    "description": "",
     "source": "ToTT Players Guide",
     "identifier": "quilted-set",
+    "quickNotes": "Light Armor · AC 2.29, DP 1.1, CP 1.1",
+    "description": "<p>Light Armor set of 5 pieces.</p>",
     "quantity": 1,
     "weight": 10.1,
     "value": 427,
     "location": "carried",
+    "identified": true,
     "hp": {
       "value": 101,
       "max": 101
@@ -27,7 +29,7 @@
     "cover": 0
   },
   "effects": [],
-  "folder": "iLv2YCZOJ3PFLXBt",
+  "folder": "LUOWmbTovpKGYjHw",
   "sort": 5,
   "ownership": {
     "default": 0
@@ -36,7 +38,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

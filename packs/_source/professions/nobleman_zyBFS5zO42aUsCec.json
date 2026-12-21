@@ -1,0 +1,55 @@
+{
+  "_id": "zyBFS5zO42aUsCec",
+  "_key": "!items!zyBFS5zO42aUsCec",
+  "name": "Nobleman",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "nobleman",
+    "quickNotes": "Holds hereditary rank, land rights, military expectations, and social authority backed by retainers and patro…",
+    "description": "<p>Holds hereditary rank, land rights, military expectations, and social authority backed by retainers and patronage.</p><p><strong>Attribute:</strong> Charisma · <strong>Skills:</strong> Heraldry (Knowledge), Etiquette (Social), Leadership (Social)</p><p><strong>Wages:</strong> N 60 / B 150 / E 300 / M 750 IP/day</p><p><strong>Tools:</strong> A: Signet ring, formal attire, correspondence case; B: Riding tack, heraldic papers, purse</p>",
+    "attribute": "cha",
+    "subSkills": [
+      {
+        "category": "knowledge",
+        "name": "Heraldry"
+      },
+      {
+        "category": "social",
+        "name": "Etiquette"
+      },
+      {
+        "category": "social",
+        "name": "Leadership"
+      }
+    ],
+    "skills": "Heraldry (Knowledge), Etiquette (Social), Leadership (Social)",
+    "competency": "base",
+    "wages": {
+      "novice": 60.0,
+      "base": 150.0,
+      "expert": 300.0,
+      "master": 750.0
+    },
+    "toolsA": "Signet ring, formal attire, correspondence case",
+    "toolsB": "Riding tack, heraldic papers, purse",
+    "toolChoice": "a",
+    "wage": "N 60 / B 150 / E 300 / M 750 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 65,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

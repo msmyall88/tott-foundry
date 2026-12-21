@@ -1,0 +1,39 @@
+{
+  "_id": "dmxUDmUZHoqQqWJg",
+  "_key": "!items!dmxUDmUZHoqQqWJg",
+  "name": "Entomophobia",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "entomophobia",
+    "quickNotes": "Whenever there is a visible vermin you may not actively move within 30ft of it.",
+    "description": "<p><strong>Category:</strong> Phobia</p><h3>Negative</h3><ul><li>Whenever there is a visible vermin you may not actively move within 30ft of it.</li><li>You make saving throws against vermin with disadvantage.</li><li>When you are critically struck by a vermin you become stunned until the end of your next turn.</li><li>Whenever you are within 30ft of a vermin you cannot maintain concentration, and any active concentration effects immediately end.</li><li>You cannot willingly enter a webbed, infested, or suspected to be filled with vermin areas without assistance.</li></ul><h3>Positive / Recovery</h3><p>• You are granted an additional 5ft of movement if used to move away from a vermin. • When making attack or damage rolls against a vermin, you do so with advantage if you are unable to move away from them. • If a vermin enters a space within 5ft of you, you may expend a reaction to move 5ft away from them.</p>",
+    "featureType": "flaw",
+    "category": "Phobia",
+    "positive": "• You are granted an additional 5ft of movement if used to move away from a vermin. • When making attack or damage rolls against a vermin, you do so with advantage if you are unable to move away from them. • If a vermin enters a space within 5ft of you, you may expend a reaction to move 5ft away from them.",
+    "negative": "• Whenever there is a visible vermin you may not actively move within 30ft of it. • You make saving throws against vermin with disadvantage. • When you are critically struck by a vermin you become stunned until the end of your next turn. • Whenever you are within 30ft of a vermin you cannot maintain concentration, and any active concentration effects immediately end. • You cannot willingly enter a webbed, infested, or suspected to be filled with vermin areas without assistance.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "jbdBnpfVqlNZzOkG",
+  "sort": 50,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

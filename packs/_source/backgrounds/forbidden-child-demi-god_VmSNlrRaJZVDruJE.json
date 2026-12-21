@@ -1,0 +1,56 @@
+{
+  "_id": "VmSNlrRaJZVDruJE",
+  "_key": "!items!VmSNlrRaJZVDruJE",
+  "name": "Forbidden Child (Demi-God)",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "forbidden-child-demi-god",
+    "quickNotes": "Demi-Gods Blood: You may reduce the attribute requirements of Feats by 1.",
+    "description": "<p>One of your parents was divine, semi-divine, or touched so closely by divinity that your birth violated ordinary expectations. Priests, scholars, cults, and enemies may all interpret your blood differently.</p><p><strong>Skills:</strong> Astronomy (Knowledge), Vision Quest (Magical), Proselytizing (Social)</p><p><strong>Demi-Gods Blood:</strong> You may reduce the attribute requirements of Feats by 1.</p><p><strong>Uses Attribute:</strong> Wisdom</p>",
+    "category": "Supernatural & Forbidden Origins",
+    "subSkills": [
+      {
+        "category": "knowledge",
+        "name": "Astronomy"
+      },
+      {
+        "category": "magical",
+        "name": "Vision Quest"
+      },
+      {
+        "category": "social",
+        "name": "Proselytizing"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Astronomy (Knowledge), Vision Quest (Magical), Proselytizing (Social)",
+    "feature": "Demi-Gods Blood: You may reduce the attribute requirements of Feats by 1.",
+    "attribute": "wis",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.BP7XWSt3MuplurRn",
+        "name": "Demi-Gods Blood",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "h2TkMuezBPJzjDZv",
+  "sort": 47,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

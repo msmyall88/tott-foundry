@@ -3,12 +3,13 @@
   "_key": "!items!0Mui2d5rWM5yWbQQ",
   "name": "Ilfelm",
   "type": "race",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "systems/tott/assets/folk/elf.webp",
   "system": {
-    "description": "<p>Ilfelm communities are ancient, magic-saturated societies shaped by long memory, inherited obligation, and an intimate relationship with elemental and arcane forces. Their settlements are commonly old and aesthetically deliberate, often developing around whatever magical principle has become most important to the local ethnicity. Ilfelm communities may take the form of shadowed archive-cities, river courts, forest sanctuaries, volcanic settlements, crystalline towers, disciplined academies, ancestral estates, or other places where civilization and inherited magic have developed together. Authority may rest with hereditary houses, mage councils, priestly jurists, scholarly orders, communal circles, or custodians entrusted with protecting important sources of magic. Psychologically, Ilfelm tend to understand magic as part of their nature rather than merely a skill they have learned. Long lives encourage them to cultivate identities, customs, relationships, and obligations over decades or centuries. Individual ethnicities differ considerably in temperament, but dignity, refinement, historical memory, and the responsible expression of inherited power remain recurring values. Other peoples may regard Ilfelm as graceful, magical, arrogant, emotionally complicated, or politically dangerous, while Ilfelm themselves often measure present decisions against histories considerably older than most mortal societies.</p><ul><li><strong>Resistances:</strong> Temporal</li><li><strong>Immunities:</strong> None</li><li><strong>Weaknesses:</strong> Mana Burn</li><li><strong>Vulnerability:</strong> None</li><li><strong>Damage Protection:</strong> Arcane 1</li></ul>",
     "source": "ToTT Players Guide",
     "identifier": "ilfelm",
-    "folk": "Elf Folk",
+    "quickNotes": "Elf Folk · Medium · Lifespan 250",
+    "description": "<p>Ilfelm communities are ancient, magic-saturated societies shaped by long memory, inherited obligation, and an intimate relationship with elemental and arcane forces. Their settlements are commonly old and aesthetically deliberate, often developing around whatever magical principle has become most important to the local ethnicity. Ilfelm communities may take the form of shadowed archive-cities, river courts, forest sanctuaries, volcanic settlements, crystalline towers, disciplined academies, ancestral estates, or other places where civilization and inherited magic have developed together. Authority may rest with hereditary houses, mage councils, priestly jurists, scholarly orders, communal circles, or custodians entrusted with protecting important sources of magic. Psychologically, Ilfelm tend to understand magic as part of their nature rather than merely a skill they have learned. Long lives encourage them to cultivate identities, customs, relationships, and obligations over decades or centuries. Individual ethnicities differ considerably in temperament, but dignity, refinement, historical memory, and the responsible expression of inherited power remain recurring values. Other peoples may regard Ilfelm as graceful, magical, arrogant, emotionally complicated, or politically dangerous, while Ilfelm themselves often measure present decisions against histories considerably older than most mortal societies.</p><ul><li><strong>Resistances:</strong> Temporal</li><li><strong>Immunities:</strong> None</li><li><strong>Weaknesses:</strong> Mana Burn</li><li><strong>Vulnerability:</strong> None</li><li><strong>Damage Protection:</strong> Arcane 1</li></ul>",
+    "folk": "elf",
     "playable": true,
     "attributes": {
       "str": {
@@ -119,6 +120,26 @@
     },
     "size": "medium",
     "heightWeight": "5'2\"–5'7\", 111–188 lb; 5'1\"–5'6\", 105–180 lb",
+    "height": {
+      "male": {
+        "min": 62,
+        "max": 67
+      },
+      "female": {
+        "min": 61,
+        "max": 66
+      }
+    },
+    "bodyWeight": {
+      "male": {
+        "min": 111.0,
+        "max": 188.0
+      },
+      "female": {
+        "min": 105.0,
+        "max": 180.0
+      }
+    },
     "movement": {
       "land": 30,
       "burrow": 0,
@@ -131,11 +152,12 @@
     "senses": {
       "vision": 5,
       "lowlight": 7.5,
-      "duskvision": 0,
-      "darkvision": 0,
       "special": ""
     },
-    "languages": "Common, Elven (Ilwena)",
+    "languages": "Common, Ilwena",
+    "languageKeys": [
+      "ilwena"
+    ],
     "drTypes": {
       "temporal": 1
     },
@@ -143,6 +165,9 @@
       "arcane": 1
     },
     "dp": 0,
+    "conditionDefenses": {
+      "manaBurn": -1
+    },
     "resourceAccess": {
       "stamina": false,
       "mana": true,
@@ -182,7 +207,8 @@
             "uuid": "Compendium.tott.races.Item.cF5J3wZLjgf9FKmx",
             "name": "Innate Umbramancy",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -214,7 +240,8 @@
             "uuid": "Compendium.tott.races.Item.WVD950vZFvXPnvdy",
             "name": "Innate Hydromancy",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -246,7 +273,8 @@
             "uuid": "Compendium.tott.races.Item.spb8SM27dRg8Cawv",
             "name": "Innate Terramancy",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -278,7 +306,8 @@
             "uuid": "Compendium.tott.races.Item.Z4zISjOx6n7WcbXk",
             "name": "Innate Cryomancy",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -310,7 +339,8 @@
             "uuid": "Compendium.tott.races.Item.dhnFPJR6OIE5TX9Z",
             "name": "Innate Umbramancy",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -342,7 +372,8 @@
             "uuid": "Compendium.tott.races.Item.tW4YpwcPyOcgN4oL",
             "name": "Innate Pyromancy",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -374,7 +405,8 @@
             "uuid": "Compendium.tott.races.Item.zE3JXEPCsHYYWdyV",
             "name": "Innate Photomancy",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -406,7 +438,8 @@
             "uuid": "Compendium.tott.races.Item.m71qfgBGOgdWLq9y",
             "name": "Innate Electromancy",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       }
@@ -417,18 +450,20 @@
         "uuid": "Compendium.tott.races.Item.cPfe3wdMTOoAYtI5",
         "name": "Elven Vitality (Elf Folk)",
         "level": 0,
-        "optional": false
+        "optional": false,
+        "replaces": ""
       },
       {
         "uuid": "Compendium.tott.races.Item.JJrGNo1VasVngxNc",
         "name": "Mana Link",
         "level": 0,
-        "optional": false
+        "optional": false,
+        "replaces": ""
       }
     ]
   },
   "effects": [],
-  "folder": "EYkqsJOaVl0ItgfS",
+  "folder": "LWQryQ2viZuW5HxZ",
   "sort": 0,
   "ownership": {
     "default": 0
@@ -437,7 +472,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

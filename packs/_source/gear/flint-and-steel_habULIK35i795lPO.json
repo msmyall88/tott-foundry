@@ -1,0 +1,40 @@
+{
+  "_id": "habULIK35i795lPO",
+  "_key": "!items!habULIK35i795lPO",
+  "name": "Flint and Steel",
+  "type": "equipment",
+  "img": "icons/svg/light.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "flint-and-steel",
+    "quickNotes": "Starts mundane fires.",
+    "description": "<p>Starts mundane fires.</p><p><em>Light &amp; Fire</em> · Listed price: 15 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 15.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "lFpxiuDTGqT2a4ie",
+  "sort": 89,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

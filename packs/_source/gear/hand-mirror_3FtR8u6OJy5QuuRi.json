@@ -1,0 +1,40 @@
+{
+  "_id": "3FtR8u6OJy5QuuRi",
+  "_key": "!items!3FtR8u6OJy5QuuRi",
+  "name": "Hand Mirror",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "hand-mirror",
+    "quickNotes": "Examines concealed angles, reflects light, and checks appearance or disguises.",
+    "description": "<p>Examines concealed angles, reflects light, and checks appearance or disguises. Disguise work, grooming, signaling, or examining hidden angles.</p><p><em>Exploration &amp; Delving, Social &amp; Investigative</em> · Listed price: 26 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 26.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "ulSn2oegM6varpGp",
+  "sort": 57,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

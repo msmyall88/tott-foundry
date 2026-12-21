@@ -3,15 +3,17 @@
   "_key": "!items!7f2zp1B3sS3B054v",
   "name": "Circlet",
   "type": "armor",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/tott/assets/equipment/accessory.webp",
   "system": {
-    "description": "",
     "source": "ToTT Players Guide",
     "identifier": "circlet",
+    "quickNotes": "Headband accessory",
+    "description": "",
     "quantity": 1,
     "weight": 0.8,
     "value": 134,
     "location": "carried",
+    "identified": true,
     "durability": 7,
     "hp": {
       "value": 9,
@@ -25,7 +27,7 @@
     "cp": 0.009
   },
   "effects": [],
-  "folder": "3zCnTBOBDmec6mTw",
+  "folder": "vZ4xEtrNaKRJcnjT",
   "sort": 22,
   "ownership": {
     "default": 0
@@ -34,7 +36,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

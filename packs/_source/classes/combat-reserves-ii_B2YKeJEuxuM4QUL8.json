@@ -1,0 +1,49 @@
+{
+  "_id": "B2YKeJEuxuM4QUL8",
+  "_key": "!items!B2YKeJEuxuM4QUL8",
+  "name": "Combat Reserves II",
+  "type": "feature",
+  "img": "systems/tott/assets/equipment/sword.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "combat-reserves-ii",
+    "quickNotes": "If combat begins below half Maximum HP, gain 12 Temporary HP until combat ends. (Temporary HP becomes 24)",
+    "description": "<p>Temporary HP becomes 24.</p><p><em>Upgrades Combat Reserves I:</em> If combat begins below half Maximum HP, gain 12 Temporary HP until combat ends.</p>",
+    "featureType": "class",
+    "category": "Warrior",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Warrior 6",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Warrior: 6"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "qvbK9nGYwwiFhYOP",
+  "sort": 61,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

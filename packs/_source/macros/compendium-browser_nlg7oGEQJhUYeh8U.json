@@ -1,0 +1,24 @@
+{
+  "_id": "nlg7oGEQJhUYeh8U",
+  "_key": "!macros!nlg7oGEQJhUYeh8U",
+  "name": "Compendium Browser",
+  "type": "script",
+  "img": "icons/svg/book.svg",
+  "command": "game.tott.CompendiumBrowser.open();",
+  "scope": "global",
+  "author": null,
+  "folder": null,
+  "sort": 8,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

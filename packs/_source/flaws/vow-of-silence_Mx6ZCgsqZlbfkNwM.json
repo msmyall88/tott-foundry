@@ -1,0 +1,39 @@
+{
+  "_id": "Mx6ZCgsqZlbfkNwM",
+  "_key": "!items!Mx6ZCgsqZlbfkNwM",
+  "name": "Vow of Silence",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "vow-of-silence",
+    "quickNotes": "You vow never to speak, or communicate through written means.",
+    "description": "<p><strong>Category:</strong> Vow</p><h3>Negative</h3><ul><li>You vow never to speak, or communicate through written means.</li><li>If you break this vow you take 3d6 points of exhaustion damage for each offense.</li><li>If you break this vow one attribute is permanently reduced by 1 at random.</li></ul><h3>Positive / Recovery</h3><p>You gain Sign Language as both a skill, and language.</p>",
+    "featureType": "flaw",
+    "category": "Vow",
+    "positive": "You gain Sign Language as both a skill, and language.",
+    "negative": "• You vow never to speak, or communicate through written means. • If you break this vow you take 3d6 points of exhaustion damage for each offense. • If you break this vow one attribute is permanently reduced by 1 at random.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "SJupsjPNuCBOqck7",
+  "sort": 75,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

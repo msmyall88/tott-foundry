@@ -1,0 +1,56 @@
+{
+  "_id": "e1DS0FxLDptwyPuw",
+  "_key": "!items!e1DS0FxLDptwyPuw",
+  "name": "Hermit",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "hermit",
+    "quickNotes": "Hermits Intuition: You innately know where the nearest natural wilderness shelter is, such as a cave, alcove…",
+    "description": "<p>You withdrew from ordinary society and lived for an extended period in isolation. Solitude taught you patience, self-reliance, and clarity, though returning to crowded settlements may prove more difficult than surviving alone.</p><p><strong>Skills:</strong> Meditation (Personal), Bushcraft (Survival), Foraging (Gathering)</p><p><strong>Hermits Intuition:</strong> You innately know where the nearest natural wilderness shelter is, such as a cave, alcove, grotto, or oasis.</p><p><strong>Uses Attribute:</strong> Wisdom</p>",
+    "category": "Travel, Wilderness & Maritime",
+    "subSkills": [
+      {
+        "category": "personal",
+        "name": "Meditation"
+      },
+      {
+        "category": "survival",
+        "name": "Bushcraft"
+      },
+      {
+        "category": "gathering",
+        "name": "Foraging"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Meditation (Personal), Bushcraft (Survival), Foraging (Gathering)",
+    "feature": "Hermits Intuition: You innately know where the nearest natural wilderness shelter is, such as a cave, alcove, grotto, or oasis.",
+    "attribute": "wis",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.VNxooJCxrPOKb1tk",
+        "name": "Hermits Intuition",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "YbFYQ9GWgwSmvhAa",
+  "sort": 54,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

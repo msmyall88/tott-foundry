@@ -1,0 +1,49 @@
+{
+  "_id": "MVR68SKSCsfKVr1A",
+  "_key": "!items!MVR68SKSCsfKVr1A",
+  "name": "Liturgical Flexibility II",
+  "type": "feature",
+  "img": "icons/svg/holy-shield.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "liturgical-flexibility-ii",
+    "quickNotes": "Exchange two granted Spells during a Short Rest with another Spell from any of your deity's Domains.",
+    "description": "<p>Exchange two granted Spells during a Short Rest with another Spell from any of your deity's Domains.</p><p><em>Upgrades Liturgical Flexibility I:</em> During a Short Rest, exchange one granted Spell with another Spell of the same Domain.</p>",
+    "featureType": "class",
+    "category": "Cleric",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Cleric 4",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Cleric: 4"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "0z9LBFQznXBUOAys",
+  "sort": 40,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

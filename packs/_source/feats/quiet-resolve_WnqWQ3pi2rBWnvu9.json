@@ -1,0 +1,56 @@
+{
+  "_id": "WnqWQ3pi2rBWnvu9",
+  "_key": "!items!WnqWQ3pi2rBWnvu9",
+  "name": "Quiet Resolve",
+  "type": "feature",
+  "img": "icons/svg/combat.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "quiet-resolve",
+    "quickNotes": "While frightened you no longer are unable to move towards the target frigtening you, instead you may move up…",
+    "description": "<p>While frightened you no longer are unable to move towards the target frigtening you, instead you may move up to half your movement towards them. In addition you no longer make saving throws against the target with disadvantage, and instead make them with a -2 penalty.</p>",
+    "featureType": "feat",
+    "category": "General, Combat",
+    "xpCost": 500,
+    "requirements": {
+      "text": "Discipline 16+ or Enthusiasm 16+",
+      "mode": "any",
+      "enforce": true,
+      "list": [
+        {
+          "type": "attr",
+          "key": "dis",
+          "value": "16"
+        },
+        {
+          "type": "comp",
+          "key": "ent",
+          "value": "16"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "pzOzJdnc9J0bHQoE",
+  "sort": 105,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

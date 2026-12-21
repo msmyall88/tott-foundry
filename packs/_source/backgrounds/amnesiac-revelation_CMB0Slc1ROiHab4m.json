@@ -1,0 +1,37 @@
+{
+  "_id": "CMB0Slc1ROiHab4m",
+  "_key": "!items!CMB0Slc1ROiHab4m",
+  "name": "Amnesiac Revelation",
+  "type": "feature",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "amnesiac-revelation",
+    "quickNotes": "Grants you the ability to purchase additional 1st level only feats.",
+    "description": "<p>Grants you the ability to purchase additional 1st level only feats.</p>",
+    "featureType": "background",
+    "category": "Amnesia",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "eJgvnfsxV7bfSdvK",
+  "sort": 43,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

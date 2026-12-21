@@ -3,12 +3,13 @@
   "_key": "!items!gHbKhmDL9XQUVD9d",
   "name": "Dwarf",
   "type": "race",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "systems/tott/assets/folk/human.webp",
   "system": {
-    "description": "<p>Dwarven society is strongly concerned with craft, clan, responsibility, and standards. Traditional communities are matriarchal, with women commonly occupying leadership roles while men are culturally encouraged toward physically demanding, competitive, and highly demonstrative roles. Craft is not regarded merely as employment. Mastery itself carries social weight. A Dwarf is often expected to leave something stronger, better built, or more refined than they received it.</p><ul><li><strong>Resistances:</strong> Poison</li><li><strong>Immunities:</strong> Petrified Condition</li><li><strong>Weaknesses:</strong> Curses</li><li><strong>Vulnerability:</strong> None</li><li><strong>Damage Protection:</strong> None</li></ul>",
     "source": "ToTT Players Guide",
     "identifier": "dwarf",
-    "folk": "Human Folk",
+    "quickNotes": "Human Folk · Short · Lifespan 200",
+    "description": "<p>Dwarven society is strongly concerned with craft, clan, responsibility, and standards. Traditional communities are matriarchal, with women commonly occupying leadership roles while men are culturally encouraged toward physically demanding, competitive, and highly demonstrative roles. Craft is not regarded merely as employment. Mastery itself carries social weight. A Dwarf is often expected to leave something stronger, better built, or more refined than they received it.</p><ul><li><strong>Resistances:</strong> Poison</li><li><strong>Immunities:</strong> Petrified Condition</li><li><strong>Weaknesses:</strong> Curses</li><li><strong>Vulnerability:</strong> None</li><li><strong>Damage Protection:</strong> None</li></ul>",
+    "folk": "human",
     "playable": true,
     "attributes": {
       "str": {
@@ -119,6 +120,26 @@
     },
     "size": "short",
     "heightWeight": "4'3\"–4'10\", 85–112 lb.; 4'2\"–4'9\", 80–108 lb.",
+    "height": {
+      "male": {
+        "min": 51,
+        "max": 58
+      },
+      "female": {
+        "min": 50,
+        "max": 57
+      }
+    },
+    "bodyWeight": {
+      "male": {
+        "min": 85.0,
+        "max": 112.0
+      },
+      "female": {
+        "min": 80.0,
+        "max": 108.0
+      }
+    },
     "movement": {
       "land": 25,
       "burrow": 0,
@@ -130,18 +151,22 @@
     },
     "senses": {
       "vision": 5,
-      "lowlight": 0,
-      "duskvision": 0,
-      "darkvision": 0,
       "special": ""
     },
-    "languages": "",
+    "languages": "Common, Anglish, Dwarngr",
+    "languageKeys": [
+      "anglish",
+      "dwarngr"
+    ],
     "drTypes": {
       "poison": 1,
       "curse": -1
     },
     "dpTypes": {},
     "dp": 0,
+    "conditionDefenses": {
+      "petrified": 2
+    },
     "resourceAccess": {
       "stamina": false,
       "mana": false,
@@ -181,7 +206,8 @@
             "uuid": "Compendium.tott.races.Item.SbJqEEygsFJuq19W",
             "name": "Silvered Blood",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -213,7 +239,8 @@
             "uuid": "Compendium.tott.races.Item.NPh4sRP02x7OUxzT",
             "name": "Display of Prosperity",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -245,7 +272,8 @@
             "uuid": "Compendium.tott.races.Item.k0ABFFDoVby5tpiX",
             "name": "Crystal Clear Thoughts",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -277,7 +305,8 @@
             "uuid": "Compendium.tott.races.Item.4RS1U5NXewdWT2R7",
             "name": "Pass the Hammer",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -309,7 +338,8 @@
             "uuid": "Compendium.tott.races.Item.EPAWExDhxvrjFKXv",
             "name": "Tempered by Repetition",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -341,7 +371,8 @@
             "uuid": "Compendium.tott.races.Item.SMSk6IsM0i9aYDip",
             "name": "Guard the Treasury",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       }
@@ -352,18 +383,20 @@
         "uuid": "Compendium.tott.races.Item.SDdc9X6wWTlvNsaX",
         "name": "Human Spirit (Human Folk)",
         "level": 0,
-        "optional": false
+        "optional": false,
+        "replaces": ""
       },
       {
         "uuid": "Compendium.tott.races.Item.qMbmnhjgsMvxrKeg",
         "name": "Dwarven Frame",
         "level": 0,
-        "optional": false
+        "optional": false,
+        "replaces": ""
       }
     ]
   },
   "effects": [],
-  "folder": "EYkqsJOaVl0ItgfS",
+  "folder": "LWQryQ2viZuW5HxZ",
   "sort": 2,
   "ownership": {
     "default": 0
@@ -372,7 +405,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

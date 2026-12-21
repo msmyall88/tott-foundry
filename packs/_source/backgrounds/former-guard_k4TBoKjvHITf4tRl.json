@@ -1,0 +1,56 @@
+{
+  "_id": "k4TBoKjvHITf4tRl",
+  "_key": "!items!k4TBoKjvHITf4tRl",
+  "name": "Former Guard",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "former-guard",
+    "quickNotes": "Guards Training: When another tries to trip, disarm, sunder, or parry you, you are granted a +1d4 bonus ag…",
+    "description": "<p>You once served as a town guard, watchman, or local militia member before leaving the position behind. You still understand patrol routines, troublesome neighborhoods, local authority, and the compromises required to keep order.</p><p><strong>Skills:</strong> Non-Lethal Strike (Combat), Streetwise (Knowledge), Instinct (Sensory)</p><p><strong>Guards Training:</strong> When another tries to trip, disarm, sunder, or parry you, you are granted a +1d4 bonus against such attempts. Usable a number of times per day equal to your Strength modifier, minimum of one.</p><p><strong>Uses Attribute:</strong> Strength</p>",
+    "category": "Outcast, Exile & Survival",
+    "subSkills": [
+      {
+        "category": "combat",
+        "name": "Non-Lethal Strike"
+      },
+      {
+        "category": "knowledge",
+        "name": "Streetwise"
+      },
+      {
+        "category": "sensory",
+        "name": "Instinct"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Non-Lethal Strike (Combat), Streetwise (Knowledge), Instinct (Sensory)",
+    "feature": "Guards Training: When another tries to trip, disarm, sunder, or parry you, you are granted a +1d4 bonus against such attempts. Usable a number of times per day equal to your Strength modifier, minimum of one.",
+    "attribute": "str",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.QNAlPVSvPnKtJc94",
+        "name": "Guards Training",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "r2bQ4VVsNJPukZOc",
+  "sort": 33,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

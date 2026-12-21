@@ -1,0 +1,51 @@
+{
+  "_id": "3omG4FQpPq1xAUuw",
+  "_key": "!items!3omG4FQpPq1xAUuw",
+  "name": "Greater Sight",
+  "type": "feature",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "greater-sight",
+    "quickNotes": "While in a fog, mist, haze, blizzard, or miasma your sight is no longer limited to 15ft and instead you maint…",
+    "description": "<p>While in a fog, mist, haze, blizzard, or miasma your sight is no longer limited to 15ft and instead you maintain half your vision.</p>",
+    "featureType": "feat",
+    "category": "General, Skill, Combat",
+    "xpCost": 400,
+    "requirements": {
+      "text": "Perception 16+",
+      "mode": "any",
+      "enforce": true,
+      "list": [
+        {
+          "type": "attr",
+          "key": "per",
+          "value": "16"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "91KGrekwHy0nJtda",
+  "sort": 61,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

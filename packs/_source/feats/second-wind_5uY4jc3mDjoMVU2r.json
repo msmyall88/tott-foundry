@@ -1,0 +1,45 @@
+{
+  "_id": "5uY4jc3mDjoMVU2r",
+  "_key": "!items!5uY4jc3mDjoMVU2r",
+  "name": "Second Wind",
+  "type": "feature",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "second-wind",
+    "quickNotes": "After taking any amount of fatigue damage, you may recover 1 point of fatigue damage and 1 hit-point.",
+    "description": "<p>After taking any amount of fatigue damage, you may recover 1 point of fatigue damage and 1 hit-point.</p>",
+    "featureType": "feat",
+    "category": "Ability, General",
+    "xpCost": 100,
+    "requirements": {
+      "text": "",
+      "mode": "any",
+      "enforce": false,
+      "list": []
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "taDgLd4BsUnjEhMe",
+  "sort": 112,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

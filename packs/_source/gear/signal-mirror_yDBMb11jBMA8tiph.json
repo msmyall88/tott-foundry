@@ -1,0 +1,40 @@
+{
+  "_id": "yDBMb11jBMA8tiph",
+  "_key": "!items!yDBMb11jBMA8tiph",
+  "name": "Signal Mirror",
+  "type": "equipment",
+  "img": "icons/svg/sound.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "signal-mirror",
+    "quickNotes": "Reflects sunlight for distant visual signaling.",
+    "description": "<p>Reflects sunlight for distant visual signaling.</p><p><em>Signaling &amp; Communication</em> · Listed price: ~24 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 24.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "object",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "stnHQ1ylhI7FNb79",
+  "sort": 127,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

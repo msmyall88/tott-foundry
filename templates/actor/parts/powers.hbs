@@ -5,32 +5,25 @@
   {{#if system.access.spellpower}}<span class="tag">{{localize "TOTT.Spell.EldritchPrep"}}: {{system.spellcasting.prepared}} / {{system.resources.spellpower.max}} ({{localize "TOTT.Spell.MaxPrepLevel"}} {{system.spellcasting.eldritchMaxPrep}})</span>{{/if}}
   </div>
 
-  <div class="panel">
-    <h3>{{localize "TOTT.Powers.Features"}} <a class="item-create" data-action="itemCreate" data-type="feature"><i class="fa-solid fa-plus"></i></a></h3>
-    {{#each featureGroups}}
-    <h4>{{label}}</h4>
-    <ol class="item-list">{{#each items}}{{> "systems/tott/templates/actor/parts/item-row.hbs"}}{{/each}}</ol>
-    {{else}}<p class="empty">—</p>{{/each}}
+  <div class="panel compact">
+    <h3>{{localize "TOTT.Powers.Features"}}
+      {{#if editable}}<a class="item-create" data-action="itemCreate" data-type="feature" data-tooltip="TOTT.Item.Create"><i class="fa-solid fa-plus"></i></a>{{/if}}
+      {{#if isCharacter}}<a data-action="purchaseFeat" data-tooltip="TOTT.Advancement.BuyFeat"><i class="fa-solid fa-cart-plus"></i></a>{{/if}}
+    </h3>
+    {{#each featureTables}}{{> "systems/tott/templates/actor/parts/item-table.hbs" this}}{{else}}<p class="empty">—</p>{{/each}}
   </div>
 
-  <div class="panel">
-    <h3>{{localize "TOTT.Powers.Abilities"}} <a class="item-create" data-action="itemCreate" data-type="ability"><i class="fa-solid fa-plus"></i></a></h3>
-    <ol class="item-list">{{#each abilities}}{{> "systems/tott/templates/actor/parts/item-row.hbs"}}{{else}}<li class="empty">—</li>{{/each}}</ol>
+  <div class="panel compact">
+    {{> "systems/tott/templates/actor/parts/item-table.hbs" abilityTable}}
   </div>
 
-  <div class="panel">
-    <h3>{{localize "TOTT.Powers.Maneuvers"}} <a class="item-create" data-action="itemCreate" data-type="maneuver"><i class="fa-solid fa-plus"></i></a></h3>
-    <ol class="item-list">{{#each maneuvers}}{{> "systems/tott/templates/actor/parts/item-row.hbs"}}{{else}}<li class="empty">—</li>{{/each}}</ol>
+  <div class="panel compact">
+    {{> "systems/tott/templates/actor/parts/item-table.hbs" maneuverTable}}
   </div>
 
-  <div class="panel">
-    <h3>{{localize "TOTT.Powers.Spells"}} <a class="item-create" data-action="itemCreate" data-type="spell"><i class="fa-solid fa-plus"></i></a></h3>
-    {{#each spellGroups}}
-    <h4 class="spell-type">{{label}}</h4>
-    {{#each levels}}
-    <h5>{{label}}</h5>
-    <ol class="item-list">{{#each spells}}{{> "systems/tott/templates/actor/parts/item-row.hbs"}}{{/each}}</ol>
-    {{/each}}
-    {{else}}<p class="empty">—</p>{{/each}}
+  <div class="panel compact">
+    <h3>{{localize "TOTT.Powers.Spells"}} {{#if editable}}<a class="item-create" data-action="itemCreate" data-type="spell" data-tooltip="TOTT.Item.Create"><i class="fa-solid fa-plus"></i></a>{{/if}}</h3>
+    {{#each spellTables}}{{> "systems/tott/templates/actor/parts/item-table.hbs" this}}{{else}}<p class="empty">—</p>{{/each}}
+    <p class="hint">{{localize "TOTT.Spell.CastHint"}}</p>
   </div>
 </section>

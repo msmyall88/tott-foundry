@@ -1,0 +1,40 @@
+{
+  "_id": "U3drzeRPtnMGPhKE",
+  "_key": "!items!U3drzeRPtnMGPhKE",
+  "name": "Winter Blanket",
+  "type": "equipment",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "winter-blanket",
+    "quickNotes": "Bedding, insulation, emergency wrapping, and cold-weather protection.",
+    "description": "<p>Bedding, insulation, emergency wrapping, and cold-weather protection.</p><p><em>Camp &amp; Shelter</em> · Listed price: 16 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 16.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "object",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "DGOwzoePl24eftPF",
+  "sort": 3,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

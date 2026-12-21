@@ -1,0 +1,49 @@
+{
+  "_id": "6ckVe84vucoauAxf",
+  "_key": "!items!6ckVe84vucoauAxf",
+  "name": "Mistwalker’s Blessing",
+  "type": "feature",
+  "img": "icons/svg/angel.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "mistwalker-s-blessing",
+    "quickNotes": "See clearly through mist, fog, rain, steam, smoke, and clouds.",
+    "description": "<p><strong>Domains:</strong> Adventure, Blessings, Darkness, Illusion, Mist, Obscurity, Sky, Smoke, Stealth, Survival, Travel, Water, Weather, Wind</p><h3>Positive</h3><p>See clearly through mist, fog, rain, steam, smoke, and clouds. While within those conditions, you are treated as Invisible. Gain +15 ft. Movement while moving through them.</p>",
+    "featureType": "blessing",
+    "category": "Adventure, Blessings, Darkness, Illusion, Mist, Obscurity, Sky, Smoke, Stealth, Survival, Travel, Water, Weather, Wind",
+    "positive": "See clearly through mist, fog, rain, steam, smoke, and clouds. While within those conditions, you are treated as Invisible. Gain +15 ft. Movement while moving through them.",
+    "negative": "",
+    "durationText": "Permanent",
+    "modifiers": [
+      {
+        "label": "Mistwalker (in mist, fog, smoke…)",
+        "target": "stat.move.all",
+        "type": "bonus",
+        "value": "15",
+        "optional": false,
+        "enabled": false
+      }
+    ],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "PwlmRld1dmPoSQO7",
+  "sort": 25,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

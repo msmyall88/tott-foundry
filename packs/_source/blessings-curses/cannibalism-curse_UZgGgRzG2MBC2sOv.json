@@ -1,0 +1,40 @@
+{
+  "_id": "UZgGgRzG2MBC2sOv",
+  "_key": "!items!UZgGgRzG2MBC2sOv",
+  "name": "Cannibalism Curse",
+  "type": "feature",
+  "img": "systems/tott/assets/conditions/cursed.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "cannibalism-curse",
+    "quickNotes": "Gain no Short or Long Rest benefits unless you have consumed humanoid flesh or blood.",
+    "description": "<p><strong>Domains:</strong> Blood, Body, Curses, Death, Desire, Disease, Famine, Flesh, Greed, Indulgence, Mortality, Sin, Survival, Temptation</p><h3>Positive</h3><p>Humanoid flesh, blood, meat, and entrails count as a full meal.</p><h3>Negative</h3><p>Gain no Short or Long Rest benefits unless you have consumed humanoid flesh or blood. Benefits from ordinary meals are halved unless accompanied by humanoid flesh or blood.</p>",
+    "featureType": "curse",
+    "category": "Blood, Body, Curses, Death, Desire, Disease, Famine, Flesh, Greed, Indulgence, Mortality, Sin, Survival, Temptation",
+    "positive": "Humanoid flesh, blood, meat, and entrails count as a full meal.",
+    "negative": "Gain no Short or Long Rest benefits unless you have consumed humanoid flesh or blood. Benefits from ordinary meals are halved unless accompanied by humanoid flesh or blood.",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "HLtYcOPXaIf1GCPN",
+  "sort": 7,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

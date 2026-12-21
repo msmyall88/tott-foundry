@@ -1,0 +1,49 @@
+{
+  "_id": "CkLCw2eZ7yBPTIBD",
+  "_key": "!items!CkLCw2eZ7yBPTIBD",
+  "name": "Martial Training II",
+  "type": "feature",
+  "img": "icons/svg/padlock.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "martial-training-ii",
+    "quickNotes": "Learn Maneuvers equal to Discipline Modifier. (Learn additional Maneuvers equal to Discipline Modifier)",
+    "description": "<p>Learn additional Maneuvers equal to Discipline Modifier.</p><p><em>Upgrades Martial Training I:</em> Learn Maneuvers equal to Discipline Modifier.</p>",
+    "featureType": "class",
+    "category": "Thief",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Thief 4",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Thief: 4"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "bXaE4JviBjHldi9s",
+  "sort": 40,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

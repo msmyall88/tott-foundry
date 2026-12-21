@@ -1,0 +1,55 @@
+{
+  "_id": "e0nrXJx9Zy8Up9lw",
+  "_key": "!items!e0nrXJx9Zy8Up9lw",
+  "name": "Arcanist",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "arcanist",
+    "quickNotes": "Studies magical theory, symbols, rituals, and arcane forces beyond ordinary scholarship.",
+    "description": "<p>Studies magical theory, symbols, rituals, and arcane forces beyond ordinary scholarship.</p><p><strong>Attribute:</strong> Intelligence · <strong>Skills:</strong> Arcanology (Knowledge), Sense Magic (Magical), Runic Studies (Academics)</p><p><strong>Wages:</strong> N 54 / B 120 / E 240 / M 480 IP/day</p><p><strong>Tools:</strong> A: Arcane focus, chalk, reagent pouch; B: Runic tools, candles, warding kit</p>",
+    "attribute": "int",
+    "subSkills": [
+      {
+        "category": "knowledge",
+        "name": "Arcanology"
+      },
+      {
+        "category": "magical",
+        "name": "Sense Magic"
+      },
+      {
+        "category": "academics",
+        "name": "Runic Studies"
+      }
+    ],
+    "skills": "Arcanology (Knowledge), Sense Magic (Magical), Runic Studies (Academics)",
+    "competency": "base",
+    "wages": {
+      "novice": 54.0,
+      "base": 120.0,
+      "expert": 240.0,
+      "master": 480.0
+    },
+    "toolsA": "Arcane focus, chalk, reagent pouch",
+    "toolsB": "Runic tools, candles, warding kit",
+    "toolChoice": "a",
+    "wage": "N 54 / B 120 / E 240 / M 480 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 3,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

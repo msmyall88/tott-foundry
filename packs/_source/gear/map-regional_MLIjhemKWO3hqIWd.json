@@ -1,0 +1,40 @@
+{
+  "_id": "MLIjhemKWO3hqIWd",
+  "_key": "!items!MLIjhemKWO3hqIWd",
+  "name": "Map, Regional",
+  "type": "equipment",
+  "img": "icons/svg/eye.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "map-regional",
+    "quickNotes": "Overland travel across a broader region.",
+    "description": "<p>Overland travel across a broader region.</p><p><em>Navigation &amp; Observation</em> · Listed price: 45 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 45.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "h7Bb9k3YZDcrROS6",
+  "sort": 104,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

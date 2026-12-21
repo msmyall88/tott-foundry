@@ -1,0 +1,65 @@
+{
+  "_id": "SrUNb0ANUOnf6Isn",
+  "_key": "!items!SrUNb0ANUOnf6Isn",
+  "name": "Cognizant Psyche",
+  "type": "feature",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "cognizant-psyche",
+    "quickNotes": "While maintaining concentration on a spell or spell effect, you are granted a +3 bonus to concentration check…",
+    "description": "<p>While maintaining concentration on a spell or spell effect, you are granted a +3 bonus to concentration checks.</p>",
+    "featureType": "feat",
+    "category": "Magical, General, Skill",
+    "xpCost": 800,
+    "requirements": {
+      "text": "Psyche 16+ or Spirit 16+",
+      "mode": "any",
+      "enforce": true,
+      "list": [
+        {
+          "type": "comp",
+          "key": "psy",
+          "value": "16"
+        },
+        {
+          "type": "comp",
+          "key": "spi",
+          "value": "16"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [
+      {
+        "label": "Cognizant Psyche (concentration checks)",
+        "target": "check",
+        "type": "bonus",
+        "value": "3",
+        "optional": true,
+        "enabled": true
+      }
+    ],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "QeVysAZZvq19Zr3N",
+  "sort": 25,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

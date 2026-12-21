@@ -1,0 +1,49 @@
+{
+  "_id": "F2oLZyBMb7iJT1xB",
+  "_key": "!items!F2oLZyBMb7iJT1xB",
+  "name": "Story Climber III",
+  "type": "feature",
+  "img": "icons/svg/padlock.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "story-climber-iii",
+    "quickNotes": "+10 ft. (+30 ft. Climb Speed)",
+    "description": "<p>+30 ft. Climb Speed.</p><p><em>Upgrades Story Climber II:</em> +10 ft. Climb Speed. +20 ft. Climb Speed.</p>",
+    "featureType": "class",
+    "category": "Thief",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Thief 10",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Thief: 10"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "bXaE4JviBjHldi9s",
+  "sort": 102,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

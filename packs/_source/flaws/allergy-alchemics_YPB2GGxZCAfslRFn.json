@@ -1,0 +1,39 @@
+{
+  "_id": "YPB2GGxZCAfslRFn",
+  "_key": "!items!YPB2GGxZCAfslRFn",
+  "name": "Allergy (Alchemics)",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "allergy-alchemics",
+    "quickNotes": "Whenever you consume an alchemic item you take 1d6 points of untyped damage for each die worth of effect it w…",
+    "description": "<p><strong>Category:</strong> Health Disorder</p><h3>Negative</h3><ul><li>Whenever you consume an alchemic item you take 1d6 points of untyped damage for each die worth of effect it would produce (minimum of 1).</li><li>Whenever you are exposed to alchemic solutions or items to your bare skin including inhalants, you take 1d4 points of untyped damage and 1d4 points of fatigue damage.</li><li>You make checks to handle or craft alchemic items or with alchemic components with disadvantage.</li><li>On a failed check to handle or craft with alchemic items or alchemic components you take exposure damage.</li></ul>",
+    "featureType": "flaw",
+    "category": "Health Disorder",
+    "positive": "",
+    "negative": "• Whenever you consume an alchemic item you take 1d6 points of untyped damage for each die worth of effect it would produce (minimum of 1). • Whenever you are exposed to alchemic solutions or items to your bare skin including inhalants, you take 1d4 points of untyped damage and 1d4 points of fatigue damage. • You make checks to handle or craft alchemic items or with alchemic components with disadvantage. • On a failed check to handle or craft with alchemic items or alchemic components you take exposure damage.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "e4LbJzU1Lz2V8PT2",
+  "sort": 18,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

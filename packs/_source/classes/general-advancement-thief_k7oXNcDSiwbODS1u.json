@@ -1,0 +1,49 @@
+{
+  "_id": "k7oXNcDSiwbODS1u",
+  "_key": "!items!k7oXNcDSiwbODS1u",
+  "name": "General Advancement (Thief)",
+  "type": "feature",
+  "img": "icons/svg/padlock.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "general-advancement-thief",
+    "quickNotes": "Choose +1 Primary Attribute; +2 Secondary Attribute; +1 Stamina; +5 Sub-Skills; one additional Martial Maneuv…",
+    "description": "<p><strong>Choose one:</strong> Choose +1 Primary Attribute; +2 Secondary Attribute; +1 Stamina; +5 Sub-Skills; one additional Martial Maneuver; +12 Hit-Points; or one free General Feat.</p>",
+    "featureType": "class",
+    "category": "Thief",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Thief 7",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Thief: 7"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "bXaE4JviBjHldi9s",
+  "sort": 70,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

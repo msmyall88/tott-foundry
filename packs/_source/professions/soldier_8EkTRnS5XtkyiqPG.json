@@ -1,0 +1,55 @@
+{
+  "_id": "8EkTRnS5XtkyiqPG",
+  "_key": "!items!8EkTRnS5XtkyiqPG",
+  "name": "Soldier",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "soldier",
+    "quickNotes": "Performs paid military duty in campaigns, garrisons, escorts, and local defense.",
+    "description": "<p>Performs paid military duty in campaigns, garrisons, escorts, and local defense.</p><p><strong>Attribute:</strong> Constitution · <strong>Skills:</strong> Guard (Combat), Warfare (Knowledge), Skirmish (Combat)</p><p><strong>Wages:</strong> N 21 / B 28 / E 40.6 / M 56 IP/day</p><p><strong>Tools:</strong> A: Weapon, shield, armor-care kit; B: Bedroll, mess kit, field shovel</p>",
+    "attribute": "con",
+    "subSkills": [
+      {
+        "category": "combat",
+        "name": "Guard"
+      },
+      {
+        "category": "knowledge",
+        "name": "Warfare"
+      },
+      {
+        "category": "combat",
+        "name": "Skirmish"
+      }
+    ],
+    "skills": "Guard (Combat), Warfare (Knowledge), Skirmish (Combat)",
+    "competency": "base",
+    "wages": {
+      "novice": 21.0,
+      "base": 28.0,
+      "expert": 40.6,
+      "master": 56.0
+    },
+    "toolsA": "Weapon, shield, armor-care kit",
+    "toolsB": "Bedroll, mess kit, field shovel",
+    "toolChoice": "a",
+    "wage": "N 21 / B 28 / E 40.6 / M 56 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 85,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "_id": "O3Ip0nETjibL6bXx",
+  "_key": "!items!O3Ip0nETjibL6bXx",
+  "name": "Spyglass",
+  "type": "equipment",
+  "img": "icons/svg/eye.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "spyglass",
+    "quickNotes": "Examines distant landmarks, terrain, ships, creatures, or structures.",
+    "description": "<p>Examines distant landmarks, terrain, ships, creatures, or structures.</p><p><em>Navigation &amp; Observation</em> · Listed price: 412 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 412.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "h7Bb9k3YZDcrROS6",
+  "sort": 107,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "_id": "KPnYb9jk0bZ8x7k7",
+  "_key": "!items!KPnYb9jk0bZ8x7k7",
+  "name": "Resurrected",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "resurrected",
+    "quickNotes": "Resurrected Revelation: When making a death saving throw you may gain a +1d4 bonus.",
+    "description": "<p>You died—or came close enough that others buried, mourned, or abandoned you—and somehow returned. You may know who restored you, but the reason you were given another life remains uncertain.</p><p><strong>Skills:</strong> Spirit Healing (Assist), Trading (Mercantile), Spectrology (Knowledge)</p><p><strong>Resurrected Revelation:</strong> When making a death saving throw you may gain a +1d4 bonus. Usable a number of times per day equal to your Constitution modifier, minimum of one.</p><p><strong>Uses Attribute:</strong> Constitution</p>",
+    "category": "Supernatural & Forbidden Origins",
+    "subSkills": [
+      {
+        "category": "assist",
+        "name": "Spirit Healing"
+      },
+      {
+        "category": "mercantile",
+        "name": "Trading"
+      },
+      {
+        "category": "knowledge",
+        "name": "Spectrology"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Spirit Healing (Assist), Trading (Mercantile), Spectrology (Knowledge)",
+    "feature": "Resurrected Revelation: When making a death saving throw you may gain a +1d4 bonus. Usable a number of times per day equal to your Constitution modifier, minimum of one.",
+    "attribute": "con",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.Btce03tWb3eZ6jr3",
+        "name": "Resurrected Revelation",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "h2TkMuezBPJzjDZv",
+  "sort": 51,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

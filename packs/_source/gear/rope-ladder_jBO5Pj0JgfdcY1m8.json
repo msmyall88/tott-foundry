@@ -1,0 +1,40 @@
+{
+  "_id": "jBO5Pj0JgfdcY1m8",
+  "_key": "!items!jBO5Pj0JgfdcY1m8",
+  "name": "Rope Ladder",
+  "type": "equipment",
+  "img": "icons/svg/net.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "rope-ladder",
+    "quickNotes": "Lightweight ladder for cliffs, walls, ships, ruins, or pits.",
+    "description": "<p>Lightweight ladder for cliffs, walls, ships, ruins, or pits.</p><p><em>Climbing &amp; Rigging</em> · Listed price: ~35 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 35.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "2UPMfHGBVnl0GDgp",
+  "sort": 29,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

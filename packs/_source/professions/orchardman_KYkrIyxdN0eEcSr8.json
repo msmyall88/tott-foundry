@@ -1,0 +1,55 @@
+{
+  "_id": "KYkrIyxdN0eEcSr8",
+  "_key": "!items!KYkrIyxdN0eEcSr8",
+  "name": "Orchardman",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "orchardman",
+    "quickNotes": "Tends fruit trees through pruning, grafting, harvesting, guarding, and pest management.",
+    "description": "<p>Tends fruit trees through pruning, grafting, harvesting, guarding, and pest management.</p><p><strong>Attribute:</strong> Wisdom · <strong>Skills:</strong> Farming (Crafting), Botany (Knowledge), Fruit Picking (Gathering)</p><p><strong>Wages:</strong> N 14.04 / B 18 / E 23.4 / M 30.6 IP/day</p><p><strong>Tools:</strong> A: Hoe, sickle, basket; B: Spade, pruning knife, rope</p>",
+    "attribute": "wis",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Farming"
+      },
+      {
+        "category": "knowledge",
+        "name": "Botany"
+      },
+      {
+        "category": "gathering",
+        "name": "Fruit Picking"
+      }
+    ],
+    "skills": "Farming (Crafting), Botany (Knowledge), Fruit Picking (Gathering)",
+    "competency": "base",
+    "wages": {
+      "novice": 14.04,
+      "base": 18.0,
+      "expert": 23.4,
+      "master": 30.6
+    },
+    "toolsA": "Hoe, sickle, basket",
+    "toolsB": "Spade, pruning knife, rope",
+    "toolChoice": "a",
+    "wage": "N 14.04 / B 18 / E 23.4 / M 30.6 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 67,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

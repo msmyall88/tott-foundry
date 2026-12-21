@@ -1,0 +1,284 @@
+{
+  "_id": "f8erH7KGHC9Q91fs",
+  "_key": "!items!f8erH7KGHC9Q91fs",
+  "name": "Warlock & Witch",
+  "type": "class",
+  "img": "systems/tott/assets/equipment/eldritch-focus.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "warlock-witch",
+    "quickNotes": "Eldritch class · d6 Hit-Die · Spellpower",
+    "description": "<p>Witches and Warlocks are two expressions of the same Eldritch tradition. Witch for women and Warlock for men. Mechanically, they are the same Class.</p><p>Their tradition revolves around: pacts, forbidden knowledge, ritual practice, curses, spirits, omens, and relationships with powerful supernatural beings.</p><h3>Statistics</h3><ul><li><strong>Hit-Die:</strong> d6</li><li><strong>Resources:</strong> Spellpower</li><li><strong>Armor Proficiencies:</strong> 1</li><li><strong>Weapon Proficiencies:</strong> 2</li></ul><h3>Class Skills</h3><ul><li>Knowledge: Ancient Religion, Demonology, Occultism</li><li>Magical: Pact Ritual, Ritual, Lingering Spell</li><li>Covert: Subterfuge</li><li>Sensory: Insight</li><li>Social: Deception</li></ul><h3>Starting Equipment</h3><p>A. Besom, Robe, Hose, Twisted Silk Sleeves, Cowl, Girdle, Ceremonial Candle, Bottle, Backpack, Small Waterskin, Hooded Lantern, Hand Mirror, Hemp Rope (25 ft.), Small Tent.</p><p>B. Talisman, Leather Jerkin, Trousers, Cowl, Leather Belt, Leather Turnshoes, Studded Leather Set, Backpack, Canteen, Hooded Lantern, Candle, Small Tent.</p><h3>Action Progression</h3><ul><li>Attack Action: 1 + 1 at 4th Level</li><li>Bonus Action: 1 + 1 at 4th Level</li><li>Reaction: 1 + 1 at 4th Level</li><li>Move Action: 1 + 1 at 10th Level</li></ul>",
+    "classType": "eldritch",
+    "levels": 1,
+    "maxLevel": 10,
+    "hitDie": "d6",
+    "hpRolls": [],
+    "primary": false,
+    "resources": {
+      "stamina": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "mana": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "favor": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "spellpower": {
+        "access": true,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "ki": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "influence": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      }
+    },
+    "resourcesText": "Spellpower",
+    "armorProficiencies": 1,
+    "weaponProficiencies": 2,
+    "subSkills": [
+      {
+        "category": "knowledge",
+        "name": "Ancient Religion"
+      },
+      {
+        "category": "knowledge",
+        "name": "Demonology"
+      },
+      {
+        "category": "knowledge",
+        "name": "Occultism"
+      },
+      {
+        "category": "magical",
+        "name": "Pact Ritual"
+      },
+      {
+        "category": "magical",
+        "name": "Ritual"
+      },
+      {
+        "category": "magical",
+        "name": "Lingering Spell"
+      },
+      {
+        "category": "covert",
+        "name": "Subterfuge"
+      },
+      {
+        "category": "sensory",
+        "name": "Insight"
+      },
+      {
+        "category": "social",
+        "name": "Deception"
+      }
+    ],
+    "skillChoices": [],
+    "classSkills": "Knowledge: Ancient Religion, Demonology, Occultism; Magical: Pact Ritual, Ritual, Lingering Spell; Covert: Subterfuge; Sensory: Insight; Social: Deception",
+    "startingEquipment": "A: Besom, Robe, Hose, Twisted Silk Sleeves, Cowl, Girdle, Ceremonial Candle, Bottle, Backpack, Small Waterskin, Hooded Lantern, Hand Mirror, Hemp Rope (25 ft.), Small Tent. | B: Talisman, Leather Jerkin, Trousers, Cowl, Leather Belt, Leather Turnshoes, Studded Leather Set, Backpack, Canteen, Hooded Lantern, Candle, Small Tent.",
+    "progression": "<table><thead><tr><th>Level</th><th>Features</th></tr></thead><tbody><tr><td>1</td><td>@UUID[Compendium.tott.classes.Item.i7DvMFNYPBUrl9mQ]{Demonic Pact I}, @UUID[Compendium.tott.classes.Item.WWVdEThjBHUWyO1m]{Patrons Protection I}, @UUID[Compendium.tott.classes.Item.VvwUlTS15rC2Vl2D]{Borrowed Power I}</td></tr><tr><td>2</td><td>@UUID[Compendium.tott.classes.Item.a0U1iN8eJtTkLsUR]{Patrons Whisper I}</td></tr><tr><td>3</td><td>@UUID[Compendium.tott.classes.Item.OFTTv3U77CjMX2uO]{Demonic Reclamation I}, @UUID[Compendium.tott.classes.Item.eYhgYgxWfjFX65tf]{Blood Price I}</td></tr><tr><td>4</td><td>@UUID[Compendium.tott.classes.Item.OgQlqCyrEXHft4I9]{Patrons Whisper II}</td></tr><tr><td>5</td><td>@UUID[Compendium.tott.classes.Item.yUM2hWsKtIBH6KiH]{Demonic Pact II}, @UUID[Compendium.tott.classes.Item.KazuVwPn0NhCvqJG]{Patrons Protection II}, @UUID[Compendium.tott.classes.Item.Zp6MY1slrtv3Hf5j]{Borrowed Power II}</td></tr><tr><td>6</td><td>@UUID[Compendium.tott.classes.Item.2edmpfQY0Jqb0jRR]{Demonic Reclamation II}, @UUID[Compendium.tott.classes.Item.qQI7ZO6S8apg9yGx]{Blood Price II}</td></tr><tr><td>7</td><td>@UUID[Compendium.tott.classes.Item.iCv3u2U0owSYH9In]{General Advancement (Warlock &amp; Witch)}</td></tr><tr><td>8</td><td>@UUID[Compendium.tott.classes.Item.T061xxCG5wLFgaAE]{Patrons Whisper III}</td></tr><tr><td>9</td><td>@UUID[Compendium.tott.classes.Item.wtijp5ftNH2oIkam]{Demonic Reclamation III}, @UUID[Compendium.tott.classes.Item.o1zyMrDBdZbJy1fI]{Blood Price III}</td></tr><tr><td>10</td><td>@UUID[Compendium.tott.classes.Item.22ptXnzIMCmWxkDU]{Demonic Pact III}, @UUID[Compendium.tott.classes.Item.O0lMbxJ0z5E9Pq8m]{Patrons Protection III}, @UUID[Compendium.tott.classes.Item.bB1FWBi2MHYPnpEV]{Borrowed Power III}</td></tr></tbody></table>",
+    "actions": {
+      "attack": {
+        "base": 0,
+        "per": 0,
+        "at": 4
+      },
+      "bonus": {
+        "base": 0,
+        "per": 0,
+        "at": 4
+      },
+      "move": {
+        "base": 0,
+        "per": 0,
+        "at": 10
+      },
+      "reaction": {
+        "base": 0,
+        "per": 0,
+        "at": 4
+      },
+      "free": {
+        "base": 0,
+        "per": 0,
+        "at": 0
+      },
+      "legendary": {
+        "base": 0,
+        "per": 0,
+        "at": 0
+      },
+      "legendaryReaction": {
+        "base": 0,
+        "per": 0,
+        "at": 0
+      }
+    },
+    "focus": false,
+    "grants": [
+      {
+        "uuid": "Compendium.tott.classes.Item.i7DvMFNYPBUrl9mQ",
+        "name": "Demonic Pact I",
+        "level": 1,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.WWVdEThjBHUWyO1m",
+        "name": "Patrons Protection I",
+        "level": 1,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.VvwUlTS15rC2Vl2D",
+        "name": "Borrowed Power I",
+        "level": 1,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.a0U1iN8eJtTkLsUR",
+        "name": "Patrons Whisper I",
+        "level": 2,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.OFTTv3U77CjMX2uO",
+        "name": "Demonic Reclamation I",
+        "level": 3,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.eYhgYgxWfjFX65tf",
+        "name": "Blood Price I",
+        "level": 3,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.OgQlqCyrEXHft4I9",
+        "name": "Patrons Whisper II",
+        "level": 4,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.yUM2hWsKtIBH6KiH",
+        "name": "Demonic Pact II",
+        "level": 5,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.KazuVwPn0NhCvqJG",
+        "name": "Patrons Protection II",
+        "level": 5,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.Zp6MY1slrtv3Hf5j",
+        "name": "Borrowed Power II",
+        "level": 5,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.2edmpfQY0Jqb0jRR",
+        "name": "Demonic Reclamation II",
+        "level": 6,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.qQI7ZO6S8apg9yGx",
+        "name": "Blood Price II",
+        "level": 6,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.iCv3u2U0owSYH9In",
+        "name": "General Advancement (Warlock & Witch)",
+        "level": 7,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.T061xxCG5wLFgaAE",
+        "name": "Patrons Whisper III",
+        "level": 8,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.wtijp5ftNH2oIkam",
+        "name": "Demonic Reclamation III",
+        "level": 9,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.o1zyMrDBdZbJy1fI",
+        "name": "Blood Price III",
+        "level": 9,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.22ptXnzIMCmWxkDU",
+        "name": "Demonic Pact III",
+        "level": 10,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.O0lMbxJ0z5E9Pq8m",
+        "name": "Patrons Protection III",
+        "level": 10,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.bB1FWBi2MHYPnpEV",
+        "name": "Borrowed Power III",
+        "level": 10,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "TAH2RmWp1hv30tIl",
+  "sort": 4,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

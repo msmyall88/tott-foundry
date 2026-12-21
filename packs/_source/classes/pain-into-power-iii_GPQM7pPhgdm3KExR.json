@@ -1,0 +1,49 @@
+{
+  "_id": "GPQM7pPhgdm3KExR",
+  "_key": "!items!GPQM7pPhgdm3KExR",
+  "name": "Pain Into Power III",
+  "type": "feature",
+  "img": "systems/tott/assets/equipment/axe.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "pain-into-power-iii",
+    "quickNotes": "Losing 12+ HP in a Round grants 1 Temporary Stamina next Round. (Gain 3 Temporary Stamina)",
+    "description": "<p>Gain 3 Temporary Stamina.</p><p><em>Upgrades Pain Into Power II:</em> Losing 12+ HP in a Round grants 1 Temporary Stamina next Round. Gain 2 Temporary Stamina.</p>",
+    "featureType": "class",
+    "category": "Berserker",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Berserker 10",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Berserker: 10"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "Y4nw9eOoKrTPTpI0",
+  "sort": 102,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

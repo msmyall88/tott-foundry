@@ -1,0 +1,49 @@
+{
+  "_id": "i7DvMFNYPBUrl9mQ",
+  "_key": "!items!i7DvMFNYPBUrl9mQ",
+  "name": "Demonic Pact I",
+  "type": "feature",
+  "img": "systems/tott/assets/equipment/eldritch-focus.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "demonic-pact-i",
+    "quickNotes": "Choose Curses, Defeat, Greed, Lust, Prejudice, Revenge, Selfishness, or Sin.",
+    "description": "<p>Choose Curses, Defeat, Greed, Lust, Prejudice, Revenge, Selfishness, or Sin. Prepare any number of 1st–3rd-Level Spells from that Domain, excluding Restoration.</p>",
+    "featureType": "class",
+    "category": "Warlock & Witch",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Warlock & Witch 1",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Warlock & Witch: 1"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "xhiv2Ec5lwVpDFKz",
+  "sort": 10,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "_id": "biUtOzWnX01O0YBz",
+  "_key": "!items!biUtOzWnX01O0YBz",
+  "name": "Evergreen Promise",
+  "type": "feature",
+  "img": "icons/svg/angel.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "evergreen-promise",
+    "quickNotes": "You no longer physically progress through age, though Maximum Lifespan is unchanged.",
+    "description": "<p><strong>Domains:</strong> Blessings, Cessation, Death, Eternity, Health, Immortality, Life, Mortality, Rebirth, Resilience, Safety, Time, Youth</p><h3>Positive</h3><p>You no longer physically progress through age, though Maximum Lifespan is unchanged. At 0 Hit-Points, automatically stabilize. Gain Advantage on Saving Throws against instant death and premature aging.</p>",
+    "featureType": "blessing",
+    "category": "Blessings, Cessation, Death, Eternity, Health, Immortality, Life, Mortality, Rebirth, Resilience, Safety, Time, Youth",
+    "positive": "You no longer physically progress through age, though Maximum Lifespan is unchanged. At 0 Hit-Points, automatically stabilize. Gain Advantage on Saving Throws against instant death and premature aging.",
+    "negative": "",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "PwlmRld1dmPoSQO7",
+  "sort": 9,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

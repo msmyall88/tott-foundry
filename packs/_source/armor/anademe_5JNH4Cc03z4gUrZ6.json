@@ -3,15 +3,17 @@
   "_key": "!items!5JNH4Cc03z4gUrZ6",
   "name": "Anademe",
   "type": "armor",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/tott/assets/equipment/accessory.webp",
   "system": {
-    "description": "",
     "source": "ToTT Players Guide",
     "identifier": "anademe",
+    "quickNotes": "Headband accessory",
+    "description": "",
     "quantity": 1,
     "weight": 0.2,
     "value": 43,
     "location": "carried",
+    "identified": true,
     "durability": 4,
     "hp": {
       "value": 4,
@@ -25,7 +27,7 @@
     "cp": 0.005
   },
   "effects": [],
-  "folder": "3zCnTBOBDmec6mTw",
+  "folder": "vZ4xEtrNaKRJcnjT",
   "sort": 20,
   "ownership": {
     "default": 0
@@ -34,7 +36,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

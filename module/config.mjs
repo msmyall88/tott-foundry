@@ -1,4 +1,5 @@
 import { SUBSKILLS } from "./skill-list.mjs";
+import { CONDITION_TEXT } from "./data/condition-text.mjs";
 
 /**
  * Central configuration for Tomes of Tales & Treasures.
@@ -105,7 +106,8 @@ TOTT.weaponKeywords = {
 };
 
 TOTT.armorCategories = { clothing: "Clothing", cloth: "Cloth Armor", light: "Light Armor", medium: "Medium Armor", heavy: "Heavy Armor", shieldLight: "Light Shield", shieldMedium: "Medium Shield", shieldHeavy: "Heavy Shield", accessory: "Accessory" };
-/** Armor proficiency equip-weight reduction per level (Chapter 14.6), index = proficiency level. */
+/** Armor proficiency equip-weight reduction per level (Chapter 14.6), index = proficiency level.
+ *  The book gives no separate shield table: Light / Medium / Heavy shields use the Light / Medium / Heavy armor rates. */
 TOTT.armorProficiencyReduction = {
   clothing: [0, 7.5, 15, 22.5, 30, 37.5, 45, 52.5, 60, 67.5, 80],
   cloth: [0, 6, 12, 18, 24, 30, 36, 42, 48, 54, 70],
@@ -113,21 +115,38 @@ TOTT.armorProficiencyReduction = {
   medium: [0, 3, 6, 9, 12, 15, 18, 21, 24, 27, 50],
   heavy: [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 30]
 };
-TOTT.armorProficiencies = { clothing: "Clothing", cloth: "Cloth Armor", light: "Light Armor", medium: "Medium Armor", heavy: "Heavy Armor", shield: "Shields" };
+TOTT.armorProficiencyReduction.shieldLight = TOTT.armorProficiencyReduction.light;
+TOTT.armorProficiencyReduction.shieldMedium = TOTT.armorProficiencyReduction.medium;
+TOTT.armorProficiencyReduction.shieldHeavy = TOTT.armorProficiencyReduction.heavy;
+TOTT.armorProficiencies = { clothing: "Clothing", cloth: "Cloth Armor", light: "Light Armor", medium: "Medium Armor", heavy: "Heavy Armor", shieldLight: "Light Shields", shieldMedium: "Medium Shields", shieldHeavy: "Heavy Shields" };
 TOTT.equipSlots = {
   none: "—", set: "Full Set", helmet: "Helmet", headband: "Headband", eyes: "Eyes", ear: "Earring", neck: "Neck", cloak: "Cloak", pauldrons: "Pauldrons",
   chest: "Chest", arms: "Arms", arm: "Arm", wrist: "Wrists", gloves: "Gloves", finger: "Rings", waist: "Waist", belt: "Belt", legs: "Legs", thigh: "Thigh",
   ankle: "Ankle", foot: "Feet", underwear: "Underwear", overlayer: "Overlayer", internal: "Internal", soulbound: "Soul Bound", shield: "Shield"
 };
 
+/**
+ * Craft levels (Chapter 18.1). Colours chosen by the group. Effects from the crafting quality table:
+ * cost / hp / ac are percentages; dmgPerDie is added to each weapon damage die; dmgSteps up(+)/down(−)grades weapon dice;
+ * durability is added to Durability; magic = the highest Spell Level an enchantment may hold (null = cannot be enchanted).
+ */
 TOTT.craftLevels = {
-  damaged: { label: "Damaged", color: "#b22222", cost: -85 }, veryLow: { label: "Very Low", color: "#444444", cost: -50 },
-  low: { label: "Low", color: "#9a9a9a", cost: -25 }, common: { label: "Common", color: "#3a2a1a", cost: 0 },
-  uncommon: { label: "Uncommon", color: "#2e8b57", cost: 10 }, rare: { label: "Rare", color: "#1e5fbf", cost: 30 },
-  veryRare: { label: "Very Rare", color: "#7b2fbf", cost: 75 }, exquisite: { label: "Exquisite", color: "#d4508a", cost: 125 },
-  legendary: { label: "Legendary", color: "#c9a400", cost: 250 }, mythical: { label: "Mythical", color: "#b8860b", cost: 500 },
-  artifact: { label: "Artifact", color: "#e06a00", cost: 1500 }
+  veryLow: { label: "Very Low", color: "#b4b4b4", cost: -50, hp: -30, ac: -25, dmgPerDie: 0, dmgSteps: -2, durability: -2, magic: null },
+  low: { label: "Low", color: "#5a5a5a", cost: -25, hp: -10, ac: -10, dmgPerDie: 0, dmgSteps: -1, durability: -1, magic: null },
+  common: { label: "Common", color: "#000000", cost: 0, hp: 0, ac: 0, dmgPerDie: 0, dmgSteps: 0, durability: 0, magic: 0 },
+  uncommon: { label: "Uncommon", color: "#1f9d3a", cost: 10, hp: 15, ac: 10, dmgPerDie: 0, dmgSteps: 0, durability: 1, magic: 1 },
+  rare: { label: "Rare", color: "#1e6fe0", cost: 30, hp: 30, ac: 20, dmgPerDie: 1, dmgSteps: 0, durability: 2, magic: 2, magical: true },
+  veryRare: { label: "Very Rare", color: "#8a2be2", cost: 75, hp: 45, ac: 30, dmgPerDie: 2, dmgSteps: 0, durability: 3, magic: 3, magical: true },
+  exquisite: { label: "Exquisite", color: "#ff4fa3", cost: 125, hp: 60, ac: 40, dmgPerDie: 3, dmgSteps: 0, durability: 6, magic: 4, magical: true },
+  legendary: { label: "Legendary", color: "#f2d600", cost: 250, hp: 120, ac: 60, dmgPerDie: 3, dmgSteps: 1, durability: 9, magic: 6, magical: true },
+  mythical: { label: "Mythical", color: "#d4a017", cost: 500, hp: 240, ac: 80, dmgPerDie: 4, dmgSteps: 2, durability: 12, magic: 8, magical: true },
+  artifact: { label: "Artifact", color: "#ff7a00", cost: 1500, hp: 480, ac: 100, dmgPerDie: 5, dmgSteps: 3, durability: 18, magic: 10, magical: true }
 };
+
+/** Material categories (Chapter 18.1 gives no material catalogue; groups build their own Material items). */
+TOTT.materialCategories = { metal: "Metal", wood: "Wood", stone: "Stone", leather: "Leather / Hide", cloth: "Cloth / Fiber", bone: "Bone / Horn", gem: "Gem / Crystal", glass: "Glass", alchemical: "Alchemical", magical: "Magical", organic: "Organic", other: "Other" };
+/** How a material's modifiers are applied: by percentage of the item's composition. */
+TOTT.materialAppliesTo = { weapon: "Weapons", armor: "Armor / Shields / Accessories", equipment: "Objects / Equipment" };
 
 TOTT.equipmentTypes = { object: "Object", consumable: "Consumable", tool: "Tool", container: "Container", furniture: "Furniture", ammunition: "Ammunition", goods: "Goods / Trade", component: "Spell Component", loot: "Treasure" };
 TOTT.itemLocations = { equipped: "Equipped", carried: "Carried", stored: "Stored" };
@@ -195,8 +214,26 @@ TOTT.resolutionTypes = { none: "No Roll / Automatic", attack: "Attack Roll", sav
 TOTT.vsTypes = { "": "— None —", dc: "DC (meet or exceed)", save: "Saving Throw DC", skill: "Skill DC", opposed: "Opposed Total", ac: "Armor Class (exceed)", under: "Roll Under (natural)", cover: "Cover % (d100 exceed)", mac: "MAC (d100 exceed)" };
 /** Defense keys shown on sheets. */
 TOTT.acKeys = { gac: "General AC (GAC)", fac: "Flat AC (FAC)", dac: "Dodge AC (DAC)", mac: "Magic AC (MAC)", cp: "Critical Protection (CP)", dp: "Damage Protection (DP)" };
-/** Sense ratings (multiplied by the Perception score). */
-TOTT.senseKeys = { vision: "Vision", lowlight: "Low-Light", duskvision: "Duskvision", darkvision: "Darkvision" };
+/** Vision types (Chapter 15.3). Ratings are multiplied by the Perception score to give a distance in feet. */
+TOTT.senseKeys = { vision: "Basic Vision", lowlight: "Lowlight Vision", duskvision: "Duskvision", darkvision: "Darkvision", blindsight: "Blindsight", truesight: "Truesight" };
+/** Special senses (Chapter 15.3). Also a rating × Perception score. */
+TOTT.specialSenses = { blindsense: "Blindsense", echolocation: "Echolocation", karmic: "Karmic Sense", lifesense: "Lifesense", mindsense: "Mindsense", scent: "Scent", tremorsense: "Tremorsense" };
+TOTT.senseDescriptions = {
+  vision: "Ordinary vision requiring adequate light. Darkness substantially limits sight.",
+  blindsight: "Perceives nearby shape, movement, distance, and physical presence without conventional sight; does not normally reveal color, writing, or fine visual detail.",
+  darkvision: "Functions effectively in darkness, though biological limitations may apply in bright conditions.",
+  duskvision: "Significantly improves vision in darkness, generally treating darkness more like dim illumination at reduced distance.",
+  lowlight: "Greatly improves vision in moonlight, weak illumination, and similar dim conditions.",
+  truesight: "Perceives through many illusions, transformations, magical darkness, and similar distortions.",
+  blindsense: "Limited awareness of nearby creatures and objects without extensive detail.",
+  echolocation: "Determines direction, distance, shape, movement, and solidity through reflected sound.",
+  karmic: "Detects particular Alignment tendencies.",
+  lifesense: "Detects living creatures through life force.",
+  mindsense: "Detects creatures possessing minds or independent intelligence.",
+  scent: "Identifies, locates, and potentially tracks through smell.",
+  tremorsense: "Detects movement and vibration through a contacted surface."
+};
+TOTT.allSenses = { ...TOTT.senseKeys, ...TOTT.specialSenses };
 /** Hit-Die options for classes. */
 TOTT.hitDieOptions = { d2: "d2", d3: "d3", d4: "d4", d6: "d6", d8: "d8", d10: "d10", d12: "d12", d20: "d20" };
 /** Editable list sections on the Structure sheet. */
@@ -241,60 +278,160 @@ TOTT.modifierTargets = {
 for (const [k, v] of Object.entries(TOTT.compoundAttributes)) TOTT.modifierTargets[`save.${k}`] = `${v.label} Saving Throws`;
 for (const [k, v] of Object.entries(TOTT.skillCategories)) TOTT.modifierTargets[`skill.${k}`] = `${v} Checks`;
 TOTT.modifierTypes = {
-  bonus: "Numerical Bonus (+/-)", dice: "Dice Bonus (e.g. 1d4)", advantage: "Advantage levels (+/-)", upgrade: "Dice Upgrades (+/-)",
+  bonus: "Numerical Bonus (+/-)", percent: "Percentage (+/- %) — statistics only", dice: "Dice Bonus (e.g. 1d4)", advantage: "Advantage levels (+/-)", upgrade: "Dice Upgrades (+/-)",
   protection: "Protection X", doubt: "Doubt X", reroll: "Basic Reroll ≤ X", rerollRecursive: "Recursive Reroll ≤ X", explode: "Explode on ≥ X",
   critRange: "Critical Success range (+X widens)", take: "Take Number"
 };
 
-/** Conditions (Chapter 16.17 / 20.10). id → status effect. `auto` describes automated mechanics. */
-TOTT.conditions = {
-  dead: { name: "Dead", img: "icons/svg/skull.svg", desc: "The creature has died." },
-  dying: { name: "Dying", img: "icons/svg/blood.svg", desc: "Below 0 HP. Negative HP doubles at the start of each of its turns until stabilized (Aid DC = rounds dying × 4)." },
-  stable: { name: "Stabilized", img: "icons/svg/regen.svg", desc: "Stabilized at 0 HP; no longer deteriorating but remains Unconscious." },
-  unconscious: { name: "Unconscious", img: "icons/svg/unconscious.svg", desc: "Cannot act normally. Movement 0." },
-  anchored: { name: "Anchored", img: "icons/svg/statue.svg", desc: "Cannot be moved from current position." },
-  bleeding: { name: "Bleeding", img: "icons/svg/blood.svg", desc: "Loses Hit-Points as Actions are performed." },
-  blinded: { name: "Blinded", img: "icons/svg/blind.svg", desc: "Cannot rely upon sight. (Automated: Disadvantage on Attack Rolls.)" },
-  channeling: { name: "Channeling", img: "icons/svg/aura.svg", desc: "Building/maintaining a channeled effect; may be interrupted." },
-  charmed: { name: "Charmed", img: "icons/svg/angel.svg", desc: "Regards source favorably and struggles to act against it." },
-  concentrating: { name: "Concentrating", img: "icons/svg/eye.svg", desc: "Maintaining an ongoing Spell, Ability, or task. Damage requires an Endurance save (DC = half damage, min 12)." },
-  dazed: { name: "Dazed", img: "icons/svg/daze.svg", desc: "May move or use Move Actions; otherwise mentally stunned. (Automated: only Move Actions available.)" },
-  electrified: { name: "Electrified", img: "icons/svg/lightning.svg", desc: "Half normal Actions; cannot use Free Actions. (Automated.)" },
-  entangled: { name: "Entangled", img: "icons/svg/net.svg", desc: "Cannot move until freed; Initiative impaired. (Automated: Movement 0.)" },
-  flanked: { name: "Flanked", img: "icons/svg/target.svg", desc: "Defensive position compromised; attacks target Flat AC. (Automated.)" },
-  frightened: { name: "Frightened", img: "icons/svg/terror.svg", desc: "Cannot willingly approach source; severely restricted against it." },
-  grappled: { name: "Grappled", img: "icons/svg/net.svg", desc: "Physically held. (Automated: Movement 0.)" },
-  hindered: { name: "Hindered", img: "icons/svg/downgrade.svg", desc: "Movement or Actions impaired. (Automated: Movement halved.)" },
-  nauseous: { name: "Nauseous", img: "icons/svg/poison.svg", desc: "50% chance of attempted Actions failing." },
-  offBalance: { name: "Off-Balance", img: "icons/svg/falling.svg", desc: "Vulnerable to displacement and knockdown. (Automated: Disadvantage on Poise saves.)" },
-  panicked: { name: "Panicked", img: "icons/svg/terror.svg", desc: "May flee, freeze, faint, or otherwise lose control." },
-  paralyzed: { name: "Paralyzed", img: "icons/svg/paralysis.svg", desc: "Conscious but unable to perform Actions. (Automated: Movement 0.)" },
-  pinned: { name: "Pinned", img: "icons/svg/net.svg", desc: "Held against a surface; movement and Reactions restricted. (Automated: Movement 0.)" },
-  poisoned: { name: "Poisoned", img: "icons/svg/poison.svg", desc: "Suffering Poison, venom, toxin, or Poison Damage." },
-  prone: { name: "Prone", img: "icons/svg/falling.svg", desc: "On the ground; Movement reduced. (Automated: Movement halved.)" },
-  raging: { name: "Raging", img: "icons/svg/fire.svg", desc: "Restricted toward aggressive or violent activity." },
-  restrained: { name: "Restrained", img: "icons/svg/net.svg", desc: "Held in place. (Automated: Movement 0, Disadvantage on Attack Rolls.)" },
-  slowed: { name: "Slowed", img: "icons/svg/frozen.svg", desc: "Movement and Actions halved. (Automated.)" },
-  staggered: { name: "Staggered", img: "icons/svg/daze.svg", desc: "Initiative has fallen to or below 0." },
-  stance: { name: "Stance", img: "icons/svg/shield.svg", desc: "Maintaining a combat Stance and its trade-offs." },
-  stunned: { name: "Stunned", img: "icons/svg/stoned.svg", desc: "Loses current Turn; unable to act until next Round. (Automated: no Actions.)" },
-  wounded: { name: "Wounded", img: "icons/svg/degen.svg", desc: "Has suffered Attribute reduction through Wounds or similar harm." },
-  encumbered: { name: "Encumbered", img: "icons/svg/anchor.svg", desc: "Carrying more than Carry Weight: half Movement (0 if 50%+ over)." },
-  hidden: { name: "Hidden", img: "icons/svg/invisible.svg", desc: "Concealed from observers." },
-  invisible: { name: "Invisible", img: "icons/svg/invisible.svg", desc: "Cannot be seen by ordinary sight." },
-  flying: { name: "Flying", img: "icons/svg/wing.svg", desc: "Airborne." },
-  blessed: { name: "Blessed", img: "icons/svg/angel.svg", desc: "Under a beneficial divine effect." },
-  cursed: { name: "Cursed", img: "icons/svg/sun.svg", desc: "Under a malignant supernatural effect." },
-  burning: { name: "Burning", img: "icons/svg/fire.svg", desc: "On fire." }
+/**
+ * Statistic targets: modifiers aimed at "stat.<key>" change a derived value (not a roll).
+ * Use type "bonus" for a flat change or "percent" for a percentage change.
+ */
+TOTT.statTargets = {
+  hp: "Maximum Hit-Points", stamina: "Maximum Stamina", mana: "Maximum Mana", favor: "Minimum Favor", spellpower: "Maximum Spellpower", ki: "Maximum Ki", influence: "Maximum Influence",
+  lifespan: "Maximum Lifespan", gac: "General AC", fac: "Flat AC", dac: "Dodge AC", mac: "Magic AC", cp: "Critical Protection", dp: "Damage Protection",
+  "move.all": "All Movement Speeds", equipMax: "Equip Weight", carryMax: "Carry Weight", liftMax: "Lift Weight", dragMax: "Drag Weight", pushMax: "Push Weight",
+  hunger: "Hunger Rating", thirst: "Thirst Rating", breath: "Breath (Rounds)", critSuccess: "Critical Success Range", critFailure: "Fumble Range",
+  languagesSpoken: "Extra Spoken Languages", languagesWritten: "Extra Written Languages", initiative: "Initiative Score"
 };
-/** Conditions that set movement to 0, halve it, or restrict actions. Used by the derived-data pipeline. */
+for (const [k, v] of Object.entries(TOTT.primaryAttributes)) TOTT.statTargets[`attr.${k}`] = `${v.label} Score`;
+for (const [k, v] of Object.entries(TOTT.compoundAttributes)) TOTT.statTargets[`comp.${k}`] = `${v.label} Score`;
+for (const [k, v] of Object.entries(TOTT.movementTypes)) TOTT.statTargets[`move.${k}`] = `${v} Speed`;
+for (const [k, v] of Object.entries(TOTT.allSenses)) TOTT.statTargets[`sense.${k}`] = `${v} Distance (ft)`;
+for (const [k, v] of Object.entries(TOTT.actionTypes)) TOTT.statTargets[`action.${k}`] = `${v.label}s per Round`;
+for (const [k, v] of Object.entries(TOTT.damageTypes)) if (!v.healing && k !== "ammo") TOTT.statTargets[`dr.${k}`] = `${v.label} Resistance Step (+1 resist / -1 weakness)`;
+for (const [k, v] of Object.entries(TOTT.statTargets)) TOTT.modifierTargets[`stat.${k}`] = `Stat: ${v}`;
+
+/**
+ * Miscellaneous character statistics shown in the Overview "Misc" box.
+ * formula = null means the rules give no formula yet (shown as TBD).
+ */
+TOTT.miscStats = {
+  breath: { label: "Breath Held", units: "rounds", formula: "6 + CON Modifier + positive END Modifier", source: "Chapter 21 (Suffocation)" },
+  hunger: { label: "Hunger Rating", units: "", formula: "6 + CON Modifier", source: "Chapter 15.6" },
+  thirst: { label: "Thirst Rating", units: "", formula: "3 + CON Modifier", source: "Chapter 15.6" },
+  safeFall: { label: "Safe Fall", units: "ft", formula: "2 × Height", source: "Chapter 21.2" },
+  hustle: { label: "Hustle", units: "ft", formula: "DEX Score rounded down to 5 ft", source: "Chapter 15.1" },
+  vision: { label: "Clear Vision", units: "ft", formula: "Vision Rating × PER Score", source: "Chapter 15.3" },
+  languages: { label: "Extra Languages", units: "", formula: "Speak: INT Mod − 1 · Read/Write: WIS Mod − 1 (min 0)", source: "Chapter 15.11" },
+  push: { label: "Max Push", units: "lb", formula: null, source: "No formula in the rules yet" },
+  drag: { label: "Max Drag", units: "lb", formula: null, source: "No formula in the rules yet" },
+  lift: { label: "Max Lift", units: "lb", formula: null, source: "No formula in the rules yet" }
+};
+
+
+/**
+ * Conditions (Chapter 21.1 catalogue). These replace Foundry's default status effects entirely.
+ * `stacks` conditions track a stack count (Bleed, Burn, Electrified, Hindered, Irradiated and Poison Stacks).
+ * The full rules text lives in CONDITION_TEXT and in the "Conditions" journal compendium.
+ */
+const COND_ORDER = ["dead", "dying", "stable", "unconscious", "anchored", "asleep", "bleeding", "blinded", "burned", "channeling", "charmed", "concentrating",
+  "crippled", "cursed", "dazed", "deafened", "dehydrated", "dominated", "electrified", "encumbered", "entangled", "flanked", "frightened", "frostbite",
+  "grappled", "hindered", "hypothermic", "infected", "intoxicated", "irradiated", "lignified", "maimed", "manaBurn", "muted", "nauseous", "numbed",
+  "offBalance", "overheated", "panicked", "paralyzed", "petrified", "pinned", "poisoned", "possessed", "pregnant1", "pregnant2", "pregnant3", "prone",
+  "raging", "restrained", "seizure", "shaken", "sickened", "slowed", "staggered", "stance", "starving", "stunned", "suffocation", "terrified",
+  "vitrified", "webbed", "wounded", "zombified"];
+const STACKING = new Set(["bleeding", "burned", "electrified", "hindered", "irradiated", "poisoned"]);
+TOTT.conditions = {};
+for (const id of COND_ORDER) {
+  const t = CONDITION_TEXT[id];
+  const ext = ["dead", "stable"].includes(id) ? "svg" : "webp";
+  TOTT.conditions[id] = { name: t.name, img: `systems/tott/assets/conditions/${id}.${ext}`, desc: t.quick, stacks: STACKING.has(id) };
+}
+
+/** Automated condition mechanics, read by the derived-data pipeline, the roll engine and damage application. */
 TOTT.conditionMechanics = {
-  noMove: ["unconscious", "dead", "entangled", "grappled", "paralyzed", "pinned", "restrained", "stunned", "anchored"],
-  halfMove: ["prone", "hindered", "slowed"],
-  noActions: ["unconscious", "dead", "paralyzed", "stunned"],
-  halfActions: ["slowed", "electrified"],
-  attackDisadvantage: ["blinded", "restrained", "prone"],
-  flatAC: ["flanked", "unconscious", "paralyzed", "stunned", "restrained", "pinned"]
+  noMove: ["dead", "unconscious", "asleep", "anchored", "entangled", "grappled", "paralyzed", "pinned", "restrained", "stunned", "staggered", "webbed", "seizure"],
+  halfMove: ["slowed", "lignified", "petrified", "vitrified"],
+  fixedMove: { prone: 5 },
+  moveReduction: { hindered: 5, pregnant2: 5, pregnant3: 10 },
+  noActions: ["dead", "unconscious", "asleep", "paralyzed", "stunned", "staggered", "seizure"],
+  halfActions: ["slowed", "electrified", "lignified", "petrified", "vitrified"],
+  onlyMove: ["dazed"],
+  noAttackBonusReaction: ["restrained"],
+  noReactions: ["entangled"],
+  noFree: ["electrified"],
+  attackDisadvantage: ["blinded", "entangled", "grappled"],
+  attackedWithAdvantage: ["prone", "asleep"],
+  damageTakenAdvantage: { prone: 1, asleep: 1, grappled: -1 },
+  flatAC: ["flanked", "prone", "asleep", "unconscious", "paralyzed", "stunned", "pinned", "restrained"],
+  autoFailSave: { offBalance: ["poi"] },
+  halfHealing: ["burned", "sickened"],
+  halfInitiative: ["sickened"],
+  noShortRest: ["dehydrated", "starving"],
+  verbalFail: ["muted", "suffocation"],
+  actionFailChance: { nauseous: 50 },
+  sensoryDisadvantage: { asleep: 3, blinded: 1 },
+  dr: { lignified: { fire: -1 }, petrified: { force: -1 }, vitrified: { force: -1, sonic: -1 }, pregnant2: { fatigue: -1, exhaustion: -1 }, pregnant3: { fatigue: -2, exhaustion: -2 } },
+  extraFatigue: { pregnant1: 1 }
+};
+
+/** Languages (Chapter 15.11) with their associated speakers. */
+TOTT.languages = {
+  aetherian: { label: "Aetherian", speakers: "Angel Language" }, ajultla: { label: "Ajultla", speakers: "Slick Folk" }, anglish: { label: "Anglish", speakers: "Human Folk" },
+  cabal: { label: "Cabal", speakers: "Language of Magic & Alchemy" }, cantille: { label: "Cantille", speakers: "Sky Folk" }, canting: { label: "Canting", speakers: "Language of Thieves & Assassins" },
+  drakyra: { label: "Drakyra", speakers: "Language of Drakes & Dragons" }, dwarngr: { label: "Dwarngr", speakers: "Dwarf Language" }, elmis: { label: "Elmis", speakers: "Language of Elementals" },
+  faellen: { label: "Faellen", speakers: "Fae Folk" }, grauw: { label: "Grauw", speakers: "Beast Folk" }, greenish: { label: "Greenish", speakers: "Green Folk" },
+  hafhaf: { label: "Hafhaf", speakers: "Halfling" }, illarnuwena: { label: "Illarnuwena", speakers: "High Elven" }, ilwena: { label: "Ilwena", speakers: "Elf Language" },
+  ixotin: { label: "Ixotin", speakers: "Goblin Folk" }, keiraphyte: { label: "Keiraphyte", speakers: "Language of Gryphons & Sphinxes" }, kaphoot: { label: "Kaphoot", speakers: "Ivory Folk" },
+  lluvian: { label: "Lluvian", speakers: "Sea Folk" }, nethil: { label: "Nethil", speakers: "Language of Spirits" }, newRunic: { label: "New Runic", speakers: "Language of Giants" },
+  odisirus: { label: "Odisirus", speakers: "Language of the Dead" }, orrok: { label: "Orrok", speakers: "Orc Language" }, preRunic: { label: "Pre-Runic", speakers: "Language of the Gods" },
+  regrelpo: { label: "Regrelpo", speakers: "Language of Phoenixes & Thunderbirds" }, scamaka: { label: "Scamaka", speakers: "Scale Folk" }, sirenia: { label: "Sirenia", speakers: "Language of Leviathans & Sirens" },
+  skappish: { label: "Skappish", speakers: "Kobold Language" }, skittin: { label: "Skittin", speakers: "Critter Folk" }, slitth: { label: "Slitth", speakers: "Language of Serpents" },
+  telyrym: { label: "Telyrym", speakers: "Strange Folk" }, vixhassa: { label: "Vixhassa", speakers: "Monster Language" }, yowlry: { label: "Yowlry", speakers: "Paw Folk" },
+  zodeseus: { label: "Zodeseus", speakers: "Demon Language" }, zurd: { label: "Zurd", speakers: "Bug Folk" }
+};
+/** XP to learn to speak, or to read & write, one language (group rule: 200 XP for both). */
+TOTT.languageCost = 100;
+
+/** Folk types (Chapter 7.2) and creature types. Folk first, then creature types, each alphabetical. */
+TOTT.folkTypes = { bug: "Bug Folk", critter: "Critter Folk", elf: "Elf Folk", fae: "Fae Folk", giant: "Giant Folk", goblin: "Goblin Folk", green: "Green Folk", holy: "Holy Folk", human: "Human Folk", ivory: "Ivory Folk", made: "Made Folk", monster: "Monster Folk", paw: "Paw Folk", scale: "Scale Folk", sea: "Sea Folk", sky: "Sky Folk", slick: "Slick Folk", strange: "Strange Folk", undead: "Undead Folk", unholy: "Unholy Folk" };
+/** The books give no creature-type list; this is an editable default list. */
+TOTT.creatureTypes = { aberration: "Aberration", animal: "Animal", beast: "Beast", celestial: "Celestial", construct: "Construct", dragon: "Dragon", elemental: "Elemental", fey: "Fey", fiend: "Fiend", giantType: "Giant", humanoid: "Humanoid", monstrosity: "Monstrosity", ooze: "Ooze", plant: "Plant", spirit: "Spirit", undeadType: "Undead", vermin: "Vermin" };
+
+/** Spell schools and their subschools (Chapter 17.1). */
+TOTT.spellSchools = {
+  abjuration: { label: "Abjuration", subschools: { barrier: "Barrier", reflection: "Reflection", ward: "Ward" } },
+  alteration: { label: "Alteration", subschools: { enhancement: "Enhancement", mutation: "Mutation", weakness: "Weakness" } },
+  conjuration: { label: "Conjuration", subschools: { armament: "Armament", drawing: "Drawing", invention: "Invention" } },
+  destruction: { label: "Destruction", subschools: { havoc: "Havoc", slaying: "Slaying", warfare: "Warfare" } },
+  divination: { label: "Divination", subschools: { detection: "Detection", insight: "Insight", scrying: "Scrying" } },
+  enchantment: { label: "Enchantment", subschools: { charm: "Charm", comprehension: "Comprehension", compulsion: "Compulsion" } },
+  evocation: { label: "Evocation", subschools: {} },
+  illusion: { label: "Illusion", subschools: { figment: "Figment", glamour: "Glamour", phantasm: "Phantasm" } },
+  invocation: { label: "Invocation", subschools: { beckoning: "Beckoning", repulsion: "Repulsion", summoning: "Summoning" } },
+  malediction: { label: "Malediction", subschools: { curse: "Curse", harm: "Harm", jinx: "Jinx" } },
+  restoration: { label: "Restoration", subschools: { healing: "Healing", mending: "Mending", purification: "Purification" } },
+  transmutation: { label: "Transmutation", subschools: { fluctuation: "Fluctuation", metamorphosis: "Metamorphosis", transmogrification: "Transmogrification" } }
+};
+
+TOTT.sexes = { male: "Male", female: "Female", other: "Other" };
+TOTT.sexualities = { heterosexual: "Heterosexual", homosexual: "Homosexual", bisexual: "Bisexual", asexual: "Asexual", pansexual: "Pansexual", demisexual: "Demisexual" };
+TOTT.alignments = { lg: "Lawful Good", ng: "Neutral Good", cg: "Chaotic Good", ln: "Lawful Neutral", tn: "True Neutral", cn: "Chaotic Neutral", le: "Lawful Evil", ne: "Neutral Evil", ce: "Chaotic Evil" };
+/** Standing (Chapter 15.9): a personal relationship, -3 (Hostile) to +3 (Allied). */
+TOTT.standings = {
+  "-3": { label: "Hostile", desc: "Actively seeks opportunities to harm or oppose you" },
+  "-2": { label: "Adversarial", desc: "Treats you as a rival, obstacle, or useful enemy" },
+  "-1": { label: "Unfriendly", desc: "Distrustful, cold, reluctant, and generally unwilling to assist" },
+  "0": { label: "Neutral", desc: "No meaningful loyalty or hostility; acts according to circumstance" },
+  "1": { label: "Cordial", desc: "Polite and mildly favorable; willing to provide minor cooperation" },
+  "2": { label: "Friendly", desc: "Genuine goodwill, trust, and willingness to provide meaningful aid" },
+  "3": { label: "Allied", desc: "Strong loyalty and willingness to accept meaningful risks on your behalf" }
+};
+/** Fame scopes (Chapter 15.9). Values are 0-100, used as the d% Recognition chance. */
+TOTT.fame = {
+  notoriety: { label: "Notoriety", scope: "Local fame (town, village, district)", question: "Do people around here know who I am?" },
+  renown: { label: "Renown", scope: "Regional fame (region, province, territory)", question: "Have people throughout this region heard what I have done?" },
+  reputation: { label: "Reputation", scope: "National fame (kingdom, nation, empire)", question: "Does my name mean something even to people who have never met me?" }
+};
+
+/**
+ * Sex-based modifiers given by the group (Standard ruleset). Heroic and Hardcore formulas will follow later.
+ * reroll: attributes whose 1s are rerolled during generation (keep the new result).
+ */
+TOTT.sexModifiers = {
+  female: { reroll: ["dex", "per", "cha", "luk"], lifespanPct: 15, influence: 1, spellpowerPct: 10, manaPct: 10, visionPct: 10, wealthPct: 10, hunger: 1 },
+  male: { reroll: ["str", "con", "dis"], hpPct: 10, staminaPct: 10, compounds: { end: 1, poi: 1 }, carryPct: 16, carryMin: 5, equipPct: 10, equipMin: 1, liftPct: 18, dragPct: 20 }
 };
 
 TOTT.visibleHealth = [
@@ -317,16 +454,67 @@ TOTT.resourceInvestment = {
 TOTT.lifeStages = ["baby", "toddler", "child", "preteen", "teenager", "youngAdult", "adult", "matureAdult", "senior", "elder"];
 TOTT.lifeStageLabels = { baby: "Baby", toddler: "Toddler", child: "Child", preteen: "Preteen", teenager: "Teenager", youngAdult: "Young Adult", adult: "Adult", matureAdult: "Mature Adult", senior: "Senior", elder: "Elder" };
 
-/** Default artwork for new documents (core Foundry icons). */
+/** System artwork (from the FoundryVTT Implementation guide). */
+const ART = "systems/tott/assets";
+TOTT.art = {
+  attributes: Object.fromEntries([...Object.keys(TOTT.primaryAttributes), ...Object.keys(TOTT.compoundAttributes)].map(k => [k, `${ART}/attributes/${k}.webp`])),
+  resources: { hp: `${ART}/attributes/hp.webp`, hitDice: `${ART}/attributes/hit-die.webp`, favor: `${ART}/attributes/favor.webp`, spellpower: `${ART}/attributes/spellpower.webp`, stamina: `${ART}/attributes/stamina.webp`, ki: `${ART}/attributes/ki.webp`, mana: `${ART}/attributes/mana.webp`, influence: `${ART}/attributes/influence.webp` },
+  damage: Object.fromEntries(Object.entries(TOTT.damageTypes).filter(([k, v]) => !v.healing && k !== "ammo").map(([k, v]) => [k, `${ART}/damage/${v.abbr.toLowerCase()}.webp`])),
+  schools: Object.fromEntries(Object.keys(TOTT.spellSchools).map(k => [k, `${ART}/schools/${k}.webp`])),
+  currency: Object.fromEntries(Object.keys(TOTT.currencies).map(k => [k, `${ART}/currency/${k}.webp`])),
+  folk: Object.fromEntries(Object.keys(TOTT.folkTypes).map(k => [k, `${ART}/folk/${k}.webp`])),
+  dice: Object.fromEntries(["d2", "d3", "d4", "d6", "d8", "d10", "d12", "d20", "d100"].map(k => [k, `${ART}/dice/${k}.webp`])),
+  weapons: {
+    straightSword: `${ART}/equipment/sword.webp`, curvedSword: `${ART}/equipment/katana.webp`, axe: `${ART}/equipment/axe.webp`, bow: `${ART}/equipment/bow.webp`,
+    crossbow: `${ART}/equipment/crossbow.webp`, cudgel: `${ART}/equipment/club.webp`, dagger: `${ART}/equipment/dagger.webp`, fist: `${ART}/equipment/fist.webp`,
+    flexible: `${ART}/equipment/flexible.webp`, polearm: `${ART}/equipment/polearm.webp`, ranged: `${ART}/equipment/ranged.webp`, sickle: `${ART}/equipment/sickle.webp`,
+    spear: `${ART}/equipment/spear.webp`, stave: `${ART}/equipment/stave.webp`, thrown: `${ART}/equipment/thrown.webp`, arcaneFocus: `${ART}/equipment/arcane-focus.webp`,
+    divineFocus: `${ART}/equipment/divine-focus.webp`, eldritchFocus: `${ART}/equipment/eldritch-focus.webp`, mysticFocus: `${ART}/equipment/mystic-focus.webp`,
+    natural: `${ART}/equipment/natural.webp`, improvised: `${ART}/equipment/improvised.webp`, firearm: `${ART}/equipment/firearm.webp`,
+    explosive: `${ART}/equipment/explosive.webp`, siege: `${ART}/equipment/siege.webp`, shield: `${ART}/equipment/medium-shield.webp`, unarmed: `${ART}/equipment/fist.webp`
+  },
+  armor: {
+    clothing: `${ART}/equipment/clothing.webp`, cloth: `${ART}/equipment/clothing.webp`, light: `${ART}/equipment/light-armor.webp`, medium: `${ART}/equipment/medium-armor.webp`,
+    heavy: `${ART}/equipment/heavy-armor.webp`, shieldLight: `${ART}/equipment/light-shield.webp`, shieldMedium: `${ART}/equipment/medium-shield.webp`,
+    shieldHeavy: `${ART}/equipment/heavy-shield.webp`, accessory: `${ART}/equipment/accessory.webp`
+  }
+};
+
+/** Default artwork for new documents. */
 TOTT.defaultIcons = {
-  race: "icons/svg/mystery-man.svg", class: "icons/svg/book.svg", background: "icons/svg/house.svg", profession: "icons/svg/padlock.svg",
-  weapon: "icons/svg/sword.svg", armor: "icons/svg/shield.svg", equipment: "icons/svg/item-bag.svg", feature: "icons/svg/upgrade.svg",
-  maneuver: "icons/svg/combat.svg", spell: "icons/svg/fire.svg", ability: "icons/svg/aura.svg", faction: "icons/svg/castle.svg"
+  race: `${ART}/folk/human.webp`, class: "icons/svg/book.svg", background: "icons/svg/house.svg", profession: "icons/svg/padlock.svg",
+  weapon: `${ART}/equipment/sword.webp`, armor: `${ART}/equipment/medium-armor.webp`, equipment: "icons/svg/item-bag.svg", feature: "icons/svg/upgrade.svg",
+  maneuver: "icons/svg/combat.svg", spell: `${ART}/schools/evocation.webp`, ability: "icons/svg/aura.svg", faction: "icons/svg/castle.svg", material: "icons/svg/ice-aura.svg"
 };
 
 /** Physical item types (count toward inventory and weight). */
-TOTT.physicalTypes = ["weapon", "armor", "equipment"];
+TOTT.physicalTypes = ["weapon", "armor", "equipment", "material"];
+/** Physical types that accept Materials on their Crafting tab. */
+TOTT.craftableTypes = ["weapon", "armor", "equipment"];
 /** Item types that represent "Powers". */
 TOTT.powerTypes = ["feature", "maneuver", "spell", "ability"];
 /** Item types that can grant other items (source propagation). */
-TOTT.grantingTypes = ["race", "class", "background", "profession", "feature", "faction", "weapon", "armor", "equipment"];
+TOTT.grantingTypes = ["race", "class", "background", "profession", "feature", "faction", "weapon", "armor", "equipment", "material"];
+
+/** Feature / feat requirement types (Chapter 11). Enforced when a feature's "Enforce requirements" box is checked. */
+TOTT.requirementTypes = {
+  attr: "Primary Attribute Score ≥", comp: "Compound Attribute Score ≥", level: "Character Level ≥", firstLevel: "1st Level Only",
+  feature: "Has Feature (name)", class: "Has Class (name)", classLevel: "Class Level ≥ (name)", race: "Race (name)", folk: "Folk Type",
+  subSkill: "Has Sub-Skill (name)", sex: "Sex", custom: "Other (described, not enforced)"
+};
+TOTT.requirementModes = { all: "All of these", any: "Any one of these" };
+
+/** Profession competency (Chapter 9.2). bonus = extra success dice on the wage check. */
+TOTT.professionCompetency = {
+  novice: { label: "Novice", bonus: 1, dice: "1d6 or lower" },
+  base: { label: "Base", bonus: 0, dice: "Independent worker rate" },
+  expert: { label: "Expert", bonus: 2, dice: "1d8 to 2d6" },
+  master: { label: "Master", bonus: 3, dice: "2d8" }
+};
+TOTT.professionEconomy = { hoursPerDay: 11, daysPerMonth: 26, learnCost: 1000 };
+
+/** Advancement purchases added by the group: +1 Attack, Bonus, Reaction or Move action for 1000 XP. */
+TOTT.actionPurchase = { cost: 1000, types: ["attack", "bonus", "reaction", "move"] };
+
+/** Success roll kinds offered by the Success Roll dialog (Chapter 2.1). */
+TOTT.successKinds = { normal: "Normal Success Roll", crafting: "Crafting Success Roll" };

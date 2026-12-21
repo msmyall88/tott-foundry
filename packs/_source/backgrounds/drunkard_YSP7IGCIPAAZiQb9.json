@@ -1,0 +1,56 @@
+{
+  "_id": "YSP7IGCIPAAZiQb9",
+  "_key": "!items!YSP7IGCIPAAZiQb9",
+  "name": "Drunkard",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "drunkard",
+    "quickNotes": "Drunkards Blessing: When making a saving throw against alcohol to prevent from becoming drunk, sickened, or p…",
+    "description": "<p>Drink became a defining part of your reputation and social life. Taverns, games, brewers, and drinking companions became familiar territory, though excess may have cost you opportunities, relationships, or respect. That or mayhaps you fell into it from lost opportunities, burned relationships, or squandered wealth.</p><p><strong>Skills:</strong> Brewer (Crafting), Gambling (Personal), Rapport (Social)</p><p><strong>Drunkards Blessing:</strong> When making a saving throw against alcohol to prevent from becoming drunk, sickened, or poisoned you may roll a +1d4 bonus. Usable a number of times per day equal to your Constitution modifier, minimum of one.</p><p><strong>Uses Attribute:</strong> Constitution</p>",
+    "category": "Performance, Carnival & Vice",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Brewer"
+      },
+      {
+        "category": "personal",
+        "name": "Gambling"
+      },
+      {
+        "category": "social",
+        "name": "Rapport"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Brewer (Crafting), Gambling (Personal), Rapport (Social)",
+    "feature": "Drunkards Blessing: When making a saving throw against alcohol to prevent from becoming drunk, sickened, or poisoned you may roll a +1d4 bonus. Usable a number of times per day equal to your Constitution modifier, minimum of one.",
+    "attribute": "con",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.nvB5TD2KD4GXGSUo",
+        "name": "Drunkards Blessing",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "6qkPOF2GYmChR354",
+  "sort": 38,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

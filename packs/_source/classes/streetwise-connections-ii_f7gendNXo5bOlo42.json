@@ -1,0 +1,49 @@
+{
+  "_id": "f7gendNXo5bOlo42",
+  "_key": "!items!f7gendNXo5bOlo42",
+  "name": "Streetwise Connections II",
+  "type": "feature",
+  "img": "systems/tott/assets/equipment/dagger.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "streetwise-connections-ii",
+    "quickNotes": "+1d4 to Checks determining whether an area, person, or business is involved in… (Bonus becomes +1d8)",
+    "description": "<p>Bonus becomes +1d8.</p><p><em>Upgrades Streetwise Connections I:</em> +1d4 to Checks determining whether an area, person, or business is involved in criminal activity.</p>",
+    "featureType": "class",
+    "category": "Rogue",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Rogue 4",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Rogue: 4"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "lcQpjgQ7hwqvTYEs",
+  "sort": 40,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

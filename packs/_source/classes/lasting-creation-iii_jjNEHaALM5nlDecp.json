@@ -1,0 +1,49 @@
+{
+  "_id": "jjNEHaALM5nlDecp",
+  "_key": "!items!jjNEHaALM5nlDecp",
+  "name": "Lasting Creation III",
+  "type": "feature",
+  "img": "icons/svg/clockwork.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "lasting-creation-iii",
+    "quickNotes": "Crafted Items gain +2 Durability, +30% HP, and a base 5% chance of being magical regardless of Success Dice.",
+    "description": "<p>Crafted Items gain +2 Durability, +30% HP, and a base 5% chance of being magical regardless of Success Dice.</p><p><em>Upgrades Lasting Creation II:</em> Items you craft gain +1 Durability and +10% HP, minimum 1. +1 Durability and +20% HP.</p>",
+    "featureType": "class",
+    "category": "Craftsman",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Craftsman 9",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Craftsman: 9"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "bpaJg9vSLAdoZX90",
+  "sort": 90,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

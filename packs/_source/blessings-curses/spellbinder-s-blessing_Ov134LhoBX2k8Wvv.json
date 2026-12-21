@@ -1,0 +1,40 @@
+{
+  "_id": "Ov134LhoBX2k8Wvv",
+  "_key": "!items!Ov134LhoBX2k8Wvv",
+  "name": "Spellbinder’s Blessing",
+  "type": "feature",
+  "img": "icons/svg/angel.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "spellbinder-s-blessing",
+    "quickNotes": "Automatically identify a Spell's School as it is cast and identify its magical source, such as Arcane, Divine…",
+    "description": "<p><strong>Domains:</strong> Anti-Magic, Arcane, Blessings, Clarity, Eldritch, Elementalism, Faith, Magic, Memory, Miracle, Protection, Resilience, Spirits, Wisdom</p><h3>Positive</h3><p>Automatically identify a Spell's School as it is cast and identify its magical source, such as Arcane, Divine, or Eldritch. Short Rests restore twice as much Mana.</p>",
+    "featureType": "blessing",
+    "category": "Anti-Magic, Arcane, Blessings, Clarity, Eldritch, Elementalism, Faith, Magic, Memory, Miracle, Protection, Resilience, Spirits, Wisdom",
+    "positive": "Automatically identify a Spell's School as it is cast and identify its magical source, such as Arcane, Divine, or Eldritch. Short Rests restore twice as much Mana.",
+    "negative": "",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "PwlmRld1dmPoSQO7",
+  "sort": 31,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

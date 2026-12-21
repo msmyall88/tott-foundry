@@ -1,0 +1,37 @@
+{
+  "_id": "VNxooJCxrPOKb1tk",
+  "_key": "!items!VNxooJCxrPOKb1tk",
+  "name": "Hermits Intuition",
+  "type": "feature",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "hermits-intuition",
+    "quickNotes": "You innately know where the nearest natural wilderness shelter is, such as a cave, alcove, grotto, or oasis.",
+    "description": "<p>You innately know where the nearest natural wilderness shelter is, such as a cave, alcove, grotto, or oasis.</p>",
+    "featureType": "background",
+    "category": "Hermit",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "eJgvnfsxV7bfSdvK",
+  "sort": 54,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

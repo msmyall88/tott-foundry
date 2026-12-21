@@ -1,0 +1,54 @@
+{
+  "_id": "BUPkVCqwYLgoZAdk",
+  "_key": "!items!BUPkVCqwYLgoZAdk",
+  "name": "Dirty Fighting III",
+  "type": "feature",
+  "img": "systems/tott/assets/equipment/dagger.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "dirty-fighting-iii",
+    "quickNotes": "Once per Round deal +1d4 Damage to Flanked, Prone, Grappled, Blinded, Restraine… (Damage becomes +2d6)",
+    "description": "<p>Damage becomes +2d6.</p><p><em>Upgrades Dirty Fighting II:</em> Once per Round deal +1d4 Damage to Flanked, Prone, Grappled, Blinded, Restrained, or unaware foes. Damage becomes +1d8.</p>",
+    "featureType": "class",
+    "category": "Rogue",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Rogue 10",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Rogue: 10"
+        }
+      ]
+    },
+    "activationMode": "limited",
+    "uses": {
+      "value": 1,
+      "max": "1",
+      "per": "round"
+    },
+    "activation": {
+      "type": "special",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "lcQpjgQ7hwqvTYEs",
+  "sort": 101,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "_id": "Isj8BXuu3mdgMoBd",
+  "_key": "!items!Isj8BXuu3mdgMoBd",
+  "name": "Mercenary",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "mercenary",
+    "quickNotes": "Sells military service by contract and is paid for combat skill, discipline, risk, and readiness to fight.",
+    "description": "<p>Sells military service by contract and is paid for combat skill, discipline, risk, and readiness to fight.</p><p><strong>Attribute:</strong> Discipline · <strong>Skills:</strong> Guard (Combat), Warfare (Knowledge), Contracting (Mercantile)</p><p><strong>Wages:</strong> N 39 / B 60 / E 102 / M 168 IP/day</p><p><strong>Tools:</strong> A: Weapon, armor-care kit, whetstone; B: Bedroll, rope, contract papers</p>",
+    "attribute": "dis",
+    "subSkills": [
+      {
+        "category": "combat",
+        "name": "Guard"
+      },
+      {
+        "category": "knowledge",
+        "name": "Warfare"
+      },
+      {
+        "category": "mercantile",
+        "name": "Contracting"
+      }
+    ],
+    "skills": "Guard (Combat), Warfare (Knowledge), Contracting (Mercantile)",
+    "competency": "base",
+    "wages": {
+      "novice": 39.0,
+      "base": 60.0,
+      "expert": 102.0,
+      "master": 168.0
+    },
+    "toolsA": "Weapon, armor-care kit, whetstone",
+    "toolsB": "Bedroll, rope, contract papers",
+    "toolChoice": "a",
+    "wage": "N 39 / B 60 / E 102 / M 168 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 58,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

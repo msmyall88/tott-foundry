@@ -3,15 +3,17 @@
   "_key": "!items!uPyd0JdtUYHM5wuY",
   "name": "Beaded Set",
   "type": "armor",
-  "img": "icons/svg/statue.svg",
+  "img": "systems/tott/assets/equipment/light-armor.webp",
   "system": {
-    "description": "",
     "source": "ToTT Players Guide",
     "identifier": "beaded-set",
+    "quickNotes": "Light Armor · AC 2.89, DP 1.4, CP 1.94",
+    "description": "<p>Light Armor set of 6 pieces.</p>",
     "quantity": 1,
     "weight": 14.8,
     "value": 638,
     "location": "carried",
+    "identified": true,
     "hp": {
       "value": 126,
       "max": 126
@@ -27,7 +29,7 @@
     "cover": 0
   },
   "effects": [],
-  "folder": "iLv2YCZOJ3PFLXBt",
+  "folder": "LUOWmbTovpKGYjHw",
   "sort": 1,
   "ownership": {
     "default": 0
@@ -36,7 +38,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

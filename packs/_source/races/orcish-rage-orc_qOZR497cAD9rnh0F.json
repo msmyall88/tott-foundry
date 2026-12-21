@@ -3,15 +3,23 @@
   "_key": "!items!qOZR497cAD9rnh0F",
   "name": "Orcish Rage (Orc)",
   "type": "feature",
-  "img": "icons/svg/aura.svg",
+  "img": "systems/tott/assets/folk/green.webp",
   "system": {
-    "description": "<p>You are not negatively affected by Rage effects. Rage based effects that would cause you to lose control, no longer cause you to lose control. While under a Rage-based effect, you may spend a Bonus Action to extend its Duration by: 1 Round.</p>",
     "source": "ToTT Players Guide",
+    "identifier": "orcish-rage-orc",
+    "quickNotes": "You are not negatively affected by Rage effects.",
+    "description": "<p>You are not negatively affected by Rage effects. Rage based effects that would cause you to lose control, no longer cause you to lose control. While under a Rage-based effect, you may spend a Bonus Action to extend its Duration by: 1 Round.</p>",
     "featureType": "racial",
-    "durationText": "Permanent"
+    "durationText": "Permanent",
+    "activationMode": "activated",
+    "activation": {
+      "type": "bonus",
+      "cost": 1,
+      "trigger": ""
+    }
   },
   "effects": [],
-  "folder": "TONtwf9jD0pyHS5n",
+  "folder": "CdrAK967gyUWFLa5",
   "sort": 0,
   "ownership": {
     "default": 0
@@ -20,7 +28,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

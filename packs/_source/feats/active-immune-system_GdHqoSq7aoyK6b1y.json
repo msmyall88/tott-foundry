@@ -1,0 +1,65 @@
+{
+  "_id": "GdHqoSq7aoyK6b1y",
+  "_key": "!items!GdHqoSq7aoyK6b1y",
+  "name": "Active Immune System",
+  "type": "feature",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "active-immune-system",
+    "quickNotes": "While you are infected with a disease or parasite, you are granted a temporary +3 bonus to your Metabolism sc…",
+    "description": "<p>While you are infected with a disease or parasite, you are granted a temporary +3 bonus to your Metabolism score for as long as you are infected.</p>",
+    "featureType": "feat",
+    "category": "General",
+    "xpCost": 300,
+    "requirements": {
+      "text": "16+ Constitution or 16+ Metabolism",
+      "mode": "any",
+      "enforce": true,
+      "list": [
+        {
+          "type": "attr",
+          "key": "con",
+          "value": "16"
+        },
+        {
+          "type": "comp",
+          "key": "met",
+          "value": "16"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [
+      {
+        "label": "Active Immune System (while infected)",
+        "target": "stat.comp.met",
+        "type": "bonus",
+        "value": "3",
+        "optional": false,
+        "enabled": false
+      }
+    ],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "VBl2yunYtNZMbA9Q",
+  "sort": 1,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

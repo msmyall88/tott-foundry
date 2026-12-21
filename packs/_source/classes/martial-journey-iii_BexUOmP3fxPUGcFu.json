@@ -1,0 +1,49 @@
+{
+  "_id": "BexUOmP3fxPUGcFu",
+  "_key": "!items!BexUOmP3fxPUGcFu",
+  "name": "Martial Journey III",
+  "type": "feature",
+  "img": "systems/tott/assets/equipment/sword.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "martial-journey-iii",
+    "quickNotes": "Learn Martial Maneuvers equal to Discipline Score. (Learn additional Maneuvers equal to half Discipline Score)",
+    "description": "<p>Learn additional Maneuvers equal to half Discipline Score.</p><p><em>Upgrades Martial Journey II:</em> Learn Martial Maneuvers equal to Discipline Score. Learn additional Maneuvers equal to half Discipline Score.</p>",
+    "featureType": "class",
+    "category": "Warrior",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Warrior 10",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Warrior: 10"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "qvbK9nGYwwiFhYOP",
+  "sort": 100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

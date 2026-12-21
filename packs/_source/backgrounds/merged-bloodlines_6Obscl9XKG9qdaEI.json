@@ -1,0 +1,37 @@
+{
+  "_id": "6Obscl9XKG9qdaEI",
+  "_key": "!items!6Obscl9XKG9qdaEI",
+  "name": "Merged Bloodlines",
+  "type": "feature",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "merged-bloodlines",
+    "quickNotes": "Gain the ethnic racial of both parents.",
+    "description": "<p>Gain the ethnic racial of both parents.</p>",
+    "featureType": "background",
+    "category": "Birth (Hybrid)",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "eJgvnfsxV7bfSdvK",
+  "sort": 8,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

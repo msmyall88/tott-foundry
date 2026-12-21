@@ -1,0 +1,20 @@
+{
+  "_id": "PJFp4raTdpg7n1cO",
+  "_key": "!folders!PJFp4raTdpg7n1cO",
+  "name": "Attribute Feats",
+  "type": "Item",
+  "folder": null,
+  "sorting": "a",
+  "sort": 6,
+  "color": "#3a2a1a",
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

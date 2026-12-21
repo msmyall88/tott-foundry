@@ -1,0 +1,49 @@
+{
+  "_id": "8iOsannVH4bbDvrq",
+  "_key": "!items!8iOsannVH4bbDvrq",
+  "name": "Elemental Conduit I",
+  "type": "feature",
+  "img": "systems/tott/assets/schools/evocation.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "elemental-conduit-i",
+    "quickNotes": "After casting a Fire, Water, Earth, Ice, Wind, or Lightning Spell, gain Damage Protection 2 to that Domain an…",
+    "description": "<p>After casting a Fire, Water, Earth, Ice, Wind, or Lightning Spell, gain Damage Protection 2 to that Domain and appropriate Damage Types.</p>",
+    "featureType": "class",
+    "category": "Elementalist",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Elementalist 2",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Elementalist: 2"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "w9I9FA3CDK7hATrS",
+  "sort": 20,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

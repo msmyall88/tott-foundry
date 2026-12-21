@@ -1,0 +1,51 @@
+{
+  "_id": "eVNBKNNPwxlEdPQh",
+  "_key": "!items!eVNBKNNPwxlEdPQh",
+  "name": "Sleepless Recovery",
+  "type": "feature",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "sleepless-recovery",
+    "quickNotes": "You require 25% less time to receive the benefits from resting.",
+    "description": "<p>You require 25% less time to receive the benefits from resting. (Short rests 45 mins, long rest 6 hours, extended rest 5 days)</p>",
+    "featureType": "feat",
+    "category": "General",
+    "xpCost": 900,
+    "requirements": {
+      "text": "Psyche 16+",
+      "mode": "any",
+      "enforce": true,
+      "list": [
+        {
+          "type": "comp",
+          "key": "psy",
+          "value": "16"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "VBl2yunYtNZMbA9Q",
+  "sort": 113,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

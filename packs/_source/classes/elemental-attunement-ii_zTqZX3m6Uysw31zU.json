@@ -1,0 +1,49 @@
+{
+  "_id": "zTqZX3m6Uysw31zU",
+  "_key": "!items!zTqZX3m6Uysw31zU",
+  "name": "Elemental Attunement II",
+  "type": "feature",
+  "img": "systems/tott/assets/schools/evocation.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "elemental-attunement-ii",
+    "quickNotes": "When casting the same Domain as the previous Spell that Round, reduce Mana cost… (Mana reduction becomes 2, minimum 1)",
+    "description": "<p>Mana reduction becomes 2, minimum 1.</p><p><em>Upgrades Elemental Attunement I:</em> When casting the same Domain as the previous Spell that Round, reduce Mana cost by 1, minimum 1, if the new Spell is lower Level.</p>",
+    "featureType": "class",
+    "category": "Elementalist",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Elementalist 6",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Elementalist: 6"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "w9I9FA3CDK7hATrS",
+  "sort": 60,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

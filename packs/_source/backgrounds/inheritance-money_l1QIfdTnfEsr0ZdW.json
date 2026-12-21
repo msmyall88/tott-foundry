@@ -1,0 +1,56 @@
+{
+  "_id": "l1QIfdTnfEsr0ZdW",
+  "_key": "!items!l1QIfdTnfEsr0ZdW",
+  "name": "Inheritance (Money)",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "inheritance-money",
+    "quickNotes": "Inherited Coin: Multiply your starting gold by an amount equal to your Luck modifier, minimum of one.",
+    "description": "<p>A death or succession within your family left you with an unexpected fortune. The wealth grants opportunity, but relatives, creditors, dependents, and rival claimants may all believe they deserve a portion of it.</p><p><strong>Skills:</strong> Finance (Academics), Banking (Mercantile), Negotiation (Social)</p><p><strong>Inherited Coin:</strong> Multiply your starting gold by an amount equal to your Luck modifier, minimum of one.</p><p><strong>Uses Attribute:</strong> Luck</p>",
+    "category": "Nobility, Royalty & Inheritance",
+    "subSkills": [
+      {
+        "category": "academics",
+        "name": "Finance"
+      },
+      {
+        "category": "mercantile",
+        "name": "Banking"
+      },
+      {
+        "category": "social",
+        "name": "Negotiation"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Finance (Academics), Banking (Mercantile), Negotiation (Social)",
+    "feature": "Inherited Coin: Multiply your starting gold by an amount equal to your Luck modifier, minimum of one.",
+    "attribute": "luk",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.Cee7QmaLvjw0gP4X",
+        "name": "Inherited Coin",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "Yp3YWnwb6QlqWrOX",
+  "sort": 30,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,280 @@
+{
+  "_id": "lnwbd0zgZaidhGg6",
+  "_key": "!items!lnwbd0zgZaidhGg6",
+  "name": "Crusader",
+  "type": "class",
+  "img": "systems/tott/assets/equipment/divine-focus.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "crusader",
+    "quickNotes": "Divine class · d10 Hit-Die · Favor, Stamina",
+    "description": "<p>Crusaders are heavily armed divine champions who express devotion through protection, courage, martial discipline, sacred weapons, and direct battlefield service.</p><p>They combine: Favor</p><p>With: Stamina.</p><h3>Statistics</h3><ul><li><strong>Hit-Die:</strong> d10</li><li><strong>Resources:</strong> Favor, Stamina</li><li><strong>Armor Proficiencies:</strong> 5</li><li><strong>Weapon Proficiencies:</strong> 3</li></ul><h3>Class Skills</h3><ul><li>Combat: Guard, Parry, Mounted Melee</li><li>Social: Leadership</li><li>Magical: Prayer</li><li>Knowledge: Religion</li><li>Assist: Combat Medicine</li><li>Personal: Riding</li></ul><h3>Starting Equipment</h3><p>A. Deity's chosen weapon, Banded Mail Set, Backpack, Hooded Lantern, Small Waterskin, Hemp Rope (50 ft.), Healers Kit, Small Tent, Candles (6).</p><p>B. Deity's chosen weapon, Platemail Set, Backpack, Large Waterskin, Small Tent, Rations (5).</p><h3>Action Progression</h3><ul><li>Attack Action: 1 + 1 at 4th Level</li><li>Bonus Action: 1 + 1 at 6th Level</li><li>Reaction: 1 + 1 at 4th Level</li><li>Move Action: 1 + 1 at 6th Level</li></ul>",
+    "classType": "divine",
+    "levels": 1,
+    "maxLevel": 10,
+    "hitDie": "d10",
+    "hpRolls": [],
+    "primary": false,
+    "resources": {
+      "stamina": {
+        "access": true,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "mana": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "favor": {
+        "access": true,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "spellpower": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "ki": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "influence": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      }
+    },
+    "resourcesText": "Favor, Stamina",
+    "armorProficiencies": 5,
+    "weaponProficiencies": 3,
+    "subSkills": [
+      {
+        "category": "combat",
+        "name": "Guard"
+      },
+      {
+        "category": "combat",
+        "name": "Parry"
+      },
+      {
+        "category": "combat",
+        "name": "Mounted Melee"
+      },
+      {
+        "category": "social",
+        "name": "Leadership"
+      },
+      {
+        "category": "magical",
+        "name": "Prayer"
+      },
+      {
+        "category": "knowledge",
+        "name": "Religion"
+      },
+      {
+        "category": "assist",
+        "name": "Combat Medicine"
+      },
+      {
+        "category": "personal",
+        "name": "Riding"
+      }
+    ],
+    "skillChoices": [],
+    "classSkills": "Combat: Guard, Parry, Mounted Melee; Social: Leadership; Magical: Prayer; Knowledge: Religion; Assist: Combat Medicine; Personal: Riding",
+    "startingEquipment": "A: Deity's chosen weapon, Banded Mail Set, Backpack, Hooded Lantern, Small Waterskin, Hemp Rope (50 ft.), Healers Kit, Small Tent, Candles (6). | B: Deity's chosen weapon, Platemail Set, Backpack, Large Waterskin, Small Tent, Rations (5).",
+    "progression": "<table><thead><tr><th>Level</th><th>Features</th></tr></thead><tbody><tr><td>1</td><td>@UUID[Compendium.tott.classes.Item.9x9q2xgz0EQUsRyV]{Consecrated Arms I}, @UUID[Compendium.tott.classes.Item.z265miPt3HxcFPPb]{Divine Armor I}, @UUID[Compendium.tott.classes.Item.jLfnrpVBDeZjkBP0]{Oathgift I}</td></tr><tr><td>2</td><td>@UUID[Compendium.tott.classes.Item.EVNlFt3dHAfl87Vm]{Unshaken Faith I}</td></tr><tr><td>3</td><td>@UUID[Compendium.tott.classes.Item.c7aMn0iKXHiRxjDi]{Martial Training I}, @UUID[Compendium.tott.classes.Item.Wvf9xcUSxg9g4RSf]{Martial Faith I}</td></tr><tr><td>4</td><td>@UUID[Compendium.tott.classes.Item.JEB7GKolXCWgeGMF]{Unshaken Faith II}</td></tr><tr><td>5</td><td>@UUID[Compendium.tott.classes.Item.H56JH4X4uKnrZi40]{Divine Weapon II}, @UUID[Compendium.tott.classes.Item.nNJjRfhK8pjhQTp5]{Divine Armor II}, @UUID[Compendium.tott.classes.Item.Z6GHjbrAV2mxfOLw]{Oathgift II}</td></tr><tr><td>6</td><td>@UUID[Compendium.tott.classes.Item.tAnMvS3WNnpHOz4U]{Martial Training II}, @UUID[Compendium.tott.classes.Item.WAxyfaGwLWtGQk77]{Martial Faith II}</td></tr><tr><td>7</td><td>@UUID[Compendium.tott.classes.Item.LZ1z1Egww7QeMYT3]{General Advancement (Crusader)}</td></tr><tr><td>8</td><td>@UUID[Compendium.tott.classes.Item.1DSqxAwXvdsnzjAb]{Unshaken Faith III}</td></tr><tr><td>9</td><td>@UUID[Compendium.tott.classes.Item.skMLsMlKOugOTj5W]{Martial Training III}, @UUID[Compendium.tott.classes.Item.WLyVeRsZ29wtAfes]{Martial Faith III}</td></tr><tr><td>10</td><td>@UUID[Compendium.tott.classes.Item.Fywqznjd9Xx4nCkN]{Divine Weapon III}, @UUID[Compendium.tott.classes.Item.dX92729mtXvBWMDZ]{Divine Armor III}, @UUID[Compendium.tott.classes.Item.zZyuW7gVuvjRTIgN]{Oathgift III}</td></tr></tbody></table>",
+    "actions": {
+      "attack": {
+        "base": 0,
+        "per": 0,
+        "at": 4
+      },
+      "bonus": {
+        "base": 0,
+        "per": 0,
+        "at": 6
+      },
+      "move": {
+        "base": 0,
+        "per": 0,
+        "at": 6
+      },
+      "reaction": {
+        "base": 0,
+        "per": 0,
+        "at": 4
+      },
+      "free": {
+        "base": 0,
+        "per": 0,
+        "at": 0
+      },
+      "legendary": {
+        "base": 0,
+        "per": 0,
+        "at": 0
+      },
+      "legendaryReaction": {
+        "base": 0,
+        "per": 0,
+        "at": 0
+      }
+    },
+    "focus": false,
+    "grants": [
+      {
+        "uuid": "Compendium.tott.classes.Item.9x9q2xgz0EQUsRyV",
+        "name": "Consecrated Arms I",
+        "level": 1,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.z265miPt3HxcFPPb",
+        "name": "Divine Armor I",
+        "level": 1,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.jLfnrpVBDeZjkBP0",
+        "name": "Oathgift I",
+        "level": 1,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.EVNlFt3dHAfl87Vm",
+        "name": "Unshaken Faith I",
+        "level": 2,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.c7aMn0iKXHiRxjDi",
+        "name": "Martial Training I",
+        "level": 3,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.Wvf9xcUSxg9g4RSf",
+        "name": "Martial Faith I",
+        "level": 3,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.JEB7GKolXCWgeGMF",
+        "name": "Unshaken Faith II",
+        "level": 4,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.H56JH4X4uKnrZi40",
+        "name": "Divine Weapon II",
+        "level": 5,
+        "optional": false,
+        "replaces": "Consecrated Arms I"
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.nNJjRfhK8pjhQTp5",
+        "name": "Divine Armor II",
+        "level": 5,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.Z6GHjbrAV2mxfOLw",
+        "name": "Oathgift II",
+        "level": 5,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.tAnMvS3WNnpHOz4U",
+        "name": "Martial Training II",
+        "level": 6,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.WAxyfaGwLWtGQk77",
+        "name": "Martial Faith II",
+        "level": 6,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.LZ1z1Egww7QeMYT3",
+        "name": "General Advancement (Crusader)",
+        "level": 7,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.1DSqxAwXvdsnzjAb",
+        "name": "Unshaken Faith III",
+        "level": 8,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.skMLsMlKOugOTj5W",
+        "name": "Martial Training III",
+        "level": 9,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.WLyVeRsZ29wtAfes",
+        "name": "Martial Faith III",
+        "level": 9,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.Fywqznjd9Xx4nCkN",
+        "name": "Divine Weapon III",
+        "level": 10,
+        "optional": false,
+        "replaces": "Divine Weapon II"
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.dX92729mtXvBWMDZ",
+        "name": "Divine Armor III",
+        "level": 10,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.zZyuW7gVuvjRTIgN",
+        "name": "Oathgift III",
+        "level": 10,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "TAH2RmWp1hv30tIl",
+  "sort": 3,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

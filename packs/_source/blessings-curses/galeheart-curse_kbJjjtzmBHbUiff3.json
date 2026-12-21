@@ -1,0 +1,40 @@
+{
+  "_id": "kbJjjtzmBHbUiff3",
+  "_key": "!items!kbJjjtzmBHbUiff3",
+  "name": "Galeheart Curse",
+  "type": "feature",
+  "img": "systems/tott/assets/conditions/cursed.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "galeheart-curse",
+    "quickNotes": "Saving Throws against forced movement have Disadvantage.",
+    "description": "<p><strong>Domains:</strong> Adventure, Curses, Freedom, Sky, Sound, Survival, Travel, Weather, Wind</p><h3>Positive</h3><p>Always know the direction of the wind.</p><h3>Negative</h3><p>Saving Throws against forced movement have Disadvantage. Healing from Rests is halved. During a storm, roll 1d10 each hour outdoors; on 1, suffer either 8d6 Electric Damage from lightning or 3d6 Force Damage and 10 ft. random forced movement.</p>",
+    "featureType": "curse",
+    "category": "Adventure, Curses, Freedom, Sky, Sound, Survival, Travel, Weather, Wind",
+    "positive": "Always know the direction of the wind.",
+    "negative": "Saving Throws against forced movement have Disadvantage. Healing from Rests is halved. During a storm, roll 1d10 each hour outdoors; on 1, suffer either 8d6 Electric Damage from lightning or 3d6 Force Damage and 10 ft. random forced movement.",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "HLtYcOPXaIf1GCPN",
+  "sort": 13,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

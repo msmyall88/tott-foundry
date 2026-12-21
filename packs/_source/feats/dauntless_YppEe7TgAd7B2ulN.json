@@ -1,0 +1,56 @@
+{
+  "_id": "YppEe7TgAd7B2ulN",
+  "_key": "!items!YppEe7TgAd7B2ulN",
+  "name": "Dauntless",
+  "type": "feature",
+  "img": "icons/svg/combat.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "dauntless",
+    "quickNotes": "Succeeding a Psyche or Enthusiasm saving throw grants you 6 temporary hit-points.",
+    "description": "<p>Succeeding a Psyche or Enthusiasm saving throw grants you 6 temporary hit-points.</p>",
+    "featureType": "feat",
+    "category": "General, Combat",
+    "xpCost": 900,
+    "requirements": {
+      "text": "Enthusiasm 16+ or Psyche 16+",
+      "mode": "any",
+      "enforce": true,
+      "list": [
+        {
+          "type": "comp",
+          "key": "ent",
+          "value": "16"
+        },
+        {
+          "type": "comp",
+          "key": "psy",
+          "value": "16"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "pzOzJdnc9J0bHQoE",
+  "sort": 30,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

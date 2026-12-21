@@ -1,0 +1,40 @@
+{
+  "_id": "P5FWBMbc2QfcxUKW",
+  "_key": "!items!P5FWBMbc2QfcxUKW",
+  "name": "10 ft. Pole",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "10-ft-pole",
+    "quickNotes": "Tests floors, ceilings, traps, pits, water depth, and suspicious objects.",
+    "description": "<p>Tests floors, ceilings, traps, pits, water depth, and suspicious objects.</p><p><em>Exploration &amp; Delving</em> · Listed price: 14 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 14.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "ulSn2oegM6varpGp",
+  "sort": 51,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

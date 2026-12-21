@@ -1,0 +1,45 @@
+{
+  "_id": "s8kOtWjowkMByGxi",
+  "_key": "!items!s8kOtWjowkMByGxi",
+  "name": "Bulk Specialist",
+  "type": "feature",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "bulk-specialist",
+    "quickNotes": "When crafting items that roll a bulk die, you may instead take the average result.",
+    "description": "<p>When crafting items that roll a bulk die, you may instead take the average result. (ie 2d6 would be 6, 4d10 would be 20, etc.)</p>",
+    "featureType": "feat",
+    "category": "Skill, General",
+    "xpCost": 300,
+    "requirements": {
+      "text": "",
+      "mode": "any",
+      "enforce": false,
+      "list": []
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "91KGrekwHy0nJtda",
+  "sort": 18,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "_id": "G5WJHEbynHQywnis",
+  "_key": "!items!G5WJHEbynHQywnis",
+  "name": "Farm Hand",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "farm-hand",
+    "quickNotes": "Performs general agricultural labor such as digging, carrying, planting, weeding, tending animals, and haulin…",
+    "description": "<p>Performs general agricultural labor such as digging, carrying, planting, weeding, tending animals, and hauling.</p><p><strong>Attribute:</strong> Constitution · <strong>Skills:</strong> Farming (Crafting), Animal Husbandry (Crafting), Fitness (Athletics)</p><p><strong>Wages:</strong> N 9.36 / B 12 / E 15.6 / M 20.4 IP/day</p><p><strong>Tools:</strong> A: Hoe, sickle, basket; B: Spade, pruning knife, rope</p>",
+    "attribute": "con",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Farming"
+      },
+      {
+        "category": "crafting",
+        "name": "Animal Husbandry"
+      },
+      {
+        "category": "athletics",
+        "name": "Fitness"
+      }
+    ],
+    "skills": "Farming (Crafting), Animal Husbandry (Crafting), Fitness (Athletics)",
+    "competency": "base",
+    "wages": {
+      "novice": 9.36,
+      "base": 12.0,
+      "expert": 15.6,
+      "master": 20.4
+    },
+    "toolsA": "Hoe, sickle, basket",
+    "toolsB": "Spade, pruning knife, rope",
+    "toolChoice": "a",
+    "wage": "N 9.36 / B 12 / E 15.6 / M 20.4 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 33,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

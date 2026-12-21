@@ -1,0 +1,56 @@
+{
+  "_id": "LzU18ieCcK8tP4nu",
+  "_key": "!items!LzU18ieCcK8tP4nu",
+  "name": "Adventurer",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "adventurer",
+    "quickNotes": "Novel Adventure: Whenever you take a short rest you may grant an ally one of your hit-die for recovery (al…",
+    "description": "<p>You have already spent part of your life taking dangerous work in ruins, wilderness, roads, or forgotten places. Exploration and risk are not new to you; they are simply the profession you know best.</p><p><strong>Skills:</strong> Dungeoneering (Survival), Intuition (Sensory), First Aid (Assist)</p><p><strong>Novel Adventure:</strong> Whenever you take a short rest you may grant an ally one of your hit-die for recovery (ally rolls). Usable a number of times per day equal to your Constitution modifier, minimum of one.</p><p><strong>Uses Attribute:</strong> Constitution</p>",
+    "category": "Travel, Wilderness & Maritime",
+    "subSkills": [
+      {
+        "category": "survival",
+        "name": "Dungeoneering"
+      },
+      {
+        "category": "sensory",
+        "name": "Intuition"
+      },
+      {
+        "category": "assist",
+        "name": "First Aid"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Dungeoneering (Survival), Intuition (Sensory), First Aid (Assist)",
+    "feature": "Novel Adventure: Whenever you take a short rest you may grant an ally one of your hit-die for recovery (ally rolls). Usable a number of times per day equal to your Constitution modifier, minimum of one.",
+    "attribute": "con",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.oU2YqICXQVs54Iix",
+        "name": "Novel Adventure",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "YbFYQ9GWgwSmvhAa",
+  "sort": 52,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

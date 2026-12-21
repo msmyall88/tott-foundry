@@ -1,0 +1,39 @@
+{
+  "_id": "sErEK3XxFv6lFM7z",
+  "_key": "!items!sErEK3XxFv6lFM7z",
+  "name": "Thrill Addiction",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "thrill-addiction",
+    "quickNotes": "After 24 hours without reaching 10% or fewer hit-points or succeeding a saving throw that would result in dea…",
+    "description": "<p><strong>Category:</strong> Addiction</p><h3>Negative</h3><ul><li>After 24 hours without reaching 10% or fewer hit-points or succeeding a saving throw that would result in death or loss of 50% or more of your maximum hit-points all of your attributes are reduced by 1.</li><li>After 48 hours without reaching 10% or fewer hit-points or succeeding a saving throw that would result in death or loss of 50% or more of your maximum hit-points all of your attributes are reduced by 2, and your maximum hit-points are reduced by 10%.</li><li>After 72 hours without reaching 10% or fewer hit-points or succeeding a saving throw that would result in death or loss of 50% or more of your maximum hit-points all of your attributes are reduced by 4, and your maximum hit-points are reduced by 25%.</li><li>Whenever you are offered the chance to do something dangerous or risky, you must roll a 1d10, on a 3 or lower you must start taking the risk.</li></ul><h3>Positive / Recovery</h3><p>After a week of not taking part in dangerous encounters or high risk events you are free of the negative impacts of this addiction.</p>",
+    "featureType": "flaw",
+    "category": "Addiction",
+    "positive": "After a week of not taking part in dangerous encounters or high risk events you are free of the negative impacts of this addiction.",
+    "negative": "• After 24 hours without reaching 10% or fewer hit-points or succeeding a saving throw that would result in death or loss of 50% or more of your maximum hit-points all of your attributes are reduced by 1. • After 48 hours without reaching 10% or fewer hit-points or succeeding a saving throw that would result in death or loss of 50% or more of your maximum hit-points all of your attributes are reduced by 2, and your maximum hit-points are reduced by 10%. • After 72 hours without reaching 10% or fewer hit-points or succeeding a saving throw that would result in death or loss of 50% or more of your maximum hit-points all of your attributes are reduced by 4, and your maximum hit-points are reduced by 25%. • Whenever you are offered the chance to do something dangerous or risky, you must roll a 1d10, on a 3 or lower you must start taking the risk.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "FSwF0XxquUlUUHO6",
+  "sort": 5,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

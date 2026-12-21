@@ -18,7 +18,8 @@
       "maneuver": "Maneuver",
       "spell": "Spell",
       "ability": "Ability",
-      "faction": "Faction"
+      "faction": "Faction",
+      "material": "Material"
     }
   },
   "TOTT": {
@@ -42,10 +43,11 @@
       "Resource": "Resource",
       "Target": "Target",
       "TargetCount": "Targets",
-      "Title": "Title",
+      "Title": "Activation",
       "Trigger": "Trigger",
       "Type": "Type",
-      "Uses": "Uses"
+      "Uses": "Uses",
+      "TriggerText": "Trigger"
     },
     "Advancement": {
       "Attributes": "Attributes",
@@ -62,7 +64,16 @@
       "Resources": "Resources",
       "Reverse": "Reverse",
       "ReverseConfirm": "Reverse this purchase and refund its XP?",
-      "SkillsHint": "Buy sub-skills from the Skills tab (+ button)."
+      "SkillsHint": "Buy sub-skills from the Skills tab (+ button).",
+      "Actions": "Additional Actions",
+      "ActionsBought": "Current maximum (bought with XP)",
+      "ActionsHint": "Buy an extra Attack, Bonus, Reaction or Move action for 1000 XP each.",
+      "Buy": "Buy",
+      "BuyFeat": "Buy a Feat",
+      "Feats": "Feats",
+      "FeatsHint": "Search the Features compendium for feats you can buy. Requirements are checked; the feat's own XP cost is paid.",
+      "GMOnly": "Game Master only",
+      "Purchased": "Purchased"
     },
     "Armor": {
       "Category": "Category",
@@ -70,7 +81,8 @@
       "Pieces": "Pieces",
       "ShieldDamage": "Shield Bash Damage",
       "StrReq": "STR Requirement",
-      "TypedDR": "Typed Damage Resistance"
+      "TypedDR": "Typed Damage Resistance",
+      "Damage": "Damage"
     },
     "Attack": {
       "ACTarget": "ACTarget",
@@ -78,7 +90,10 @@
       "Bonus": "Bonus",
       "CritFailure": "Crit Failure",
       "CritSuccess": "Crit Success",
-      "Proficiency": "Proficiency"
+      "Proficiency": "Proficiency",
+      "ChooseAC": "Choose Targeted AC",
+      "FlatSuggested": "The target is {conditions}: Flat AC is suggested.",
+      "Target": "Attack against {name}"
     },
     "Attr": {
       "Base": "Base",
@@ -95,7 +110,14 @@
     "Background": {
       "Equipment": "Equipment",
       "Skills": "Skills",
-      "Wealth": "Wealth"
+      "Wealth": "Wealth",
+      "Attribute": "Attribute",
+      "BasePay": "Base Pay",
+      "BasePayHint": "Base pay in Iron Pieces (IP).",
+      "Category": "Category",
+      "Feature": "Background Feature",
+      "SkillsHint": "These sub-skills are added to the character automatically when the background is dropped on the sheet.",
+      "WealthHint": "Starting wealth = Base Pay × Wisdom score."
     },
     "Character": {
       "Age": "Age",
@@ -117,8 +139,15 @@
       "Properties": "Properties",
       "Sex": "Sex",
       "Size": "Size",
-      "Title": "Title",
-      "Weight": "Weight"
+      "Title": "Character",
+      "Weight": "Weight",
+      "BirthPlace": "Birth Place",
+      "DropBackground": "Drop a Background here",
+      "DropProfession": "Drop a Profession here",
+      "Epithet": "Epithet / Honorific",
+      "LifespanLabel": "Maximum lifespan",
+      "Sexuality": "Sexuality",
+      "SexHint": "Sex changes several statistics (lifespan, HP, stamina, mana, carry weight and more) when the Sex Modifiers setting is on."
     },
     "Chat": {
       "AlreadyApplied": "Already Applied",
@@ -160,10 +189,11 @@
       "Skill": "Skill"
     },
     "Class": {
-      "ActionBase": "Action Base",
-      "ActionPer": "Action Per",
+      "ActionBase": "Extra at 1st",
+      "ActionPer": "+1 per N Levels",
+      "ActionAt": "+1 at Level",
       "Actions": "Actions",
-      "ActionsHint": "Extra actions: Base + 1 per N levels (e.g. 1 + 1 per 3rd level → base 1, per 3).",
+      "ActionsHint": "Every character starts with 1 of each action. Enter the class's extra actions: \"2 + 1 at 3rd Level\" → Extra 1, At 3; \"1 + 1 per 3rd Level\" → Extra 0, Per 3.",
       "ClassSkills": "Class Skills",
       "HPGained": "Rolled {die} for Hit-Points: +{hp} HP.",
       "HPRolls": "HPRolls",
@@ -177,7 +207,19 @@
       "Resources": "Resources",
       "SkillPoints": "Skill Points",
       "StartingEquipment": "Starting Equipment",
-      "Type": "Type"
+      "Type": "Type",
+      "ChooseSkill": "Choose a Class Sub-Skill",
+      "Focus": "Grants Focus Actions",
+      "FocusHint": "Focus Actions are not gained by level. A class with this box gives Focus Actions equal to the Perception modifier.",
+      "PrimaryHint": "A primary class grants all of its sub-skills; a secondary class grants one per level.",
+      "ResourcesText": "Resources (rules text)",
+      "SecondarySkill": "{name} is a secondary class: choose one of its sub-skills for this level.",
+      "SubSkills": "Class Sub-Skills",
+      "SubSkillsHint": "Classes do not give skill points. They grant these sub-skills to their skill categories.",
+      "SkillChoices": "Sub-Skills of Choice",
+      "SkillChoicesHint": "\"Any N of choice\" skills. When this is the character's primary class (or their background), the player picks this many sub-skills from the category.",
+      "ChoiceCount": "Number of sub-skills to choose",
+      "ChooseSkillsN": "{name}: choose {count} {category} sub-skill(s)."
     },
     "Combat": {
       "Armor": "Armor",
@@ -191,11 +233,14 @@
       "RollInitiative": "Roll Initiative",
       "SocialOff": "Combat encounter — click to switch to a social encounter",
       "SocialOn": "Social encounter (Entrancement initiative) — click to switch to combat",
-      "Weapons": "Weapons"
+      "Weapons": "Weapons",
+      "AttackHint": "Click a weapon's image to attack. With a target selected you are asked which AC you are aiming for; without one the roll uses the normal formula."
     },
     "Conditions": "Conditions",
     "Currency": {
-      "Title": "Title"
+      "Title": "Currency",
+      "PerCoin": "per coin",
+      "WeightHint": "Total weight of your coins (counts toward carry weight)"
     },
     "Damage": {
       "AddPart": "Add Part",
@@ -203,7 +248,7 @@
       "CriticalHint": "Leave empty to double the damage dice on a critical.",
       "Formula": "Formula",
       "Healing": "Healing",
-      "Title": "Title",
+      "Title": "Damage",
       "Type": "Type"
     },
     "Defense": {
@@ -214,13 +259,24 @@
       "MAC": "Magic Armor Class: d100 must exceed it or the spell is negated",
       "NoResistances": "No Resistances",
       "Resistances": "Resistances",
-      "Title": "Title"
+      "Title": "Defenses",
+      "CPHint": "Critical Protection: narrows the range on which attackers critically succeed against you.",
+      "Conditions": "Conditions",
+      "CoverHint": "Cover percentage (0–100)",
+      "DPFull": "Damage Protection",
+      "DPHint": "Damage Protection: subtracted from each damaging hit after resistances (a hit still deals at least 1).",
+      "DamageTypes": "Damage Types",
+      "Final": "Final",
+      "MACHint": "Magic Armor Class: a d100 percentage magical effects must exceed.",
+      "NoConditionDefenses": "No condition resistances",
+      "State": "Defense",
+      "StateHint": "Immunity: no effect · Resistance: half / advantage · Weakness: double / disadvantage · Vulnerability: triple / automatic failure. Unlock the sheet to edit."
     },
     "Dying": {
       "Dead": "{name} has died.",
       "Progress": "{name} is dying: Hit-Points are now {hp}. Stabilize DC {dc} (Assist: Aid).",
       "Stabilize": "Stabilize {name}",
-      "Title": "Title"
+      "Title": "Dying"
     },
     "Effect": {
       "Hint": "Effects from equipped items and features apply automatically. Unequipped items' effects are suppressed.",
@@ -232,7 +288,8 @@
       "TransferHint": "Applies to the actor that owns this item.",
       "inactive": "Inactive Effects",
       "passive": "Passive Effects",
-      "temporary": "Temporary Effects"
+      "temporary": "Temporary Effects",
+      "KeyHint": "Start typing (e.g. str) to search attribute keys"
     },
     "Equipment": {
       "Capacity": "Capacity",
@@ -261,7 +318,18 @@
       "ReqLevel": "Req Level",
       "Requirements": "Requirements",
       "Type": "Type",
-      "XPCost": "XPCost"
+      "XPCost": "XPCost",
+      "AddRequirement": "Add a requirement",
+      "Category": "Category",
+      "Effects": "Positive & Negative Effects",
+      "Enforce": "Enforce requirements",
+      "EnforceHint": "When checked, players cannot add this feature to a character who does not meet the requirements (the GM is warned but may proceed).",
+      "Negative": "Negative",
+      "Passive": "Passive",
+      "Positive": "Positive",
+      "ReqMode": "Requirement mode",
+      "RequirementsHint": "No coded requirements. Add attribute, level, class or other requirements to enforce them.",
+      "RequirementsText": "Requirements (text)"
     },
     "Generation": {
       "Apply": "Apply",
@@ -271,18 +339,26 @@
       "Reroll": "Reroll",
       "RerollsLeft": "Rerolls Left",
       "Roll": "Roll",
-      "Title": "Title",
+      "Title": "Attribute Generation",
       "casual": "Casual: every attribute takes the average of its racial formula.",
       "standard": "Standard: three complete arrays are rolled — choose one.",
       "heroic": "Heroic: every attribute is rolled three times — click one value per column.",
-      "hardcore": "Hardcore: roll once; click a value to reroll it (three rerolls)."
+      "hardcore": "Hardcore: roll once; click a value to reroll it (three rerolls).",
+      "Once": "You have already generated attributes for this character. Ask your GM to reopen generation.",
+      "Reopen": "Reopen",
+      "ReopenHint": "Allow the owner to generate attributes again",
+      "RerollOnes": "{sex}: 1s are rerolled for {attrs}.",
+      "Used": "Attributes have been generated. The GM can reopen this."
     },
     "Grants": {
       "Drop": "Drop items here to grant them",
       "Hint": "Items granted when this item is added to an actor. For classes, the level controls when each grant is added.",
       "Item": "Item",
       "Optional": "{name} offers optional grants. Choose which to add:",
-      "Title": "Title"
+      "Title": "Granted Items",
+      "Replaces": "Replaces",
+      "ReplacesHint": "Name of an earlier feature this one replaces when granted (e.g. 'Arcane Surge I'). 'Name II' replaces 'Name I' automatically.",
+      "ReplacesPlaceholder": "auto"
     },
     "Item": {
       "Attuned": "Attuned",
@@ -309,7 +385,30 @@
       "Uses": "Uses",
       "Value": "Value",
       "ValueHint": "Value in iron pieces (ip).",
-      "Weight": "Weight"
+      "Weight": "Weight",
+      "Action": "Action",
+      "ActionName": "Action name",
+      "AddAction": "Add an action",
+      "Broken": "Broken",
+      "ChooseAction": "Choose which action to use.",
+      "Create": "Create",
+      "Damaged": "Damaged",
+      "DamagedHint": "Damage to this item's HP is reducing its damage rolls",
+      "Description": "Description",
+      "ExtraActions": "Additional Actions",
+      "ExtraActionsHint": "Extra actions or abilities this item can perform. When used, you choose which one.",
+      "GMNotes": "GM Notes",
+      "GMNotesHint": "Visible to the Game Master only",
+      "HP": "Item HP",
+      "HiddenDescription": "Hidden Description",
+      "HiddenHint": "Visible to the GM, and to the owner once the item is identified",
+      "IdentifiedHint": "When checked, the owner can see the Hidden Description",
+      "ItemHPHint": "Base HP; craft level and materials change the maximum",
+      "MainAction": "Main action",
+      "QuickNotes": "Quick Notes",
+      "QuickNotesHint": "A one-line summary shown in the Note column of the character sheet",
+      "QuickNotesPlaceholder": "One-line summary…",
+      "UsesHint": "Click to spend a use (Shift-click to restore)"
     },
     "Level": "Level",
     "Maneuver": {
@@ -328,7 +427,12 @@
       "Training": "This maneuver is still being trained.",
       "UsesWeapon": "Uses Weapon",
       "WeaponReq": "Weapon Req",
-      "WithStamina": "With Stamina"
+      "WithStamina": "With Stamina",
+      "Effect": "Effect",
+      "ExtraEffects": "Additional Effects",
+      "ExtraEffectsHint": "Effects beyond the normal and stamina versions; each can be chosen when the maneuver is used.",
+      "Normal": "Normal",
+      "Stamina": "Stamina"
     },
     "Modifier": {
       "Enabled": "Enabled",
@@ -338,9 +442,12 @@
       "OptionalHint": "Offered as a checkbox instead of always applying.",
       "Self": "This item's own rolls",
       "Target": "Target",
-      "Title": "Title",
+      "Title": "Modifiers",
       "Type": "Type",
-      "Value": "Value"
+      "Value": "Value",
+      "Rolls": "Rolls",
+      "StatHint": "'Stat' targets change the character's statistics directly (HP max, lifespan, attributes, senses, actions…). Percent applies a percentage.",
+      "Stats": "Statistics"
     },
     "Mount": {
       "CarryMult": "Carry Mult",
@@ -372,7 +479,7 @@
       "DaysWithout": "Days Without",
       "Food": "Food",
       "Sleep": "Sleep",
-      "Title": "Title",
+      "Title": "Needs",
       "Water": "Water"
     },
     "Outcome": {
@@ -397,13 +504,32 @@
     "Profession": {
       "Tier": "Tier",
       "Tools": "Tools",
-      "Wage": "Wage"
+      "Wage": "Wage",
+      "AlreadyCollected": "These wages have already been collected.",
+      "Attribute": "Attribute",
+      "AttributeHint": "The wage check rolls (this attribute's modifier + 1 + competency bonus) success dice",
+      "BonusDice": "Bonus dice",
+      "Collect": "Collect {earned} IP",
+      "Collected": "{name} collected {amount} IP.",
+      "Competency": "Competency",
+      "DailyWage": "Daily wage",
+      "Primary": "Primary profession",
+      "PrimaryHint": "The profession the character mainly works in",
+      "SkillsHint": "Sub-skills transferred to the character with this profession.",
+      "Typical": "Typical",
+      "WageCheck": "Wage Check",
+      "WageDice": "Wage dice",
+      "WageHint": "A month has 26 working days of 11 hours.",
+      "WageResult": "{days} successful days: {earned} IP earned",
+      "Wages": "Wages"
     },
     "Proficiency": {
       "Armor": "Armor",
       "Rank": "Rank",
-      "Title": "Title",
-      "Weapons": "Weapons"
+      "Title": "Proficiencies",
+      "Weapons": "Weapons",
+      "ReductionHint": "Weight reduction for armor of this kind, by proficiency rank",
+      "WeightReduction": "Weight −"
     },
     "Race": {
       "Attributes": "Attributes",
@@ -424,24 +550,39 @@
       "ResourceAccess": "Resource Access",
       "SelectedEthnicity": "Selected Ethnicity",
       "Senses": "Senses",
-      "Trait": "Trait"
+      "Trait": "Trait",
+      "CreatureTypes": "Creature Types",
+      "FolkTypes": "Folk Types",
+      "HeightIn": "Height (in)",
+      "LanguagesHint": "Native languages for this race. Hover a language to see who speaks it.",
+      "Max": "Max",
+      "Min": "Min",
+      "WeightLb": "Weight (lb)"
     },
     "Relationships": {
       "Attitude": "Attitude",
       "Hint": "Drag an actor onto the sheet to add a linked relationship.",
-      "Title": "Title"
+      "Title": "Relationships",
+      "Add": "Add a relationship",
+      "Already": "{name} is already linked.",
+      "Drop": "Drop actors or factions here to link a relationship",
+      "FameHint": "How well known you are to this person or faction (0–100%)",
+      "Name": "Name",
+      "Notes": "Notes",
+      "Type": "Type"
     },
     "Reputation": {
       "Notoriety": "Notoriety",
       "Renown": "Renown",
       "Reputation": "Reputation",
       "Standing": "Standing",
-      "Title": "Title"
+      "Title": "Fame",
+      "Hint": "Your general fame, used as a d% chance of being recognised. Standing and fame with specific people and factions are tracked under Relationships."
     },
     "Resolution": {
       "Conditions": "Conditions",
       "EffectText": "Effect Text",
-      "Title": "Title",
+      "Title": "Resolution",
       "Type": "Type"
     },
     "Resource": {
@@ -453,7 +594,14 @@
       "HitDice": "Hit-Dice",
       "InfluenceDie": "Influence Die",
       "Temp": "Temporary Hit-Points",
-      "TempHP": "Temp HP"
+      "TempHP": "Temp HP",
+      "Committed": "Spellpower committed to prepared spells",
+      "CommittedShort": "committed",
+      "Current": "Current",
+      "ExhaustionHint": "Exhaustion reduces maximum Hit-Points",
+      "FatigueHint": "Fatigue above maximum HP causes unconsciousness",
+      "ManaBurn": "Mana Burn",
+      "Title": "Resources"
     },
     "Rest": {
       "Available": "Available",
@@ -470,7 +618,10 @@
       "ShortHint": "Regain 10% HP, all Stamina, Mana and Influence. You may spend one Hit-Die.",
       "SpendHitDice": "Hit-Dice to spend (max {max})",
       "SpendHitDie": "Spend Hit Die",
-      "Title": "Title"
+      "Title": "Recovery",
+      "HalfRecovery": "Recovery is halved ({conditions}).",
+      "NoRecovery": "You cannot rest while {conditions}.",
+      "Recovery": "Recovery"
     },
     "Roleplay": {
       "Appearance": "Appearance",
@@ -529,7 +680,9 @@
       "Darkvision": "Darkvision",
       "Duskvision": "Duskvision",
       "Lowlight": "Low-Light Vision",
-      "Vision": "Vision"
+      "Vision": "Vision",
+      "RatingHint": "Ratings are multiplied by the Perception score to give the distance in feet.",
+      "Special": "Special senses (notes)"
     },
     "Senses": "Senses",
     "Sheet": {
@@ -538,7 +691,8 @@
       "Item": "ToTT Item Sheet",
       "Mount": "ToTT Mount Sheet",
       "NPC": "ToTT NPC Sheet",
-      "Structure": "ToTT Structure Sheet"
+      "Structure": "ToTT Structure Sheet",
+      "Name": "Name"
     },
     "Skill": {
       "Add": "Add",
@@ -550,7 +704,23 @@
       "Die": "Die",
       "Hint": "Each sub-skill raises the category's Skill Die. Click a category for a skill check, a sub-skill to roll with advantage. Categories with no sub-skills roll a flat d20.",
       "RankTooltip": "Skill Die (rank = number of sub-skills + bonus ranks)",
-      "Untrained": "Untrained"
+      "Untrained": "Untrained",
+      "AddSubSkill": "Add a sub-skill",
+      "Bonus": "Bonus",
+      "Category": "Category",
+      "ChooseAttribute": "Which attribute applies to this roll?",
+      "Crit": "Crit",
+      "CritHint": "Widens the critical success range of this category's rolls",
+      "CritShort": "Crit",
+      "Flat": "Bonus/Penalty",
+      "Fumble": "Fumble",
+      "FumbleHint": "Widens the critical failure range of this category's rolls",
+      "FumbleShort": "Fumble",
+      "NotKnown": "not known",
+      "Penalty": "Penalty",
+      "Source": "From",
+      "SubSkill": "Sub-Skill",
+      "Uses": "Suggested uses"
     },
     "Spell": {
       "ArcaneMax": "Arcane upcast",
@@ -578,7 +748,25 @@
       "School": "School",
       "Type": "Type",
       "UpcastAllowed": "Upcast Allowed",
-      "Upcasting": "Upcasting"
+      "Upcasting": "Upcasting",
+      "CastHint": "Click a spell's image to cast it: you are asked whether it is upcast.",
+      "Channel": "Channeled",
+      "ChannelDamage": "Channel Damage",
+      "ChannelHealing": "Channel Healing",
+      "ChannelRounds": "Rounds",
+      "Concentration": "Concentration",
+      "DamagePerChannel": "Damage per channel",
+      "DamagePerStep": "Damage per step",
+      "FocusC": "Focus",
+      "HealingPerChannel": "Healing per channel",
+      "HealingPerStep": "Healing per step",
+      "MaterialC": "Material",
+      "Somatic": "Somatic",
+      "Subschool": "Subschool",
+      "UpcastStep": "Every N levels",
+      "UpcastStepHint": "The upcast bonus applies once for every N levels above the spell's level (1 = every level, 2 = every 2nd level, 3 = every 3rd level)",
+      "Verbal": "Verbal",
+      "VerbalFail": "The verbal component fails ({conditions})."
     },
     "Structure": {
       "Collapsed": "Collapsed",
@@ -607,7 +795,9 @@
       "Overview": "Overview",
       "Powers": "Powers",
       "Roleplay": "Roleplay",
-      "Skills": "Skills"
+      "Skills": "Skills",
+      "Crafting": "Crafting",
+      "ERP": "ERP"
     },
     "Warn": {
       "AtRacialMax": "This attribute is at its racial maximum.",
@@ -630,7 +820,15 @@
       "NotEnough": "Not enough {resource}.",
       "NotEnoughXP": "Not enough experience ({cost} XP required).",
       "NotOwner": "You do not own this actor.",
-      "OneRace": "A character can only have one race."
+      "OneRace": "A character can only have one race.",
+      "HaveFeat": "The character already has this feat.",
+      "HaveLanguage": "The character already knows this.",
+      "Heavy": "{name} is Heavy: it needs {need} Strength.",
+      "Reload": "{name} must be reloaded.",
+      "RequirementsNotMet": "Requirements for {name} are not met.",
+      "RequirementsNotMetList": "Requirements for {name} are not met: {list}",
+      "RequirementsOverride": "Requirements for {name} are not met ({list}). Added anyway because you are the GM.",
+      "UpdateFailed": "Could not save {field}: {error}"
     },
     "Weapon": {
       "Ammo": "Ammo",
@@ -642,7 +840,17 @@
       "ProfOverride": "Proficiency (override)",
       "Range": "Range",
       "Ranged": "Ranged",
-      "Reach": "Reach"
+      "Reach": "Reach",
+      "ACTargetHint": "The targeted AC (General or Flat) is chosen when you attack a selected target.",
+      "AmmoHint": "Ammunition type, loaded rounds and capacity",
+      "AmmoType": "type",
+      "Ammunition": "Ammunition",
+      "AmmunitionHint": "Ammunition in your inventory fired by this weapon. Each shot uses one.",
+      "AmmunitionOwned": "Choose once the weapon is in an inventory",
+      "Capacity": "Capacity",
+      "KeywordsHint": "Keywords apply to attack and damage rolls automatically where possible.",
+      "Loaded": "Loaded",
+      "NoAmmo": "—"
     },
     "Weight": {
       "Carry": "Carry",
@@ -650,7 +858,7 @@
       "Equip": "Equip",
       "EquipOver": "Equip Over",
       "Overloaded": "Overloaded",
-      "Title": "Title"
+      "Title": "Weight & Encumbrance"
     },
     "XP": {
       "Amount": "Amount",
@@ -660,14 +868,150 @@
       "Pending": "Pending",
       "PendingHint": "Becomes available after an Extended Rest.",
       "Spent": "Spent",
-      "Title": "Title",
+      "Title": "Experience",
       "Tooltip": "Available XP (pending XP in brackets)"
     },
     "Movement": {
       "Title": "Movement",
       "Hustle": "Hustle",
       "HustleHint": "Dexterity score rounded down to 5 ft; costs 1 Fatigue per 5 ft.",
-      "Used": "Movement Used"
+      "Used": "Movement Used",
+      "Base": "Base",
+      "Short": "Move"
+    },
+    "Actions": {
+      "AddAdjustment": "Add an action bonus or penalty",
+      "AdjustHint": "Add bonuses or penalties to your actions (e.g. a feat or an injury).",
+      "Adjustments": "Bonuses & Penalties",
+      "Left": "Left",
+      "Max": "Per Round",
+      "Source": "Source",
+      "Title": "Actions"
+    },
+    "Browser": {
+      "AddCriterion": "Add a criterion",
+      "AllTypes": "All types",
+      "Clear": "Clear",
+      "Criteria": "Criteria",
+      "CriteriaHint": "Add criteria to filter by any field: spell school, level, domain, a race's base Strength and more.",
+      "DocType": "Document Type",
+      "ItemType": "Item Type",
+      "Name": "Name",
+      "NoResults": "No matching entries.",
+      "OnlyEligible": "Only show feats I qualify for",
+      "Owned": "Already owned",
+      "Packs": "Compendiums",
+      "PurchaseTitle": "Buy a Feat",
+      "Reload": "Reload",
+      "RemoveCriterion": "Remove criterion",
+      "Results": "Results",
+      "SearchName": "Search by name…",
+      "Title": "Compendium Browser",
+      "Truncated": "first 500 shown",
+      "Type": "Type"
+    },
+    "Column": {
+      "AC": "AC",
+      "Activation": "Activation",
+      "Category": "Category",
+      "Components": "Comp.",
+      "Cost": "Cost",
+      "Crit": "Crit",
+      "DP": "DP",
+      "Damage": "Damage",
+      "HP": "HP",
+      "Hands": "Hands",
+      "Level": "Lvl",
+      "Note": "Note",
+      "Qty": "Qty",
+      "Range": "Range",
+      "School": "School",
+      "Stamina": "STA",
+      "Type": "Type",
+      "Uses": "Uses",
+      "Weight": "Weight"
+    },
+    "Condition": {
+      "ActionFailed": "Action fails",
+      "ActionProceeds": "Action proceeds",
+      "Immune": "{name} is immune to {condition}."
+    },
+    "Craft": {
+      "Base": "Base",
+      "DC": "Crafting DC",
+      "DieSteps": "die steps",
+      "DropMaterial": "Drop Material items here",
+      "Effects": "Effects",
+      "Final": "Final",
+      "FinalHint": "Value after materials and craft level",
+      "MagicLevel": "Enchantments up to spell level {level}",
+      "MaterialMissing": "The original material item no longer exists; its data is kept on this item.",
+      "Materials": "Materials",
+      "MaterialsHint": "Drop materials here and set what percentage of the item each makes up. The total may exceed 100% (gems, adornments).",
+      "NoMagic": "Cannot be enchanted",
+      "OnlyMaterials": "Only Material items can be added here.",
+      "OverHint": "Over 100%: adornments add to the base.",
+      "PerDie": "damage per die",
+      "PercentHint": "Share of the item's composition",
+      "Progress": "Progress",
+      "Project": "Crafting Project",
+      "ProjectHint": "Use the Success Roll button (Attributes tab) with Crafting selected to roll crafting success dice.",
+      "Result": "Result",
+      "Skill": "Crafting Sub-Skill",
+      "Time": "Time",
+      "Tools": "Tools",
+      "Total": "Total"
+    },
+    "ERP": {
+      "Placeholder": "This tab is reserved for adult roleplay content and is empty for now."
+    },
+    "Language": {
+      "Buy": "Learn Language",
+      "Extra": "Extra languages (speak / read & write)",
+      "Hint": "Native languages come from your race and background. Each other language costs 100 XP to speak and 100 XP to read and write.",
+      "Language": "Language",
+      "Learned": "Learned",
+      "Native": "Native language",
+      "Other": "Other languages",
+      "Remove": "Remove",
+      "Speakers": "Speakers",
+      "Spoken": "Speak",
+      "Title": "Languages",
+      "Written": "Read & Write"
+    },
+    "Material": {
+      "Category": "Category",
+      "Difficulty": "Craft Difficulty",
+      "DifficultyHint": "Added to the crafting success threshold",
+      "ExtraDamage": "Extra Damage",
+      "Hint": "Weight, value, HP and AC are percentages at 100% composition; the others are flat. All scale with the percentage used.",
+      "Magical": "Magical",
+      "Properties": "Properties",
+      "Resistances": "Resistances",
+      "ResistancesHint": "Defenses this material adds to armor, scaled by its share",
+      "Threshold": "Damage threshold",
+      "ThresholdHint": "Minimum percentage of the item before the extra damage applies"
+    },
+    "Misc": {
+      "Formula": "Formula",
+      "NoFormula": "No formula in the rules yet.",
+      "TBD": "TBD",
+      "Title": "Misc"
+    },
+    "Success": {
+      "CheckFailed": "The crafting check ({check}) did not meet the DC ({dc}).",
+      "CheckResult": "Crafting check result",
+      "CraftDC": "Craft DC",
+      "CraftHint": "Dice = 1 + points the check beat the DC by (+5 on a critical). A die succeeds at or above the DC modifier + material difficulty.",
+      "CraftLevel": "Crafting skill",
+      "Crafting": "Crafting Success Roll",
+      "Critical": "Critical check",
+      "Dice": "Number of dice",
+      "Hint": "Choose a normal Success Roll (d2s, evens succeed) or a Crafting Success Roll, and how many dice to roll.",
+      "Kind": "Roll type",
+      "MaterialDifficulty": "Material difficulty",
+      "Required": "Successes needed: {dc}",
+      "Threshold": "Each die succeeds on {threshold}+"
     }
   }
 }

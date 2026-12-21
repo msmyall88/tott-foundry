@@ -1,0 +1,55 @@
+{
+  "_id": "2aej1KnhDWgItnrA",
+  "_key": "!items!2aej1KnhDWgItnrA",
+  "name": "Innkeeper",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "innkeeper",
+    "quickNotes": "Runs lodging, food, drink, stabling, beds, and guest accounts for travelers and manages the reputation of the…",
+    "description": "<p>Runs lodging, food, drink, stabling, beds, and guest accounts for travelers and manages the reputation of the house.</p><p><strong>Attribute:</strong> Charisma · <strong>Skills:</strong> Business (Academics), Housekeeping (Personal), Rapport (Social)</p><p><strong>Wages:</strong> N 26.52 / B 34 / E 49.3 / M 68 IP/day</p><p><strong>Tools:</strong> A: Ledger, room keys, service bell; B: Serving tray, lantern, cleaning kit</p>",
+    "attribute": "cha",
+    "subSkills": [
+      {
+        "category": "academics",
+        "name": "Business"
+      },
+      {
+        "category": "personal",
+        "name": "Housekeeping"
+      },
+      {
+        "category": "social",
+        "name": "Rapport"
+      }
+    ],
+    "skills": "Business (Academics), Housekeeping (Personal), Rapport (Social)",
+    "competency": "base",
+    "wages": {
+      "novice": 26.52,
+      "base": 34.0,
+      "expert": 49.3,
+      "master": 68.0
+    },
+    "toolsA": "Ledger, room keys, service bell",
+    "toolsB": "Serving tray, lantern, cleaning kit",
+    "toolChoice": "a",
+    "wage": "N 26.52 / B 34 / E 49.3 / M 68 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 48,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "_id": "22ptXnzIMCmWxkDU",
+  "_key": "!items!22ptXnzIMCmWxkDU",
+  "name": "Demonic Pact III",
+  "type": "feature",
+  "img": "systems/tott/assets/equipment/eldritch-focus.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "demonic-pact-iii",
+    "quickNotes": "Choose Curses, Defeat, Greed, Lust, Prejudice, Revenge, Selfishness, or Sin. (Prepare 7th–9th-Level Spells from the chosen Domain; no Restoration)",
+    "description": "<p>Prepare 7th–9th-Level Spells from the chosen Domain; no Restoration.</p><p><em>Upgrades Demonic Pact II:</em> Choose Curses, Defeat, Greed, Lust, Prejudice, Revenge, Selfishness, or Sin. Prepare any number of 1st–3rd-Level Spells from that Domain, excluding Restoration. Prepare 4th–6th-Level Spells from the chosen Domain; still no Restoration.</p>",
+    "featureType": "class",
+    "category": "Warlock & Witch",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Warlock & Witch 10",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Warlock & Witch: 10"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "xhiv2Ec5lwVpDFKz",
+  "sort": 100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

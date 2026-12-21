@@ -1,0 +1,56 @@
+{
+  "_id": "0bev59VTqXhKto4Z",
+  "_key": "!items!0bev59VTqXhKto4Z",
+  "name": "Forbidden Child (Magic)",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "forbidden-child-magic",
+    "quickNotes": "Do You Believe In Magic: You may regain 1d4 mana at any time.",
+    "description": "<p>Powerful magic influenced your conception, birth, or development before you were old enough to understand it. Strange arcane qualities remain within you, making your existence interesting to those who study or exploit magical bloodlines.</p><p><strong>Skills:</strong> Runelore (Knowledge), Sense Magic (Magical), Cryptography (Academics)</p><p><strong>Do You Believe In Magic:</strong> You may regain 1d4 mana at any time. Usable a number of times per day equal to your Luck modifier, minimum of one.</p><p><strong>Uses Attribute:</strong> Luck</p>",
+    "category": "Supernatural & Forbidden Origins",
+    "subSkills": [
+      {
+        "category": "knowledge",
+        "name": "Runelore"
+      },
+      {
+        "category": "magical",
+        "name": "Sense Magic"
+      },
+      {
+        "category": "academics",
+        "name": "Cryptography"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Runelore (Knowledge), Sense Magic (Magical), Cryptography (Academics)",
+    "feature": "Do You Believe In Magic: You may regain 1d4 mana at any time. Usable a number of times per day equal to your Luck modifier, minimum of one.",
+    "attribute": "luk",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.hgfHZLAZAW6NJSxx",
+        "name": "Do You Believe In Magic",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "h2TkMuezBPJzjDZv",
+  "sort": 48,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "_id": "rk2u9Vf55o7OugGT",
+  "_key": "!items!rk2u9Vf55o7OugGT",
+  "name": "Butcher",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "butcher",
+    "quickNotes": "Slaughters animals, breaks carcasses into useful cuts, preserves meat, and sells flesh to households or kitch…",
+    "description": "<p>Slaughters animals, breaks carcasses into useful cuts, preserves meat, and sells flesh to households or kitchens.</p><p><strong>Attribute:</strong> Strength · <strong>Skills:</strong> Butchering (Gathering), Field Dressing (Gathering), Skinning (Gathering)</p><p><strong>Wages:</strong> N 20.16 / B 28 / E 43.4 / M 64.4 IP/day</p><p><strong>Tools:</strong> A: Cleaver, butcher knife, meat hooks; B: Bone saw, whetstone, salting tub</p>",
+    "attribute": "str",
+    "subSkills": [
+      {
+        "category": "gathering",
+        "name": "Butchering"
+      },
+      {
+        "category": "gathering",
+        "name": "Field Dressing"
+      },
+      {
+        "category": "gathering",
+        "name": "Skinning"
+      }
+    ],
+    "skills": "Butchering (Gathering), Field Dressing (Gathering), Skinning (Gathering)",
+    "competency": "base",
+    "wages": {
+      "novice": 20.16,
+      "base": 28.0,
+      "expert": 43.4,
+      "master": 64.4
+    },
+    "toolsA": "Cleaver, butcher knife, meat hooks",
+    "toolsB": "Bone saw, whetstone, salting tub",
+    "toolChoice": "a",
+    "wage": "N 20.16 / B 28 / E 43.4 / M 64.4 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 17,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

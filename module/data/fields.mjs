@@ -37,7 +37,9 @@ export const grantField = () => obj({
   uuid: str(""),
   name: str(""),
   level: int(1, { min: 0 }),
-  optional: bool(false)
+  optional: bool(false),
+  /** Name of the earlier granted feature this one replaces (blank = automatic: "Name II" replaces "Name I"). */
+  replaces: str("")
 });
 
 /** Per-damage-type numeric map with all configured damage types. */

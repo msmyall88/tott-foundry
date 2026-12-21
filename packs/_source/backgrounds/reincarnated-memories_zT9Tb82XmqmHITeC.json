@@ -1,0 +1,42 @@
+{
+  "_id": "zT9Tb82XmqmHITeC",
+  "_key": "!items!zT9Tb82XmqmHITeC",
+  "name": "Reincarnated Memories",
+  "type": "feature",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "reincarnated-memories",
+    "quickNotes": "Once per day you may recall information related to your previous self, that may or may not be relevant to the…",
+    "description": "<p>Once per day you may recall information related to your previous self, that may or may not be relevant to the situation at hand.</p>",
+    "featureType": "background",
+    "category": "Reincarnated One",
+    "durationText": "Permanent",
+    "activationMode": "limited",
+    "uses": {
+      "value": 1,
+      "max": "1",
+      "per": "day"
+    },
+    "activation": {
+      "type": "special",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "eJgvnfsxV7bfSdvK",
+  "sort": 50,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

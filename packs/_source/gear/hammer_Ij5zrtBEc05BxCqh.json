@@ -1,0 +1,40 @@
+{
+  "_id": "Ij5zrtBEc05BxCqh",
+  "_key": "!items!Ij5zrtBEc05BxCqh",
+  "name": "Hammer",
+  "type": "equipment",
+  "img": "icons/svg/net.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "hammer",
+    "quickNotes": "Drives pitons, stakes, wedges, and nails.",
+    "description": "<p>Drives pitons, stakes, wedges, and nails. General repair and construction.</p><p><em>Climbing &amp; Rigging, Repair &amp; Maintenance</em> · Listed price: 19 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 19.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "2UPMfHGBVnl0GDgp",
+  "sort": 24,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

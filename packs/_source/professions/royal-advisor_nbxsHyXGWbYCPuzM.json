@@ -1,0 +1,55 @@
+{
+  "_id": "nbxsHyXGWbYCPuzM",
+  "_key": "!items!nbxsHyXGWbYCPuzM",
+  "name": "Royal Advisor",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "royal-advisor",
+    "quickNotes": "Counsels a monarch or ruling household on politics, administration, diplomacy, risk, and matters affecting th…",
+    "description": "<p>Counsels a monarch or ruling household on politics, administration, diplomacy, risk, and matters affecting the realm.</p><p><strong>Attribute:</strong> Wisdom · <strong>Skills:</strong> Politics (Knowledge), Diplomacy (Social), Analysis (Academics)</p><p><strong>Wages:</strong> N 81 / B 180 / E 360 / M 720 IP/day</p><p><strong>Tools:</strong> A: Correspondence case, seal, ledgers; B: Maps, wax tablets, reference documents</p>",
+    "attribute": "wis",
+    "subSkills": [
+      {
+        "category": "knowledge",
+        "name": "Politics"
+      },
+      {
+        "category": "social",
+        "name": "Diplomacy"
+      },
+      {
+        "category": "academics",
+        "name": "Analysis"
+      }
+    ],
+    "skills": "Politics (Knowledge), Diplomacy (Social), Analysis (Academics)",
+    "competency": "base",
+    "wages": {
+      "novice": 81.0,
+      "base": 180.0,
+      "expert": 360.0,
+      "master": 720.0
+    },
+    "toolsA": "Correspondence case, seal, ledgers",
+    "toolsB": "Maps, wax tablets, reference documents",
+    "toolChoice": "a",
+    "wage": "N 81 / B 180 / E 360 / M 720 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 77,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

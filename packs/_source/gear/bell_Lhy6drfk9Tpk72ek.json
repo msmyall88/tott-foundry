@@ -1,0 +1,40 @@
+{
+  "_id": "Lhy6drfk9Tpk72ek",
+  "_key": "!items!Lhy6drfk9Tpk72ek",
+  "name": "Bell",
+  "type": "equipment",
+  "img": "icons/svg/sound.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "bell",
+    "quickNotes": "Simple audible signal or improvised alarm.",
+    "description": "<p>Simple audible signal or improvised alarm.</p><p><em>Signaling &amp; Communication</em> · Listed price: 20 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 20.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "object",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "stnHQ1ylhI7FNb79",
+  "sort": 125,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

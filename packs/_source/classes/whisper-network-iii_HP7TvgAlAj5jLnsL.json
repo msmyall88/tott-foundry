@@ -1,0 +1,49 @@
+{
+  "_id": "HP7TvgAlAj5jLnsL",
+  "_key": "!items!HP7TvgAlAj5jLnsL",
+  "name": "Whisper Network III",
+  "type": "feature",
+  "img": "systems/tott/assets/attributes/influence.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "whisper-network-iii",
+    "quickNotes": "Spend Influence after a successful Social Check to learn one useful rumor. (Learn three useful rumors)",
+    "description": "<p>Learn three useful rumors.</p><p><em>Upgrades Whisper Network II:</em> Spend Influence after a successful Social Check to learn one useful rumor. Learn two useful rumors.</p>",
+    "featureType": "class",
+    "category": "Courtier",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Courtier 10",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Courtier: 10"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "QXqZt5r39pJUBt50",
+  "sort": 100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

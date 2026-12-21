@@ -1,0 +1,55 @@
+{
+  "_id": "0Bi1bChvMiexchHd",
+  "_key": "!items!0Bi1bChvMiexchHd",
+  "name": "Drover",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "drover",
+    "quickNotes": "Drives cattle, sheep, pigs, or other livestock over roads to markets, pastures, or ports.",
+    "description": "<p>Drives cattle, sheep, pigs, or other livestock over roads to markets, pastures, or ports.</p><p><strong>Attribute:</strong> Constitution · <strong>Skills:</strong> Animal Handling (Survival), Riding (Personal), Tracking (Survival)</p><p><strong>Wages:</strong> N 17.16 / B 22 / E 28.6 / M 37.4 IP/day</p><p><strong>Tools:</strong> A: Lead rope, grooming brush, whistle; B: Feed pouch, salve kit, halter</p>",
+    "attribute": "con",
+    "subSkills": [
+      {
+        "category": "survival",
+        "name": "Animal Handling"
+      },
+      {
+        "category": "personal",
+        "name": "Riding"
+      },
+      {
+        "category": "survival",
+        "name": "Tracking"
+      }
+    ],
+    "skills": "Animal Handling (Survival), Riding (Personal), Tracking (Survival)",
+    "competency": "base",
+    "wages": {
+      "novice": 17.16,
+      "base": 22.0,
+      "expert": 28.6,
+      "master": 37.4
+    },
+    "toolsA": "Lead rope, grooming brush, whistle",
+    "toolsB": "Feed pouch, salve kit, halter",
+    "toolChoice": "a",
+    "wage": "N 17.16 / B 22 / E 28.6 / M 37.4 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 30,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "_id": "O3XUHsbvEQ0tcNsz",
+  "_key": "!items!O3XUHsbvEQ0tcNsz",
+  "name": "Heat Hardened",
+  "type": "feature",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "heat-hardened",
+    "quickNotes": "Saving throws against the effects of hot weather are made with a +4 bonus.",
+    "description": "<p>Saving throws against the effects of hot weather are made with a +4 bonus.</p>",
+    "featureType": "feat",
+    "category": "General",
+    "xpCost": 100,
+    "requirements": {
+      "text": "",
+      "mode": "any",
+      "enforce": false,
+      "list": []
+    },
+    "durationText": "Permanent",
+    "modifiers": [
+      {
+        "label": "Heat Hardened (vs. hot weather)",
+        "target": "save",
+        "type": "bonus",
+        "value": "4",
+        "optional": true,
+        "enabled": true
+      }
+    ],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "VBl2yunYtNZMbA9Q",
+  "sort": 66,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

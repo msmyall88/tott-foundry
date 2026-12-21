@@ -1,0 +1,39 @@
+{
+  "_id": "qvTY9jPBIXCYrOKD",
+  "_key": "!items!qvTY9jPBIXCYrOKD",
+  "name": "Attention-Deficit Disorder (ADD)",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "attention-deficit-disorder-add",
+    "quickNotes": "You have disadvantage on concentration saving throws.",
+    "description": "<p><strong>Category:</strong> Developmental Disorder</p><h3>Negative</h3><ul><li>You have disadvantage on concentration saving throws.</li><li>At the beginning of each round you hold a held action roll 1d10, if the result is 1 you lose the held action.</li><li>At the end of each turn if you are holding concentration, you must roll a 1d10, if the result is 1 you lose concentration.</li><li>Whenever you perform a prolonged task taking 1 hour or more, you make the roll with disadvantage.</li></ul>",
+    "featureType": "flaw",
+    "category": "Developmental Disorder",
+    "positive": "",
+    "negative": "• You have disadvantage on concentration saving throws. • At the beginning of each round you hold a held action roll 1d10, if the result is 1 you lose the held action. • At the end of each turn if you are holding concentration, you must roll a 1d10, if the result is 1 you lose concentration. • Whenever you perform a prolonged task taking 1 hour or more, you make the roll with disadvantage.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "vnXjUhYsiA5KvtS5",
+  "sort": 6,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "_id": "0HtdkpYUFE7CG2on",
+  "_key": "!items!0HtdkpYUFE7CG2on",
+  "name": "Spy",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "spy",
+    "quickNotes": "Gathers secrets through disguise, bribery, observation, infiltration, theft, or coded communication.",
+    "description": "<p>Gathers secrets through disguise, bribery, observation, infiltration, theft, or coded communication.</p><p><strong>Attribute:</strong> Charisma · <strong>Skills:</strong> Espionage (Covert), Disguise (Covert), Counter-Surveillance (Covert)</p><p><strong>Wages:</strong> N 40.5 / B 90 / E 198 / M 405 IP/day</p><p><strong>Tools:</strong> A: Disguise kit, coded notes, concealment tools; B: Lockpicks, wax impressions, hidden purse</p>",
+    "attribute": "cha",
+    "subSkills": [
+      {
+        "category": "covert",
+        "name": "Espionage"
+      },
+      {
+        "category": "covert",
+        "name": "Disguise"
+      },
+      {
+        "category": "covert",
+        "name": "Counter-Surveillance"
+      }
+    ],
+    "skills": "Espionage (Covert), Disguise (Covert), Counter-Surveillance (Covert)",
+    "competency": "base",
+    "wages": {
+      "novice": 40.5,
+      "base": 90.0,
+      "expert": 198.0,
+      "master": 405.0
+    },
+    "toolsA": "Disguise kit, coded notes, concealment tools",
+    "toolsB": "Lockpicks, wax impressions, hidden purse",
+    "toolChoice": "a",
+    "wage": "N 40.5 / B 90 / E 198 / M 405 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 86,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

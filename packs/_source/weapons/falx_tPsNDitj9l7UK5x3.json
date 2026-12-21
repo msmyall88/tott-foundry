@@ -3,16 +3,18 @@
   "_key": "!items!tPsNDitj9l7UK5x3",
   "name": "Falx",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/tott/assets/equipment/katana.webp",
   "system": {
-    "description": "<p><em>Curved Swords</em></p>",
     "source": "ToTT Players Guide",
     "identifier": "falx",
+    "quickNotes": "3d4 Slashing · Deadly, Exotic, Lethal",
+    "description": "<p><em>Curved Swords</em></p>",
     "quantity": 1,
     "weight": 3.0,
     "value": 465,
     "location": "carried",
     "craftLevel": "common",
+    "identified": true,
     "durability": 15,
     "hp": {
       "value": 36,
@@ -46,10 +48,14 @@
       "Lethal"
     ],
     "notes": "",
-    "acTarget": "gac"
+    "range": {
+      "normal": 0,
+      "long": 0,
+      "reach": 5
+    }
   },
   "effects": [],
-  "folder": "KKR9xtGbgAvS2JOk",
+  "folder": "3eFnz0vxm9BeRV25",
   "sort": 23,
   "ownership": {
     "default": 0
@@ -58,7 +64,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

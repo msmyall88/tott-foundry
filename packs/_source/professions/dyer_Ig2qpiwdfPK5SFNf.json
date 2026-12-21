@@ -1,0 +1,55 @@
+{
+  "_id": "Ig2qpiwdfPK5SFNf",
+  "_key": "!items!Ig2qpiwdfPK5SFNf",
+  "name": "Dyer",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "dyer",
+    "quickNotes": "Colors cloth, yarn, or leather using plants, minerals, mordants, vats, and careful timing.",
+    "description": "<p>Colors cloth, yarn, or leather using plants, minerals, mordants, vats, and careful timing.</p><p><strong>Attribute:</strong> Wisdom · <strong>Skills:</strong> Dying (Crafting), Appraise (Mercantile), Hygiene (Personal)</p><p><strong>Wages:</strong> N 20.16 / B 28 / E 43.4 / M 64.4 IP/day</p><p><strong>Tools:</strong> A: Dye vats, stirring rods, gloves; B: Mordant jars, drying line, measuring cups</p>",
+    "attribute": "wis",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Dying"
+      },
+      {
+        "category": "mercantile",
+        "name": "Appraise"
+      },
+      {
+        "category": "personal",
+        "name": "Hygiene"
+      }
+    ],
+    "skills": "Dying (Crafting), Appraise (Mercantile), Hygiene (Personal)",
+    "competency": "base",
+    "wages": {
+      "novice": 20.16,
+      "base": 28.0,
+      "expert": 43.4,
+      "master": 64.4
+    },
+    "toolsA": "Dye vats, stirring rods, gloves",
+    "toolsB": "Mordant jars, drying line, measuring cups",
+    "toolChoice": "a",
+    "wage": "N 20.16 / B 28 / E 43.4 / M 64.4 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 31,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

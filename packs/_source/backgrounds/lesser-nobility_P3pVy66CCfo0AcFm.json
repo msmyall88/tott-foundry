@@ -1,0 +1,42 @@
+{
+  "_id": "P3pVy66CCfo0AcFm",
+  "_key": "!items!P3pVy66CCfo0AcFm",
+  "name": "Lesser Nobility",
+  "type": "feature",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "lesser-nobility",
+    "quickNotes": "When dealing with a noble whom you are attempting to subvert consequences with, you are granted a +1d4 bonus…",
+    "description": "<p>When dealing with a noble whom you are attempting to subvert consequences with, you are granted a +1d4 bonus towards skill checks. Usable a number of times per day equal to your Charisma modifier, minimum of one.</p>",
+    "featureType": "background",
+    "category": "Fallen Nobility",
+    "durationText": "Permanent",
+    "activationMode": "limited",
+    "uses": {
+      "value": 1,
+      "max": "max(1, @cha)",
+      "per": "day"
+    },
+    "activation": {
+      "type": "special",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "eJgvnfsxV7bfSdvK",
+  "sort": 28,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

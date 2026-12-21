@@ -1,0 +1,51 @@
+{
+  "_id": "dW888JpLMoiEBFvI",
+  "_key": "!items!dW888JpLMoiEBFvI",
+  "name": "Linguist",
+  "type": "feature",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "linguist",
+    "quickNotes": "Grants you access to an additional language.",
+    "description": "<p>Grants you access to an additional language.</p>",
+    "featureType": "feat",
+    "category": "General, Ability, Roleplay",
+    "xpCost": 100,
+    "requirements": {
+      "text": "Languages 2+",
+      "mode": "any",
+      "enforce": false,
+      "list": [
+        {
+          "type": "custom",
+          "key": "",
+          "value": "Languages 2+"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "taDgLd4BsUnjEhMe",
+  "sort": 81,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

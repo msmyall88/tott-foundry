@@ -1,0 +1,55 @@
+{
+  "_id": "v5Oj49p9vWtjV1h8",
+  "_key": "!items!v5Oj49p9vWtjV1h8",
+  "name": "Armourer",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "armourer",
+    "quickNotes": "Makes, fits, repairs, cleans, and modifies mail, helmets, plates, straps, and padding.",
+    "description": "<p>Makes, fits, repairs, cleans, and modifies mail, helmets, plates, straps, and padding.</p><p><strong>Attribute:</strong> Dexterity · <strong>Skills:</strong> Armor Smithing (Crafting), Blacksmithing (Crafting), Metallurgy (Crafting)</p><p><strong>Wages:</strong> N 41.25 / B 55 / E 90.75 / M 143 IP/day</p><p><strong>Tools:</strong> A: Forge hammer, tongs, anvil tools; B: Files, chisels, punches, quench gear</p>",
+    "attribute": "dex",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Armor Smithing"
+      },
+      {
+        "category": "crafting",
+        "name": "Blacksmithing"
+      },
+      {
+        "category": "crafting",
+        "name": "Metallurgy"
+      }
+    ],
+    "skills": "Armor Smithing (Crafting), Blacksmithing (Crafting), Metallurgy (Crafting)",
+    "competency": "base",
+    "wages": {
+      "novice": 41.25,
+      "base": 55.0,
+      "expert": 90.75,
+      "master": 143.0
+    },
+    "toolsA": "Forge hammer, tongs, anvil tools",
+    "toolsB": "Files, chisels, punches, quench gear",
+    "toolChoice": "a",
+    "wage": "N 41.25 / B 55 / E 90.75 / M 143 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

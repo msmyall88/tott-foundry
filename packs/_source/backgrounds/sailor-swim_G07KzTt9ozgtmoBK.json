@@ -1,0 +1,42 @@
+{
+  "_id": "G07KzTt9ozgtmoBK",
+  "_key": "!items!G07KzTt9ozgtmoBK",
+  "name": "Sailor Swim",
+  "type": "feature",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "sailor-swim",
+    "quickNotes": "When swimming through water you can forgo a skill check made to swim, and instead move your full movement.",
+    "description": "<p>When swimming through water you can forgo a skill check made to swim, and instead move your full movement. Usable a number of times per day equal to your Dexterity modifier, minimum of one.</p>",
+    "featureType": "background",
+    "category": "Sailor",
+    "durationText": "Permanent",
+    "activationMode": "limited",
+    "uses": {
+      "value": 1,
+      "max": "max(1, @dex)",
+      "per": "day"
+    },
+    "activation": {
+      "type": "special",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "eJgvnfsxV7bfSdvK",
+  "sort": 57,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

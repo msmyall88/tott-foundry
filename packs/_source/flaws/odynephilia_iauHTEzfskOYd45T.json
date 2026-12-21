@@ -1,0 +1,39 @@
+{
+  "_id": "iauHTEzfskOYd45T",
+  "_key": "!items!iauHTEzfskOYd45T",
+  "name": "Odynephilia",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "odynephilia",
+    "quickNotes": "Saving throws made to prevent or reduce damage are made with disadvantage.",
+    "description": "<p><strong>Category:</strong> Philia</p><h3>Negative</h3><ul><li>Saving throws made to prevent or reduce damage are made with disadvantage.</li><li>You cannot perform a short rest, unless you lost hit-points or received an injury that day.</li><li>You gain only half the benefits from a long rest if you have not lost hit-points greater than your constitution score that day.</li><li>Damaging effects from those who have charmed you, no longer break the charm effect.</li></ul><h3>Positive / Recovery</h3><p>• While charmed you are granted damage protection 1 to all damage sources. • Damage rolls made against you are made with advantage.</p>",
+    "featureType": "flaw",
+    "category": "Philia",
+    "positive": "• While charmed you are granted damage protection 1 to all damage sources. • Damage rolls made against you are made with advantage.",
+    "negative": "• Saving throws made to prevent or reduce damage are made with disadvantage. • You cannot perform a short rest, unless you lost hit-points or received an injury that day. • You gain only half the benefits from a long rest if you have not lost hit-points greater than your constitution score that day. • Damaging effects from those who have charmed you, no longer break the charm effect.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "8sFStLeET3g1q2bJ",
+  "sort": 43,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

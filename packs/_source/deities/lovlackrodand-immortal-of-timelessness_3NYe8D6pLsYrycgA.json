@@ -1,0 +1,34 @@
+{
+  "_id": "3NYe8D6pLsYrycgA",
+  "_key": "!items!3NYe8D6pLsYrycgA",
+  "name": "Lovlackrodand, Immortal of Timelessness",
+  "type": "faction",
+  "img": "icons/svg/temple.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "lovlackrodand-immortal-of-timelessness",
+    "quickNotes": "Ancient, Eternity, Immortality, Indifference, Memory, Time",
+    "description": "<p><strong>Chosen Skills:</strong> Crafting — Alchemy, Pottery; Knowledge — Eschatology; Magical — Ritual, Vision Quest.</p><p><strong>Chosen Weapons:</strong> Ida; Javelin.</p><p><strong>Holy Symbol:</strong> A cracked turtle shell.</p><p><strong>Domains:</strong> Ancient, Eternity, Immortality, Indifference, Memory, Time.</p><p><strong>Dogma:</strong> Endurance is older than urgency. Followers honor timelessness, protection, silence, weather, and survival, outlasting danger rather than wasting strength against every passing threat.</p>",
+    "factionType": "religious",
+    "deity": "Lovlackrodand, Immortal of Timelessness",
+    "domains": "Ancient, Eternity, Immortality, Indifference, Memory, Time",
+    "headquarters": "",
+    "leader": "Lovlackrodand, Immortal of Timelessness",
+    "member": false
+  },
+  "effects": [],
+  "folder": "sPLb4N22vZfRfwEY",
+  "sort": 18,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

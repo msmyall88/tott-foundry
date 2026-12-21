@@ -1,0 +1,55 @@
+{
+  "_id": "9smfIB9OftG2VY58",
+  "_key": "!items!9smfIB9OftG2VY58",
+  "name": "Leatherworker",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "leatherworker",
+    "quickNotes": "Cuts, stitches, shapes, dyes, and repairs leather goods such as bags, belts, cases, straps, and gear.",
+    "description": "<p>Cuts, stitches, shapes, dyes, and repairs leather goods such as bags, belts, cases, straps, and gear.</p><p><strong>Attribute:</strong> Dexterity · <strong>Skills:</strong> Leather Working (Crafting), Tanning (Crafting), Sewing (Crafting)</p><p><strong>Wages:</strong> N 20.16 / B 28 / E 43.4 / M 64.4 IP/day</p><p><strong>Tools:</strong> A: Leather knife, awl, needles; B: Edge beveler, punch, waxed thread</p>",
+    "attribute": "dex",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Leather Working"
+      },
+      {
+        "category": "crafting",
+        "name": "Tanning"
+      },
+      {
+        "category": "crafting",
+        "name": "Sewing"
+      }
+    ],
+    "skills": "Leather Working (Crafting), Tanning (Crafting), Sewing (Crafting)",
+    "competency": "base",
+    "wages": {
+      "novice": 20.16,
+      "base": 28.0,
+      "expert": 43.4,
+      "master": 64.4
+    },
+    "toolsA": "Leather knife, awl, needles",
+    "toolsB": "Edge beveler, punch, waxed thread",
+    "toolChoice": "a",
+    "wage": "N 20.16 / B 28 / E 43.4 / M 64.4 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 53,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

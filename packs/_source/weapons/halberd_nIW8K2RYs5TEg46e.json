@@ -3,16 +3,18 @@
   "_key": "!items!nIW8K2RYs5TEg46e",
   "name": "Halberd",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/tott/assets/equipment/polearm.webp",
   "system": {
-    "description": "<p><em>Polearms</em></p>",
     "source": "ToTT Players Guide",
     "identifier": "halberd",
+    "quickNotes": "2d6 Slashing · Heavy, Reach",
+    "description": "<p><em>Polearms</em></p>",
     "quantity": 1,
     "weight": 6.8,
     "value": 423,
     "location": "carried",
     "craftLevel": "common",
+    "identified": true,
     "durability": 19,
     "hp": {
       "value": 81,
@@ -45,10 +47,14 @@
       "Reach"
     ],
     "notes": "",
-    "acTarget": "gac"
+    "range": {
+      "normal": 0,
+      "long": 0,
+      "reach": 5
+    }
   },
   "effects": [],
-  "folder": "Vwa18wixnwxoW6TW",
+  "folder": "272dIFN9PTdifg8K",
   "sort": 53,
   "ownership": {
     "default": 0
@@ -57,7 +63,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

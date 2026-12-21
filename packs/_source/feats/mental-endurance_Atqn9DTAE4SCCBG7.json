@@ -1,0 +1,56 @@
+{
+  "_id": "Atqn9DTAE4SCCBG7",
+  "_key": "!items!Atqn9DTAE4SCCBG7",
+  "name": "Mental Endurance",
+  "type": "feature",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "mental-endurance",
+    "quickNotes": "You may go twice as long without sleep before suffering the fatigue or exhaustion damage.",
+    "description": "<p>You may go twice as long without sleep before suffering the fatigue or exhaustion damage.</p>",
+    "featureType": "feat",
+    "category": "General",
+    "xpCost": 300,
+    "requirements": {
+      "text": "Endurance 16+ or Psyche 16+",
+      "mode": "any",
+      "enforce": true,
+      "list": [
+        {
+          "type": "comp",
+          "key": "end",
+          "value": "16"
+        },
+        {
+          "type": "comp",
+          "key": "psy",
+          "value": "16"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "VBl2yunYtNZMbA9Q",
+  "sort": 88,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

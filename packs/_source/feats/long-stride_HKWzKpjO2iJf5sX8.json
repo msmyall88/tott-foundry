@@ -1,0 +1,56 @@
+{
+  "_id": "HKWzKpjO2iJf5sX8",
+  "_key": "!items!HKWzKpjO2iJf5sX8",
+  "name": "Long Stride",
+  "type": "feature",
+  "img": "icons/svg/combat.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "long-stride",
+    "quickNotes": "When expending all of your movement to move in a straight line, you may move an additional 10ft to continue t…",
+    "description": "<p>When expending all of your movement to move in a straight line, you may move an additional 10ft to continue the straight line.</p>",
+    "featureType": "feat",
+    "category": "General, Combat",
+    "xpCost": 500,
+    "requirements": {
+      "text": "Dexterity 16+ or Agility 16+",
+      "mode": "any",
+      "enforce": true,
+      "list": [
+        {
+          "type": "attr",
+          "key": "dex",
+          "value": "16"
+        },
+        {
+          "type": "comp",
+          "key": "agi",
+          "value": "16"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "pzOzJdnc9J0bHQoE",
+  "sort": 83,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -3,16 +3,18 @@
   "_key": "!items!kxdVBab5HTyLZCFE",
   "name": "Tessen",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/tott/assets/equipment/fist.webp",
   "system": {
-    "description": "<p><em>Fist Weapons</em></p>",
     "source": "ToTT Players Guide",
     "identifier": "tessen",
+    "quickNotes": "1d3 Bludgeon · Concealed, Exotic, Guard, Light",
+    "description": "<p><em>Fist Weapons</em></p>",
     "quantity": 1,
     "weight": 1.5,
     "value": 114,
     "location": "carried",
     "craftLevel": "common",
+    "identified": true,
     "durability": 4,
     "hp": {
       "value": 5,
@@ -47,10 +49,14 @@
       "Light"
     ],
     "notes": "",
-    "acTarget": "gac"
+    "range": {
+      "normal": 0,
+      "long": 0,
+      "reach": 5
+    }
   },
   "effects": [],
-  "folder": "9Mv0MSHExjePMM6H",
+  "folder": "FKDGrAxtZkO0rhaU",
   "sort": 43,
   "ownership": {
     "default": 0
@@ -59,7 +65,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

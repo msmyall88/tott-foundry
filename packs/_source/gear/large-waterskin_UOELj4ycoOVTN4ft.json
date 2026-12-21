@@ -1,0 +1,40 @@
+{
+  "_id": "UOELj4ycoOVTN4ft",
+  "_key": "!items!UOELj4ycoOVTN4ft",
+  "name": "Large Waterskin",
+  "type": "equipment",
+  "img": "icons/svg/barrel.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "large-waterskin",
+    "quickNotes": "Larger portable water reserve.",
+    "description": "<p>Larger portable water reserve.</p><p><em>Water &amp; Liquids</em> · Listed price: 21 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 21.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "container",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "EreONTU1t9Ibry0T",
+  "sort": 143,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

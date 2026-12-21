@@ -1,0 +1,55 @@
+{
+  "_id": "Pi0D7wxZNVyz7yc6",
+  "_key": "!items!Pi0D7wxZNVyz7yc6",
+  "name": "Winemaker",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "winemaker",
+    "quickNotes": "Ferments grapes or fruit into wine and manages pressing, aging, casks, cleanliness, and storage.",
+    "description": "<p>Ferments grapes or fruit into wine and manages pressing, aging, casks, cleanliness, and storage.</p><p><strong>Attribute:</strong> Wisdom · <strong>Skills:</strong> Vinting (Crafting), Taste (Sensory), Brewer (Crafting)</p><p><strong>Wages:</strong> N 25.2 / B 35 / E 54.25 / M 80.5 IP/day</p><p><strong>Tools:</strong> A: Press tools, fermentation cask, hydrometer-like gauge; B: Tasting cup, siphon, barrel tools</p>",
+    "attribute": "wis",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Vinting"
+      },
+      {
+        "category": "sensory",
+        "name": "Taste"
+      },
+      {
+        "category": "crafting",
+        "name": "Brewer"
+      }
+    ],
+    "skills": "Vinting (Crafting), Taste (Sensory), Brewer (Crafting)",
+    "competency": "base",
+    "wages": {
+      "novice": 25.2,
+      "base": 35.0,
+      "expert": 54.25,
+      "master": 80.5
+    },
+    "toolsA": "Press tools, fermentation cask, hydrometer-like gauge",
+    "toolsB": "Tasting cup, siphon, barrel tools",
+    "toolChoice": "a",
+    "wage": "N 25.2 / B 35 / E 54.25 / M 80.5 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 98,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

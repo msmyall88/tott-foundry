@@ -1,0 +1,55 @@
+{
+  "_id": "xN0LwKWW0i8c7umL",
+  "_key": "!items!xN0LwKWW0i8c7umL",
+  "name": "Guard",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "guard",
+    "quickNotes": "Watches gates, walls, warehouses, prisoners, caravans, or private property and deters trouble by presence and…",
+    "description": "<p>Watches gates, walls, warehouses, prisoners, caravans, or private property and deters trouble by presence and force.</p><p><strong>Attribute:</strong> Perception · <strong>Skills:</strong> Guard (Combat), Awareness (Sensory), Intimidation (Social)</p><p><strong>Wages:</strong> N 18 / B 24 / E 34.8 / M 48 IP/day</p><p><strong>Tools:</strong> A: Weapon, lantern, whistle; B: Manacles, shield, watch ledger</p>",
+    "attribute": "per",
+    "subSkills": [
+      {
+        "category": "combat",
+        "name": "Guard"
+      },
+      {
+        "category": "sensory",
+        "name": "Awareness"
+      },
+      {
+        "category": "social",
+        "name": "Intimidation"
+      }
+    ],
+    "skills": "Guard (Combat), Awareness (Sensory), Intimidation (Social)",
+    "competency": "base",
+    "wages": {
+      "novice": 18.0,
+      "base": 24.0,
+      "expert": 34.8,
+      "master": 48.0
+    },
+    "toolsA": "Weapon, lantern, whistle",
+    "toolsB": "Manacles, shield, watch ledger",
+    "toolChoice": "a",
+    "wage": "N 18 / B 24 / E 34.8 / M 48 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 43,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

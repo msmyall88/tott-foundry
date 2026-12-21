@@ -1,0 +1,55 @@
+{
+  "_id": "uaOW9zeG9NtRU2Rd",
+  "_key": "!items!uaOW9zeG9NtRU2Rd",
+  "name": "Scholar",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "scholar",
+    "quickNotes": "Studies texts, languages, history, law, theology, or natural philosophy and preserves useful knowledge.",
+    "description": "<p>Studies texts, languages, history, law, theology, or natural philosophy and preserves useful knowledge.</p><p><strong>Attribute:</strong> Wisdom · <strong>Skills:</strong> Study (Academics), Archivist (Academics), Analysis (Academics)</p><p><strong>Wages:</strong> N 27 / B 45 / E 83.25 / M 144 IP/day</p><p><strong>Tools:</strong> A: Quills, ink, parchment; B: Wax tablets, reference texts, ruler</p>",
+    "attribute": "wis",
+    "subSkills": [
+      {
+        "category": "academics",
+        "name": "Study"
+      },
+      {
+        "category": "academics",
+        "name": "Archivist"
+      },
+      {
+        "category": "academics",
+        "name": "Analysis"
+      }
+    ],
+    "skills": "Study (Academics), Archivist (Academics), Analysis (Academics)",
+    "competency": "base",
+    "wages": {
+      "novice": 27.0,
+      "base": 45.0,
+      "expert": 83.25,
+      "master": 144.0
+    },
+    "toolsA": "Quills, ink, parchment",
+    "toolsB": "Wax tablets, reference texts, ruler",
+    "toolChoice": "a",
+    "wage": "N 27 / B 45 / E 83.25 / M 144 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 80,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "_id": "HgNezSZ0tQanVvlz",
+  "_key": "!items!HgNezSZ0tQanVvlz",
+  "name": "Campfire Recovery",
+  "type": "feature",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "campfire-recovery",
+    "quickNotes": "You are no longer limited to expending one hit-die during short rests, you may expend up to three.",
+    "description": "<p>You are no longer limited to expending one hit-die during short rests, you may expend up to three.</p>",
+    "featureType": "feat",
+    "category": "Ability, General, Roleplay",
+    "xpCost": 500,
+    "requirements": {
+      "text": "",
+      "mode": "any",
+      "enforce": false,
+      "list": []
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "taDgLd4BsUnjEhMe",
+  "sort": 20,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

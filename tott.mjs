@@ -22,6 +22,9 @@ import TotTStructureSheet from "./module/sheets/structure-sheet.mjs";
 import TotTItemSheet from "./module/sheets/item-sheet.mjs";
 import RollDialog from "./module/apps/roll-dialog.mjs";
 import AttributeGenerator from "./module/apps/attribute-generator.mjs";
+import CompendiumBrowser from "./module/apps/compendium-browser.mjs";
+import { onRenderEffectConfig } from "./module/helpers/effect-keys.mjs";
+import { CONDITION_TEXT } from "./module/data/condition-text.mjs";
 
 /* -------------------------------------------- */
 /*  Init                                        */
@@ -33,7 +36,8 @@ Hooks.once("init", () => {
 
   game.tott = {
     config: TOTT,
-    TotTRoll, TotTDie, RollDialog, AttributeGenerator,
+    TotTRoll, TotTDie, RollDialog, AttributeGenerator, CompendiumBrowser,
+    openBrowser: (options) => CompendiumBrowser.open(options),
     compileFormula, performRoll, quickRoll, postRollCard, postInfoCard,
     rollItemMacro
   };
@@ -55,7 +59,8 @@ Hooks.once("init", () => {
   Object.assign(CONFIG.Item.dataModels, {
     race: itemModels.RaceData, class: itemModels.ClassData, background: itemModels.BackgroundData, profession: itemModels.ProfessionData,
     weapon: itemModels.WeaponData, armor: itemModels.ArmorData, equipment: itemModels.EquipmentData, feature: itemModels.FeatureData,
-    maneuver: itemModels.ManeuverData, spell: itemModels.SpellData, ability: itemModels.AbilityData, faction: itemModels.FactionData
+    maneuver: itemModels.ManeuverData, spell: itemModels.SpellData, ability: itemModels.AbilityData, faction: itemModels.FactionData,
+    material: itemModels.MaterialData
   });
 
   // Trackable attributes for token bars
@@ -75,11 +80,14 @@ Hooks.once("init", () => {
   CONFIG.Dice.terms.d = TotTDie;
   CONFIG.Dice.rolls = [TotTRoll, ...CONFIG.Dice.rolls.filter(r => r !== TotTRoll)];
 
-  // Conditions as status effects
-  CONFIG.statusEffects = Object.entries(TOTT.conditions).map(([id, c]) => ({ id, name: c.name, img: c.img, description: c.desc ?? "" }));
+  // Conditions: Foundry's default status effects are replaced entirely by the ToTT condition catalogue (Chapter 21.1).
+  CONFIG.statusEffects = Object.entries(TOTT.conditions).map(([id, c]) => ({
+    id, name: c.name, img: c.img, description: `<p><strong>${c.desc ?? ""}</strong></p>${CONDITION_TEXT[id]?.html ?? ""}`
+  }));
   CONFIG.specialStatusEffects.DEFEATED = "dead";
-  CONFIG.specialStatusEffects.INVISIBLE = "invisible";
   CONFIG.specialStatusEffects.BLIND = "blinded";
+  // ToTT has no Invisible / Flying / Burrowing / Hovering conditions; point them at ids that do not exist.
+  for (const k of ["INVISIBLE", "FLY", "BURROW", "HOVER"]) if (k in CONFIG.specialStatusEffects) CONFIG.specialStatusEffects[k] = `tott-none-${k.toLowerCase()}`;
 
   // Sheets
   const DSC = foundry.applications.apps.DocumentSheetConfig;
@@ -109,6 +117,22 @@ Hooks.once("ready", () => {
 });
 
 Hooks.on("renderChatMessageHTML", (message, html) => onRenderChatMessage(message, html));
+
+/** Active Effect attribute-key autocomplete. */
+Hooks.on("renderActiveEffectConfig", (app, html) => onRenderEffectConfig(app, html));
+
+/** Compendium Browser button in the Compendium and Items sidebars. */
+for (const hook of ["renderCompendiumDirectory", "renderItemDirectory"]) Hooks.on(hook, (app, html) => {
+  const root = html instanceof HTMLElement ? html : html?.[0];
+  if (!root || root.querySelector(".tott-browser-button")) return;
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "tott-browser-button";
+  btn.innerHTML = `<i class="fa-solid fa-magnifying-glass"></i> ${game.i18n.localize("TOTT.Browser.Title")}`;
+  btn.addEventListener("click", () => CompendiumBrowser.open());
+  const target = root.querySelector(".header-actions, .directory-header") ?? root;
+  target.append(btn);
+});
 
 /** Drag an owned item to the hotbar to create a "use item" macro. */
 Hooks.on("hotbarDrop", (bar, data, slot) => {
@@ -155,12 +179,12 @@ async function rollItemMacro(uuidOrName) {
 function preloadTemplates() {
   const base = "systems/tott/templates";
   const parts = [
-    "actor/parts/header", "actor/parts/tabs", "actor/parts/item-row", "actor/parts/overview", "actor/parts/attributes",
+    "actor/parts/header", "actor/parts/tabs", "actor/parts/item-row", "actor/parts/item-table", "actor/parts/overview", "actor/parts/attributes",
     "actor/parts/combat", "actor/parts/skills", "actor/parts/powers", "actor/parts/equipment", "actor/parts/character",
     "actor/parts/roleplay", "actor/parts/advancement", "actor/parts/effects", "actor/parts/npc", "actor/parts/mount", "actor/structure",
     "item/header", "item/description", "item/details", "item/modifiers", "item/effects",
     "item/parts/physical", "item/parts/damage", "item/parts/activation", "item/parts/resolution",
-    "apps/roll-dialog", "apps/attribute-generator", "chat/roll-card"
+    "item/crafting", "item/parts/extra-actions", "item/parts/subskills", "item/parts/skill-choices", "apps/roll-dialog", "apps/attribute-generator", "apps/compendium-browser", "chat/roll-card", "actor/parts/erp"
   ];
   return foundry.applications.handlebars.loadTemplates(parts.map(p => `${base}/${p}.hbs`));
 }

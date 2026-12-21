@@ -1,0 +1,55 @@
+{
+  "_id": "Efdp3r2GCKuVQxvq",
+  "_key": "!items!Efdp3r2GCKuVQxvq",
+  "name": "Hunter",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "hunter",
+    "quickNotes": "Tracks, kills, skins, and brings back wild game, hides, or trophies.",
+    "description": "<p>Tracks, kills, skins, and brings back wild game, hides, or trophies.</p><p><strong>Attribute:</strong> Perception · <strong>Skills:</strong> Tracking (Survival), Stalking (Covert), Field Dressing (Gathering)</p><p><strong>Wages:</strong> N 18.72 / B 24 / E 31.2 / M 40.8 IP/day</p><p><strong>Tools:</strong> A: Hatchet, hunting knife, rope; B: Snares, field bag, whetstone</p>",
+    "attribute": "per",
+    "subSkills": [
+      {
+        "category": "survival",
+        "name": "Tracking"
+      },
+      {
+        "category": "covert",
+        "name": "Stalking"
+      },
+      {
+        "category": "gathering",
+        "name": "Field Dressing"
+      }
+    ],
+    "skills": "Tracking (Survival), Stalking (Covert), Field Dressing (Gathering)",
+    "competency": "base",
+    "wages": {
+      "novice": 18.72,
+      "base": 24.0,
+      "expert": 31.2,
+      "master": 40.8
+    },
+    "toolsA": "Hatchet, hunting knife, rope",
+    "toolsB": "Snares, field bag, whetstone",
+    "toolChoice": "a",
+    "wage": "N 18.72 / B 24 / E 31.2 / M 40.8 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 47,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

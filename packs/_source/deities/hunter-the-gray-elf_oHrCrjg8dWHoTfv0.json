@@ -1,0 +1,34 @@
+{
+  "_id": "oHrCrjg8dWHoTfv0",
+  "_key": "!items!oHrCrjg8dWHoTfv0",
+  "name": "Hunter & The Gray Elf",
+  "type": "faction",
+  "img": "icons/svg/temple.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "hunter-the-gray-elf",
+    "quickNotes": "Animal, Cold, Ice, Strength, Survival",
+    "description": "<p><strong>Chosen Skills:</strong> Academics — Government; Knowledge — Theology; Magical — Consecration; Social — Leadership, Public Speaking.</p><p><strong>Chosen Weapons:</strong> Sceptre; Scripture.</p><p><strong>Holy Symbol:</strong> Six arrows arranged into the shape of a star.</p><p><strong>Domains:</strong> Animal, Cold, Ice, Strength, Survival.</p><p><strong>Dogma:</strong> Survival is neither gentle nor cruel; it is necessary. Followers must hunt cleanly, endure cold, waste nothing, and accept that strength sometimes means becoming distant enough to do what life demands.</p>",
+    "factionType": "religious",
+    "deity": "Hunter & The Gray Elf",
+    "domains": "Animal, Cold, Ice, Strength, Survival",
+    "headquarters": "",
+    "leader": "Hunter & The Gray Elf",
+    "member": false
+  },
+  "effects": [],
+  "folder": "1Ar6FTJQvMzRstPO",
+  "sort": 5,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

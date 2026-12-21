@@ -1,0 +1,40 @@
+{
+  "_id": "GS4TclwZcAdljoI0",
+  "_key": "!items!GS4TclwZcAdljoI0",
+  "name": "Bandage Roll",
+  "type": "equipment",
+  "img": "icons/svg/heal.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "bandage-roll",
+    "quickNotes": "Controls bleeding, protects wounds, and secures dressings.",
+    "description": "<p>Controls bleeding, protects wounds, and secures dressings.</p><p><em>Medical &amp; Hygiene</em> · Listed price: ~8 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 8.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "consumable",
+    "consumable": true,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "qYQjyZmYr33qXM6g",
+  "sort": 95,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

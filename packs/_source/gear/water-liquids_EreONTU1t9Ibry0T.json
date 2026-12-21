@@ -1,0 +1,20 @@
+{
+  "_id": "EreONTU1t9Ibry0T",
+  "_key": "!folders!EreONTU1t9Ibry0T",
+  "name": "Water & Liquids",
+  "type": "Item",
+  "folder": null,
+  "sorting": "a",
+  "sort": 17,
+  "color": "#3a2a1a",
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -3,22 +3,46 @@
 
 Produces:
   dist/tott/                  the folder to copy into  <Foundry Data>/systems/
-  dist/tott-v<version>.zip    the same folder, zipped (manual install or manifest "download")
-  dist/system.json            copy of the manifest (to host next to the zip)
+  dist/tott.zip               the same files, zipped with system.json at the archive root (manifest "download")
+  dist/system.json            copy of the manifest (host it next to the zip; this is the "manifest" URL)
 
 Only runtime files are included: JSON pack sources, build tools and repo files are left out.
-Run from anywhere:  python3 tools/package.py   (rebuild packs first if you edited packs/_source)
+
+Usage:
+  python3 tools/package.py                                  local build, manifest URLs as they are in system.json
+  python3 tools/package.py --repo OWNER/REPO --tag v0.2.0   release build: version, url, manifest and download
+                                                            are filled in for a GitHub release of that tag
+Rebuild the packs first (npm run build:packs) if you edited packs/_source.
 """
-import json, shutil, sys, zipfile
+import argparse, json, shutil, sys, zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--repo", help="GitHub OWNER/REPO the release is published from")
+ap.add_argument("--tag", help="release tag, e.g. v0.2.0 (the version is taken from it)")
+args = ap.parse_args()
+
 manifest = json.loads((ROOT / "system.json").read_text(encoding="utf-8"))
-sid, version = manifest["id"], manifest["version"]
+sid = manifest["id"]
+if args.repo and args.tag:
+    version = args.tag[1:] if args.tag.lower().startswith("v") else args.tag
+    base = f"https://github.com/{args.repo}"
+    manifest.update({
+        "version": version,
+        "url": base,
+        "manifest": f"{base}/releases/latest/download/system.json",
+        "download": f"{base}/releases/download/{args.tag}/{sid}.zip",
+        "bugs": f"{base}/issues",
+        "changelog": f"{base}/releases/tag/{args.tag}"
+    })
+elif args.repo or args.tag:
+    sys.exit("--repo and --tag must be given together")
 
 # What Foundry loads at runtime.
-INCLUDE = ["system.json", "README.md", "LICENSE", *manifest["esmodules"], "module", "templates", "styles", "lang", "assets"]
+INCLUDE = ["README.md", "LICENSE", "CHANGELOG.md", *manifest["esmodules"], "module", "templates", "styles", "lang", "assets"]
 INCLUDE += [p["path"] for p in manifest.get("packs", [])]
 SKIP_NAMES = {"LOCK", "LOG", "LOG.old", ".DS_Store", "Thumbs.db"}
 
@@ -48,12 +72,16 @@ for rel in INCLUDE:
     else:
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, dst)
+text = json.dumps(manifest, indent=2, ensure_ascii=False) + "\n"
+(target / "system.json").write_text(text, encoding="utf-8")
+(DIST / "system.json").write_text(text, encoding="utf-8")
 
-zip_path = DIST / f"{sid}-v{version}.zip"
+zip_path = DIST / f"{sid}.zip"
 with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
     for f in sorted(target.rglob("*")):
-        z.write(f, f.relative_to(DIST).as_posix())   # entries start with "tott/"
-shutil.copy2(ROOT / "system.json", DIST / "system.json")
+        z.write(f, f.relative_to(target).as_posix())   # system.json sits at the archive root
 
 files = sum(1 for f in target.rglob("*") if f.is_file())
-print(f"{target}  ({files} files)\n{zip_path}  ({zip_path.stat().st_size // 1024} KiB)")
+print(f"version {manifest['version']}\n{target}  ({files} files)\n{zip_path}  ({zip_path.stat().st_size // 1024} KiB)")
+if manifest.get("manifest"):
+    print(f"manifest: {manifest['manifest']}\ndownload: {manifest['download']}")

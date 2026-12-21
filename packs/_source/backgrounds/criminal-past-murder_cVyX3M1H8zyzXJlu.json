@@ -1,0 +1,56 @@
+{
+  "_id": "cVyX3M1H8zyzXJlu",
+  "_key": "!items!cVyX3M1H8zyzXJlu",
+  "name": "Criminal Past (Murder)",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "criminal-past-murder",
+    "quickNotes": "Murderers Keen Sense: You innately know if someone has taken the life of another.",
+    "description": "<p>You killed someone in your past, whether through malice, desperation, revenge, or self-defense. Whatever the circumstances, the death remains part of your reputation, conscience, or legal history.</p><p><strong>Skills:</strong> Forensics (Academics), Counter-Surveillance (Covert), Streetwise (Knowledge)</p><p><strong>Murderers Keen Sense:</strong> You innately know if someone has taken the life of another. Though you do not know the circumstances.</p><p><strong>Uses Attribute:</strong> Perception</p>",
+    "category": "Crime, Captivity & Law",
+    "subSkills": [
+      {
+        "category": "academics",
+        "name": "Forensics"
+      },
+      {
+        "category": "covert",
+        "name": "Counter-Surveillance"
+      },
+      {
+        "category": "knowledge",
+        "name": "Streetwise"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Forensics (Academics), Counter-Surveillance (Covert), Streetwise (Knowledge)",
+    "feature": "Murderers Keen Sense: You innately know if someone has taken the life of another. Though you do not know the circumstances.",
+    "attribute": "per",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.cx258jMDDjyRRdmR",
+        "name": "Murderers Keen Sense",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "VUVRENQBj3wJQSBa",
+  "sort": 12,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

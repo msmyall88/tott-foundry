@@ -1,0 +1,40 @@
+{
+  "_id": "lqFvQy1WhjEiCqmt",
+  "_key": "!items!lqFvQy1WhjEiCqmt",
+  "name": "Awl",
+  "type": "equipment",
+  "img": "icons/svg/clockwork.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "awl",
+    "quickNotes": "Pierces leather or heavy cloth for repairs.",
+    "description": "<p>Pierces leather or heavy cloth for repairs.</p><p><em>Repair &amp; Maintenance</em> · Listed price: ~10 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 10.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "nQY79yPUogO56XTQ",
+  "sort": 113,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

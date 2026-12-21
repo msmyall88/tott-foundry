@@ -3,15 +3,23 @@
   "_key": "!items!1SDs1jeIrSTGbr5U",
   "name": "Solar Metabolism (Igangua Saurian)",
   "type": "feature",
-  "img": "icons/svg/aura.svg",
+  "img": "systems/tott/assets/folk/scale.webp",
   "system": {
-    "description": "<p>Short Rests taken in sunlight require half normal time and grant Temporary Hit-Points equal to the highest-value Hit-Die you possess. You gain a 10 foot climb speed.</p>",
     "source": "ToTT Players Guide",
+    "identifier": "solar-metabolism-igangua-saurian",
+    "quickNotes": "Short Rests taken in sunlight require half normal time and grant Temporary Hit-Points equal to the highest-va…",
+    "description": "<p>Short Rests taken in sunlight require half normal time and grant Temporary Hit-Points equal to the highest-value Hit-Die you possess. You gain a 10 foot climb speed.</p>",
     "featureType": "ethnic",
-    "durationText": "Permanent"
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
   },
   "effects": [],
-  "folder": "cSEhWw0LLuV9I9vY",
+  "folder": "SWBPSTBgpCO2wbQ4",
   "sort": 0,
   "ownership": {
     "default": 0
@@ -20,7 +28,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

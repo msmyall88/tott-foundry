@@ -1,0 +1,40 @@
+{
+  "_id": "EOmjFvUiznJjBQwQ",
+  "_key": "!items!EOmjFvUiznJjBQwQ",
+  "name": "Survey Stakes, Set",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "survey-stakes-set",
+    "quickNotes": "Marks boundaries, routes, distances, excavation sites, or camps.",
+    "description": "<p>Marks boundaries, routes, distances, excavation sites, or camps.</p><p><em>Exploration &amp; Delving</em> · Listed price: ~12 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 12.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "ulSn2oegM6varpGp",
+  "sort": 68,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

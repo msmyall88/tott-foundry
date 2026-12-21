@@ -3,15 +3,17 @@
   "_key": "!items!J7wOkVYSxat1xC75",
   "name": "Greater Scutum Shield",
   "type": "armor",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/tott/assets/equipment/heavy-shield.webp",
   "system": {
-    "description": "<p>Reinforced and enlarged scutum providing greater protection and coverage.</p>",
     "source": "ToTT Players Guide",
     "identifier": "greater-scutum-shield",
+    "quickNotes": "AC 1.92, Cover 48% · 1d2 bash",
+    "description": "<p>Reinforced and enlarged scutum providing greater protection and coverage.</p>",
     "quantity": 1,
     "weight": 16.0,
     "value": 480,
     "location": "carried",
+    "identified": true,
     "durability": 25,
     "hp": {
       "value": 102,
@@ -34,7 +36,7 @@
     }
   },
   "effects": [],
-  "folder": "BHUPO41DdGZ9UH7P",
+  "folder": "PWoJkMi4rHlL9Dvg",
   "sort": 8,
   "ownership": {
     "default": 0
@@ -43,7 +45,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

@@ -1,0 +1,55 @@
+{
+  "_id": "flVuqa3O9CJmlQV1",
+  "_key": "!items!flVuqa3O9CJmlQV1",
+  "name": "Baker",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "baker",
+    "quickNotes": "Makes bread, pies, trenchers, pastries, and other baked staples for households, markets, inns, and great kitc…",
+    "description": "<p>Makes bread, pies, trenchers, pastries, and other baked staples for households, markets, inns, and great kitchens.</p><p><strong>Attribute:</strong> Discipline · <strong>Skills:</strong> Baking (Crafting), Cooking (Crafting), Taste (Sensory)</p><p><strong>Wages:</strong> N 16.8 / B 24 / E 34.8 / M 49.2 IP/day</p><p><strong>Tools:</strong> A: Mixing bowl, dough knife, bread peel; B: Rolling pin, flour sieve, baking pans</p>",
+    "attribute": "dis",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Baking"
+      },
+      {
+        "category": "crafting",
+        "name": "Cooking"
+      },
+      {
+        "category": "sensory",
+        "name": "Taste"
+      }
+    ],
+    "skills": "Baking (Crafting), Cooking (Crafting), Taste (Sensory)",
+    "competency": "base",
+    "wages": {
+      "novice": 16.8,
+      "base": 24.0,
+      "expert": 34.8,
+      "master": 49.2
+    },
+    "toolsA": "Mixing bowl, dough knife, bread peel",
+    "toolsB": "Rolling pin, flour sieve, baking pans",
+    "toolChoice": "a",
+    "wage": "N 16.8 / B 24 / E 34.8 / M 49.2 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 7,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

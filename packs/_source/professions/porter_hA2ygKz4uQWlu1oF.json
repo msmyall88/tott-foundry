@@ -1,0 +1,55 @@
+{
+  "_id": "hA2ygKz4uQWlu1oF",
+  "_key": "!items!hA2ygKz4uQWlu1oF",
+  "name": "Porter",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "porter",
+    "quickNotes": "Carries luggage, goods, bales, barrels, and burdens for travelers, merchants, markets, docks, or households.",
+    "description": "<p>Carries luggage, goods, bales, barrels, and burdens for travelers, merchants, markets, docks, or households.</p><p><strong>Attribute:</strong> Constitution · <strong>Skills:</strong> Weight Lifting (Athletics), Fitness (Athletics), Navigation (Survival)</p><p><strong>Wages:</strong> N 11.2 / B 14 / E 17.5 / M 21 IP/day</p><p><strong>Tools:</strong> A: Pack frame, shoulder straps, rope; B: Handcart, cargo hooks, tarpaulin</p>",
+    "attribute": "con",
+    "subSkills": [
+      {
+        "category": "athletics",
+        "name": "Weight Lifting"
+      },
+      {
+        "category": "athletics",
+        "name": "Fitness"
+      },
+      {
+        "category": "survival",
+        "name": "Navigation"
+      }
+    ],
+    "skills": "Weight Lifting (Athletics), Fitness (Athletics), Navigation (Survival)",
+    "competency": "base",
+    "wages": {
+      "novice": 11.2,
+      "base": 14.0,
+      "expert": 17.5,
+      "master": 21.0
+    },
+    "toolsA": "Pack frame, shoulder straps, rope",
+    "toolsB": "Handcart, cargo hooks, tarpaulin",
+    "toolChoice": "a",
+    "wage": "N 11.2 / B 14 / E 17.5 / M 21 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 73,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

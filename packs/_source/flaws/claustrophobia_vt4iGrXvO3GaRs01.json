@@ -1,0 +1,39 @@
+{
+  "_id": "vt4iGrXvO3GaRs01",
+  "_key": "!items!vt4iGrXvO3GaRs01",
+  "name": "Claustrophobia",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "claustrophobia",
+    "quickNotes": "Whenever you are in a tight space, crowd, or confined/restrained/grappled you make saving throws, attack roll…",
+    "description": "<p><strong>Category:</strong> Phobia</p><h3>Negative</h3><p>Whenever you are in a tight space, crowd, or confined/restrained/grappled you make saving throws, attack rolls, and skill checks with disadvantage. (These conditions are met any time you are unable to move, or only able to move in two directions due to people, places, or structures)</p><h3>Positive / Recovery</h3><p>• You make checks to avoid grappling, or restraint with advantage. • You are granted an additional 15ft of movement if used to exit a tight space, crowd, or confining space.</p>",
+    "featureType": "flaw",
+    "category": "Phobia",
+    "positive": "• You make checks to avoid grappling, or restraint with advantage. • You are granted an additional 15ft of movement if used to exit a tight space, crowd, or confining space.",
+    "negative": "Whenever you are in a tight space, crowd, or confined/restrained/grappled you make saving throws, attack rolls, and skill checks with disadvantage. (These conditions are met any time you are unable to move, or only able to move in two directions due to people, places, or structures)",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "jbdBnpfVqlNZzOkG",
+  "sort": 49,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

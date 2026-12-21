@@ -1,0 +1,39 @@
+{
+  "_id": "w9oVUUTOco2rxNW0",
+  "_key": "!items!w9oVUUTOco2rxNW0",
+  "name": "Vow of Non-Violence",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "vow-of-non-violence",
+    "quickNotes": "You can no longer make attack rolls with weapons that deal lethal damage.",
+    "description": "<p><strong>Category:</strong> Vow</p><h3>Negative</h3><ul><li>You can no longer make attack rolls with weapons that deal lethal damage.</li><li>You can no longer make attack rolls that deal damage.</li><li>You can no longer intentionally start a combat.</li><li>If you break this vow, take 3d6 points of exhaustion damage for each offense.</li><li>If you break this vow one attribute is permanently reduced by 1 at random each offense.</li></ul>",
+    "featureType": "flaw",
+    "category": "Vow",
+    "positive": "",
+    "negative": "• You can no longer make attack rolls with weapons that deal lethal damage. • You can no longer make attack rolls that deal damage. • You can no longer intentionally start a combat. • If you break this vow, take 3d6 points of exhaustion damage for each offense. • If you break this vow one attribute is permanently reduced by 1 at random each offense.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "SJupsjPNuCBOqck7",
+  "sort": 73,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

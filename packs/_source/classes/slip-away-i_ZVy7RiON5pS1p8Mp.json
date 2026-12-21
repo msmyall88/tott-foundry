@@ -1,0 +1,49 @@
+{
+  "_id": "ZVy7RiON5pS1p8Mp",
+  "_key": "!items!ZVy7RiON5pS1p8Mp",
+  "name": "Slip Away I",
+  "type": "feature",
+  "img": "systems/tott/assets/equipment/dagger.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "slip-away-i",
+    "quickNotes": "After hitting, succeeding a Covert Check, or causing an enemy to fail an Opposed Check against you, move up t…",
+    "description": "<p>After hitting, succeeding a Covert Check, or causing an enemy to fail an Opposed Check against you, move up to 10 ft. without provoking an Attack of Opportunity, maximum your Movement.</p>",
+    "featureType": "class",
+    "category": "Rogue",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Rogue 1",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Rogue: 1"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "lcQpjgQ7hwqvTYEs",
+  "sort": 12,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

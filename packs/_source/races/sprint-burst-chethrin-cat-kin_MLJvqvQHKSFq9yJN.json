@@ -3,15 +3,23 @@
   "_key": "!items!MLJvqvQHKSFq9yJN",
   "name": "Sprint Burst (Chethrin Cat-Kin)",
   "type": "feature",
-  "img": "icons/svg/aura.svg",
+  "img": "systems/tott/assets/folk/paw.webp",
   "system": {
-    "description": "<p>+20 ft. Movement; Hustling causes no Fatigue Damage. You may agility saving throws with advantage.</p>",
     "source": "ToTT Players Guide",
+    "identifier": "sprint-burst-chethrin-cat-kin",
+    "quickNotes": "+20 ft.",
+    "description": "<p>+20 ft. Movement; Hustling causes no Fatigue Damage. You may agility saving throws with advantage.</p>",
     "featureType": "ethnic",
-    "durationText": "Permanent"
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
   },
   "effects": [],
-  "folder": "cSEhWw0LLuV9I9vY",
+  "folder": "SWBPSTBgpCO2wbQ4",
   "sort": 0,
   "ownership": {
     "default": 0
@@ -20,7 +28,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

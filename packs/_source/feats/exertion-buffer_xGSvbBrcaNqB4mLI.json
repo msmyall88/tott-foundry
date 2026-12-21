@@ -1,0 +1,56 @@
+{
+  "_id": "xGSvbBrcaNqB4mLI",
+  "_key": "!items!xGSvbBrcaNqB4mLI",
+  "name": "Exertion Buffer",
+  "type": "feature",
+  "img": "icons/svg/combat.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "exertion-buffer",
+    "quickNotes": "Exhaustion damage taken from all sources is reduced by half as long as you are at full hit-points.",
+    "description": "<p>Exhaustion damage taken from all sources is reduced by half as long as you are at full hit-points.</p>",
+    "featureType": "feat",
+    "category": "General, Combat",
+    "xpCost": 400,
+    "requirements": {
+      "text": "Constitution 16+ or Endurance 16+",
+      "mode": "any",
+      "enforce": true,
+      "list": [
+        {
+          "type": "attr",
+          "key": "con",
+          "value": "16"
+        },
+        {
+          "type": "comp",
+          "key": "end",
+          "value": "16"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "pzOzJdnc9J0bHQoE",
+  "sort": 50,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "_id": "VU9qSWOAVUHY5KsU",
+  "_key": "!items!VU9qSWOAVUHY5KsU",
+  "name": "Feral Raised",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "feral-raised",
+    "quickNotes": "Feral Instincts: When you fail a Survival roll, you may roll a +1d4 adding the result to your roll.",
+    "description": "<p>You spent much of your childhood beyond ordinary civilization, surviving among animals or in the wilderness with little formal upbringing. Instinct, scent, weather, and animal behavior became more familiar to you than manners or city life.</p><p><strong>Skills:</strong> Animal Call (Survival), Scent (Sensory), Fitness (Athletics)</p><p><strong>Feral Instincts:</strong> When you fail a Survival roll, you may roll a +1d4 adding the result to your roll. Usable a number of times per day equal to your Constitution modifier, minimum of one.</p><p><strong>Uses Attribute:</strong> Constitution</p>",
+    "category": "Childhood, Birth & Family",
+    "subSkills": [
+      {
+        "category": "survival",
+        "name": "Animal Call"
+      },
+      {
+        "category": "sensory",
+        "name": "Scent"
+      },
+      {
+        "category": "athletics",
+        "name": "Fitness"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Animal Call (Survival), Scent (Sensory), Fitness (Athletics)",
+    "feature": "Feral Instincts: When you fail a Survival roll, you may roll a +1d4 adding the result to your roll. Usable a number of times per day equal to your Constitution modifier, minimum of one.",
+    "attribute": "con",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.UOMAxmOM0LBcdF7S",
+        "name": "Feral Instincts",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "qAZSRN9ySuXl0iwz",
+  "sort": 9,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

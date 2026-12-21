@@ -1,0 +1,43 @@
+{
+  "_id": "jghiqbFOD4wlfxnd",
+  "_key": "!items!jghiqbFOD4wlfxnd",
+  "name": "Amnesia",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "amnesia",
+    "quickNotes": "Amnesiac Revelation: Grants you the ability to purchase additional 1st level only feats.",
+    "description": "<p>Large portions of your past are missing, fragmented, or unreliable. Familiar places, people, and objects sometimes stir memories you cannot fully explain, leaving your own history as an unresolved mystery.</p><p><strong>Skills:</strong> No granted skills</p><p><strong>Amnesiac Revelation:</strong> Grants you the ability to purchase additional 1st level only feats.</p><p><strong>Uses Attribute:</strong> Wisdom</p>",
+    "category": "Scholarship, Discovery & Invention",
+    "subSkills": [],
+    "skillChoices": [],
+    "skills": "No granted skills",
+    "feature": "Amnesiac Revelation: Grants you the ability to purchase additional 1st level only feats.",
+    "attribute": "wis",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.CMB0Slc1ROiHab4m",
+        "name": "Amnesiac Revelation",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "3CZRZgJLsACzhCx4",
+  "sort": 43,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

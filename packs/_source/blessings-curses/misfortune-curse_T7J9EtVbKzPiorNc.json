@@ -1,0 +1,40 @@
+{
+  "_id": "T7J9EtVbKzPiorNc",
+  "_key": "!items!T7J9EtVbKzPiorNc",
+  "name": "Misfortune Curse",
+  "type": "feature",
+  "img": "systems/tott/assets/conditions/cursed.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "misfortune-curse",
+    "quickNotes": "Whenever you would roll with Disadvantage, instead roll with Double Disadvantage.",
+    "description": "<p><strong>Domains:</strong> Chance, Chaos, Curses, Defeat, Despair, Destiny, Disaster, Failure, Fate, Instability, Misfortune, Sorrow</p><h3>Negative</h3><p>Whenever you would roll with Disadvantage, instead roll with Double Disadvantage. You can no longer gain Advantage on any roll.</p>",
+    "featureType": "curse",
+    "category": "Chance, Chaos, Curses, Defeat, Despair, Destiny, Disaster, Failure, Fate, Instability, Misfortune, Sorrow",
+    "positive": "",
+    "negative": "Whenever you would roll with Disadvantage, instead roll with Double Disadvantage. You can no longer gain Advantage on any roll.",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "HLtYcOPXaIf1GCPN",
+  "sort": 20,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

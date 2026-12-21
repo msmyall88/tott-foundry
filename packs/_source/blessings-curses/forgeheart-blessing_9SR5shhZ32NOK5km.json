@@ -1,0 +1,40 @@
+{
+  "_id": "9SR5shhZ32NOK5km",
+  "_key": "!items!9SR5shhZ32NOK5km",
+  "name": "Forgeheart Blessing",
+  "type": "feature",
+  "img": "icons/svg/angel.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "forgeheart-blessing",
+    "quickNotes": "When Crafting an Item, roll 1d10; on 8+, increase its Quality by 2.",
+    "description": "<p><strong>Domains:</strong> Armor, Blessings, Creation, Fire, Heat, Labor, Metal, Resilience, Technology, Trade, Weapon, Weapons</p><h3>Positive</h3><p>When Crafting an Item, roll 1d10; on 8+, increase its Quality by 2. During Short Rests, equipment regains one additional use of limited-use abilities. During Long Rests, equipment recovers 50% of lost Durability.</p>",
+    "featureType": "blessing",
+    "category": "Armor, Blessings, Creation, Fire, Heat, Labor, Metal, Resilience, Technology, Trade, Weapon, Weapons",
+    "positive": "When Crafting an Item, roll 1d10; on 8+, increase its Quality by 2. During Short Rests, equipment regains one additional use of limited-use abilities. During Long Rests, equipment recovers 50% of lost Durability.",
+    "negative": "",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "PwlmRld1dmPoSQO7",
+  "sort": 12,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

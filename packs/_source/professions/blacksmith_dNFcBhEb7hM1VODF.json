@@ -1,0 +1,55 @@
+{
+  "_id": "dNFcBhEb7hM1VODF",
+  "_key": "!items!dNFcBhEb7hM1VODF",
+  "name": "Blacksmith",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "blacksmith",
+    "quickNotes": "Forges and repairs iron tools, nails, hinges, horseshoes, chains, fittings, and everyday hardware.",
+    "description": "<p>Forges and repairs iron tools, nails, hinges, horseshoes, chains, fittings, and everyday hardware.</p><p><strong>Attribute:</strong> Strength · <strong>Skills:</strong> Blacksmithing (Crafting), Metallurgy (Crafting), Appraise (Mercantile)</p><p><strong>Wages:</strong> N 27.36 / B 38 / E 58.9 / M 87.4 IP/day</p><p><strong>Tools:</strong> A: Forge hammer, tongs, anvil tools; B: Files, chisels, punches, quench gear</p>",
+    "attribute": "str",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Blacksmithing"
+      },
+      {
+        "category": "crafting",
+        "name": "Metallurgy"
+      },
+      {
+        "category": "mercantile",
+        "name": "Appraise"
+      }
+    ],
+    "skills": "Blacksmithing (Crafting), Metallurgy (Crafting), Appraise (Mercantile)",
+    "competency": "base",
+    "wages": {
+      "novice": 27.36,
+      "base": 38.0,
+      "expert": 58.9,
+      "master": 87.4
+    },
+    "toolsA": "Forge hammer, tongs, anvil tools",
+    "toolsB": "Files, chisels, punches, quench gear",
+    "toolChoice": "a",
+    "wage": "N 27.36 / B 38 / E 58.9 / M 87.4 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 11,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

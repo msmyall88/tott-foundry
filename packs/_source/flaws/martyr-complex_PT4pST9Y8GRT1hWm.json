@@ -1,0 +1,39 @@
+{
+  "_id": "PT4pST9Y8GRT1hWm",
+  "_key": "!items!PT4pST9Y8GRT1hWm",
+  "name": "Martyr Complex",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "martyr-complex",
+    "quickNotes": "You make Social and Mercantile checks to request aid or compensation with disadvantage.",
+    "description": "<p><strong>Category:</strong> Mental Disorder</p><h3>Negative</h3><ul><li>You make Social and Mercantile checks to request aid or compensation with disadvantage.</li><li>While an ally is injured, or missing more than half their hit-points you no longer benefit from short rests.</li><li>While an ally is unconscious or dead, you do not gain benefits from long rests.</li><li>Whenever you receive healing inside or outside of combat, you heal 50% less.</li></ul><h3>Positive / Recovery</h3><p>While other allies are at full health, the damage you take is reduced by half.</p>",
+    "featureType": "flaw",
+    "category": "Mental Disorder",
+    "positive": "While other allies are at full health, the damage you take is reduced by half.",
+    "negative": "• You make Social and Mercantile checks to request aid or compensation with disadvantage. • While an ally is injured, or missing more than half their hit-points you no longer benefit from short rests. • While an ally is unconscious or dead, you do not gain benefits from long rests. • Whenever you receive healing inside or outside of combat, you heal 50% less.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "3csIzqhLPgtKiiS3",
+  "sort": 35,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

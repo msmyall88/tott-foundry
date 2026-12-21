@@ -1,0 +1,56 @@
+{
+  "_id": "SFxH8ZiLhgQZ8wfj",
+  "_key": "!items!SFxH8ZiLhgQZ8wfj",
+  "name": "Ex Pirate",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "ex-pirate",
+    "quickNotes": "Piracy At Its Finest: You innately know when a ship, crew, or vessel (within 600 feet) is filled with pirates…",
+    "description": "<p>You once sailed outside the law as a pirate, raider, or member of an outlaw crew. You may have left willingly or been forced ashore, but old shipmates and old enemies rarely disappear completely.</p><p><strong>Skills:</strong> Seamanship (Personal), Parley (Social), Astrogation (Survival)</p><p><strong>Piracy At Its Finest:</strong> You innately know when a ship, crew, or vessel (within 600 feet) is filled with pirates, merchants, or a military crew. Usable a number of times per day equal to your Perception modifier, minimum of one.</p><p><strong>Uses Attribute:</strong> Perception</p>",
+    "category": "Travel, Wilderness & Maritime",
+    "subSkills": [
+      {
+        "category": "personal",
+        "name": "Seamanship"
+      },
+      {
+        "category": "social",
+        "name": "Parley"
+      },
+      {
+        "category": "survival",
+        "name": "Astrogration"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Seamanship (Personal), Parley (Social), Astrogation (Survival)",
+    "feature": "Piracy At Its Finest: You innately know when a ship, crew, or vessel (within 600 feet) is filled with pirates, merchants, or a military crew. Usable a number of times per day equal to your Perception modifier, minimum of one.",
+    "attribute": "per",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.XhHCnUvTqzZ7tvbD",
+        "name": "Piracy At Its Finest",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "YbFYQ9GWgwSmvhAa",
+  "sort": 53,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

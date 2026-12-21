@@ -1,0 +1,40 @@
+{
+  "_id": "F9hQDGh2kkfIo9p7",
+  "_key": "!items!F9hQDGh2kkfIo9p7",
+  "name": "Commonweal Blessing",
+  "type": "feature",
+  "img": "icons/svg/angel.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "commonweal-blessing",
+    "quickNotes": "When gaining Reputation, Notoriety, or Renown, roll 1d10; on 8+, increase the amount by 5.",
+    "description": "<p><strong>Domains:</strong> Abundance, Blessings, Civilization, Community, Culture, Equality, Fame, Friendship, Generosity, Labor, Law, Leadership, Order, Protection, Prosperity, Safety, Settling, Trade, Wealth</p><h3>Positive</h3><p>When gaining Reputation, Notoriety, or Renown, roll 1d10; on 8+, increase the amount by 5. When procuring food or housing in a settlement, roll 1d10; on 6+, receive a discount.</p>",
+    "featureType": "blessing",
+    "category": "Abundance, Blessings, Civilization, Community, Culture, Equality, Fame, Friendship, Generosity, Labor, Law, Leadership, Order, Protection, Prosperity, Safety, Settling, Trade, Wealth",
+    "positive": "When gaining Reputation, Notoriety, or Renown, roll 1d10; on 8+, increase the amount by 5. When procuring food or housing in a settlement, roll 1d10; on 6+, receive a discount.",
+    "negative": "",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "PwlmRld1dmPoSQO7",
+  "sort": 5,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

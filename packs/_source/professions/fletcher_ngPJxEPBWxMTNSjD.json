@@ -1,0 +1,55 @@
+{
+  "_id": "ngPJxEPBWxMTNSjD",
+  "_key": "!items!ngPJxEPBWxMTNSjD",
+  "name": "Fletcher",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "fletcher",
+    "quickNotes": "Makes arrows and bolts by shaping shafts, fitting heads, and attaching feathers.",
+    "description": "<p>Makes arrows and bolts by shaping shafts, fitting heads, and attaching feathers.</p><p><strong>Attribute:</strong> Dexterity · <strong>Skills:</strong> Fletching (Crafting), Bowyer (Crafting), Wood Carving (Crafting)</p><p><strong>Wages:</strong> N 20.16 / B 28 / E 43.4 / M 64.4 IP/day</p><p><strong>Tools:</strong> A: Fletching jig, knife, feather shears; B: Shaft plane, glue pot, straightening block</p>",
+    "attribute": "dex",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Fletching"
+      },
+      {
+        "category": "crafting",
+        "name": "Bowyer"
+      },
+      {
+        "category": "crafting",
+        "name": "Wood Carving"
+      }
+    ],
+    "skills": "Fletching (Crafting), Bowyer (Crafting), Wood Carving (Crafting)",
+    "competency": "base",
+    "wages": {
+      "novice": 20.16,
+      "base": 28.0,
+      "expert": 43.4,
+      "master": 64.4
+    },
+    "toolsA": "Fletching jig, knife, feather shears",
+    "toolsB": "Shaft plane, glue pot, straightening block",
+    "toolChoice": "a",
+    "wage": "N 20.16 / B 28 / E 43.4 / M 64.4 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 37,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

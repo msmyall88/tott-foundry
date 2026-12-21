@@ -1,0 +1,55 @@
+{
+  "_id": "lgoOrFcXkWSrDVQb",
+  "_key": "!items!lgoOrFcXkWSrDVQb",
+  "name": "Ostler",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "ostler",
+    "quickNotes": "Cares for horses at inns, stables, and yards by feeding, watering, grooming, and bedding them.",
+    "description": "<p>Cares for horses at inns, stables, and yards by feeding, watering, grooming, and bedding them.</p><p><strong>Attribute:</strong> Wisdom · <strong>Skills:</strong> Animal Handling (Survival), Grooming (Personal), Veterinary Aid (Assist)</p><p><strong>Wages:</strong> N 12 / B 16 / E 21.6 / M 28.8 IP/day</p><p><strong>Tools:</strong> A: Lead rope, grooming brush, whistle; B: Feed pouch, salve kit, halter</p>",
+    "attribute": "wis",
+    "subSkills": [
+      {
+        "category": "survival",
+        "name": "Animal Handling"
+      },
+      {
+        "category": "personal",
+        "name": "Grooming"
+      },
+      {
+        "category": "assist",
+        "name": "Veterinary Aid"
+      }
+    ],
+    "skills": "Animal Handling (Survival), Grooming (Personal), Veterinary Aid (Assist)",
+    "competency": "base",
+    "wages": {
+      "novice": 12.0,
+      "base": 16.0,
+      "expert": 21.6,
+      "master": 28.8
+    },
+    "toolsA": "Lead rope, grooming brush, whistle",
+    "toolsB": "Feed pouch, salve kit, halter",
+    "toolChoice": "a",
+    "wage": "N 12 / B 16 / E 21.6 / M 28.8 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 68,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "_id": "mBEmKBNBySbXEHgw",
+  "_key": "!items!mBEmKBNBySbXEHgw",
+  "name": "Always Another Plan II",
+  "type": "feature",
+  "img": "systems/tott/assets/equipment/dagger.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "always-another-plan-ii",
+    "quickNotes": "Hold one additional Action; if unused by end of Round, use it normally. (Hold two additional Actions)",
+    "description": "<p>Hold two additional Actions.</p><p><em>Upgrades Always Another Plan I:</em> Hold one additional Action; if unused by end of Round, use it normally.</p>",
+    "featureType": "class",
+    "category": "Rogue",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Rogue 6",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Rogue: 6"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "lcQpjgQ7hwqvTYEs",
+  "sort": 61,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

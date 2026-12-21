@@ -3,16 +3,18 @@
   "_key": "!items!NVJuo9w7kQwvrcb4",
   "name": "Katana",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/tott/assets/equipment/katana.webp",
   "system": {
-    "description": "<p><em>Curved Swords</em></p>",
     "source": "ToTT Players Guide",
     "identifier": "katana",
+    "quickNotes": "1d10 Slashing · Exotic, Lethal",
+    "description": "<p><em>Curved Swords</em></p>",
     "quantity": 1,
     "weight": 2.4,
     "value": 485,
     "location": "carried",
     "craftLevel": "common",
+    "identified": true,
     "durability": 12,
     "hp": {
       "value": 24,
@@ -45,10 +47,14 @@
       "Lethal"
     ],
     "notes": "",
-    "acTarget": "gac"
+    "range": {
+      "normal": 0,
+      "long": 0,
+      "reach": 5
+    }
   },
   "effects": [],
-  "folder": "KKR9xtGbgAvS2JOk",
+  "folder": "3eFnz0vxm9BeRV25",
   "sort": 24,
   "ownership": {
     "default": 0
@@ -57,7 +63,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

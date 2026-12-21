@@ -1,0 +1,40 @@
+{
+  "_id": "C8dWVUGTHzcqwFEH",
+  "_key": "!items!C8dWVUGTHzcqwFEH",
+  "name": "Mercy Blessing",
+  "type": "feature",
+  "img": "icons/svg/angel.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "mercy-blessing",
+    "quickNotes": "After a Long Rest, allies within 60 ft.",
+    "description": "<p><strong>Domains:</strong> Blessings, Compassion, Forgiveness, Good, Healing, Innocence, Kindness, Life, Mercy, Peace, Protection, Safety, Surrender</p><h3>Positive</h3><p>After a Long Rest, allies within 60 ft. regain an additional 1d6 Hit-Points. Non-lethal Damage against a target at Maximum Hit-Points is doubled.</p>",
+    "featureType": "blessing",
+    "category": "Blessings, Compassion, Forgiveness, Good, Healing, Innocence, Kindness, Life, Mercy, Peace, Protection, Safety, Surrender",
+    "positive": "After a Long Rest, allies within 60 ft. regain an additional 1d6 Hit-Points. Non-lethal Damage against a target at Maximum Hit-Points is doubled.",
+    "negative": "",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "PwlmRld1dmPoSQO7",
+  "sort": 24,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -3,15 +3,23 @@
   "_key": "!items!uC7HC2kcsxXSbgtK",
   "name": "Shell Body (Kaptle)",
   "type": "feature",
-  "img": "icons/svg/aura.svg",
+  "img": "systems/tott/assets/folk/scale.webp",
   "system": {
-    "description": "<p>Gain an Armor Class bonus equal to your Constitution Modifier with a minimum of +0 Against ranged attacks, gain Cover equal to your Constitution Score. This benefit only applies while wearing no armor.</p>",
     "source": "ToTT Players Guide",
+    "identifier": "shell-body-kaptle",
+    "quickNotes": "Gain an Armor Class bonus equal to your Constitution Modifier with a minimum of +0 Against ranged attacks, ga…",
+    "description": "<p>Gain an Armor Class bonus equal to your Constitution Modifier with a minimum of +0 Against ranged attacks, gain Cover equal to your Constitution Score. This benefit only applies while wearing no armor.</p>",
     "featureType": "racial",
-    "durationText": "Permanent"
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
   },
   "effects": [],
-  "folder": "TONtwf9jD0pyHS5n",
+  "folder": "CdrAK967gyUWFLa5",
   "sort": 0,
   "ownership": {
     "default": 0
@@ -20,7 +28,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

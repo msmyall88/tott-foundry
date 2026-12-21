@@ -3,15 +3,17 @@
   "_key": "!items!pK4Mw4RkKHYHgL5r",
   "name": "Girdle Chain",
   "type": "armor",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/tott/assets/equipment/accessory.webp",
   "system": {
-    "description": "",
     "source": "ToTT Players Guide",
     "identifier": "girdle-chain",
+    "quickNotes": "Waist accessory",
+    "description": "",
     "quantity": 1,
     "weight": 0.5,
     "value": 58,
     "location": "carried",
+    "identified": true,
     "durability": 6,
     "hp": {
       "value": 9,
@@ -25,7 +27,7 @@
     "cp": 0.007
   },
   "effects": [],
-  "folder": "3zCnTBOBDmec6mTw",
+  "folder": "vZ4xEtrNaKRJcnjT",
   "sort": 54,
   "ownership": {
     "default": 0
@@ -34,7 +36,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

@@ -1,0 +1,55 @@
+{
+  "_id": "QYKcR56WC0gyFoiK",
+  "_key": "!items!QYKcR56WC0gyFoiK",
+  "name": "Swineherd",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "swineherd",
+    "quickNotes": "Watches pigs, drives them to mast or pasture, feeds them, and keeps them from damaging fields.",
+    "description": "<p>Watches pigs, drives them to mast or pasture, feeds them, and keeps them from damaging fields.</p><p><strong>Attribute:</strong> Wisdom · <strong>Skills:</strong> Animal Handling (Survival), Animal Husbandry (Crafting), Guard (Combat)</p><p><strong>Wages:</strong> N 9.36 / B 12 / E 15.6 / M 20.4 IP/day</p><p><strong>Tools:</strong> A: Lead rope, grooming brush, whistle; B: Feed pouch, salve kit, halter</p>",
+    "attribute": "wis",
+    "subSkills": [
+      {
+        "category": "survival",
+        "name": "Animal Handling"
+      },
+      {
+        "category": "crafting",
+        "name": "Animal Husbandry"
+      },
+      {
+        "category": "combat",
+        "name": "Guard"
+      }
+    ],
+    "skills": "Animal Handling (Survival), Animal Husbandry (Crafting), Guard (Combat)",
+    "competency": "base",
+    "wages": {
+      "novice": 9.36,
+      "base": 12.0,
+      "expert": 15.6,
+      "master": 20.4
+    },
+    "toolsA": "Lead rope, grooming brush, whistle",
+    "toolsB": "Feed pouch, salve kit, halter",
+    "toolChoice": "a",
+    "wage": "N 9.36 / B 12 / E 15.6 / M 20.4 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 89,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

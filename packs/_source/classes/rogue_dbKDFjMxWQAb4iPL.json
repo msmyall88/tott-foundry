@@ -1,0 +1,296 @@
+{
+  "_id": "dbKDFjMxWQAb4iPL",
+  "_key": "!items!dbKDFjMxWQAb4iPL",
+  "name": "Rogue",
+  "type": "class",
+  "img": "systems/tott/assets/equipment/dagger.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "rogue",
+    "quickNotes": "Stealth class · d6 Hit-Die · Stamina",
+    "description": "<p>Rogues are adaptable opportunists whose strength lies in improvisation. They move between deception, criminal methods, mobility, dirty fighting, and rapidly changing plans rather than committing entirely to one specialized discipline.</p><h3>Statistics</h3><ul><li><strong>Hit-Die:</strong> d6</li><li><strong>Resources:</strong> Stamina</li><li><strong>Armor Proficiencies:</strong> 3</li><li><strong>Weapon Proficiencies:</strong> 3</li></ul><h3>Class Skills</h3><ul><li>Acrobatics: Parkour</li><li>Combat: Quickdraw</li><li>Covert: Pickpocketing, Sleight of Hand, Smuggling</li><li>Knowledge: Streetwise</li><li>Mercantile: Fencing</li><li>Personal: Gambling</li><li>Sensory: Awareness</li><li>Social: Bluffing, Bribery, Intimidation</li></ul><h3>Action Progression</h3><ul><li>Attack Action: 1 + 1 at 4th Level</li><li>Bonus Action: 1 + 1 at 5th Level</li><li>Reaction: 1 + 1 at 3rd Level</li><li>Move Action: 1 + 1 at 6th Level</li></ul>",
+    "classType": "stealth",
+    "levels": 1,
+    "maxLevel": 10,
+    "hitDie": "d6",
+    "hpRolls": [],
+    "primary": false,
+    "resources": {
+      "stamina": {
+        "access": true,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "mana": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "favor": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "spellpower": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "ki": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "influence": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      }
+    },
+    "resourcesText": "Stamina",
+    "armorProficiencies": 3,
+    "weaponProficiencies": 3,
+    "subSkills": [
+      {
+        "category": "acrobatics",
+        "name": "Parkour"
+      },
+      {
+        "category": "combat",
+        "name": "Quick Draw"
+      },
+      {
+        "category": "covert",
+        "name": "Pickpocketing"
+      },
+      {
+        "category": "covert",
+        "name": "Sleight of Hand"
+      },
+      {
+        "category": "covert",
+        "name": "Smuggling"
+      },
+      {
+        "category": "knowledge",
+        "name": "Streetwise"
+      },
+      {
+        "category": "mercantile",
+        "name": "Fencing"
+      },
+      {
+        "category": "personal",
+        "name": "Gambling"
+      },
+      {
+        "category": "sensory",
+        "name": "Awareness"
+      },
+      {
+        "category": "social",
+        "name": "Bluffing"
+      },
+      {
+        "category": "social",
+        "name": "Bribery"
+      },
+      {
+        "category": "social",
+        "name": "Intimidation"
+      }
+    ],
+    "skillChoices": [],
+    "classSkills": "Acrobatics: Parkour; Combat: Quickdraw; Covert: Pickpocketing, Sleight of Hand, Smuggling; Knowledge: Streetwise; Mercantile: Fencing; Personal: Gambling; Sensory: Awareness; Social: Bluffing, Bribery, Intimidation",
+    "startingEquipment": "",
+    "progression": "<table><thead><tr><th>Level</th><th>Features</th></tr></thead><tbody><tr><td>1</td><td>@UUID[Compendium.tott.classes.Item.VyXbp3mndi6f474H]{Martial Training I}, @UUID[Compendium.tott.classes.Item.BX2NA8c6e3cj4k8w]{Dirty Fighting I}, @UUID[Compendium.tott.classes.Item.ZVy7RiON5pS1p8Mp]{Slip Away I}</td></tr><tr><td>2</td><td>@UUID[Compendium.tott.classes.Item.njZiyX6mvek2pFPi]{Streetwise Connections I}</td></tr><tr><td>3</td><td>@UUID[Compendium.tott.classes.Item.YG9eZ0ENDn9LUH5s]{Improvised Scheme I}, @UUID[Compendium.tott.classes.Item.jgGdgupKa9PPm6lg]{Always Another Plan I}</td></tr><tr><td>4</td><td>@UUID[Compendium.tott.classes.Item.f7gendNXo5bOlo42]{Streetwise Connections II}</td></tr><tr><td>5</td><td>@UUID[Compendium.tott.classes.Item.BmyQAHueUA0JAEXa]{Martial Training II}, @UUID[Compendium.tott.classes.Item.hod6Vdca38GI9pwQ]{Dirty Fighting II}, @UUID[Compendium.tott.classes.Item.AtvsHvfYFD9zUPRI]{Slip Away II}</td></tr><tr><td>6</td><td>@UUID[Compendium.tott.classes.Item.QJPBiuFuZMCQlMei]{Improvised Scheme II}, @UUID[Compendium.tott.classes.Item.mBEmKBNBySbXEHgw]{Always Another Plan II}</td></tr><tr><td>7</td><td>@UUID[Compendium.tott.classes.Item.k83ygg1whzJ5DSV1]{General Advancement (Rogue)}</td></tr><tr><td>8</td><td>@UUID[Compendium.tott.classes.Item.x01GhoOFxQWFeklH]{Streetwise Connections III}</td></tr><tr><td>9</td><td>@UUID[Compendium.tott.classes.Item.V8iQrKJhohXt3iXz]{Improvised Scheme III}, @UUID[Compendium.tott.classes.Item.A6pqCyr22bThsANP]{Always Another Plan III}</td></tr><tr><td>10</td><td>@UUID[Compendium.tott.classes.Item.wspvTB1K2e4ySrPi]{Martial Training III}, @UUID[Compendium.tott.classes.Item.BUPkVCqwYLgoZAdk]{Dirty Fighting III}, @UUID[Compendium.tott.classes.Item.5mISuNwCZVrUJifh]{Slip Away III}</td></tr></tbody></table>",
+    "actions": {
+      "attack": {
+        "base": 0,
+        "per": 0,
+        "at": 4
+      },
+      "bonus": {
+        "base": 0,
+        "per": 0,
+        "at": 5
+      },
+      "move": {
+        "base": 0,
+        "per": 0,
+        "at": 6
+      },
+      "reaction": {
+        "base": 0,
+        "per": 0,
+        "at": 3
+      },
+      "free": {
+        "base": 0,
+        "per": 0,
+        "at": 0
+      },
+      "legendary": {
+        "base": 0,
+        "per": 0,
+        "at": 0
+      },
+      "legendaryReaction": {
+        "base": 0,
+        "per": 0,
+        "at": 0
+      }
+    },
+    "focus": false,
+    "grants": [
+      {
+        "uuid": "Compendium.tott.classes.Item.VyXbp3mndi6f474H",
+        "name": "Martial Training I",
+        "level": 1,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.BX2NA8c6e3cj4k8w",
+        "name": "Dirty Fighting I",
+        "level": 1,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.ZVy7RiON5pS1p8Mp",
+        "name": "Slip Away I",
+        "level": 1,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.njZiyX6mvek2pFPi",
+        "name": "Streetwise Connections I",
+        "level": 2,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.YG9eZ0ENDn9LUH5s",
+        "name": "Improvised Scheme I",
+        "level": 3,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.jgGdgupKa9PPm6lg",
+        "name": "Always Another Plan I",
+        "level": 3,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.f7gendNXo5bOlo42",
+        "name": "Streetwise Connections II",
+        "level": 4,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.BmyQAHueUA0JAEXa",
+        "name": "Martial Training II",
+        "level": 5,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.hod6Vdca38GI9pwQ",
+        "name": "Dirty Fighting II",
+        "level": 5,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.AtvsHvfYFD9zUPRI",
+        "name": "Slip Away II",
+        "level": 5,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.QJPBiuFuZMCQlMei",
+        "name": "Improvised Scheme II",
+        "level": 6,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.mBEmKBNBySbXEHgw",
+        "name": "Always Another Plan II",
+        "level": 6,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.k83ygg1whzJ5DSV1",
+        "name": "General Advancement (Rogue)",
+        "level": 7,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.x01GhoOFxQWFeklH",
+        "name": "Streetwise Connections III",
+        "level": 8,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.V8iQrKJhohXt3iXz",
+        "name": "Improvised Scheme III",
+        "level": 9,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.A6pqCyr22bThsANP",
+        "name": "Always Another Plan III",
+        "level": 9,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.wspvTB1K2e4ySrPi",
+        "name": "Martial Training III",
+        "level": 10,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.BUPkVCqwYLgoZAdk",
+        "name": "Dirty Fighting III",
+        "level": 10,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.5mISuNwCZVrUJifh",
+        "name": "Slip Away III",
+        "level": 10,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "TAH2RmWp1hv30tIl",
+  "sort": 9,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

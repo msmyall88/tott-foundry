@@ -1,0 +1,51 @@
+{
+  "_id": "6X9W2Rq6QhjitJGY",
+  "_key": "!items!6X9W2Rq6QhjitJGY",
+  "name": "Mental Potential",
+  "type": "feature",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "mental-potential",
+    "quickNotes": "Increases your racial maximum for Intelligence, Wisdom, and Perception by 2.",
+    "description": "<p>Increases your racial maximum for Intelligence, Wisdom, and Perception by 2.</p>",
+    "featureType": "feat",
+    "category": "Attribute, General",
+    "xpCost": 1400,
+    "requirements": {
+      "text": "1st Level Only",
+      "mode": "any",
+      "enforce": true,
+      "list": [
+        {
+          "type": "firstLevel",
+          "key": "",
+          "value": ""
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "PJFp4raTdpg7n1cO",
+  "sort": 89,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

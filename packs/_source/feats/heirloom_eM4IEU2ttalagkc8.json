@@ -1,0 +1,51 @@
+{
+  "_id": "eM4IEU2ttalagkc8",
+  "_key": "!items!eM4IEU2ttalagkc8",
+  "name": "Heirloom",
+  "type": "feature",
+  "img": "icons/svg/cowled.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "heirloom",
+    "quickNotes": "Choose any item whose rarity is Uncommon, add that item to your inventory.",
+    "description": "<p>Choose any item whose rarity is Uncommon, add that item to your inventory. It may possess 1 magical effect of 1st level, or two magical effects of 0th level.</p>",
+    "featureType": "feat",
+    "category": "General, Roleplay",
+    "xpCost": 700,
+    "requirements": {
+      "text": "1st Level Only",
+      "mode": "any",
+      "enforce": true,
+      "list": [
+        {
+          "type": "firstLevel",
+          "key": "",
+          "value": ""
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "Z5811sxrqiyhSxsx",
+  "sort": 67,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

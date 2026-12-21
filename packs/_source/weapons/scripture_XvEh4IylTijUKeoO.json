@@ -3,16 +3,18 @@
   "_key": "!items!XvEh4IylTijUKeoO",
   "name": "Scripture",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/tott/assets/equipment/divine-focus.webp",
   "system": {
-    "description": "<p><em>Divine Foci</em></p><p>Refunds half Favor when Concentration spells end</p>",
     "source": "ToTT Players Guide",
     "identifier": "scripture",
+    "quickNotes": "Focus",
+    "description": "<p><em>Divine Foci</em></p><p>Refunds half Favor when Concentration spells end</p>",
     "quantity": 1,
     "weight": 0.3,
     "value": 650,
     "location": "carried",
     "craftLevel": "common",
+    "identified": true,
     "durability": 1,
     "hp": {
       "value": 1,
@@ -34,10 +36,14 @@
       "Focus"
     ],
     "notes": "Refunds half Favor when Concentration spells end",
-    "acTarget": "gac"
+    "range": {
+      "normal": 0,
+      "long": 0,
+      "reach": 5
+    }
   },
   "effects": [],
-  "folder": "RXzCYST5j8LiFt0D",
+  "folder": "LaqnNCDrAoohPH6f",
   "sort": 35,
   "ownership": {
     "default": 0
@@ -46,7 +52,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

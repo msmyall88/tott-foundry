@@ -3,12 +3,13 @@
   "_key": "!items!5sCzojqTxzpxZJYM",
   "name": "Cat-Kin",
   "type": "race",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "systems/tott/assets/folk/paw.webp",
   "system": {
-    "description": "<p>Cat-Kin communities favor independence, visible displays, social influence, skepticism, and personal judgment. Their city-states commonly use public ceremony and spectacle as tools of status while retaining strong individualistic tendencies beneath those displays. Cat-Kin value grace and independence and are often difficult to impress.</p><ul><li><strong>Vulnerability:</strong> None</li></ul>",
     "source": "ToTT Players Guide",
     "identifier": "cat-kin",
-    "folk": "Paw Folk",
+    "quickNotes": "Paw Folk · Medium · Lifespan 58",
+    "description": "<p>Cat-Kin communities favor independence, visible displays, social influence, skepticism, and personal judgment. Their city-states commonly use public ceremony and spectacle as tools of status while retaining strong individualistic tendencies beneath those displays. Cat-Kin value grace and independence and are often difficult to impress.</p><ul><li><strong>Vulnerability:</strong> None</li></ul>",
+    "folk": "paw",
     "playable": true,
     "attributes": {
       "str": {
@@ -118,6 +119,26 @@
     },
     "size": "medium",
     "heightWeight": "",
+    "height": {
+      "male": {
+        "min": 0,
+        "max": 0
+      },
+      "female": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "bodyWeight": {
+      "male": {
+        "min": 0,
+        "max": 0
+      },
+      "female": {
+        "min": 0,
+        "max": 0
+      }
+    },
     "movement": {
       "land": 35,
       "burrow": 0,
@@ -130,14 +151,16 @@
     "senses": {
       "vision": 5,
       "lowlight": 7.5,
-      "duskvision": 0,
-      "darkvision": 0,
       "special": ""
     },
-    "languages": "",
+    "languages": "Common, Yowlry",
+    "languageKeys": [
+      "yowlry"
+    ],
     "drTypes": {},
     "dpTypes": {},
     "dp": 0,
+    "conditionDefenses": {},
     "resourceAccess": {
       "stamina": false,
       "mana": false,
@@ -177,7 +200,8 @@
             "uuid": "Compendium.tott.races.Item.MLJvqvQHKSFq9yJN",
             "name": "Sprint Burst",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -209,7 +233,8 @@
             "uuid": "Compendium.tott.races.Item.HjnqolIJuA59Lt3y",
             "name": "River Stalker",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -241,7 +266,8 @@
             "uuid": "Compendium.tott.races.Item.Ajp8uPyABY3W7g7K",
             "name": "Snowborn",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -273,7 +299,8 @@
             "uuid": "Compendium.tott.races.Item.6h8d5kx2NFUSX3Ts",
             "name": "Challenge the Greatest",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -305,7 +332,8 @@
             "uuid": "Compendium.tott.races.Item.BqU58tBLC61Qq8YO",
             "name": "Tree-Hauler",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -337,7 +365,8 @@
             "uuid": "Compendium.tott.races.Item.klLKbJOENzFmxY8T",
             "name": "Silent Pounce",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -369,7 +398,8 @@
             "uuid": "Compendium.tott.races.Item.AX4pZ8VdPFTykRZ3",
             "name": "Territorial Chuff",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       }
@@ -380,18 +410,20 @@
         "uuid": "Compendium.tott.races.Item.vkssgxAVGsoLZvD2",
         "name": "Pack Bond (Paw Folk)",
         "level": 0,
-        "optional": false
+        "optional": false,
+        "replaces": ""
       },
       {
         "uuid": "Compendium.tott.races.Item.QMeCWV5z8YMiOuVO",
         "name": "Feline Grace",
         "level": 0,
-        "optional": false
+        "optional": false,
+        "replaces": ""
       }
     ]
   },
   "effects": [],
-  "folder": "EYkqsJOaVl0ItgfS",
+  "folder": "LWQryQ2viZuW5HxZ",
   "sort": 5,
   "ownership": {
     "default": 0
@@ -400,7 +432,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

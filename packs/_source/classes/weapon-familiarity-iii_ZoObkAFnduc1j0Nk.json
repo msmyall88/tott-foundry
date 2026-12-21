@@ -1,0 +1,49 @@
+{
+  "_id": "ZoObkAFnduc1j0Nk",
+  "_key": "!items!ZoObkAFnduc1j0Nk",
+  "name": "Weapon Familiarity III",
+  "type": "feature",
+  "img": "systems/tott/assets/equipment/sword.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "weapon-familiarity-iii",
+    "quickNotes": "Choose three Weapon Categories and gain +1 Proficiency in each. (Choose three Weapon Categories and gain +1 Proficiency in each)",
+    "description": "<p>Choose three Weapon Categories and gain +1 Proficiency in each.</p><p><em>Upgrades Weapon Familiarity II:</em> Choose three Weapon Categories and gain +1 Proficiency in each. Choose three more Weapon Categories and gain +1 Proficiency in each.</p>",
+    "featureType": "class",
+    "category": "Warrior",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Warrior 10",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Warrior: 10"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "qvbK9nGYwwiFhYOP",
+  "sort": 102,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

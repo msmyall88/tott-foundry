@@ -113,6 +113,12 @@ export default class TotTRoll extends foundry.dice.Roll {
       out.critical = (out.natural === 20) || (out.natural >= cs && out.natural >= effective && out.natural <= 20);
       out.critProtected = !out.critical && out.natural >= cs;
       out.fumble = out.natural <= cf;
+      // Roll Under checks invert the extremes: a natural 1 is the critical success, a natural 20 the fumble.
+      if (o.resolution?.type === "under") {
+        out.critical = out.natural === 1;
+        out.fumble = out.natural === 20;
+        out.critProtected = false;
+      }
     }
     const res = o.resolution;
     if (res && Number.isFinite(Number(res.target))) {
@@ -127,7 +133,7 @@ export default class TotTRoll extends foundry.dice.Roll {
           break;
         case "under": {
           const nat = d20?.results.find(r => r.active)?.result ?? total;
-          out.result = nat < target ? "success" : "failure";
+          out.result = out.critical ? "success" : out.fumble ? "failure" : (nat < target ? "success" : "failure");
           break;
         }
         case "ac": {

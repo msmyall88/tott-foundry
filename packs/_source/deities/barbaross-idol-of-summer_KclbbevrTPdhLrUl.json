@@ -1,0 +1,34 @@
+{
+  "_id": "KclbbevrTPdhLrUl",
+  "_key": "!items!KclbbevrTPdhLrUl",
+  "name": "Barbaross, Idol of Summer",
+  "type": "faction",
+  "img": "icons/svg/temple.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "barbaross-idol-of-summer",
+    "quickNotes": "Abundance, Celebration, Heat, Indulgence, Leisure, Summer",
+    "description": "<p><strong>Chosen Skills:</strong> Knowledge — Eschatology; Personal — Breath Control, Clear Mind; Survival — Ice Walking, Rationing.</p><p><strong>Chosen Weapons:</strong> Club; Sickle.</p><p><strong>Holy Symbol:</strong> A palm frond.</p><p><strong>Domains:</strong> Abundance, Celebration, Heat, Indulgence, Leisure, Summer.</p><p><strong>Dogma:</strong> Pleasure ripens beneath heat, but every indulgence casts a shadow. Followers celebrate abundance, leisure, summer, and sensual joy while accepting that burning brightly spends something precious.</p>",
+    "factionType": "religious",
+    "deity": "Barbaross, Idol of Summer",
+    "domains": "Abundance, Celebration, Heat, Indulgence, Leisure, Summer",
+    "headquarters": "",
+    "leader": "Barbaross, Idol of Summer",
+    "member": false
+  },
+  "effects": [],
+  "folder": "SjBPXHfRqT4MrI7Q",
+  "sort": 10,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

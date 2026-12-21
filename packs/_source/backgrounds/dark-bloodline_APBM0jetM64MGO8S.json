@@ -1,0 +1,37 @@
+{
+  "_id": "APBM0jetM64MGO8S",
+  "_key": "!items!APBM0jetM64MGO8S",
+  "name": "Dark Bloodline",
+  "type": "feature",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "dark-bloodline",
+    "quickNotes": "You innately know when you are under the effects of or about to succumb to the effects of a curse.",
+    "description": "<p>You innately know when you are under the effects of or about to succumb to the effects of a curse.</p>",
+    "featureType": "background",
+    "category": "Death of Family (Curse)",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "eJgvnfsxV7bfSdvK",
+  "sort": 22,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

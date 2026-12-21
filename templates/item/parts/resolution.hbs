@@ -8,7 +8,6 @@
     <div class="form-group"><label>{{localize "TOTT.Attack.Attribute"}}</label><select name="system.attack.attribute">{{selectOptions config.attackAttributes selected=source.attack.attribute}}</select></div>
     <div class="form-group"><label>{{localize "TOTT.Attack.Proficiency"}}</label><select name="system.attack.proficiency"><option value="">—</option>{{selectOptions config.weaponCategories selected=source.attack.proficiency}}</select></div>
     <div class="form-group"><label>{{localize "TOTT.Attack.Bonus"}}</label><input type="text" name="system.attack.bonus" value="{{source.attack.bonus}}"></div>
-    <div class="form-group"><label>{{localize "TOTT.Attack.ACTarget"}}</label><select name="system.attack.acTarget">{{selectOptions config.acTargets selected=source.attack.acTarget}}</select></div>
     <div class="form-group"><label>{{localize "TOTT.Attack.CritSuccess"}}</label><input type="number" name="system.attack.critSuccess" value="{{source.attack.critSuccess}}"></div>
     <div class="form-group"><label>{{localize "TOTT.Attack.CritFailure"}}</label><input type="number" name="system.attack.critFailure" value="{{source.attack.critFailure}}"></div>
   </div>
@@ -37,7 +36,7 @@
   </div>
   <h4>{{localize "TOTT.Resolution.Conditions"}}</h4>
   <div class="condition-picker">
-    {{#each conditionList}}<a class="condition {{#if active}}active{{/if}}" data-action="conditionToggle" data-key="{{id}}" data-tooltip="{{name}}"><img src="{{img}}"></a>{{/each}}
+    {{#each conditionList}}<a class="condition {{#if active}}active{{/if}}" data-action="conditionToggle" data-key="{{id}}" data-tooltip="{{name}}"><img src="{{img}}" alt="{{name}}"></a>{{/each}}
   </div>
   <div class="form-group wide"><label>{{localize "TOTT.Resolution.EffectText"}}</label><input type="text" name="system.effectText" value="{{source.effectText}}"></div>
 </fieldset>

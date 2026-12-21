@@ -3,16 +3,18 @@
   "_key": "!items!1PCPkXk0HS5iUsHp",
   "name": "Long Spear",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/tott/assets/equipment/spear.webp",
   "system": {
-    "description": "<p><em>Spears</em></p>",
     "source": "ToTT Players Guide",
     "identifier": "long-spear",
+    "quickNotes": "2d4 Piercing · Deadly, Lethal",
+    "description": "<p><em>Spears</em></p>",
     "quantity": 1,
     "weight": 5.5,
     "value": 178,
     "location": "carried",
     "craftLevel": "common",
+    "identified": true,
     "durability": 13,
     "hp": {
       "value": 44,
@@ -45,10 +47,14 @@
       "Lethal"
     ],
     "notes": "",
-    "acTarget": "gac"
+    "range": {
+      "normal": 0,
+      "long": 0,
+      "reach": 5
+    }
   },
   "effects": [],
-  "folder": "n69NVyxr7bfQyyJ2",
+  "folder": "z3pC2b8hQGMGQcBN",
   "sort": 61,
   "ownership": {
     "default": 0
@@ -57,7 +63,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

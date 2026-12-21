@@ -1,0 +1,40 @@
+{
+  "_id": "RLl56pOwJiXarA7x",
+  "_key": "!items!RLl56pOwJiXarA7x",
+  "name": "Ladder, 20 ft.",
+  "type": "equipment",
+  "img": "icons/svg/net.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "ladder-20-ft",
+    "quickNotes": "Longer climbing and access aid.",
+    "description": "<p>Longer climbing and access aid.</p><p><em>Climbing &amp; Rigging</em> · Listed price: 31 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 31.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "2UPMfHGBVnl0GDgp",
+  "sort": 27,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

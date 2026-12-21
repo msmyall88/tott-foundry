@@ -1,0 +1,55 @@
+{
+  "_id": "isp38C76GBVSxly1",
+  "_key": "!items!isp38C76GBVSxly1",
+  "name": "Midwife",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "midwife",
+    "quickNotes": "Assists childbirth, monitors mothers, handles newborn care, and applies practical remedies during labor.",
+    "description": "<p>Assists childbirth, monitors mothers, handles newborn care, and applies practical remedies during labor.</p><p><strong>Attribute:</strong> Wisdom · <strong>Skills:</strong> Midwifing (Assist), Nursing (Assist), Pediatrics (Assist)</p><p><strong>Wages:</strong> N 16.24 / B 28 / E 53.2 / M 95.2 IP/day</p><p><strong>Tools:</strong> A: Clean linens, birthing cord, wash basin; B: Medicinal herbs, lancet, swaddling kit</p>",
+    "attribute": "wis",
+    "subSkills": [
+      {
+        "category": "assist",
+        "name": "Midwifing"
+      },
+      {
+        "category": "assist",
+        "name": "Nursing"
+      },
+      {
+        "category": "assist",
+        "name": "Pediatrics"
+      }
+    ],
+    "skills": "Midwifing (Assist), Nursing (Assist), Pediatrics (Assist)",
+    "competency": "base",
+    "wages": {
+      "novice": 16.24,
+      "base": 28.0,
+      "expert": 53.2,
+      "master": 95.2
+    },
+    "toolsA": "Clean linens, birthing cord, wash basin",
+    "toolsB": "Medicinal herbs, lancet, swaddling kit",
+    "toolChoice": "a",
+    "wage": "N 16.24 / B 28 / E 53.2 / M 95.2 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 61,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "_id": "SOjmCs6FUsoCRdVe",
+  "_key": "!items!SOjmCs6FUsoCRdVe",
+  "name": "Acrophobia",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "acrophobia",
+    "quickNotes": "When you are within 15ft of a ledge, cliff, or high ground where falling would result in fall damage you take…",
+    "description": "<p><strong>Category:</strong> Phobia</p><h3>Negative</h3><ul><li>When you are within 15ft of a ledge, cliff, or high ground where falling would result in fall damage you take a penalty to saving throws, skill checks, and attack rolls equal to the number of fall damage dice you would take. (ie 3d6 would result in a -3 penalty)</li><li>Your movement is reduced by half if you are within 15ft of a ledge, cliff, or high ground.</li><li>You cannot willingly leap from a ledge, cliff, or high ground if the fall damage is greater than 2 dice.</li></ul><h3>Positive / Recovery</h3><p>Whenever you are falling, at risk of falling, or risk of being pushed off an edge you gain a +6 bonus towards rolls to maintain your footing, grab a ledge, or save yourself from falling.</p>",
+    "featureType": "flaw",
+    "category": "Phobia",
+    "positive": "Whenever you are falling, at risk of falling, or risk of being pushed off an edge you gain a +6 bonus towards rolls to maintain your footing, grab a ledge, or save yourself from falling.",
+    "negative": "• When you are within 15ft of a ledge, cliff, or high ground where falling would result in fall damage you take a penalty to saving throws, skill checks, and attack rolls equal to the number of fall damage dice you would take. (ie 3d6 would result in a -3 penalty) • Your movement is reduced by half if you are within 15ft of a ledge, cliff, or high ground. • You cannot willingly leap from a ledge, cliff, or high ground if the fall damage is greater than 2 dice.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "jbdBnpfVqlNZzOkG",
+  "sort": 45,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

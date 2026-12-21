@@ -3,12 +3,13 @@
   "_key": "!items!PThKyT8gW7Jcn7DH",
   "name": "Orc",
   "type": "race",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "systems/tott/assets/folk/green.webp",
   "system": {
-    "description": "<p>Orc communities are commonly reserved and druidic, regarding themselves as protectors of land and resources. They strongly dislike waste, particularly needless destruction of living resources. Traditional Orc communities are inclined to use the entirety of what they harvest and replenish what can be replanted. Violence is often considered justified when directed toward those who recklessly damage what the Orcs believe they are responsible for protecting. Psychologically, Orcs tend to understand themselves as guardians rather than conquerors. Their reserve is frequently mistaken for hostility, but loyalty, restraint, careful anger, and responsibility toward living lands are central to their established culture.</p><ul><li><strong>Resistances:</strong> Disease, Infected Condition</li><li><strong>Immunities:</strong> None</li><li><strong>Weaknesses:</strong> Fire</li><li><strong>Vulnerability:</strong> None</li><li><strong>Damage Protection:</strong> None</li></ul>",
     "source": "ToTT Players Guide",
     "identifier": "orc",
-    "folk": "Green Folk",
+    "quickNotes": "Green Folk · Tall · Lifespan 95",
+    "description": "<p>Orc communities are commonly reserved and druidic, regarding themselves as protectors of land and resources. They strongly dislike waste, particularly needless destruction of living resources. Traditional Orc communities are inclined to use the entirety of what they harvest and replenish what can be replanted. Violence is often considered justified when directed toward those who recklessly damage what the Orcs believe they are responsible for protecting. Psychologically, Orcs tend to understand themselves as guardians rather than conquerors. Their reserve is frequently mistaken for hostility, but loyalty, restraint, careful anger, and responsibility toward living lands are central to their established culture.</p><ul><li><strong>Resistances:</strong> Disease, Infected Condition</li><li><strong>Immunities:</strong> None</li><li><strong>Weaknesses:</strong> Fire</li><li><strong>Vulnerability:</strong> None</li><li><strong>Damage Protection:</strong> None</li></ul>",
+    "folk": "green",
     "playable": true,
     "attributes": {
       "str": {
@@ -119,6 +120,26 @@
     },
     "size": "tall",
     "heightWeight": "5'10\"–6'9\", 225–288 lb.; 5'8\"–6'6\", 210–266 lb.",
+    "height": {
+      "male": {
+        "min": 70,
+        "max": 81
+      },
+      "female": {
+        "min": 68,
+        "max": 78
+      }
+    },
+    "bodyWeight": {
+      "male": {
+        "min": 225.0,
+        "max": 288.0
+      },
+      "female": {
+        "min": 210.0,
+        "max": 266.0
+      }
+    },
     "movement": {
       "land": 35,
       "burrow": 0,
@@ -131,17 +152,22 @@
     "senses": {
       "vision": 5,
       "lowlight": 5.0,
-      "duskvision": 0,
-      "darkvision": 0,
       "special": ""
     },
-    "languages": "Common, Green Folk (",
+    "languages": "Common, Greenish, Orrok",
+    "languageKeys": [
+      "greenish",
+      "orrok"
+    ],
     "drTypes": {
       "disease": 1,
       "fire": -1
     },
     "dpTypes": {},
     "dp": 0,
+    "conditionDefenses": {
+      "infected": 1
+    },
     "resourceAccess": {
       "stamina": false,
       "mana": false,
@@ -181,7 +207,8 @@
             "uuid": "Compendium.tott.races.Item.SfOgwTcbmrDi3h6G",
             "name": "Violent Defense",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -213,7 +240,8 @@
             "uuid": "Compendium.tott.races.Item.jZcakgUpEH1Zbcpw",
             "name": "Ragebark Warning",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -245,7 +273,8 @@
             "uuid": "Compendium.tott.races.Item.epFsJwQdwrK8VgmZ",
             "name": "Ebon Density",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -277,7 +306,8 @@
             "uuid": "Compendium.tott.races.Item.LfJvEtoEXHssDSwb",
             "name": "Mossbed Vitality",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       }
@@ -288,18 +318,20 @@
         "uuid": "Compendium.tott.races.Item.SCTiRPB5thCanbK7",
         "name": "Green Growth (Green Folk)",
         "level": 0,
-        "optional": false
+        "optional": false,
+        "replaces": ""
       },
       {
         "uuid": "Compendium.tott.races.Item.qOZR497cAD9rnh0F",
         "name": "Orcish Rage",
         "level": 0,
-        "optional": false
+        "optional": false,
+        "replaces": ""
       }
     ]
   },
   "effects": [],
-  "folder": "EYkqsJOaVl0ItgfS",
+  "folder": "LWQryQ2viZuW5HxZ",
   "sort": 1,
   "ownership": {
     "default": 0
@@ -308,7 +340,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

@@ -3,15 +3,23 @@
   "_key": "!items!NPh4sRP02x7OUxzT",
   "name": "Display of Prosperity (Aurung Dwarf)",
   "type": "feature",
-  "img": "icons/svg/aura.svg",
+  "img": "systems/tott/assets/folk/human.webp",
   "system": {
-    "description": "<p>Gain +3 to Appearance and Social rolls against a creature when the wealth visibly carried on your person exceeds three times what they carry.</p>",
     "source": "ToTT Players Guide",
+    "identifier": "display-of-prosperity-aurung-dwarf",
+    "quickNotes": "Gain +3 to Appearance and Social rolls against a creature when the wealth visibly carried on your person exce…",
+    "description": "<p>Gain +3 to Appearance and Social rolls against a creature when the wealth visibly carried on your person exceeds three times what they carry.</p>",
     "featureType": "ethnic",
-    "durationText": "Permanent"
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
   },
   "effects": [],
-  "folder": "cSEhWw0LLuV9I9vY",
+  "folder": "SWBPSTBgpCO2wbQ4",
   "sort": 0,
   "ownership": {
     "default": 0
@@ -20,7 +28,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

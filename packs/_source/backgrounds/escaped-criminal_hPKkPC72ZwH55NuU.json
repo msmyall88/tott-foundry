@@ -1,0 +1,56 @@
+{
+  "_id": "hPKkPC72ZwH55NuU",
+  "_key": "!items!hPKkPC72ZwH55NuU",
+  "name": "Escaped Criminal",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "escaped-criminal",
+    "quickNotes": "Escape Tactics: When escaping confinement, bindings, grapples, or fleeing pursuers you may add a +1d4 bon…",
+    "description": "<p>You were imprisoned or detained for a crime and escaped before completing your sentence. Authorities, bounty hunters, former accomplices, or victims may still know your name.</p><p><strong>Skills:</strong> Escape Artistry (Covert), City Navigation (Survival), Awareness (Sensory)</p><p><strong>Escape Tactics:</strong> When escaping confinement, bindings, grapples, or fleeing pursuers you may add a +1d4 bonus to attempts. Usable a number of times per day equal to your Luck modifier, minimum of one.</p><p><strong>Uses Attribute:</strong> Luck</p>",
+    "category": "Crime, Captivity & Law",
+    "subSkills": [
+      {
+        "category": "covert",
+        "name": "Escape Artistry"
+      },
+      {
+        "category": "survival",
+        "name": "City Navigation"
+      },
+      {
+        "category": "sensory",
+        "name": "Awareness"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Escape Artistry (Covert), City Navigation (Survival), Awareness (Sensory)",
+    "feature": "Escape Tactics: When escaping confinement, bindings, grapples, or fleeing pursuers you may add a +1d4 bonus to attempts. Usable a number of times per day equal to your Luck modifier, minimum of one.",
+    "attribute": "luk",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.CNOKGgJKgkc8PZDE",
+        "name": "Escape Tactics",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "VUVRENQBj3wJQSBa",
+  "sort": 14,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

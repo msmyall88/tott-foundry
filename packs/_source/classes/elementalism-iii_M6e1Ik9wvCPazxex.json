@@ -1,0 +1,49 @@
+{
+  "_id": "M6e1Ik9wvCPazxex",
+  "_key": "!items!M6e1Ik9wvCPazxex",
+  "name": "Elementalism III",
+  "type": "feature",
+  "img": "systems/tott/assets/schools/evocation.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "elementalism-iii",
+    "quickNotes": "Learn a number of 0th–3rd-Level Spells from the Fire, Water, Earth, Ice, Wind… (Learn 7th–9th-Level elemental Spells up to half Luck Modifier)",
+    "description": "<p>Learn 7th–9th-Level elemental Spells up to half Luck Modifier.</p><p><em>Upgrades Elementalism II:</em> Learn a number of 0th–3rd-Level Spells from the Fire, Water, Earth, Ice, Wind, or Lightning Domains equal to Luck Score; learned Spells cannot exceed Luck Score. Learn 4th–6th-Level Spells from the six elemental Domains, with the number limited to half Luck Score.</p>",
+    "featureType": "class",
+    "category": "Elementalist",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Elementalist 10",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Elementalist: 10"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "w9I9FA3CDK7hATrS",
+  "sort": 100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "_id": "EgeSOVGTNiLAfELL",
+  "_key": "!items!EgeSOVGTNiLAfELL",
+  "name": "Lone Wolf Defense",
+  "type": "feature",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "lone-wolf-defense",
+    "quickNotes": "You are granted advantage on saving throws against your own abilities.",
+    "description": "<p>You are granted advantage on saving throws against your own abilities.</p>",
+    "featureType": "background",
+    "category": "Lone Wolf",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "eJgvnfsxV7bfSdvK",
+  "sort": 35,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

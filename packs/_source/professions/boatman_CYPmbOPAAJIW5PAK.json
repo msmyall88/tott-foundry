@@ -1,0 +1,55 @@
+{
+  "_id": "CYPmbOPAAJIW5PAK",
+  "_key": "!items!CYPmbOPAAJIW5PAK",
+  "name": "Boatman",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "boatman",
+    "quickNotes": "Rows, poles, sails, or steers small boats along rivers, lakes, harbors, and coastal waters.",
+    "description": "<p>Rows, poles, sails, or steers small boats along rivers, lakes, harbors, and coastal waters.</p><p><strong>Attribute:</strong> Constitution · <strong>Skills:</strong> Seamanship (Personal), Sailing (Personal), Boating (Personal)</p><p><strong>Wages:</strong> N 12.6 / B 18 / E 27.9 / M 43.2 IP/day</p><p><strong>Tools:</strong> A: Oars, boat hook, mooring rope; B: Sounding line, repair mallet, lantern</p>",
+    "attribute": "con",
+    "subSkills": [
+      {
+        "category": "personal",
+        "name": "Seamanship"
+      },
+      {
+        "category": "personal",
+        "name": "Sailing"
+      },
+      {
+        "category": "personal",
+        "name": "Boating"
+      }
+    ],
+    "skills": "Seamanship (Personal), Sailing (Personal), Boating (Personal)",
+    "competency": "base",
+    "wages": {
+      "novice": 12.6,
+      "base": 18.0,
+      "expert": 27.9,
+      "master": 43.2
+    },
+    "toolsA": "Oars, boat hook, mooring rope",
+    "toolsB": "Sounding line, repair mallet, lantern",
+    "toolChoice": "a",
+    "wage": "N 12.6 / B 18 / E 27.9 / M 43.2 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 12,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

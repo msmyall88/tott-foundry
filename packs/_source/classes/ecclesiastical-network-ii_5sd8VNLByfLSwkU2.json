@@ -1,0 +1,49 @@
+{
+  "_id": "5sd8VNLByfLSwkU2",
+  "_key": "!items!5sd8VNLByfLSwkU2",
+  "name": "Ecclesiastical Network II",
+  "type": "feature",
+  "img": "icons/svg/holy-shield.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "ecclesiastical-network-ii",
+    "quickNotes": "+2 when gathering information from church members or particularly devout indivi… (Information bonus becomes +4)",
+    "description": "<p>Information bonus becomes +4.</p><p><em>Upgrades Ecclesiastical Network I:</em> +2 when gathering information from church members or particularly devout individuals.</p>",
+    "featureType": "class",
+    "category": "Cleric",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Cleric 6",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Cleric: 6"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "0z9LBFQznXBUOAys",
+  "sort": 60,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

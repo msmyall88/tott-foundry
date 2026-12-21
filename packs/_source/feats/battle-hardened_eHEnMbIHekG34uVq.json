@@ -1,0 +1,56 @@
+{
+  "_id": "eHEnMbIHekG34uVq",
+  "_key": "!items!eHEnMbIHekG34uVq",
+  "name": "Battle Hardened",
+  "type": "feature",
+  "img": "icons/svg/combat.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "battle-hardened",
+    "quickNotes": "When taking stagger damage, your initiative may not be reduced below half your initiative score.",
+    "description": "<p>When taking stagger damage, your initiative may not be reduced below half your initiative score.</p>",
+    "featureType": "feat",
+    "category": "General, Combat",
+    "xpCost": 400,
+    "requirements": {
+      "text": "16+ Constitution or 16+ Endurance",
+      "mode": "any",
+      "enforce": true,
+      "list": [
+        {
+          "type": "attr",
+          "key": "con",
+          "value": "16"
+        },
+        {
+          "type": "comp",
+          "key": "end",
+          "value": "16"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "pzOzJdnc9J0bHQoE",
+  "sort": 15,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

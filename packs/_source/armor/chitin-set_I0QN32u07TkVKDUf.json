@@ -3,15 +3,17 @@
   "_key": "!items!I0QN32u07TkVKDUf",
   "name": "Chitin Set",
   "type": "armor",
-  "img": "icons/svg/statue.svg",
+  "img": "systems/tott/assets/equipment/medium-armor.webp",
   "system": {
-    "description": "",
     "source": "ToTT Players Guide",
     "identifier": "chitin-set",
+    "quickNotes": "Medium Armor · AC 5.09, DP 1.88, CP 3.72",
+    "description": "<p>Medium Armor set of 4 pieces.</p>",
     "quantity": 1,
     "weight": 27.6,
     "value": 1207,
     "location": "carried",
+    "identified": true,
     "hp": {
       "value": 194,
       "max": 194
@@ -27,7 +29,7 @@
     "cover": 0
   },
   "effects": [],
-  "folder": "iLv2YCZOJ3PFLXBt",
+  "folder": "qChtFhUBw4e8wvT6",
   "sort": 13,
   "ownership": {
     "default": 0
@@ -36,7 +38,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

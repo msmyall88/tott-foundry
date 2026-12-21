@@ -1,0 +1,30 @@
+{{!-- expects: path (system.actions / system.effects), list, title, hint --}}
+<fieldset class="extra-actions">
+  <legend>{{title}} {{#if @root.editable}}<a data-action="arrayAdd" data-path="{{path}}" data-default='{"name":"","activationType":"attack","activationCost":1,"resolution":"none"}' data-tooltip="TOTT.Item.AddAction"><i class="fa-solid fa-plus"></i></a>{{/if}}</legend>
+  {{#if hint}}<p class="hint">{{hint}}</p>{{/if}}
+  {{#each list}}
+  <div class="extra-action">
+    <div class="form-row">
+      <input type="text" name="{{../path}}.{{@index}}.name" value="{{name}}" placeholder="{{localize 'TOTT.Item.ActionName'}}">
+      <a data-action="arrayRemove" data-path="{{../path}}" data-index="{{@index}}"><i class="fa-solid fa-trash"></i></a>
+    </div>
+    <div class="form-grid">
+      <div class="form-group"><label>{{localize "TOTT.Activation.Type"}}</label><select name="{{../path}}.{{@index}}.activationType">{{selectOptions @root.config.activationTypes selected=activationType}}</select></div>
+      <div class="form-group"><label>{{localize "TOTT.Activation.Cost"}}</label><input type="number" name="{{../path}}.{{@index}}.activationCost" value="{{activationCost}}" min="0"></div>
+      <div class="form-group"><label>{{localize "TOTT.Activation.Resource"}}</label><select name="{{../path}}.{{@index}}.resource">{{selectOptions @root.config.costResources selected=resource}}</select></div>
+      <div class="form-group"><label>{{localize "TOTT.Activation.Amount"}}</label><input type="text" name="{{../path}}.{{@index}}.cost" value="{{cost}}"></div>
+      <div class="form-group"><label>{{localize "TOTT.Resolution.Type"}}</label><select name="{{../path}}.{{@index}}.resolution">{{selectOptions @root.config.resolutionTypes selected=resolution}}</select></div>
+      {{#if (tottEq resolution "attack")}}<div class="form-group"><label>{{localize "TOTT.Attack.Bonus"}}</label><input type="text" name="{{../path}}.{{@index}}.attackBonus" value="{{attackBonus}}"></div>{{/if}}
+      {{#if (tottOr (tottEq resolution "save") (tottEq resolution "mac"))}}
+      <div class="form-group"><label>{{localize "TOTT.Save.Attribute"}}</label><select name="{{../path}}.{{@index}}.saveAttribute">{{selectOptions @root.compoundAttributes selected=saveAttribute}}</select></div>
+      <div class="form-group"><label>{{localize "TOTT.Save.DC"}}</label><input type="text" name="{{../path}}.{{@index}}.saveDC" value="{{saveDC}}"></div>
+      {{/if}}
+      <div class="form-group"><label>{{localize "TOTT.Damage.Formula"}}</label><input type="text" name="{{../path}}.{{@index}}.damage" value="{{damage}}" placeholder="1d6"></div>
+      <div class="form-group"><label>{{localize "TOTT.Damage.Type"}}</label><select name="{{../path}}.{{@index}}.damageType">{{selectOptions @root.damageTypes selected=damageType}}</select></div>
+      <div class="form-group"><label>{{localize "TOTT.Damage.Healing"}}</label><input type="text" name="{{../path}}.{{@index}}.healing" value="{{healing}}"></div>
+      <div class="form-group wide"><label>{{localize "TOTT.Resolution.Conditions"}}</label><multi-select name="{{../path}}.{{@index}}.conditions">{{#each @root.conditionList as |c|}}<option value="{{c.id}}" {{#if (tottIncludes ../conditions c.id)}}selected{{/if}}>{{c.name}}</option>{{/each}}</multi-select></div>
+      <div class="form-group wide"><label>{{localize "TOTT.Item.Description"}}</label><input type="text" name="{{../path}}.{{@index}}.description" value="{{description}}"></div>
+    </div>
+  </div>
+  {{else}}<p class="empty">—</p>{{/each}}
+</fieldset>

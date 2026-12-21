@@ -1,0 +1,40 @@
+{
+  "_id": "KRLFWl7Hvk4amt7B",
+  "_key": "!items!KRLFWl7Hvk4amt7B",
+  "name": "Makeup Kit",
+  "type": "equipment",
+  "img": "icons/svg/cowled.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "makeup-kit",
+    "quickNotes": "Cosmetics, disguise, theatrical work, and altering appearance.",
+    "description": "<p>Cosmetics, disguise, theatrical work, and altering appearance.</p><p><em>Social &amp; Investigative</em> · Listed price: 41 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 41.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "object",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "MKKi7uEKwoZqyCWE",
+  "sort": 131,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

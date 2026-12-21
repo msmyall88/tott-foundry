@@ -1,0 +1,42 @@
+{
+  "_id": "hgfHZLAZAW6NJSxx",
+  "_key": "!items!hgfHZLAZAW6NJSxx",
+  "name": "Do You Believe In Magic",
+  "type": "feature",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "do-you-believe-in-magic",
+    "quickNotes": "You may regain 1d4 mana at any time.",
+    "description": "<p>You may regain 1d4 mana at any time. Usable a number of times per day equal to your Luck modifier, minimum of one.</p>",
+    "featureType": "background",
+    "category": "Forbidden Child (Magic)",
+    "durationText": "Permanent",
+    "activationMode": "limited",
+    "uses": {
+      "value": 1,
+      "max": "max(1, @luk)",
+      "per": "day"
+    },
+    "activation": {
+      "type": "special",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "eJgvnfsxV7bfSdvK",
+  "sort": 48,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,77 @@
+<div class="browser-layout">
+  <aside class="browser-filters">
+    <div class="form-group stacked">
+      <label>{{localize "TOTT.Browser.DocType"}}</label>
+      <select name="docType">{{selectOptions docTypes selected=state.docType}}</select>
+    </div>
+    {{#if isItem}}
+    <div class="form-group stacked">
+      <label>{{localize "TOTT.Browser.ItemType"}}</label>
+      <select name="itemType"><option value="">{{localize "TOTT.Browser.AllTypes"}}</option>{{selectOptions itemTypes selected=state.itemType}}</select>
+    </div>
+    {{/if}}
+    <div class="form-group stacked">
+      <label>{{localize "TOTT.Browser.Name"}}</label>
+      <input type="search" name="search" value="{{state.search}}" placeholder="{{localize 'TOTT.Browser.SearchName'}}">
+    </div>
+    <fieldset class="criteria">
+      <legend>{{localize "TOTT.Browser.Criteria"}} <a data-action="addCriterion" data-tooltip="TOTT.Browser.AddCriterion"><i class="fa-solid fa-plus"></i></a></legend>
+      {{#each criteria}}
+      <div class="criterion">
+        <select name="criteria.{{index}}.path">{{#each ../fields}}<option value="{{path}}" {{#if (eq path ../path)}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+        <div class="criterion-row">
+          <select name="criteria.{{index}}.op">{{selectOptions ../operators selected=op}}</select>
+          {{#unless isBool}}
+          {{#if choices}}<select name="criteria.{{index}}.value"><option value=""></option>{{selectOptions choices selected=value}}</select>
+          {{else}}<input type="text" name="criteria.{{index}}.value" value="{{value}}">{{/if}}
+          {{/unless}}
+          <a data-action="removeCriterion" data-index="{{index}}" data-tooltip="TOTT.Browser.RemoveCriterion"><i class="fa-solid fa-xmark"></i></a>
+        </div>
+      </div>
+      {{else}}
+      <p class="hint">{{localize "TOTT.Browser.CriteriaHint"}}</p>
+      {{/each}}
+    </fieldset>
+    {{#if purchase}}
+    <div class="form-group"><label>{{localize "TOTT.Browser.OnlyEligible"}}</label><input type="checkbox" name="onlyMeets" {{checked state.onlyMeets}}></div>
+    {{/if}}
+    <fieldset class="pack-list">
+      <legend>{{localize "TOTT.Browser.Packs"}}</legend>
+      {{#each packs}}<label class="checkbox"><input type="checkbox" name="pack.{{key}}" {{checked active}}> {{label}}</label>{{/each}}
+    </fieldset>
+    <div class="browser-buttons">
+      <button type="button" data-action="clear"><i class="fa-solid fa-eraser"></i> {{localize "TOTT.Browser.Clear"}}</button>
+      <button type="button" data-action="reload"><i class="fa-solid fa-rotate"></i> {{localize "TOTT.Browser.Reload"}}</button>
+    </div>
+  </aside>
+  <section class="browser-results">
+    <header class="results-header">
+      <span>{{localize "TOTT.Browser.Results"}}: {{total}}{{#if truncated}} ({{localize "TOTT.Browser.Truncated"}}){{/if}}</span>
+      {{#if purchase}}<span class="xp">{{localize "TOTT.XP.Available"}}: <strong>{{xp}}</strong></span>{{/if}}
+    </header>
+    <table class="results-table">
+      <thead><tr>
+        <th></th><th><a data-action="sort" data-sort="name">{{localize "TOTT.Browser.Name"}}</a></th>
+        {{#unless state.itemType}}<th>{{localize "TOTT.Browser.Type"}}</th>{{/unless}}
+        {{#each columns}}<th><a data-action="sort" data-sort="{{path}}">{{label}}</a></th>{{/each}}
+        {{#if purchase}}<th>{{localize "TOTT.Feature.Requirements"}}</th><th>XP</th><th></th>{{/if}}
+      </tr></thead>
+      <tbody class="results">
+      {{#each results}}
+        <tr class="result {{#if (eq meets false)}}unmet{{/if}} {{#if owned}}owned{{/if}}" data-uuid="{{uuid}}">
+          <td><img src="{{img}}" width="28" height="28" alt=""></td>
+          <td><a data-action="open" class="result-name">{{name}}</a>{{#if quickNotes}}<div class="quick-notes">{{quickNotes}}</div>{{/if}}<div class="pack-label">{{packLabel}}</div></td>
+          {{#unless ../state.itemType}}<td>{{typeLabel}}</td>{{/unless}}
+          {{#each cells}}<td>{{this}}</td>{{/each}}
+          {{#if ../purchase}}
+          <td class="req">{{{reqText}}}</td><td>{{cost}}</td>
+          <td>{{#if owned}}<i class="fa-solid fa-check" data-tooltip="TOTT.Browser.Owned"></i>{{else}}<button type="button" data-action="buy" {{#unless affordable}}disabled{{/unless}}>{{localize "TOTT.Advancement.Buy"}}</button>{{/if}}</td>
+          {{/if}}
+        </tr>
+      {{else}}
+        <tr><td colspan="8" class="hint">{{localize "TOTT.Browser.NoResults"}}</td></tr>
+      {{/each}}
+      </tbody>
+    </table>
+  </section>
+</div>

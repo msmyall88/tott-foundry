@@ -1,52 +1,361 @@
 {
   "id": "tott",
   "title": "Tomes of Tales & Treasures",
-  "description": "An unofficial-in-progress game system for Tomes of Tales & Treasures (ToTT) built for Foundry Virtual Tabletop v14. Provides Player Character, NPC, Mount and Structure actors; Race, Class, Background, Profession, Weapon, Armor, Equipment, Feature, Maneuver, Spell, Ability and Faction items; a universal ToTT roll engine (Advantage levels, Protection, Doubt, Dice Upgrades/Downgrades, Take Number, Basic/Recursive Rerolls, non-recursive Exploding dice, Critical Ratios); interactive chat cards with per-recipient damage application (DP, DR, Glancing Blows, Critical Protection, Fatigue/Exhaustion); initiative with decimal placement; rests; and experience advancement.",
-  "version": "0.1.0",
+  "description": "A game system for Tomes of Tales & Treasures (ToTT) on Foundry Virtual Tabletop v14. Player Character, NPC, Mount and Structure actors; Race, Class, Background, Profession, Weapon, Armor, Equipment, Material, Feature, Maneuver, Spell, Ability and Faction items; the ToTT roll engine (Advantage levels, Protection, Doubt, Dice Upgrades, Take Number, Rerolls, Exploding dice, Critical Ratios); chat cards with damage application (DP, DR, Glancing Blows, Critical Protection, Fatigue/Exhaustion); the ToTT conditions; crafting with materials and craft levels; experience advancement; compendiums of races, classes, feats, blessings, curses, flaws, backgrounds, professions, deities, weapons, armor and gear; and a multi-criteria compendium browser.",
+  "version": "0.2.0",
   "compatibility": {
     "minimum": "14",
     "verified": "14"
   },
-  "authors": [{ "name": "ToTT System Contributors" }],
-  "esmodules": ["tott.mjs"],
-  "styles": ["styles/tott.css"],
-  "languages": [{ "lang": "en", "name": "English", "path": "lang/en.json" }],
+  "authors": [
+    {
+      "name": "ToTT System Contributors"
+    }
+  ],
+  "esmodules": [
+    "tott.mjs"
+  ],
+  "styles": [
+    "styles/tott.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
   "socket": true,
   "initiative": "1d20 + @ini + 1d100/100",
-  "grid": { "distance": 5, "units": "ft" },
+  "grid": {
+    "distance": 5,
+    "units": "ft"
+  },
   "primaryTokenAttribute": "resources.hp",
   "secondaryTokenAttribute": "resources.stamina",
   "documentTypes": {
     "Actor": {
-      "character": { "htmlFields": ["details.biography", "details.notes", "details.appearance", "details.personality", "details.goals"] },
-      "npc": { "htmlFields": ["details.biography", "details.notes"] },
-      "mount": { "htmlFields": ["details.biography", "details.notes"] },
-      "structure": { "htmlFields": ["description", "notes"] }
+      "character": {
+        "htmlFields": [
+          "details.biography",
+          "details.notes",
+          "details.appearance",
+          "details.personality",
+          "erp.notes"
+        ]
+      },
+      "npc": {
+        "htmlFields": [
+          "details.biography",
+          "details.notes"
+        ]
+      },
+      "mount": {
+        "htmlFields": [
+          "details.biography",
+          "details.notes"
+        ]
+      },
+      "structure": {
+        "htmlFields": [
+          "description",
+          "notes"
+        ]
+      }
     },
     "Item": {
-      "race": { "htmlFields": ["description", "culture", "psychology", "folkRacial", "raceRacial"] },
-      "class": { "htmlFields": ["description", "progression"] },
-      "background": { "htmlFields": ["description"] },
-      "profession": { "htmlFields": ["description"] },
-      "weapon": { "htmlFields": ["description"] },
-      "armor": { "htmlFields": ["description"] },
-      "equipment": { "htmlFields": ["description"] },
-      "feature": { "htmlFields": ["description"] },
-      "maneuver": { "htmlFields": ["description", "baseEffect", "staminaEffect"] },
-      "spell": { "htmlFields": ["description", "upcasting.text"] },
-      "ability": { "htmlFields": ["description"] },
-      "faction": { "htmlFields": ["description", "benefits", "obligations"] }
+      "race": {
+        "htmlFields": [
+          "description",
+          "hiddenDescription",
+          "gmNotes",
+          "culture",
+          "psychology",
+          "folkRacial",
+          "raceRacial"
+        ]
+      },
+      "class": {
+        "htmlFields": [
+          "description",
+          "hiddenDescription",
+          "gmNotes",
+          "progression"
+        ]
+      },
+      "background": {
+        "htmlFields": [
+          "description",
+          "hiddenDescription",
+          "gmNotes"
+        ]
+      },
+      "profession": {
+        "htmlFields": [
+          "description",
+          "hiddenDescription",
+          "gmNotes"
+        ]
+      },
+      "weapon": {
+        "htmlFields": [
+          "description",
+          "hiddenDescription",
+          "gmNotes"
+        ]
+      },
+      "armor": {
+        "htmlFields": [
+          "description",
+          "hiddenDescription",
+          "gmNotes"
+        ]
+      },
+      "equipment": {
+        "htmlFields": [
+          "description",
+          "hiddenDescription",
+          "gmNotes"
+        ]
+      },
+      "material": {
+        "htmlFields": [
+          "description",
+          "hiddenDescription",
+          "gmNotes",
+          "properties"
+        ]
+      },
+      "feature": {
+        "htmlFields": [
+          "description",
+          "hiddenDescription",
+          "gmNotes"
+        ]
+      },
+      "maneuver": {
+        "htmlFields": [
+          "description",
+          "hiddenDescription",
+          "gmNotes",
+          "baseEffect",
+          "staminaEffect"
+        ]
+      },
+      "spell": {
+        "htmlFields": [
+          "description",
+          "hiddenDescription",
+          "gmNotes",
+          "upcasting.text"
+        ]
+      },
+      "ability": {
+        "htmlFields": [
+          "description",
+          "hiddenDescription",
+          "gmNotes"
+        ]
+      },
+      "faction": {
+        "htmlFields": [
+          "description",
+          "hiddenDescription",
+          "gmNotes",
+          "benefits",
+          "obligations"
+        ]
+      }
     }
   },
   "packs": [
-    { "name": "weapons", "label": "Weapons", "path": "packs/weapons", "type": "Item", "system": "tott", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
-    { "name": "armor", "label": "Armor, Shields & Accessories", "path": "packs/armor", "type": "Item", "system": "tott", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
-    { "name": "races", "label": "Races", "path": "packs/races", "type": "Item", "system": "tott", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
-    { "name": "rules", "label": "ToTT Rules Reference", "path": "packs/rules", "type": "JournalEntry", "system": "tott", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
-    { "name": "macros", "label": "ToTT Macros", "path": "packs/macros", "type": "Macro", "system": "tott", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } }
+    {
+      "name": "races",
+      "label": "Races",
+      "path": "packs/races",
+      "type": "Item",
+      "system": "tott",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "classes",
+      "label": "Classes & Class Features",
+      "path": "packs/classes",
+      "type": "Item",
+      "system": "tott",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "backgrounds",
+      "label": "Backgrounds",
+      "path": "packs/backgrounds",
+      "type": "Item",
+      "system": "tott",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "professions",
+      "label": "Professions",
+      "path": "packs/professions",
+      "type": "Item",
+      "system": "tott",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "feats",
+      "label": "Feats",
+      "path": "packs/feats",
+      "type": "Item",
+      "system": "tott",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "blessings-curses",
+      "label": "Blessings & Curses",
+      "path": "packs/blessings-curses",
+      "type": "Item",
+      "system": "tott",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "flaws",
+      "label": "Character Flaws",
+      "path": "packs/flaws",
+      "type": "Item",
+      "system": "tott",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "deities",
+      "label": "Deities & Pantheons",
+      "path": "packs/deities",
+      "type": "Item",
+      "system": "tott",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "weapons",
+      "label": "Weapons",
+      "path": "packs/weapons",
+      "type": "Item",
+      "system": "tott",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "armor",
+      "label": "Armor, Shields & Accessories",
+      "path": "packs/armor",
+      "type": "Item",
+      "system": "tott",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "gear",
+      "label": "Adventuring Gear",
+      "path": "packs/gear",
+      "type": "Item",
+      "system": "tott",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "rules",
+      "label": "ToTT Rules Reference",
+      "path": "packs/rules",
+      "type": "JournalEntry",
+      "system": "tott",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "macros",
+      "label": "ToTT Macros",
+      "path": "packs/macros",
+      "type": "Macro",
+      "system": "tott",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    }
   ],
   "packFolders": [
-    { "name": "Tomes of Tales & Treasures", "sorting": "m", "color": "#5a3e1b", "packs": ["weapons", "armor", "races", "rules", "macros"] }
+    {
+      "name": "Tomes of Tales & Treasures",
+      "sorting": "m",
+      "color": "#5a3e1b",
+      "packs": [],
+      "folders": [
+        {
+          "name": "Character Options",
+          "sorting": "m",
+          "color": "#7a1f1f",
+          "packs": [
+            "races",
+            "classes",
+            "backgrounds",
+            "professions",
+            "feats",
+            "blessings-curses",
+            "flaws",
+            "deities"
+          ]
+        },
+        {
+          "name": "Equipment",
+          "sorting": "m",
+          "color": "#3a2a1a",
+          "packs": [
+            "weapons",
+            "armor",
+            "gear"
+          ]
+        },
+        {
+          "name": "Reference & Tools",
+          "sorting": "m",
+          "color": "#1f3a7a",
+          "packs": [
+            "rules",
+            "macros"
+          ]
+        }
+      ]
+    }
   ],
   "url": "",
   "manifest": "",

@@ -1,0 +1,39 @@
+{
+  "_id": "hE4wreWPGAFd2DLm",
+  "_key": "!items!hE4wreWPGAFd2DLm",
+  "name": "Down Syndrome",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "down-syndrome",
+    "quickNotes": "The maximum number of skills in any category you may possess is 3.",
+    "description": "<p><strong>Category:</strong> Developmental Disorder</p><h3>Negative</h3><ul><li>The maximum number of skills in any category you may possess is 3.</li><li>The maximum number of additional feats you may learn is 1 (excluding those from flaws or 1st level).</li><li>You are only capable of learning a single language.</li><li>You make saving throws against Illusion school spells with disadvantage.</li></ul><h3>Positive / Recovery</h3><p>You are granted advantage on saving throws against Enchantment school spells.</p>",
+    "featureType": "flaw",
+    "category": "Developmental Disorder",
+    "positive": "You are granted advantage on saving throws against Enchantment school spells.",
+    "negative": "• The maximum number of skills in any category you may possess is 3. • The maximum number of additional feats you may learn is 1 (excluding those from flaws or 1st level). • You are only capable of learning a single language. • You make saving throws against Illusion school spells with disadvantage.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "vnXjUhYsiA5KvtS5",
+  "sort": 8,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

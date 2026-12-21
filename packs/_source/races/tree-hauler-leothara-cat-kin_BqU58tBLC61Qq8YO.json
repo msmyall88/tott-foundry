@@ -3,15 +3,23 @@
   "_key": "!items!BqU58tBLC61Qq8YO",
   "name": "Tree-Hauler (Leothara Cat-Kin)",
   "type": "feature",
-  "img": "icons/svg/aura.svg",
+  "img": "systems/tott/assets/folk/paw.webp",
   "system": {
-    "description": "<p>Gain 20 feet of climb speed. As long as your equip weight would not reduce your movement to 0, your climb speed cannot be reduced.</p>",
     "source": "ToTT Players Guide",
+    "identifier": "tree-hauler-leothara-cat-kin",
+    "quickNotes": "Gain 20 feet of climb speed.",
+    "description": "<p>Gain 20 feet of climb speed. As long as your equip weight would not reduce your movement to 0, your climb speed cannot be reduced.</p>",
     "featureType": "ethnic",
-    "durationText": "Permanent"
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
   },
   "effects": [],
-  "folder": "cSEhWw0LLuV9I9vY",
+  "folder": "SWBPSTBgpCO2wbQ4",
   "sort": 0,
   "ownership": {
     "default": 0
@@ -20,7 +28,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

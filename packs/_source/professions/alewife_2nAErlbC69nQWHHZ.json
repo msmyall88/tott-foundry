@@ -1,0 +1,55 @@
+{
+  "_id": "2nAErlbC69nQWHHZ",
+  "_key": "!items!2nAErlbC69nQWHHZ",
+  "name": "Alewife",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "alewife",
+    "quickNotes": "Brews and sells ale, commonly from a household, roadside alehouse, or small tavern.",
+    "description": "<p>Brews and sells ale, commonly from a household, roadside alehouse, or small tavern.</p><p><strong>Attribute:</strong> Wisdom · <strong>Skills:</strong> Brewer (Crafting), Distilling (Crafting), Barter (Mercantile)</p><p><strong>Wages:</strong> N 12 / B 16 / E 20.8 / M 26.4 IP/day</p><p><strong>Tools:</strong> A: Brewing kettle, stirring paddle, cask; B: Fermentation jars, strainer, serving measures</p>",
+    "attribute": "wis",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Brewer"
+      },
+      {
+        "category": "crafting",
+        "name": "Distilling"
+      },
+      {
+        "category": "mercantile",
+        "name": "Barter"
+      }
+    ],
+    "skills": "Brewer (Crafting), Distilling (Crafting), Barter (Mercantile)",
+    "competency": "base",
+    "wages": {
+      "novice": 12.0,
+      "base": 16.0,
+      "expert": 20.8,
+      "master": 26.4
+    },
+    "toolsA": "Brewing kettle, stirring paddle, cask",
+    "toolsB": "Fermentation jars, strainer, serving measures",
+    "toolChoice": "a",
+    "wage": "N 12 / B 16 / E 20.8 / M 26.4 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 2,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

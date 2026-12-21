@@ -3,12 +3,13 @@
   "_key": "!items!oXVBVCogqwZ5qCiP",
   "name": "Saurian",
   "type": "race",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "systems/tott/assets/folk/scale.webp",
   "system": {
-    "description": "<p>Saurians possess a much more openly confrontational culture than many other Scale Folk. Traditional Saurian communities respect strength, challenge, visible effort, and honor demonstrated through action. Formal challenges carry substantial social weight. Once committed to an important undertaking, Saurians tend to pursue it with full effort. Their pride, aggression, and directness can make them abrasive to outsiders, but established Saurian culture also places substantial weight upon conduct that can be publicly defended as honorable.</p><ul><li><strong>Vulnerability:</strong> Cold Weather</li><li><strong>Damage Protection:</strong> None</li></ul>",
     "source": "ToTT Players Guide",
     "identifier": "saurian",
-    "folk": "Scale Folk",
+    "quickNotes": "Scale Folk · Medium · Lifespan 75",
+    "description": "<p>Saurians possess a much more openly confrontational culture than many other Scale Folk. Traditional Saurian communities respect strength, challenge, visible effort, and honor demonstrated through action. Formal challenges carry substantial social weight. Once committed to an important undertaking, Saurians tend to pursue it with full effort. Their pride, aggression, and directness can make them abrasive to outsiders, but established Saurian culture also places substantial weight upon conduct that can be publicly defended as honorable.</p><ul><li><strong>Vulnerability:</strong> Cold Weather</li><li><strong>Damage Protection:</strong> None</li></ul>",
+    "folk": "scale",
     "playable": true,
     "attributes": {
       "str": {
@@ -119,6 +120,26 @@
     },
     "size": "medium",
     "heightWeight": "5'2\"–5'10\", 139–188 lb.; 5'1\"–5'9\", 134–180 lb.",
+    "height": {
+      "male": {
+        "min": 62,
+        "max": 70
+      },
+      "female": {
+        "min": 61,
+        "max": 69
+      }
+    },
+    "bodyWeight": {
+      "male": {
+        "min": 139.0,
+        "max": 188.0
+      },
+      "female": {
+        "min": 134.0,
+        "max": 180.0
+      }
+    },
     "movement": {
       "land": 30,
       "burrow": 0,
@@ -131,16 +152,18 @@
     "senses": {
       "vision": 5,
       "lowlight": 5.0,
-      "duskvision": 0,
-      "darkvision": 0,
       "special": ""
     },
-    "languages": "",
+    "languages": "Common, Scamaka",
+    "languageKeys": [
+      "scamaka"
+    ],
     "drTypes": {
       "cold": -2
     },
     "dpTypes": {},
     "dp": 0,
+    "conditionDefenses": {},
     "resourceAccess": {
       "stamina": false,
       "mana": false,
@@ -180,7 +203,8 @@
             "uuid": "Compendium.tott.races.Item.i4LGtR0bTzdqDHUH",
             "name": "Crocodilian Biology",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -212,7 +236,8 @@
             "uuid": "Compendium.tott.races.Item.G9tOjz0YjOS3aYhO",
             "name": "Alligator Roll",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -244,7 +269,8 @@
             "uuid": "Compendium.tott.races.Item.1SDs1jeIrSTGbr5U",
             "name": "Solar Metabolism",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -276,7 +302,8 @@
             "uuid": "Compendium.tott.races.Item.X5gxy28qePXiPnZL",
             "name": "Septic Bite",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -308,7 +335,8 @@
             "uuid": "Compendium.tott.races.Item.BYnwHR8cSWk3L1o3",
             "name": "Long Snout Strike",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       }
@@ -319,18 +347,20 @@
         "uuid": "Compendium.tott.races.Item.MzTNb4P3ofnOYCvJ",
         "name": "Scaleblood Recovery (Scale Folk)",
         "level": 0,
-        "optional": false
+        "optional": false,
+        "replaces": ""
       },
       {
         "uuid": "Compendium.tott.races.Item.uUwH7yJkhVTc4dlR",
         "name": "Shed Wounds",
         "level": 0,
-        "optional": false
+        "optional": false,
+        "replaces": ""
       }
     ]
   },
   "effects": [],
-  "folder": "EYkqsJOaVl0ItgfS",
+  "folder": "LWQryQ2viZuW5HxZ",
   "sort": 8,
   "ownership": {
     "default": 0
@@ -339,7 +369,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

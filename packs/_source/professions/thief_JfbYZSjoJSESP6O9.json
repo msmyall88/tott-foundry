@@ -1,0 +1,55 @@
+{
+  "_id": "JfbYZSjoJSESP6O9",
+  "_key": "!items!JfbYZSjoJSESP6O9",
+  "name": "Thief",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "thief",
+    "quickNotes": "Steals goods, coin, animals, or information through stealth, deception, and opportunity.",
+    "description": "<p>Steals goods, coin, animals, or information through stealth, deception, and opportunity.</p><p><strong>Attribute:</strong> Dexterity · <strong>Skills:</strong> Burglary (Covert), Lockpicking (Covert), Hide (Covert)</p><p><strong>Wages:</strong> N 16.8 / B 28 / E 50.4 / M 84 IP/day</p><p><strong>Tools:</strong> A: Lockpicks, hooded lantern, rope; B: Pry bar, wax impressions, disguise kit</p>",
+    "attribute": "dex",
+    "subSkills": [
+      {
+        "category": "covert",
+        "name": "Burglary"
+      },
+      {
+        "category": "covert",
+        "name": "Lockpicking"
+      },
+      {
+        "category": "covert",
+        "name": "Hide"
+      }
+    ],
+    "skills": "Burglary (Covert), Lockpicking (Covert), Hide (Covert)",
+    "competency": "base",
+    "wages": {
+      "novice": 16.8,
+      "base": 28.0,
+      "expert": 50.4,
+      "master": 84.0
+    },
+    "toolsA": "Lockpicks, hooded lantern, rope",
+    "toolsB": "Pry bar, wax impressions, disguise kit",
+    "toolChoice": "a",
+    "wage": "N 16.8 / B 28 / E 50.4 / M 84 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 94,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

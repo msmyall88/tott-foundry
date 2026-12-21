@@ -1,0 +1,45 @@
+{
+  "_id": "SBoC3JS0vBidlW0U",
+  "_key": "!items!SBoC3JS0vBidlW0U",
+  "name": "Exceptional Constitution",
+  "type": "feature",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "exceptional-constitution",
+    "quickNotes": "Increases your race's maximum possible constitution by 4.",
+    "description": "<p>Increases your race's maximum possible constitution by 4.</p>",
+    "featureType": "feat",
+    "category": "General",
+    "xpCost": 1200,
+    "requirements": {
+      "text": "",
+      "mode": "any",
+      "enforce": false,
+      "list": []
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "VBl2yunYtNZMbA9Q",
+  "sort": 42,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "_id": "6SchoBZUAQ4vR8hQ",
+  "_key": "!items!6SchoBZUAQ4vR8hQ",
+  "name": "Lone Wolf",
+  "type": "feature",
+  "img": "icons/svg/combat.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "lone-wolf",
+    "quickNotes": "Whenever your character is without a party within 600ft of them, you are granted a +1 bonus to all rolls.",
+    "description": "<p>Whenever your character is without a party within 600ft of them, you are granted a +1 bonus to all rolls.</p>",
+    "featureType": "feat",
+    "category": "General, Combat, Skill",
+    "xpCost": 1000,
+    "requirements": {
+      "text": "",
+      "mode": "any",
+      "enforce": false,
+      "list": []
+    },
+    "durationText": "Permanent",
+    "modifiers": [
+      {
+        "label": "Lone Wolf (no party within 600 ft.)",
+        "target": "all",
+        "type": "bonus",
+        "value": "1",
+        "optional": true,
+        "enabled": true
+      }
+    ],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "pzOzJdnc9J0bHQoE",
+  "sort": 82,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

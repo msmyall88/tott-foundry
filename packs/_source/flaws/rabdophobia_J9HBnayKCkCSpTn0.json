@@ -1,0 +1,39 @@
+{
+  "_id": "J9HBnayKCkCSpTn0",
+  "_key": "!items!J9HBnayKCkCSpTn0",
+  "name": "Rabdophobia",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "rabdophobia",
+    "quickNotes": "Whenever there is an arcane caster you may not actively move within 30ft of it.",
+    "description": "<p><strong>Category:</strong> Phobia</p><h3>Negative</h3><ul><li>Whenever there is an arcane caster you may not actively move within 30ft of it.</li><li>You make saving throws against arcane casters and spells with disadvantage.</li><li>When you are critically struck by an arcane caster you become stunned until the end of your next turn.</li><li>Whenever you are within 30ft of an arcane caster you cannot maintain concentration, and any active concentration effects immediately end.</li><li>Whenever you make a social or mercantile check against/involving an arcane caster you do so with disadvantage.</li></ul><h3>Positive / Recovery</h3><p>• You are granted an additional 5ft of movement if used to move away from an arcane caster. • When making attack or damage rolls against an arcane caster, you do so with advantage if you are unable to move away from them. • If an arcane caster enters a space within 5ft of you, you may expend a reaction to move 5ft away from them.</p>",
+    "featureType": "flaw",
+    "category": "Phobia",
+    "positive": "• You are granted an additional 5ft of movement if used to move away from an arcane caster. • When making attack or damage rolls against an arcane caster, you do so with advantage if you are unable to move away from them. • If an arcane caster enters a space within 5ft of you, you may expend a reaction to move 5ft away from them.",
+    "negative": "• Whenever there is an arcane caster you may not actively move within 30ft of it. • You make saving throws against arcane casters and spells with disadvantage. • When you are critically struck by an arcane caster you become stunned until the end of your next turn. • Whenever you are within 30ft of an arcane caster you cannot maintain concentration, and any active concentration effects immediately end. • Whenever you make a social or mercantile check against/involving an arcane caster you do so with disadvantage.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "jbdBnpfVqlNZzOkG",
+  "sort": 58,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

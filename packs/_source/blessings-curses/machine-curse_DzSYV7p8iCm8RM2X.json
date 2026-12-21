@@ -1,0 +1,40 @@
+{
+  "_id": "DzSYV7p8iCm8RM2X",
+  "_key": "!items!DzSYV7p8iCm8RM2X",
+  "name": "Machine Curse",
+  "type": "feature",
+  "img": "systems/tott/assets/conditions/cursed.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "machine-curse",
+    "quickNotes": "Constructs are Unfriendly toward you at best and hostile Constructs target you first.",
+    "description": "<p><strong>Domains:</strong> Armor, Civilization, Creation, Curses, Electricity, Labor, Magnetism, Metal, Order, Technology, Trade, Weapon, Weapons</p><h3>Negative</h3><p>Constructs are Unfriendly toward you at best and hostile Constructs target you first. Hostile Constructs deal one additional Damage Die against you. You count as the Construct creature type for targeting. All weapons have their Failure Chance increased by 1.</p>",
+    "featureType": "curse",
+    "category": "Armor, Civilization, Creation, Curses, Electricity, Labor, Magnetism, Metal, Order, Technology, Trade, Weapon, Weapons",
+    "positive": "",
+    "negative": "Constructs are Unfriendly toward you at best and hostile Constructs target you first. Hostile Constructs deal one additional Damage Die against you. You count as the Construct creature type for targeting. All weapons have their Failure Chance increased by 1.",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "HLtYcOPXaIf1GCPN",
+  "sort": 19,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

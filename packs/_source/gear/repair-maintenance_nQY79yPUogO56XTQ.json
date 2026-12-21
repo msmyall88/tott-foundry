@@ -1,0 +1,20 @@
+{
+  "_id": "nQY79yPUogO56XTQ",
+  "_key": "!folders!nQY79yPUogO56XTQ",
+  "name": "Repair & Maintenance",
+  "type": "Item",
+  "folder": null,
+  "sorting": "a",
+  "sort": 11,
+  "color": "#3a2a1a",
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

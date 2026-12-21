@@ -1,0 +1,37 @@
+{
+  "_id": "YMEPPe79AIYXauVY",
+  "_key": "!items!YMEPPe79AIYXauVY",
+  "name": "Acolyte Practice",
+  "type": "feature",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "acolyte-practice",
+    "quickNotes": "You are granted access to a number of cantrips equal to your intelligence modifier, minimum of one.",
+    "description": "<p>You are granted access to a number of cantrips equal to your intelligence modifier, minimum of one.</p>",
+    "featureType": "background",
+    "category": "Acolyte",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "eJgvnfsxV7bfSdvK",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

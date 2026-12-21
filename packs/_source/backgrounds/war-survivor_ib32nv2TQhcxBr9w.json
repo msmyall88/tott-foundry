@@ -1,0 +1,56 @@
+{
+  "_id": "ib32nv2TQhcxBr9w",
+  "_key": "!items!ib32nv2TQhcxBr9w",
+  "name": "War (Survivor)",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "war-survivor",
+    "quickNotes": "Wartime Survival: When entering or moving through an active battlezone you are granted a +1d4 on rolls to a…",
+    "description": "<p>You survived a battle, raid, siege, or military disaster that killed nearly everyone around you. Whether through skill, luck, or circumstance, you returned from something few others did.</p><p><strong>Skills:</strong> Bushcraft (Survival), Psyche Self (Personal), Awareness (Sensory)</p><p><strong>Wartime Survival:</strong> When entering or moving through an active battlezone you are granted a +1d4 on rolls to avoid ambushes or detection. Usable a number of times per day equal to your Intelligence modifier, minimum of one.</p><p><strong>Uses Attribute:</strong> Intelligence</p>",
+    "category": "War, Soldiering & Conflict",
+    "subSkills": [
+      {
+        "category": "survival",
+        "name": "Bushcraft"
+      },
+      {
+        "category": "personal",
+        "name": "Psyche Self"
+      },
+      {
+        "category": "sensory",
+        "name": "Awareness"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Bushcraft (Survival), Psyche Self (Personal), Awareness (Sensory)",
+    "feature": "Wartime Survival: When entering or moving through an active battlezone you are granted a +1d4 on rolls to avoid ambushes or detection. Usable a number of times per day equal to your Intelligence modifier, minimum of one.",
+    "attribute": "int",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.EQLT78xgJneLwSbO",
+        "name": "Wartime Survival",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "RfSjrCCohrdGUjwV",
+  "sort": 62,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

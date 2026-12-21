@@ -3,15 +3,17 @@
   "_key": "!items!FQq3JclO00r6KVNa",
   "name": "Banded Mail Set",
   "type": "armor",
-  "img": "icons/svg/statue.svg",
+  "img": "systems/tott/assets/equipment/heavy-armor.webp",
   "system": {
-    "description": "",
     "source": "ToTT Players Guide",
     "identifier": "banded-mail-set",
+    "quickNotes": "Heavy Armor · AC 6.1, DP 2.18, CP 3.18",
+    "description": "<p>Heavy Armor set of 3 pieces.</p>",
     "quantity": 1,
     "weight": 38.0,
     "value": 2584,
     "location": "carried",
+    "identified": true,
     "hp": {
       "value": 295,
       "max": 295
@@ -27,7 +29,7 @@
     "cover": 0
   },
   "effects": [],
-  "folder": "iLv2YCZOJ3PFLXBt",
+  "folder": "8rT0oAER8oBLToMb",
   "sort": 18,
   "ownership": {
     "default": 0
@@ -36,7 +38,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

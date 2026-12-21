@@ -3,16 +3,18 @@
   "_key": "!items!JNlp8OYgIKpdSYtg",
   "name": "Prayer Beads",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/tott/assets/equipment/divine-focus.webp",
   "system": {
-    "description": "<p><em>Divine Foci</em></p><p>Spells gain an additional die of Charges</p>",
     "source": "ToTT Players Guide",
     "identifier": "prayer-beads",
+    "quickNotes": "Focus",
+    "description": "<p><em>Divine Foci</em></p><p>Spells gain an additional die of Charges</p>",
     "quantity": 1,
     "weight": 0.5,
     "value": 628,
     "location": "carried",
     "craftLevel": "common",
+    "identified": true,
     "durability": 1,
     "hp": {
       "value": 1,
@@ -34,10 +36,14 @@
       "Focus"
     ],
     "notes": "Spells gain an additional die of Charges",
-    "acTarget": "gac"
+    "range": {
+      "normal": 0,
+      "long": 0,
+      "reach": 5
+    }
   },
   "effects": [],
-  "folder": "RXzCYST5j8LiFt0D",
+  "folder": "LaqnNCDrAoohPH6f",
   "sort": 34,
   "ownership": {
     "default": 0
@@ -46,7 +52,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

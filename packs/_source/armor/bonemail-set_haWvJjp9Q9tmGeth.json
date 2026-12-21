@@ -3,15 +3,17 @@
   "_key": "!items!haWvJjp9Q9tmGeth",
   "name": "Bonemail Set",
   "type": "armor",
-  "img": "icons/svg/statue.svg",
+  "img": "systems/tott/assets/equipment/medium-armor.webp",
   "system": {
-    "description": "",
     "source": "ToTT Players Guide",
     "identifier": "bonemail-set",
+    "quickNotes": "Medium Armor · AC 4.98, DP 1.8, CP 3.66",
+    "description": "<p>Medium Armor set of 4 pieces.</p>",
     "quantity": 1,
     "weight": 30.8,
     "value": 1210,
     "location": "carried",
+    "identified": true,
     "hp": {
       "value": 192,
       "max": 192
@@ -27,7 +29,7 @@
     "cover": 0
   },
   "effects": [],
-  "folder": "iLv2YCZOJ3PFLXBt",
+  "folder": "qChtFhUBw4e8wvT6",
   "sort": 10,
   "ownership": {
     "default": 0
@@ -36,7 +38,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

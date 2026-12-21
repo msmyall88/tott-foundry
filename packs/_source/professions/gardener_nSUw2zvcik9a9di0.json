@@ -1,0 +1,55 @@
+{
+  "_id": "nSUw2zvcik9a9di0",
+  "_key": "!items!nSUw2zvcik9a9di0",
+  "name": "Gardener",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "gardener",
+    "quickNotes": "Tends vegetables, herbs, flowers, orchards, hedges, beds, paths, and soil.",
+    "description": "<p>Tends vegetables, herbs, flowers, orchards, hedges, beds, paths, and soil.</p><p><strong>Attribute:</strong> Wisdom · <strong>Skills:</strong> Farming (Crafting), Botany (Knowledge), Herb Gathering (Gathering)</p><p><strong>Wages:</strong> N 14.04 / B 18 / E 23.4 / M 30.6 IP/day</p><p><strong>Tools:</strong> A: Hoe, sickle, basket; B: Spade, pruning knife, rope</p>",
+    "attribute": "wis",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Farming"
+      },
+      {
+        "category": "knowledge",
+        "name": "Botany"
+      },
+      {
+        "category": "gathering",
+        "name": "Herb Gathering"
+      }
+    ],
+    "skills": "Farming (Crafting), Botany (Knowledge), Herb Gathering (Gathering)",
+    "competency": "base",
+    "wages": {
+      "novice": 14.04,
+      "base": 18.0,
+      "expert": 23.4,
+      "master": 30.6
+    },
+    "toolsA": "Hoe, sickle, basket",
+    "toolsB": "Spade, pruning knife, rope",
+    "toolChoice": "a",
+    "wage": "N 14.04 / B 18 / E 23.4 / M 30.6 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 40,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

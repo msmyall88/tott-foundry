@@ -1,0 +1,56 @@
+{
+  "_id": "qHId0JYAHUiTlAlC",
+  "_key": "!items!qHId0JYAHUiTlAlC",
+  "name": "Escaped Slave",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "escaped-slave",
+    "quickNotes": "Slaves Endurance: When performing forced labor, forced marches, etc.",
+    "description": "<p>You escaped enslavement and reclaimed your freedom through opportunity, courage, assistance, or violence. You know the value of liberty intimately and may still be hunted by those who believe they own you.</p><p><strong>Skills:</strong> Escape Artistry (Covert), Rationing (Survival), Detect Lies (Sensory)</p><p><strong>Slaves Endurance:</strong> When performing forced labor, forced marches, etc. you may treat fatigue or exhaustion as if it were 0. Usable a number of times per day equal to your Strength modifier, minimum of one.</p><p><strong>Uses Attribute:</strong> Strength</p>",
+    "category": "Crime, Captivity & Law",
+    "subSkills": [
+      {
+        "category": "covert",
+        "name": "Escape Artistry"
+      },
+      {
+        "category": "survival",
+        "name": "Rationing"
+      },
+      {
+        "category": "sensory",
+        "name": "Detect Lies"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Escape Artistry (Covert), Rationing (Survival), Detect Lies (Sensory)",
+    "feature": "Slaves Endurance: When performing forced labor, forced marches, etc. you may treat fatigue or exhaustion as if it were 0. Usable a number of times per day equal to your Strength modifier, minimum of one.",
+    "attribute": "str",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.bbRSRcpzEn4gcODn",
+        "name": "Slaves Endurance",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "VUVRENQBj3wJQSBa",
+  "sort": 15,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

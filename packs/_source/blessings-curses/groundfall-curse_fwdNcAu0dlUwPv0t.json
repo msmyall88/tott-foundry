@@ -1,0 +1,49 @@
+{
+  "_id": "fwdNcAu0dlUwPv0t",
+  "_key": "!items!fwdNcAu0dlUwPv0t",
+  "name": "Groundfall Curse",
+  "type": "feature",
+  "img": "systems/tott/assets/conditions/cursed.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "groundfall-curse",
+    "quickNotes": "Always take maximum Fall Damage.",
+    "description": "<p><strong>Domains:</strong> Caverns, Curses, Earth, Gravity, Land, Mountain, Mountains, Safety, Stone, Survival, Travel, Weakness</p><h3>Positive</h3><p>Always land on your feet and do not lose a Turn from falling.</p><h3>Negative</h3><p>Always take maximum Fall Damage. Movement decreases by 10 ft. while not touching naturally occurring earth. Being knocked Prone deals 1d6 Fall Damage. Failing a Save that causes forced movement deals 2d6 Damage.</p>",
+    "featureType": "curse",
+    "category": "Caverns, Curses, Earth, Gravity, Land, Mountain, Mountains, Safety, Stone, Survival, Travel, Weakness",
+    "positive": "Always land on your feet and do not lose a Turn from falling.",
+    "negative": "Always take maximum Fall Damage. Movement decreases by 10 ft. while not touching naturally occurring earth. Being knocked Prone deals 1d6 Fall Damage. Failing a Save that causes forced movement deals 2d6 Damage.",
+    "durationText": "Permanent",
+    "modifiers": [
+      {
+        "label": "Groundfall (not touching natural earth)",
+        "target": "stat.move.all",
+        "type": "bonus",
+        "value": "-10",
+        "optional": false,
+        "enabled": false
+      }
+    ],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "HLtYcOPXaIf1GCPN",
+  "sort": 14,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

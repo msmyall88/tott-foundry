@@ -3,16 +3,18 @@
   "_key": "!items!ZwtbYAseyB5xsR1q",
   "name": "Club",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/tott/assets/equipment/club.webp",
   "system": {
-    "description": "<p><em>Cudgels</em></p>",
     "source": "ToTT Players Guide",
     "identifier": "club",
+    "quickNotes": "1d4 Bludgeon · Compound",
+    "description": "<p><em>Cudgels</em></p>",
     "quantity": 1,
     "weight": 2.0,
     "value": 59,
     "location": "carried",
     "craftLevel": "common",
+    "identified": true,
     "durability": 6,
     "hp": {
       "value": 8,
@@ -44,10 +46,14 @@
       "Compound"
     ],
     "notes": "",
-    "acTarget": "gac"
+    "range": {
+      "normal": 0,
+      "long": 0,
+      "reach": 5
+    }
   },
   "effects": [],
-  "folder": "7WGp36pmJlioL68n",
+  "folder": "IJEn2NjilmZ5e0UL",
   "sort": 16,
   "ownership": {
     "default": 0
@@ -56,7 +62,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

@@ -1,0 +1,49 @@
+{
+  "_id": "O0lMbxJ0z5E9Pq8m",
+  "_key": "!items!O0lMbxJ0z5E9Pq8m",
+  "name": "Patrons Protection III",
+  "type": "feature",
+  "img": "systems/tott/assets/equipment/eldritch-focus.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "patrons-protection-iii",
+    "quickNotes": "Protection 3 against Demons or Demon-blooded individuals. (Protection 9)",
+    "description": "<p>Protection 9.</p><p><em>Upgrades Patrons Protection II:</em> Protection 3 against Demons or Demon-blooded individuals. Protection 6.</p>",
+    "featureType": "class",
+    "category": "Warlock & Witch",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Warlock & Witch 10",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Warlock & Witch: 10"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "xhiv2Ec5lwVpDFKz",
+  "sort": 101,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

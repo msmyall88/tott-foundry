@@ -1,0 +1,56 @@
+{
+  "_id": "DLNBIjOsyIPAO8re",
+  "_key": "!items!DLNBIjOsyIPAO8re",
+  "name": "Criminal Past (Conman)",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "criminal-past-conman",
+    "quickNotes": "Conman's Defense: You innately know when someone knows you are tricking them or lying to them.",
+    "description": "<p>You once survived by deceiving others through false identities, fabricated promises, and carefully constructed lies. Eventually you cheated someone powerful, dangerous, or persistent enough that walking away became the wiser choice.</p><p><strong>Skills:</strong> Bluffing (Social), Mountebank (Mercantile), Sleight of Hand (Covert)</p><p><strong>Conman's Defense:</strong> You innately know when someone knows you are tricking them or lying to them.</p><p><strong>Uses Attribute:</strong> Perception</p>",
+    "category": "Crime, Captivity & Law",
+    "subSkills": [
+      {
+        "category": "social",
+        "name": "Bluffing"
+      },
+      {
+        "category": "mercantile",
+        "name": "Mountebank"
+      },
+      {
+        "category": "covert",
+        "name": "Sleight of Hand"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Bluffing (Social), Mountebank (Mercantile), Sleight of Hand (Covert)",
+    "feature": "Conman's Defense: You innately know when someone knows you are tricking them or lying to them.",
+    "attribute": "per",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.sik2R5RPxv8H4cQr",
+        "name": "Conman's Defense",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "VUVRENQBj3wJQSBa",
+  "sort": 11,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

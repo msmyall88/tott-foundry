@@ -1,0 +1,40 @@
+{
+  "_id": "f68bW5ozpBh7ASH6",
+  "_key": "!items!f68bW5ozpBh7ASH6",
+  "name": "Red Thread Curse",
+  "type": "feature",
+  "img": "systems/tott/assets/conditions/cursed.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "red-thread-curse",
+    "quickNotes": "When a blood relative or close ally takes Damage, you take one of the same Damage Dice.",
+    "description": "<p><strong>Domains:</strong> Ancestry, Blood, Community, Curses, Death, Destiny, Emotion, Empathy, Family, Friendship, Injury, Life, Lineage, Love, Loyalty, Mourning, Pain, Parenthood, Protection, Reunion, Sacrifice, Spirits, Suffering</p><h3>Positive</h3><p>Always know the direction of family members and close allies.</p><h3>Negative</h3><p>When a blood relative or close ally takes Damage, you take one of the same Damage Dice. When one dies, permanently lose 1 Constitution. While a relative or close ally is in danger, gain no Short Rest benefits and only half Long Rest benefits.</p>",
+    "featureType": "curse",
+    "category": "Ancestry, Blood, Community, Curses, Death, Destiny, Emotion, Empathy, Family, Friendship, Injury, Life, Lineage, Love, Loyalty, Mourning, Pain, Parenthood, Protection, Reunion, Sacrifice, Spirits, Suffering",
+    "positive": "Always know the direction of family members and close allies.",
+    "negative": "When a blood relative or close ally takes Damage, you take one of the same Damage Dice. When one dies, permanently lose 1 Constitution. While a relative or close ally is in danger, gain no Short Rest benefits and only half Long Rest benefits.",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "HLtYcOPXaIf1GCPN",
+  "sort": 27,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

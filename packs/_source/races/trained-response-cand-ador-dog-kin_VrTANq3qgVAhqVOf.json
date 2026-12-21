@@ -3,15 +3,28 @@
   "_key": "!items!VrTANq3qgVAhqVOf",
   "name": "Trained Response (Cand-Ador Dog-Kin)",
   "type": "feature",
-  "img": "icons/svg/aura.svg",
+  "img": "systems/tott/assets/folk/paw.webp",
   "system": {
-    "description": "<p>Once per Round, an ally may spend a Reaction to issue Guard, Track, Down, or Come, granting the associated defensive, offensive, Saving Throw, or movement benefit.</p>",
     "source": "ToTT Players Guide",
+    "identifier": "trained-response-cand-ador-dog-kin",
+    "quickNotes": "Once per Round, an ally may spend a Reaction to issue Guard, Track, Down, or Come, granting the associated de…",
+    "description": "<p>Once per Round, an ally may spend a Reaction to issue Guard, Track, Down, or Come, granting the associated defensive, offensive, Saving Throw, or movement benefit.</p>",
     "featureType": "ethnic",
-    "durationText": "Permanent"
+    "durationText": "Permanent",
+    "activationMode": "limited",
+    "uses": {
+      "value": 1,
+      "max": "1",
+      "per": "round"
+    },
+    "activation": {
+      "type": "reaction",
+      "cost": 1,
+      "trigger": ""
+    }
   },
   "effects": [],
-  "folder": "cSEhWw0LLuV9I9vY",
+  "folder": "SWBPSTBgpCO2wbQ4",
   "sort": 0,
   "ownership": {
     "default": 0
@@ -20,7 +33,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

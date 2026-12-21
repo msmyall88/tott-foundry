@@ -1,4 +1,4 @@
-import { fixArrays } from "../helpers/utils.mjs";
+import { TotTSheetMixin } from "./sheet-mixin.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -6,12 +6,11 @@ const { ActorSheetV2 } = foundry.applications.sheets;
 /**
  * Structure / Property sheet: buildings, vehicles, ships and other properties a character can own.
  */
-export default class TotTStructureSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
+export default class TotTStructureSheet extends TotTSheetMixin(HandlebarsApplicationMixin(ActorSheetV2)) {
   static DEFAULT_OPTIONS = {
     classes: ["tott", "sheet", "actor", "structure"],
     position: { width: 760, height: 760 },
     window: { resizable: true },
-    form: { submitOnChange: true },
     actions: {
       arrayAdd: TotTStructureSheet.#onArrayAdd,
       arrayRemove: TotTStructureSheet.#onArrayRemove,
@@ -28,7 +27,7 @@ export default class TotTStructureSheet extends HandlebarsApplicationMixin(Actor
     const actor = this.actor;
     const C = CONFIG.TOTT;
     Object.assign(context, {
-      actor, system: actor.system, source: actor.toObject().system, config: C, isGM: game.user.isGM, editable: this.isEditable,
+      actor, system: actor.system, source: actor.toObject().system, config: C, isGM: game.user.isGM, editable: this.isEditable, editMode: this.isEditMode,
       items: actor.items.map(i => ({ id: i.id, name: i.name, img: i.img, quantity: i.system.quantity, weight: i.system.weight })),
       currencies: Object.entries(C.currencies).map(([k, c]) => ({ key: k, abbr: c.abbr, label: c.label, value: actor.system.currency[k] || 0 })),
       enrichedDescription: await foundry.applications.ux.TextEditor.implementation.enrichHTML(actor.system.description, { relativeTo: actor }),
@@ -38,11 +37,6 @@ export default class TotTStructureSheet extends HandlebarsApplicationMixin(Actor
     return context;
   }
 
-  _processFormData(event, form, formData) {
-    const data = super._processFormData(event, form, formData);
-    fixArrays(data, this.actor.toObject());
-    return data;
-  }
 
   async _onDropItem(event, item) {
     if (!this.actor.isOwner || !CONFIG.TOTT.physicalTypes.includes(item.type)) return null;

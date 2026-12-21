@@ -1,0 +1,40 @@
+{
+  "_id": "9k2BDhsLhtH36KIj",
+  "_key": "!items!9k2BDhsLhtH36KIj",
+  "name": "Fateweaver Curse",
+  "type": "feature",
+  "img": "systems/tott/assets/conditions/cursed.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "fateweaver-curse",
+    "quickNotes": "Each critical success permanently reduces Maximum Hit-Points by 1 and grants 1 Debt of Fate.",
+    "description": "<p><strong>Domains:</strong> Chance, Curses, Destiny, Disaster, Failure, Fate, Misfortune, Resilience, Success, Time, Victory</p><h3>Negative</h3><p>Each critical success permanently reduces Maximum Hit-Points by 1 and grants 1 Debt of Fate. Consuming a Debt turns one Advantaged roll into a Disadvantaged roll. Gain no Short or Long Rest benefits while possessing Debt. Damage taken increases by current Debt of Fate.</p>",
+    "featureType": "curse",
+    "category": "Chance, Curses, Destiny, Disaster, Failure, Fate, Misfortune, Resilience, Success, Time, Victory",
+    "positive": "",
+    "negative": "Each critical success permanently reduces Maximum Hit-Points by 1 and grants 1 Debt of Fate. Consuming a Debt turns one Advantaged roll into a Disadvantaged roll. Gain no Short or Long Rest benefits while possessing Debt. Damage taken increases by current Debt of Fate.",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "HLtYcOPXaIf1GCPN",
+  "sort": 11,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -38,6 +38,8 @@ export function calculateDamage(actor, parts, opts = {}) {
   const C = CONFIG.TOTT;
   const def = actor.system.defenses ?? {};
   const mult = opts.multiplier ?? 1;
+  if (opts.ignoreDefenses) opts = { ...opts, raw: true, hit: false };
+  const statuses = actor.statuses ?? new Set();
   const result = { hp: 0, fatigue: 0, exhaustion: 0, healing: 0, temp: 0, lines: [] };
   let anyHpDamage = false;
   let immuneAll = true;
@@ -64,7 +66,6 @@ export function calculateDamage(actor, parts, opts = {}) {
       // Damage Resistance thresholds.
       let dr = Number(def.drFinal?.[type] ?? 0);
       if (opts.penetration && dr > 0) dr = dr / 2;
-      if (def.conditionImmunities?.includes?.(`damage.${type}`)) dr = 2;
       line.dr = dr;
       line.drState = C.drStates[String(Math.trunc(Math.max(-2, Math.min(2, dr))))] ?? "Normal";
       const m = drMultiplier(dr);
@@ -79,6 +80,28 @@ export function calculateDamage(actor, parts, opts = {}) {
     result[pool] += amount;
     if (pool === "hp") anyHpDamage = true;
     result.lines.push(line);
+  }
+
+  // Condition effects (Chapter 21.1).
+  const CM = C.conditionMechanics;
+  const notes = result.notes = [];
+  if (result.healing && CM.halfHealing.some(c => statuses.has(c))) {
+    result.healing = Math.floor(result.healing / 2);
+    notes.push(`${CM.halfHealing.filter(c => statuses.has(c)).map(c => C.conditions[c].name).join(", ")}: half healing`);
+  }
+  if (result.healing && statuses.has("irradiated") && actor.getConditionStacks) {
+    const stacks = actor.getConditionStacks("irradiated");
+    const absorbed = Math.min(stacks, result.healing);
+    if (absorbed) { result.healing -= absorbed; result.irradiatedAbsorbed = absorbed; notes.push(`Irradiated: ${absorbed} healing absorbed (stacks removed)`); }
+  }
+  if (!opts.raw && result.hp > 0 && statuses.has("burned") && actor.getConditionStacks) {
+    const stacks = actor.getConditionStacks("burned");
+    if (stacks) { result.hp += stacks; notes.push(`Burned: +${stacks} damage`); }
+  }
+  for (const [cond, extra] of Object.entries(CM.extraFatigue ?? {})) {
+    if (!statuses.has(cond)) continue;
+    if (result.fatigue > 0) { result.fatigue += extra; notes.push(`${C.conditions[cond].name}: +${extra} Fatigue`); }
+    if (result.exhaustion > 0) { result.exhaustion += extra; notes.push(`${C.conditions[cond].name}: +${extra} Exhaustion`); }
   }
 
   // Minimum 1 damage on a hit, unless every part was negated by immunity.
@@ -123,6 +146,7 @@ export async function applyCalculated(actor, calc, { source = "" } = {}) {
   };
   if (hp >= 0) update["system.resources.hp.dyingRounds"] = 0;
   await actor.update(update, { tottDamage: true });
+  if (calc.irradiatedAbsorbed && actor.setConditionStacks) await actor.setConditionStacks("irradiated", actor.getConditionStacks("irradiated") - calc.irradiatedAbsorbed);
   if (actor.updateHealthStatuses) await actor.updateHealthStatuses();
 
   const after = { hp, temp, fatigue: update["system.resources.fatigue.value"], exhaustion: update["system.resources.exhaustion.value"] };

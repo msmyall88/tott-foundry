@@ -1,0 +1,40 @@
+{
+  "_id": "WabFp51fX57GqTYh",
+  "_key": "!items!WabFp51fX57GqTYh",
+  "name": "Signal Flag",
+  "type": "equipment",
+  "img": "icons/svg/sound.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "signal-flag",
+    "quickNotes": "Visual signaling over distance.",
+    "description": "<p>Visual signaling over distance.</p><p><em>Signaling &amp; Communication</em> · Listed price: ~18 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 18.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "object",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "stnHQ1ylhI7FNb79",
+  "sort": 126,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

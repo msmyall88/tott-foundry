@@ -1,0 +1,39 @@
+{
+  "_id": "GSTEvC9NhHIKMB7o",
+  "_key": "!items!GSTEvC9NhHIKMB7o",
+  "name": "Vow of Poverty",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "vow-of-poverty",
+    "quickNotes": "You can no longer carry currency.",
+    "description": "<p><strong>Category:</strong> Vow</p><h3>Negative</h3><ul><li>You can no longer carry currency.</li><li>You can no longer carry magical items.</li><li>You can no longer own land.</li><li>If you break this vow, take 3d6 points of exhaustion damage for each offense.</li><li>If you break this vow one attribute at random is reduced by 1 at random each offense.</li></ul><h3>Positive / Recovery</h3><p>Whenever you request lodging or food roll a 1d10, on a 10 they are willing to provide you meager accommodations..</p>",
+    "featureType": "flaw",
+    "category": "Vow",
+    "positive": "Whenever you request lodging or food roll a 1d10, on a 10 they are willing to provide you meager accommodations..",
+    "negative": "• You can no longer carry currency. • You can no longer carry magical items. • You can no longer own land. • If you break this vow, take 3d6 points of exhaustion damage for each offense. • If you break this vow one attribute at random is reduced by 1 at random each offense.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "SJupsjPNuCBOqck7",
+  "sort": 74,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

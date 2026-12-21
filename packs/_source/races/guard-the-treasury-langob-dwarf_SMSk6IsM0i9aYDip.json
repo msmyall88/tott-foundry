@@ -3,15 +3,23 @@
   "_key": "!items!SMSk6IsM0i9aYDip",
   "name": "Guard the Treasury (Langob Dwarf)",
   "type": "feature",
-  "img": "icons/svg/aura.svg",
+  "img": "systems/tott/assets/folk/human.webp",
   "system": {
-    "description": "<p>You innately know when possessions of yours within 120 feet are touched, tampered with, or threatened with theft or similar interference, even while asleep. The innate feeling is enough to wake you up, even out of a sleep, or magical sleep. Halfling Halfling culture centers heavily upon family and household identity. Traditional households are jointly governed by parents, while older living relatives commonly possess significant authority. Their communities favor smaller settlements over large cities and often build expansive homes beneath hills or heavy vegetation. Halflings may appear emotionally reserved toward strangers while possessing extraordinarily strong family loyalties.</p>",
     "source": "ToTT Players Guide",
+    "identifier": "guard-the-treasury-langob-dwarf",
+    "quickNotes": "You innately know when possessions of yours within 120 feet are touched, tampered with, or threatened with th…",
+    "description": "<p>You innately know when possessions of yours within 120 feet are touched, tampered with, or threatened with theft or similar interference, even while asleep. The innate feeling is enough to wake you up, even out of a sleep, or magical sleep. Halfling Halfling culture centers heavily upon family and household identity. Traditional households are jointly governed by parents, while older living relatives commonly possess significant authority. Their communities favor smaller settlements over large cities and often build expansive homes beneath hills or heavy vegetation. Halflings may appear emotionally reserved toward strangers while possessing extraordinarily strong family loyalties.</p>",
     "featureType": "ethnic",
-    "durationText": "Permanent"
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
   },
   "effects": [],
-  "folder": "cSEhWw0LLuV9I9vY",
+  "folder": "SWBPSTBgpCO2wbQ4",
   "sort": 0,
   "ownership": {
     "default": 0
@@ -20,7 +28,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

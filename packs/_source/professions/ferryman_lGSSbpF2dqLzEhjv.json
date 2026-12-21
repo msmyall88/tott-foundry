@@ -1,0 +1,55 @@
+{
+  "_id": "lGSSbpF2dqLzEhjv",
+  "_key": "!items!lGSSbpF2dqLzEhjv",
+  "name": "Ferryman",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "ferryman",
+    "quickNotes": "Carries people, livestock, carts, and goods across rivers and narrow waters.",
+    "description": "<p>Carries people, livestock, carts, and goods across rivers and narrow waters.</p><p><strong>Attribute:</strong> Constitution · <strong>Skills:</strong> Boating (Personal), Navigation (Survival), Animal Handling (Survival)</p><p><strong>Wages:</strong> N 14 / B 20 / E 31 / M 48 IP/day</p><p><strong>Tools:</strong> A: Oars, boat hook, mooring rope; B: Fare box, lantern, sounding line</p>",
+    "attribute": "con",
+    "subSkills": [
+      {
+        "category": "personal",
+        "name": "Boating"
+      },
+      {
+        "category": "survival",
+        "name": "Navigation"
+      },
+      {
+        "category": "survival",
+        "name": "Animal Handling"
+      }
+    ],
+    "skills": "Boating (Personal), Navigation (Survival), Animal Handling (Survival)",
+    "competency": "base",
+    "wages": {
+      "novice": 14.0,
+      "base": 20.0,
+      "expert": 31.0,
+      "master": 48.0
+    },
+    "toolsA": "Oars, boat hook, mooring rope",
+    "toolsB": "Fare box, lantern, sounding line",
+    "toolChoice": "a",
+    "wage": "N 14 / B 20 / E 31 / M 48 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 35,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "_id": "65UMK0TdD54lkAtI",
+  "_key": "!items!65UMK0TdD54lkAtI",
+  "name": "Monster Hunter",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "monster-hunter",
+    "quickNotes": "Monster Hunting: When making a saving throw against a creature's non-magical ability you may add a +1d4 bo…",
+    "description": "<p>You trained or worked specifically to track and destroy dangerous beasts and unnatural creatures. You learned that understanding a monster's habits, territory, and weaknesses is often more important than meeting it with a stronger weapon.</p><p><strong>Skills:</strong> Cryptozoology (Knowledge), Tracking (Survival), Stalking (Covert)</p><p><strong>Monster Hunting:</strong> When making a saving throw against a creature's non-magical ability you may add a +1d4 bonus. Usable a number of times per day equal to your Dexterity modifier, minimum of one.</p><p><strong>Uses Attribute:</strong> Dexterity</p>",
+    "category": "Travel, Wilderness & Maritime",
+    "subSkills": [
+      {
+        "category": "knowledge",
+        "name": "Cryptozoology"
+      },
+      {
+        "category": "survival",
+        "name": "Tracking"
+      },
+      {
+        "category": "covert",
+        "name": "Stalking"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Cryptozoology (Knowledge), Tracking (Survival), Stalking (Covert)",
+    "feature": "Monster Hunting: When making a saving throw against a creature's non-magical ability you may add a +1d4 bonus. Usable a number of times per day equal to your Dexterity modifier, minimum of one.",
+    "attribute": "dex",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.cgL1uh4FPAjrsxqE",
+        "name": "Monster Hunting",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "YbFYQ9GWgwSmvhAa",
+  "sort": 56,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

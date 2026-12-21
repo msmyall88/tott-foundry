@@ -1,0 +1,40 @@
+{
+  "_id": "4CguroyK3iQl2qiZ",
+  "_key": "!items!4CguroyK3iQl2qiZ",
+  "name": "Fishing Net",
+  "type": "equipment",
+  "img": "icons/svg/trap.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "fishing-net",
+    "quickNotes": "Captures fish and provides general net utility.",
+    "description": "<p>Captures fish and provides general net utility.</p><p><em>Hunting &amp; Foraging</em> · Listed price: 26 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 26.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "n5R1FQzOIABREECj",
+  "sort": 79,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

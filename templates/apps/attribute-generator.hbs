@@ -5,6 +5,8 @@
     {{#each methods}}<button type="button" class="{{#if active}}active{{/if}}" data-action="setMethod" data-method="{{key}}" {{#unless ../isGM}}disabled{{/unless}}>{{label}}</button>{{/each}}
   </div>
   <p class="hint">{{hint}}</p>
+  {{#if sexNote}}<p class="hint"><i class="fa-solid fa-venus-mars"></i> {{sexNote}}</p>{{/if}}
+  {{#unless canGenerate}}<p class="hint"><i class="fa-solid fa-lock"></i> {{localize "TOTT.Generation.Once"}}</p>{{/unless}}
   <table class="generator-table">
     <thead><tr><th></th>{{#each keys}}<th data-tooltip="{{formula}}">{{label}}</th>{{/each}}</tr></thead>
     <tbody>
@@ -24,7 +26,7 @@
   </table>
   {{#if canReroll}}<p class="hint">{{localize "TOTT.Generation.RerollsLeft"}}: {{rerolls}}</p>{{/if}}
   <footer class="form-footer">
-    <button type="button" data-action="generate" {{#unless hasRace}}disabled{{/unless}}><i class="fa-solid fa-dice"></i> {{localize "TOTT.Generation.Roll"}}</button>
+    <button type="button" data-action="generate" {{#unless hasRace}}disabled{{/unless}} {{#unless canGenerate}}disabled{{/unless}}><i class="fa-solid fa-dice"></i> {{localize "TOTT.Generation.Roll"}}</button>
     <button type="button" data-action="apply" {{#unless sets.length}}disabled{{/unless}}><i class="fa-solid fa-check"></i> {{localize "TOTT.Generation.Apply"}}</button>
   </footer>
 </div>

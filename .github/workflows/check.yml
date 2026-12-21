@@ -1,0 +1,30 @@
+# Quick checks on every push and pull request: scripts parse, JSON is valid, and the packs compile.
+name: Check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Script syntax
+        run: for f in tott.mjs $(find module tools -name "*.mjs"); do node --check "$f"; done
+
+      - name: JSON syntax
+        run: |
+          python3 -c "import json; json.load(open('system.json')); json.load(open('lang/en.json'))"
+          find packs/_source -name "*.json" -print0 | xargs -0 -n 200 python3 -c "import json,sys; [json.load(open(f)) for f in sys.argv[1:]]"
+
+      - name: Compile packs and package
+        run: |
+          npm install --no-audit --no-fund
+          npm run build:packs
+          python3 tools/package.py

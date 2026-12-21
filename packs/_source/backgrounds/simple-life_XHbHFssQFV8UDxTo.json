@@ -1,0 +1,56 @@
+{
+  "_id": "XHbHFssQFV8UDxTo",
+  "_key": "!items!XHbHFssQFV8UDxTo",
+  "name": "Simple Life",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "simple-life",
+    "quickNotes": "Simple Lifes Pleasure: Whenever you are dealing with someone who lived a simple life, you are granted a +1d4 bon…",
+    "description": "<p>You came from a modest household where survival depended upon steady work, practical skills, family, and neighbors rather than wealth or status. Your background is ordinary, but it taught you how ordinary people actually live.</p><p><strong>Skills:</strong> Home Maintenance (Personal), Juggling (Performance), Rapport (Social)</p><p><strong>Simple Lifes Pleasure:</strong> Whenever you are dealing with someone who lived a simple life, you are granted a +1d4 bonus. Usable a number of times per day equal to your Charisma modifier, minimum of one..</p><p><strong>Uses Attribute:</strong> Charisma</p>",
+    "category": "Outcast, Exile & Survival",
+    "subSkills": [
+      {
+        "category": "personal",
+        "name": "Home Maintenance"
+      },
+      {
+        "category": "performance",
+        "name": "Juggling"
+      },
+      {
+        "category": "social",
+        "name": "Rapport"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Home Maintenance (Personal), Juggling (Performance), Rapport (Social)",
+    "feature": "Simple Lifes Pleasure: Whenever you are dealing with someone who lived a simple life, you are granted a +1d4 bonus. Usable a number of times per day equal to your Charisma modifier, minimum of one..",
+    "attribute": "cha",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.Af03YsWeSL4UzEYu",
+        "name": "Simple Lifes Pleasure",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "r2bQ4VVsNJPukZOc",
+  "sort": 37,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -3,16 +3,18 @@
   "_key": "!items!ws5DMJekhHyefO03",
   "name": "Dart",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/tott/assets/equipment/thrown.webp",
   "system": {
-    "description": "<p><em>Thrown Weapons</em></p>",
     "source": "ToTT Players Guide",
     "identifier": "dart",
+    "quickNotes": "1d3 Piercing · Ranged One Handed, Light, Precision, Thrown Medium",
+    "description": "<p><em>Thrown Weapons</em></p>",
     "quantity": 1,
     "weight": 0.3,
     "value": 21,
     "location": "carried",
     "craftLevel": "common",
+    "identified": true,
     "durability": 3,
     "hp": {
       "value": 3,
@@ -47,10 +49,14 @@
       "Thrown Medium"
     ],
     "notes": "",
-    "acTarget": "gac"
+    "range": {
+      "normal": 0,
+      "long": 0,
+      "reach": 5
+    }
   },
   "effects": [],
-  "folder": "7jt0somQluhoX6sU",
+  "folder": "QsUAhvD4zfCEDKLi",
   "sort": 75,
   "ownership": {
     "default": 0
@@ -59,7 +65,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

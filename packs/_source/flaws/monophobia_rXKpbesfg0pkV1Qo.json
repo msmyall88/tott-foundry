@@ -1,0 +1,39 @@
+{
+  "_id": "rXKpbesfg0pkV1Qo",
+  "_key": "!items!rXKpbesfg0pkV1Qo",
+  "name": "Monophobia",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "monophobia",
+    "quickNotes": "You are unable to take short rests if not in the company of other humanoids.",
+    "description": "<p><strong>Category:</strong> Phobia</p><h3>Negative</h3><ul><li>You are unable to take short rests if not in the company of other humanoids.</li><li>You only gain half the benefits of a long rest if not in the company of other humanoids.</li><li>Saving throws, and skill checks made while alone and not in the company of other humanoids are made with disadvantage.</li></ul><h3>Positive / Recovery</h3><p>When completing short rests with companions, recover an additional point to each resource per companion.</p>",
+    "featureType": "flaw",
+    "category": "Phobia",
+    "positive": "When completing short rests with companions, recover an additional point to each resource per companion.",
+    "negative": "• You are unable to take short rests if not in the company of other humanoids. • You only gain half the benefits of a long rest if not in the company of other humanoids. • Saving throws, and skill checks made while alone and not in the company of other humanoids are made with disadvantage.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "jbdBnpfVqlNZzOkG",
+  "sort": 56,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

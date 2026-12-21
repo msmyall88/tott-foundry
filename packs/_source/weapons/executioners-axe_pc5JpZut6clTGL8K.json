@@ -3,16 +3,18 @@
   "_key": "!items!pc5JpZut6clTGL8K",
   "name": "Executioners Axe",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/tott/assets/equipment/axe.webp",
   "system": {
-    "description": "<p><em>Axes</em></p><p>Damage types: Bludgeon, Slashing (choose per attack).</p>",
     "source": "ToTT Players Guide",
     "identifier": "executioners-axe",
+    "quickNotes": "1d12 Bludgeon · Awkward, Deadly, Dual Damage, Heavy, Unwieldly",
+    "description": "<p><em>Axes</em></p><p>Damage types: Bludgeon, Slashing (choose per attack).</p>",
     "quantity": 1,
     "weight": 10.0,
     "value": 498,
     "location": "carried",
     "craftLevel": "common",
+    "identified": true,
     "durability": 22,
     "hp": {
       "value": 120,
@@ -48,10 +50,14 @@
       "Unwieldly"
     ],
     "notes": "Damage types: Bludgeon, Slashing (choose per attack).",
-    "acTarget": "gac"
+    "range": {
+      "normal": 0,
+      "long": 0,
+      "reach": 5
+    }
   },
   "effects": [],
-  "folder": "R4y3UFHvPFnVzEv2",
+  "folder": "2UuoHoPei5FidDlU",
   "sort": 6,
   "ownership": {
     "default": 0
@@ -60,7 +66,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

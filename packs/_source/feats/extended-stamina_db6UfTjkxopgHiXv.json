@@ -1,0 +1,51 @@
+{
+  "_id": "db6UfTjkxopgHiXv",
+  "_key": "!items!db6UfTjkxopgHiXv",
+  "name": "Extended Stamina",
+  "type": "feature",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "extended-stamina",
+    "quickNotes": "At the end of each combat when regaining stamina you no longer round down, instead round up.",
+    "description": "<p>At the end of each combat when regaining stamina you no longer round down, instead round up.</p>",
+    "featureType": "feat",
+    "category": "General",
+    "xpCost": 200,
+    "requirements": {
+      "text": "Stamina",
+      "mode": "any",
+      "enforce": false,
+      "list": [
+        {
+          "type": "custom",
+          "key": "",
+          "value": "Stamina"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "VBl2yunYtNZMbA9Q",
+  "sort": 53,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

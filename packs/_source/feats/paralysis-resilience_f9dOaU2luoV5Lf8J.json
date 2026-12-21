@@ -1,0 +1,45 @@
+{
+  "_id": "f9dOaU2luoV5Lf8J",
+  "_key": "!items!f9dOaU2luoV5Lf8J",
+  "name": "Paralysis Resilience",
+  "type": "feature",
+  "img": "icons/svg/combat.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "paralysis-resilience",
+    "quickNotes": "The effects of paralysis no longer reduce all actions to 0, and instead reduce all actions to 1.",
+    "description": "<p>The effects of paralysis no longer reduce all actions to 0, and instead reduce all actions to 1. Movement is no longer reduced to 0, and instead is reduced to 5ft.</p>",
+    "featureType": "feat",
+    "category": "General, Combat",
+    "xpCost": 1200,
+    "requirements": {
+      "text": "",
+      "mode": "any",
+      "enforce": false,
+      "list": []
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "pzOzJdnc9J0bHQoE",
+  "sort": 97,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

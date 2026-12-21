@@ -1,0 +1,37 @@
+{
+  "_id": "BP7XWSt3MuplurRn",
+  "_key": "!items!BP7XWSt3MuplurRn",
+  "name": "Demi-Gods Blood",
+  "type": "feature",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "demi-gods-blood",
+    "quickNotes": "You may reduce the attribute requirements of Feats by 1.",
+    "description": "<p>You may reduce the attribute requirements of Feats by 1.</p>",
+    "featureType": "background",
+    "category": "Forbidden Child (Demi-God)",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "eJgvnfsxV7bfSdvK",
+  "sort": 47,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

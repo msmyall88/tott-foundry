@@ -1,0 +1,34 @@
+{
+  "_id": "CjJCmitOx4sE5eWb",
+  "_key": "!items!CjJCmitOx4sE5eWb",
+  "name": "Cieldpeck, Idol of Winter",
+  "type": "faction",
+  "img": "icons/svg/temple.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "cieldpeck-idol-of-winter",
+    "quickNotes": "Cold, Mortality, Purity, Resilience, Stealth, Winter",
+    "description": "<p><strong>Chosen Skills:</strong> Assist — Childcare; Crafting — Agriculture, Floristry; Gathering — Flower Picking, Fruit Picking.</p><p><strong>Chosen Weapons:</strong> Shortbow; Short Spear.</p><p><strong>Holy Symbol:</strong> A dead branch.</p><p><strong>Domains:</strong> Cold, Mortality, Purity, Resilience, Stealth, Winter.</p><p><strong>Dogma:</strong> Winter purifies by refusing comfort. Followers must endure cold, silence, mortality, and restraint, speaking only what is necessary and letting hardship strip away excess.</p>",
+    "factionType": "religious",
+    "deity": "Cieldpeck, Idol of Winter",
+    "domains": "Cold, Mortality, Purity, Resilience, Stealth, Winter",
+    "headquarters": "",
+    "leader": "Cieldpeck, Idol of Winter",
+    "member": false
+  },
+  "effects": [],
+  "folder": "SjBPXHfRqT4MrI7Q",
+  "sort": 11,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

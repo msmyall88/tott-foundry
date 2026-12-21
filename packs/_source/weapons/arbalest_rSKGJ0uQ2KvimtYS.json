@@ -3,16 +3,18 @@
   "_key": "!items!rSKGJ0uQ2KvimtYS",
   "name": "Arbalest",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/tott/assets/equipment/crossbow.webp",
   "system": {
-    "description": "<p><em>Crossbows</em></p>",
     "source": "ToTT Players Guide",
     "identifier": "arbalest",
+    "quickNotes": "1d10 by ammunition · Ranged Two Handed, Range Medium, Bolt, Heavy, Penetration, Reload, Round 1, Stagger",
+    "description": "<p><em>Crossbows</em></p>",
     "quantity": 1,
     "weight": 16.0,
     "value": 1475,
     "location": "carried",
     "craftLevel": "common",
+    "identified": true,
     "durability": 13,
     "hp": {
       "value": 80,
@@ -51,10 +53,14 @@
       "Stagger"
     ],
     "notes": "",
-    "acTarget": "gac"
+    "range": {
+      "normal": 0,
+      "long": 0,
+      "reach": 5
+    }
   },
   "effects": [],
-  "folder": "E3QN01yjKJyDSuPq",
+  "folder": "PsUVfvkDFyb39oDb",
   "sort": 13,
   "ownership": {
     "default": 0
@@ -63,7 +69,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

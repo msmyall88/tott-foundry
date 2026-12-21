@@ -1,0 +1,45 @@
+{
+  "_id": "DDpelb5Ojvog64qZ",
+  "_key": "!items!DDpelb5Ojvog64qZ",
+  "name": "Extended Fate",
+  "type": "feature",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "extended-fate",
+    "quickNotes": "Whenever you roll a natural 1 on a saving throw and the result would kill your character, you may roll two ad…",
+    "description": "<p>Whenever you roll a natural 1 on a saving throw and the result would kill your character, you may roll two additional saving throws keeping one of the new results.</p>",
+    "featureType": "feat",
+    "category": "General, Ability",
+    "xpCost": 700,
+    "requirements": {
+      "text": "",
+      "mode": "any",
+      "enforce": false,
+      "list": []
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "taDgLd4BsUnjEhMe",
+  "sort": 52,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

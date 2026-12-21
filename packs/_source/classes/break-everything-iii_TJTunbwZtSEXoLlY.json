@@ -1,0 +1,49 @@
+{
+  "_id": "TJTunbwZtSEXoLlY",
+  "_key": "!items!TJTunbwZtSEXoLlY",
+  "name": "Break Everything III",
+  "type": "feature",
+  "img": "systems/tott/assets/equipment/axe.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "break-everything-iii",
+    "quickNotes": "Minimum Damage against objects and structures becomes 2, up to weapon Damage Di… (Minimum becomes 9)",
+    "description": "<p>Minimum becomes 9.</p><p><em>Upgrades Break Everything II:</em> Minimum Damage against objects and structures becomes 2, up to weapon Damage Die maximum. Minimum becomes 5.</p>",
+    "featureType": "class",
+    "category": "Berserker",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Berserker 8",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Berserker: 8"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "Y4nw9eOoKrTPTpI0",
+  "sort": 80,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

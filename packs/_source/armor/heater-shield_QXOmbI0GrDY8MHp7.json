@@ -3,15 +3,17 @@
   "_key": "!items!QXOmbI0GrDY8MHp7",
   "name": "Heater Shield",
   "type": "armor",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/tott/assets/equipment/medium-shield.webp",
   "system": {
-    "description": "<p>Classic knightly heater shield balancing weight with limb and torso coverage.</p>",
     "source": "ToTT Players Guide",
     "identifier": "heater-shield",
+    "quickNotes": "AC 1.84, Cover 31% · 1d2 bash",
+    "description": "<p>Classic knightly heater shield balancing weight with limb and torso coverage.</p>",
     "quantity": 1,
     "weight": 7.5,
     "value": 280,
     "location": "carried",
+    "identified": true,
     "durability": 22,
     "hp": {
       "value": 79,
@@ -34,7 +36,7 @@
     }
   },
   "effects": [],
-  "folder": "BHUPO41DdGZ9UH7P",
+  "folder": "3rNSNltkWXko7MUO",
   "sort": 3,
   "ownership": {
     "default": 0
@@ -43,7 +45,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

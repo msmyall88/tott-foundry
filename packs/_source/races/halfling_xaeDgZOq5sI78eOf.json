@@ -3,12 +3,13 @@
   "_key": "!items!xaeDgZOq5sI78eOf",
   "name": "Halfling",
   "type": "race",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "systems/tott/assets/folk/human.webp",
   "system": {
-    "description": "<p>Halfling culture centers heavily upon family and household identity. Traditional households are jointly governed by parents, while older living relatives commonly possess significant authority. Their communities favor smaller settlements over large cities and often build expansive homes beneath hills or heavy vegetation. Halflings may appear emotionally reserved toward strangers while possessing extraordinarily strong family loyalties.</p><ul><li><strong>Resistances:</strong> Fear, Curses</li><li><strong>Immunities:</strong> None</li><li><strong>Weaknesses:</strong> None</li><li><strong>Vulnerability:</strong> None</li><li><strong>Damage Protection:</strong> None</li></ul>",
     "source": "ToTT Players Guide",
     "identifier": "halfling",
-    "folk": "Human Folk",
+    "quickNotes": "Human Folk · Small · Lifespan 50",
+    "description": "<p>Halfling culture centers heavily upon family and household identity. Traditional households are jointly governed by parents, while older living relatives commonly possess significant authority. Their communities favor smaller settlements over large cities and often build expansive homes beneath hills or heavy vegetation. Halflings may appear emotionally reserved toward strangers while possessing extraordinarily strong family loyalties.</p><ul><li><strong>Resistances:</strong> Fear, Curses</li><li><strong>Immunities:</strong> None</li><li><strong>Weaknesses:</strong> None</li><li><strong>Vulnerability:</strong> None</li><li><strong>Damage Protection:</strong> None</li></ul>",
+    "folk": "human",
     "playable": true,
     "attributes": {
       "str": {
@@ -117,6 +118,26 @@
     },
     "size": "small",
     "heightWeight": "3'1\"–3'9\", 38–64 lb.; 2'11\"–3'6\", 30–55 lb.",
+    "height": {
+      "male": {
+        "min": 37,
+        "max": 45
+      },
+      "female": {
+        "min": 35,
+        "max": 42
+      }
+    },
+    "bodyWeight": {
+      "male": {
+        "min": 38.0,
+        "max": 64.0
+      },
+      "female": {
+        "min": 30.0,
+        "max": 55.0
+      }
+    },
     "movement": {
       "land": 30,
       "burrow": 0,
@@ -128,17 +149,24 @@
     },
     "senses": {
       "vision": 5,
-      "lowlight": 0,
-      "duskvision": 0,
-      "darkvision": 0,
       "special": ""
     },
-    "languages": "",
+    "languages": "Common, Anglish, Hafhaf",
+    "languageKeys": [
+      "anglish",
+      "hafhaf"
+    ],
     "drTypes": {
       "curse": 1
     },
     "dpTypes": {},
     "dp": 0,
+    "conditionDefenses": {
+      "frightened": 1,
+      "terrified": 1,
+      "panicked": 1,
+      "shaken": 1
+    },
     "resourceAccess": {
       "stamina": false,
       "mana": false,
@@ -178,7 +206,8 @@
             "uuid": "Compendium.tott.races.Item.WiMn5nytOYZtt1wg",
             "name": "Bog Medicine",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -210,7 +239,8 @@
             "uuid": "Compendium.tott.races.Item.MRHiDwErm1tW83J0",
             "name": "Hill-Sure",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -242,7 +272,8 @@
             "uuid": "Compendium.tott.races.Item.D859yXxrNx3KMugH",
             "name": "Scarce Hospitality",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -274,7 +305,8 @@
             "uuid": "Compendium.tott.races.Item.k6YKwfYIXfUW6GkC",
             "name": "Impromptu Traveler",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -306,7 +338,8 @@
             "uuid": "Compendium.tott.races.Item.xw5I087sZi3picYQ",
             "name": "Nobody Leaves Hungry",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       }
@@ -317,18 +350,20 @@
         "uuid": "Compendium.tott.races.Item.SDdc9X6wWTlvNsaX",
         "name": "Human Spirit (Human Folk)",
         "level": 0,
-        "optional": false
+        "optional": false,
+        "replaces": ""
       },
       {
         "uuid": "Compendium.tott.races.Item.CfRtN7jYPa4hth4j",
         "name": "Hearth Guardian",
         "level": 0,
-        "optional": false
+        "optional": false,
+        "replaces": ""
       }
     ]
   },
   "effects": [],
-  "folder": "EYkqsJOaVl0ItgfS",
+  "folder": "LWQryQ2viZuW5HxZ",
   "sort": 3,
   "ownership": {
     "default": 0
@@ -337,7 +372,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

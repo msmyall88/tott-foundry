@@ -1,0 +1,49 @@
+{
+  "_id": "m4PiYaizsP7iUztW",
+  "_key": "!items!m4PiYaizsP7iUztW",
+  "name": "Cutpurse's Patience II",
+  "type": "feature",
+  "img": "icons/svg/padlock.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "cutpurse-s-patience-ii",
+    "quickNotes": "After 5 minutes, identify valuables hidden on the person or in the area.",
+    "description": "<p>After 5 minutes, identify valuables hidden on the person or in the area.</p><p><em>Upgrades Cutpurse's Patience I:</em> After observing someone for 10 minutes, innately know where valuables are hidden on their person.</p>",
+    "featureType": "class",
+    "category": "Thief",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Thief 6",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Thief: 6"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "bXaE4JviBjHldi9s",
+  "sort": 61,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

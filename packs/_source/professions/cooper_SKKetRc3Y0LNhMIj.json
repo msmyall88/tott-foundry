@@ -1,0 +1,55 @@
+{
+  "_id": "SKKetRc3Y0LNhMIj",
+  "_key": "!items!SKKetRc3Y0LNhMIj",
+  "name": "Cooper",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "cooper",
+    "quickNotes": "Makes barrels, tubs, buckets, casks, and hoops used for storage and transport.",
+    "description": "<p>Makes barrels, tubs, buckets, casks, and hoops used for storage and transport.</p><p><strong>Attribute:</strong> Dexterity · <strong>Skills:</strong> Wood Working (Crafting), Carpentry (Crafting), Tinkering (Crafting)</p><p><strong>Wages:</strong> N 23.04 / B 32 / E 49.6 / M 73.6 IP/day</p><p><strong>Tools:</strong> A: Hoop driver, drawknife, mallet; B: Croze plane, adze, compass</p>",
+    "attribute": "dex",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Wood Working"
+      },
+      {
+        "category": "crafting",
+        "name": "Carpentry"
+      },
+      {
+        "category": "crafting",
+        "name": "Tinkering"
+      }
+    ],
+    "skills": "Wood Working (Crafting), Carpentry (Crafting), Tinkering (Crafting)",
+    "competency": "base",
+    "wages": {
+      "novice": 23.04,
+      "base": 32.0,
+      "expert": 49.6,
+      "master": 73.6
+    },
+    "toolsA": "Hoop driver, drawknife, mallet",
+    "toolsB": "Croze plane, adze, compass",
+    "toolChoice": "a",
+    "wage": "N 23.04 / B 32 / E 49.6 / M 73.6 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 27,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

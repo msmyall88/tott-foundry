@@ -1,0 +1,40 @@
+{
+  "_id": "iZgXwW4hyxPMdH8J",
+  "_key": "!items!iZgXwW4hyxPMdH8J",
+  "name": "Soap",
+  "type": "equipment",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "soap",
+    "quickNotes": "Personal hygiene, cleaning equipment, wound-area cleaning, and washing clothing.",
+    "description": "<p>Personal hygiene, cleaning equipment, wound-area cleaning, and washing clothing. Hygiene, cleaning wounds, washing tools, and preventing filth buildup.</p><p><em>Camp &amp; Shelter, Medical &amp; Hygiene</em> · Listed price: 10 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 10.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "consumable",
+    "consumable": true,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "DGOwzoePl24eftPF",
+  "sort": 1,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

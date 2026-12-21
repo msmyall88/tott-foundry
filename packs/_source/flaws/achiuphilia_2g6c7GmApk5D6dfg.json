@@ -1,0 +1,39 @@
+{
+  "_id": "2g6c7GmApk5D6dfg",
+  "_key": "!items!2g6c7GmApk5D6dfg",
+  "name": "Achiuphilia",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "achiuphilia",
+    "quickNotes": "Attack rolls against you made with slashing weapons, or that would produce slashing damage are made with adva…",
+    "description": "<p><strong>Category:</strong> Philia</p><h3>Negative</h3><ul><li>Attack rolls against you made with slashing weapons, or that would produce slashing damage are made with advantage.</li><li>You cannot perform a short rest, unless you have interacted with an item or effect that would produce slashing damage that day.</li><li>You gain only half the benefits from a long rest if you have not been intimate in some way involving an item or effect that would produce slashing damage.</li></ul><h3>Positive / Recovery</h3><p>• You can immediately identify what attacks or effects produce slashing damage, without a check. • You gain damage protection 1 towards slashing damage.</p>",
+    "featureType": "flaw",
+    "category": "Philia",
+    "positive": "• You can immediately identify what attacks or effects produce slashing damage, without a check. • You gain damage protection 1 towards slashing damage.",
+    "negative": "• Attack rolls against you made with slashing weapons, or that would produce slashing damage are made with advantage. • You cannot perform a short rest, unless you have interacted with an item or effect that would produce slashing damage that day. • You gain only half the benefits from a long rest if you have not been intimate in some way involving an item or effect that would produce slashing damage.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "8sFStLeET3g1q2bJ",
+  "sort": 39,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

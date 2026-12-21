@@ -1,0 +1,34 @@
+{
+  "_id": "2eR6goGpnL8U1Hwc",
+  "_key": "!items!2eR6goGpnL8U1Hwc",
+  "name": "Healer & The Green Elf",
+  "type": "faction",
+  "img": "icons/svg/temple.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "healer-the-green-elf",
+    "quickNotes": "Compassion, Generosity, Healing, Health, Plant",
+    "description": "<p><strong>Chosen Skills:</strong> Combat — Mounted Archery; Knowledge — Zoology; Survival — Animal Handling, Hiking, Tracking.</p><p><strong>Chosen Weapons:</strong> Longbow; Javelin.</p><p><strong>Holy Symbol:</strong> A mortar with a pestle laid across its opening.</p><p><strong>Domains:</strong> Compassion, Generosity, Healing, Health, Plant.</p><p><strong>Dogma:</strong> Every wound is a question nature has already answered somewhere. Followers must ease suffering, preserve health, study both medicine and poison, and give compassion even when cure is impossible.</p>",
+    "factionType": "religious",
+    "deity": "Healer & The Green Elf",
+    "domains": "Compassion, Generosity, Healing, Health, Plant",
+    "headquarters": "",
+    "leader": "Healer & The Green Elf",
+    "member": false
+  },
+  "effects": [],
+  "folder": "1Ar6FTJQvMzRstPO",
+  "sort": 4,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

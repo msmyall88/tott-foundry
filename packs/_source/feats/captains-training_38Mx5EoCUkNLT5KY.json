@@ -1,0 +1,65 @@
+{
+  "_id": "38Mx5EoCUkNLT5KY",
+  "_key": "!items!38Mx5EoCUkNLT5KY",
+  "name": "Captains Training",
+  "type": "feature",
+  "img": "icons/svg/cowled.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "captains-training",
+    "quickNotes": "When making rolls to direct crewmembers on a ship or vessel you are granted a +2 bonus.",
+    "description": "<p>When making rolls to direct crewmembers on a ship or vessel you are granted a +2 bonus.</p>",
+    "featureType": "feat",
+    "category": "General, Roleplay",
+    "xpCost": 200,
+    "requirements": {
+      "text": "Wisdom 16+ or Enthusiasm 16+",
+      "mode": "any",
+      "enforce": true,
+      "list": [
+        {
+          "type": "attr",
+          "key": "wis",
+          "value": "16"
+        },
+        {
+          "type": "comp",
+          "key": "ent",
+          "value": "16"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [
+      {
+        "label": "Captain's Training (directing a crew)",
+        "target": "skill",
+        "type": "bonus",
+        "value": "2",
+        "optional": true,
+        "enabled": true
+      }
+    ],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "Z5811sxrqiyhSxsx",
+  "sort": 21,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -80,6 +80,7 @@ export async function postRollCard({ actor, item, rolls = [], title, flavor, rol
     rolls: await Promise.all(rolls.map(rollContext)),
     description: card.description ?? "",
     tags: card.tags ?? [],
+    cardNotes: card.notes ?? [],
     targets: card.targets ?? [],
     hideAC: game.settings.get("tott", "hideAC"),
     buttons: card.buttons ?? [],
@@ -95,7 +96,7 @@ export async function postRollCard({ actor, item, rolls = [], title, flavor, rol
     content,
     rolls,
     sound: rolls.length ? CONFIG.sounds.dice : undefined,
-    flags: { tott: { type: "card", rollType, actorUuid: actor?.uuid ?? null, itemUuid: item?.uuid ?? null, receipts: {}, ...flags } }
+    flags: { tott: { type: "card", rollType, actorUuid: actor?.uuid ?? null, itemUuid: item?.uuid ?? null, receipts: {}, ...flags, ...(item?._tottExtraFlags ?? {}) } }
   };
   const cls = ChatMessage.implementation;
   const mode = rollMode ?? game.settings.get("core", "rollMode");
@@ -162,7 +163,8 @@ async function onCardAction(event, message) {
   const btn = event.currentTarget;
   const action = btn.dataset.tottAction;
   const flags = message.flags.tott;
-  const item = flags.itemUuid ? await fromUuid(flags.itemUuid) : null;
+  let item = flags.itemUuid ? await fromUuid(flags.itemUuid) : null;
+  if (item && flags.extraAction && item.buildExtraActionItem) item = item.buildExtraActionItem(flags.extraAction);
   const actor = flags.actorUuid ? await fromUuid(flags.actorUuid) : null;
   btn.disabled = true;
   try {
@@ -170,6 +172,16 @@ async function onCardAction(event, message) {
       case "checkTargets": return await checkTargets(message);
       case "damage": return await item?.rollDamage?.({ critical: btn.dataset.critical === "true", glancing: btn.dataset.glancing === "true", event, sourceMessage: message });
       case "healing": return await item?.rollDamage?.({ healing: true, event, sourceMessage: message });
+      case "channelDamage": return await item?.rollDamage?.({ channel: true, event, sourceMessage: message });
+      case "channelHealing": return await item?.rollDamage?.({ channel: true, healing: true, event, sourceMessage: message });
+      case "collectWages": {
+        const actor = item?.actor;
+        if (!actor?.isOwner) return;
+        if (message.getFlag("tott", "collected")) return ui.notifications.warn(game.i18n.localize("TOTT.Profession.AlreadyCollected"));
+        await actor.update({ "system.currency.ip": (actor.system.currency.ip || 0) + Math.floor(Number(btn.dataset.amount) || 0) });
+        if (message.isOwner) await message.setFlag("tott", "collected", true);
+        return ui.notifications.info(game.i18n.format("TOTT.Profession.Collected", { amount: Math.floor(Number(btn.dataset.amount) || 0), name: actor.name }));
+      }
       case "apply": return await applyFromCard(message, btn.dataset.mode ?? "full", btn.dataset.to ?? "selected");
       case "undo": return await undoFromCard(message);
       case "save": return await rollSaveFromCard(message, btn.dataset, event);

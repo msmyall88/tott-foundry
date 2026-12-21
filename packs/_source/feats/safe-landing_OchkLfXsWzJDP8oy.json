@@ -1,0 +1,45 @@
+{
+  "_id": "OchkLfXsWzJDP8oy",
+  "_key": "!items!OchkLfXsWzJDP8oy",
+  "name": "Safe Landing",
+  "type": "feature",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "safe-landing",
+    "quickNotes": "Reduces fall damage taken by 1 per die.",
+    "description": "<p>Reduces fall damage taken by 1 per die.</p>",
+    "featureType": "feat",
+    "category": "General",
+    "xpCost": 300,
+    "requirements": {
+      "text": "",
+      "mode": "any",
+      "enforce": false,
+      "list": []
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "VBl2yunYtNZMbA9Q",
+  "sort": 110,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,305 @@
+{
+  "_id": "ngRC7t54QOG1DxXj",
+  "_key": "!items!ngRC7t54QOG1DxXj",
+  "name": "Minstrel",
+  "type": "class",
+  "img": "icons/svg/sound.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "minstrel",
+    "quickNotes": "Social class · d4 Hit-Die · Influence",
+    "description": "<p>Minstrels are traveling performers, storytellers, chroniclers, musicians, rumor carriers, entertainers, and distributors of information.</p><p>Where a Courtier works through private networks and formal hierarchy, the Minstrel works primarily through: audiences, performances, songs, stories, reputation, and public attention.</p><h3>Statistics</h3><ul><li><strong>Hit-Die:</strong> d4</li><li><strong>Resources:</strong> Influence</li><li><strong>Armor Proficiencies:</strong> 1</li><li><strong>Weapon Proficiencies:</strong> 1</li></ul><h3>Class Skills</h3><ul><li>Crafting: Poetry</li><li>Knowledge: Culture, Folklore</li><li>Mercantile: Contacts</li><li>Performance: Singing, Story Telling, choice of one Wood Wind Instrument or String Instrument</li><li>Personal: Gambling, Memory</li><li>Sensory: Empathy, Listen</li><li>Social: Gossip, Public Speaking, Rapport</li></ul><h3>Starting Equipment</h3><p>A. Baton, Tunic, Trousers, Twisted Silk Sleeves, Cap, Leather Belt, Flute, Backpack, Leather Coinpurse, Logbook, Inkwell, Lantern, Soap.</p><p>B. Dirk, Leather Jerkin, Trousers, Bycocket, Leather Coinpurse, Lute, Backpack, Logbook, Medium Tent, Tinderbox, Soap.</p><h3>Action Progression</h3><ul><li>Attack Action: 1 + 1 at 6th Level</li><li>Bonus Action: 1 + 1 at 5th Level</li><li>Reaction: 1 + 1 at 5th Level</li><li>Move Action: 1 + 1 at 6th Level</li></ul>",
+    "classType": "social",
+    "levels": 1,
+    "maxLevel": 10,
+    "hitDie": "d4",
+    "hpRolls": [],
+    "primary": false,
+    "resources": {
+      "stamina": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "mana": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "favor": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "spellpower": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "ki": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "influence": {
+        "access": true,
+        "bonus": 0,
+        "perLevel": false
+      }
+    },
+    "resourcesText": "Influence",
+    "armorProficiencies": 1,
+    "weaponProficiencies": 1,
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Poetry"
+      },
+      {
+        "category": "knowledge",
+        "name": "Culture"
+      },
+      {
+        "category": "knowledge",
+        "name": "Folklore"
+      },
+      {
+        "category": "mercantile",
+        "name": "Contacts"
+      },
+      {
+        "category": "performance",
+        "name": "Singing"
+      },
+      {
+        "category": "performance",
+        "name": "Story Telling"
+      },
+      {
+        "category": "personal",
+        "name": "Gambling"
+      },
+      {
+        "category": "personal",
+        "name": "Memory"
+      },
+      {
+        "category": "sensory",
+        "name": "Empathy"
+      },
+      {
+        "category": "sensory",
+        "name": "Listen"
+      },
+      {
+        "category": "social",
+        "name": "Gossip"
+      },
+      {
+        "category": "social",
+        "name": "Public Speaking"
+      },
+      {
+        "category": "social",
+        "name": "Rapport"
+      }
+    ],
+    "skillChoices": [
+      {
+        "category": "performance",
+        "count": 1
+      }
+    ],
+    "classSkills": "Crafting: Poetry; Knowledge: Culture, Folklore; Mercantile: Contacts; Performance: Singing, Story Telling, choice of one Wood Wind Instrument or String Instrument; Personal: Gambling, Memory; Sensory: Empathy, Listen; Social: Gossip, Public Speaking, Rapport",
+    "startingEquipment": "A: Baton, Tunic, Trousers, Twisted Silk Sleeves, Cap, Leather Belt, Flute, Backpack, Leather Coinpurse, Logbook, Inkwell, Lantern, Soap. | B: Dirk, Leather Jerkin, Trousers, Bycocket, Leather Coinpurse, Lute, Backpack, Logbook, Medium Tent, Tinderbox, Soap.",
+    "progression": "<table><thead><tr><th>Level</th><th>Features</th></tr></thead><tbody><tr><td>1</td><td>@UUID[Compendium.tott.classes.Item.pfmWbwoburIypD1S]{Distracting Performance I}, @UUID[Compendium.tott.classes.Item.sMrIPZqs1qblpdAB]{Encore I}, @UUID[Compendium.tott.classes.Item.IZt25s81ozMDK1TT]{Perform Song I}</td></tr><tr><td>2</td><td>@UUID[Compendium.tott.classes.Item.tDjj7XYPZ7c1JEvD]{Campfire Tale I}</td></tr><tr><td>3</td><td>@UUID[Compendium.tott.classes.Item.OwzfDMp3K3SQPXlr]{Roadside Contacts I}, @UUID[Compendium.tott.classes.Item.dLMIMq3ADmGXnpbz]{Inspiring Chorus I}</td></tr><tr><td>4</td><td>@UUID[Compendium.tott.classes.Item.rPm87cnr9jvisTTQ]{Campfire Tale II}</td></tr><tr><td>5</td><td>@UUID[Compendium.tott.classes.Item.p3yeYtLXWqhcaBUy]{Distracting Performance II}, @UUID[Compendium.tott.classes.Item.mQn1dSxqSfJjsgSg]{Encore II}, @UUID[Compendium.tott.classes.Item.ERqiH9F89nyrFMCv]{Perform Song II}</td></tr><tr><td>6</td><td>@UUID[Compendium.tott.classes.Item.5DpJ1tEKtojDG0US]{Roadside Contacts II}, @UUID[Compendium.tott.classes.Item.FzZpheu0gPH11q0o]{Inspiring Chorus II}</td></tr><tr><td>7</td><td>@UUID[Compendium.tott.classes.Item.bjPKjGZQrDhFhvck]{General Advancement (Minstrel)}</td></tr><tr><td>8</td><td>@UUID[Compendium.tott.classes.Item.QNxJ6nfq6cHWlD8V]{Campfire Tale III}</td></tr><tr><td>9</td><td>@UUID[Compendium.tott.classes.Item.Ctjr6e9bYv4o7RRX]{Roadside Contacts III}, @UUID[Compendium.tott.classes.Item.Y2jN44g26rrDDpMe]{Inspiring Chorus III}</td></tr><tr><td>10</td><td>@UUID[Compendium.tott.classes.Item.qdOozhXuxAXiRByJ]{Distracting Performance III}, @UUID[Compendium.tott.classes.Item.xnvh61TE6DwaaHcb]{Encore III}, @UUID[Compendium.tott.classes.Item.r1nN46L07Ihs5bKq]{Perform Song III}</td></tr></tbody></table>",
+    "actions": {
+      "attack": {
+        "base": 0,
+        "per": 0,
+        "at": 6
+      },
+      "bonus": {
+        "base": 0,
+        "per": 0,
+        "at": 5
+      },
+      "move": {
+        "base": 0,
+        "per": 0,
+        "at": 6
+      },
+      "reaction": {
+        "base": 0,
+        "per": 0,
+        "at": 5
+      },
+      "free": {
+        "base": 0,
+        "per": 0,
+        "at": 0
+      },
+      "legendary": {
+        "base": 0,
+        "per": 0,
+        "at": 0
+      },
+      "legendaryReaction": {
+        "base": 0,
+        "per": 0,
+        "at": 0
+      }
+    },
+    "focus": false,
+    "grants": [
+      {
+        "uuid": "Compendium.tott.classes.Item.pfmWbwoburIypD1S",
+        "name": "Distracting Performance I",
+        "level": 1,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.sMrIPZqs1qblpdAB",
+        "name": "Encore I",
+        "level": 1,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.IZt25s81ozMDK1TT",
+        "name": "Perform Song I",
+        "level": 1,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.tDjj7XYPZ7c1JEvD",
+        "name": "Campfire Tale I",
+        "level": 2,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.OwzfDMp3K3SQPXlr",
+        "name": "Roadside Contacts I",
+        "level": 3,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.dLMIMq3ADmGXnpbz",
+        "name": "Inspiring Chorus I",
+        "level": 3,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.rPm87cnr9jvisTTQ",
+        "name": "Campfire Tale II",
+        "level": 4,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.p3yeYtLXWqhcaBUy",
+        "name": "Distracting Performance II",
+        "level": 5,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.mQn1dSxqSfJjsgSg",
+        "name": "Encore II",
+        "level": 5,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.ERqiH9F89nyrFMCv",
+        "name": "Perform Song II",
+        "level": 5,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.5DpJ1tEKtojDG0US",
+        "name": "Roadside Contacts II",
+        "level": 6,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.FzZpheu0gPH11q0o",
+        "name": "Inspiring Chorus II",
+        "level": 6,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.bjPKjGZQrDhFhvck",
+        "name": "General Advancement (Minstrel)",
+        "level": 7,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.QNxJ6nfq6cHWlD8V",
+        "name": "Campfire Tale III",
+        "level": 8,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.Ctjr6e9bYv4o7RRX",
+        "name": "Roadside Contacts III",
+        "level": 9,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.Y2jN44g26rrDDpMe",
+        "name": "Inspiring Chorus III",
+        "level": 9,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.qdOozhXuxAXiRByJ",
+        "name": "Distracting Performance III",
+        "level": 10,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.xnvh61TE6DwaaHcb",
+        "name": "Encore III",
+        "level": 10,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.r1nN46L07Ihs5bKq",
+        "name": "Perform Song III",
+        "level": 10,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "TAH2RmWp1hv30tIl",
+  "sort": 8,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "_id": "hzrQkGKTCsaKy5aQ",
+  "_key": "!items!hzrQkGKTCsaKy5aQ",
+  "name": "Artificer",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "artificer",
+    "quickNotes": "Designs and builds clever devices, magical tools, constructs, mechanisms, and specialized equipment.",
+    "description": "<p>Designs and builds clever devices, magical tools, constructs, mechanisms, and specialized equipment.</p><p><strong>Attribute:</strong> Luck · <strong>Skills:</strong> Artificing (Crafting), Inventing (Crafting), Tinkering (Crafting)</p><p><strong>Wages:</strong> N 40.5 / B 90 / E 180 / M 360 IP/day</p><p><strong>Tools:</strong> A: Fine tools, calipers, rune chisels; B: Arcane focus, wire, reagent case</p>",
+    "attribute": "luk",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Artificing"
+      },
+      {
+        "category": "crafting",
+        "name": "Inventing"
+      },
+      {
+        "category": "crafting",
+        "name": "Tinkering"
+      }
+    ],
+    "skills": "Artificing (Crafting), Inventing (Crafting), Tinkering (Crafting)",
+    "competency": "base",
+    "wages": {
+      "novice": 40.5,
+      "base": 90.0,
+      "expert": 180.0,
+      "master": 360.0
+    },
+    "toolsA": "Fine tools, calipers, rune chisels",
+    "toolsB": "Arcane focus, wire, reagent case",
+    "toolChoice": "a",
+    "wage": "N 40.5 / B 90 / E 180 / M 360 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 6,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

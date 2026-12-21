@@ -14,7 +14,8 @@ export default class AttributeGenerator extends HandlebarsApplicationMixin(Appli
     super(options);
     this.actor = actor;
     this.method = getRuleset();
-    this.sets = [];
+    // Owners roll once: a set that was rolled but not applied is kept on the actor.
+    this.sets = foundry.utils.deepClone(actor.getFlag("tott", "generationSets") ?? []);
     this.choice = 0;
     this.picks = {};
     this.rerolls = 3;
@@ -53,6 +54,8 @@ export default class AttributeGenerator extends HandlebarsApplicationMixin(Appli
         values: keys.map(k => ({ ...k, value: s[k.group][k.key], picked: this.method === "heroic" && this.picks[k.key] === i }))
       })),
       rerolls: this.rerolls,
+      canGenerate: game.user.isGM || !this.sets.length,
+      sexNote: this.actor.rerollNote,
       canPick: this.method === "heroic",
       canChoose: this.method === "standard",
       canReroll: this.method === "hardcore" && this.rerolls > 0 && this.sets.length,
@@ -61,6 +64,7 @@ export default class AttributeGenerator extends HandlebarsApplicationMixin(Appli
   }
 
   static async #onGenerate() {
+    if (!game.user.isGM && (this.sets.length || this.actor.system.generation?.used)) return ui.notifications.warn(game.i18n.localize("TOTT.Generation.Once"));
     const n = this.method === "casual" || this.method === "hardcore" ? 1 : 3;
     this.sets = [];
     for (let i = 0; i < n; i++) this.sets.push(await this.actor.rollAttributeSet(this.method === "casual" ? "average" : "roll"));
@@ -68,6 +72,7 @@ export default class AttributeGenerator extends HandlebarsApplicationMixin(Appli
     this.choice = 0;
     this.picks = {};
     this.rerolls = 3;
+    if (!game.user.isGM) await this.actor.setFlag("tott", "generationSets", this.sets);
     this.render();
   }
 
@@ -85,7 +90,8 @@ export default class AttributeGenerator extends HandlebarsApplicationMixin(Appli
     if (this.rerolls <= 0) return;
     const { group, key } = target.dataset;
     const formula = this.actor.raceRolls[group][key].formula;
-    this.sets[0][group][key] = (await new foundry.dice.Roll(formula).evaluate()).total;
+    this.sets[0][group][key] = (await new foundry.dice.Roll(this.actor.generationFormula(group, key, formula)).evaluate()).total;
+    if (!game.user.isGM) await this.actor.setFlag("tott", "generationSets", this.sets);
     this.rerolls--;
     this.render();
   }
@@ -100,6 +106,7 @@ export default class AttributeGenerator extends HandlebarsApplicationMixin(Appli
       }
     } else set = this.sets[this.choice];
     await this.actor.applyAttributeSet(set);
+    await this.actor.update({ "system.generation.used": true, "system.generation.unlocked": false, "flags.tott.-=generationSets": null });
     ChatMessage.implementation.create({
       speaker: ChatMessage.implementation.getSpeaker({ actor: this.actor }),
       content: `<div class="tott-card"><h3>${game.i18n.localize("TOTT.Generation.Title")} (${CONFIG.TOTT.rulesets[this.method]})</h3><p>${Object.entries({ ...set.attributes, ...set.compounds }).map(([k, v]) => `<strong>${k.toUpperCase()}</strong> ${v}`).join(", ")}</p></div>`

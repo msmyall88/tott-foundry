@@ -1,0 +1,40 @@
+{
+  "_id": "Zr4eUq9ZPElMyxAI",
+  "_key": "!items!Zr4eUq9ZPElMyxAI",
+  "name": "Incense",
+  "type": "equipment",
+  "img": "icons/svg/holy-shield.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "incense",
+    "quickNotes": "Ritual, ceremonial, aromatic, or smoke-related applications.",
+    "description": "<p>Ritual, ceremonial, aromatic, or smoke-related applications.</p><p><em>Religious &amp; Ritual</em> · Listed price: 14 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 14.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "object",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "D91n3Cos4ZiP5r7g",
+  "sort": 110,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

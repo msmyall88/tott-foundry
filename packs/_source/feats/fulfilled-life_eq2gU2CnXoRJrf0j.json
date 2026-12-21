@@ -1,0 +1,56 @@
+{
+  "_id": "eq2gU2CnXoRJrf0j",
+  "_key": "!items!eq2gU2CnXoRJrf0j",
+  "name": "Fulfilled Life",
+  "type": "feature",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "fulfilled-life",
+    "quickNotes": "Allows you to have twice the normal starting experience.",
+    "description": "<p>Allows you to have twice the normal starting experience.</p>",
+    "featureType": "feat",
+    "category": "Attribute, General",
+    "xpCost": 1500,
+    "requirements": {
+      "text": "1st Level Only & Senior or older",
+      "mode": "all",
+      "enforce": true,
+      "list": [
+        {
+          "type": "firstLevel",
+          "key": "",
+          "value": ""
+        },
+        {
+          "type": "custom",
+          "key": "",
+          "value": "Senior or older"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "PJFp4raTdpg7n1cO",
+  "sort": 56,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

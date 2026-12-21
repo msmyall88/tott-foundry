@@ -1,0 +1,56 @@
+{
+  "_id": "ODlj4qluY567uRo0",
+  "_key": "!items!ODlj4qluY567uRo0",
+  "name": "Mercenary",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "mercenary",
+    "quickNotes": "War Never Changes: You may take an additional attack action.",
+    "description": "<p>You once fought for coin rather than crown, homeland, or faith. Years of contracts taught you how quickly loyalties change when supplies run low, employers stop paying, or the battlefield turns against them.</p><p><strong>Skills:</strong> Warfare (Knowledge), Quick Draw (Combat), Contracting (Mercantile)</p><p><strong>War Never Changes:</strong> You may take an additional attack action. Usable a number of times per day equal to your Strength modifier, minimum of one.</p><p><strong>Uses Attribute:</strong> Strength</p>",
+    "category": "War, Soldiering & Conflict",
+    "subSkills": [
+      {
+        "category": "knowledge",
+        "name": "Warfare"
+      },
+      {
+        "category": "combat",
+        "name": "Quick Draw"
+      },
+      {
+        "category": "mercantile",
+        "name": "Contracting"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Warfare (Knowledge), Quick Draw (Combat), Contracting (Mercantile)",
+    "feature": "War Never Changes: You may take an additional attack action. Usable a number of times per day equal to your Strength modifier, minimum of one.",
+    "attribute": "str",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.dxqAdWuWuBNkFatY",
+        "name": "War Never Changes",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "RfSjrCCohrdGUjwV",
+  "sort": 59,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

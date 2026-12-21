@@ -1,0 +1,55 @@
+{
+  "_id": "c71eDMSmpkDLmpw4",
+  "_key": "!items!c71eDMSmpkDLmpw4",
+  "name": "Aristocrat",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "aristocrat",
+    "quickNotes": "Lives from inherited status, land, rents, and courtly obligation; their value lies largely in influence and s…",
+    "description": "<p>Lives from inherited status, land, rents, and courtly obligation; their value lies largely in influence and social access.</p><p><strong>Attribute:</strong> Charisma · <strong>Skills:</strong> Etiquette (Social), Heraldry (Knowledge), Politics (Knowledge)</p><p><strong>Wages:</strong> N 56 / B 140 / E 280 / M 700 IP/day</p><p><strong>Tools:</strong> A: Signet ring, correspondence case, seal; B: Formal attire, heraldic papers, purse</p>",
+    "attribute": "cha",
+    "subSkills": [
+      {
+        "category": "social",
+        "name": "Etiquette"
+      },
+      {
+        "category": "knowledge",
+        "name": "Heraldry"
+      },
+      {
+        "category": "knowledge",
+        "name": "Politics"
+      }
+    ],
+    "skills": "Etiquette (Social), Heraldry (Knowledge), Politics (Knowledge)",
+    "competency": "base",
+    "wages": {
+      "novice": 56.0,
+      "base": 140.0,
+      "expert": 280.0,
+      "master": 700.0
+    },
+    "toolsA": "Signet ring, correspondence case, seal",
+    "toolsB": "Formal attire, heraldic papers, purse",
+    "toolChoice": "a",
+    "wage": "N 56 / B 140 / E 280 / M 700 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 4,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

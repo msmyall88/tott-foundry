@@ -11,6 +11,7 @@
   {{#if flavor}}<div class="card-flavor">{{flavor}}</div>{{/if}}
   {{#if tags.length}}<div class="card-tags">{{#each tags}}<span class="tag">{{this}}</span>{{/each}}</div>{{/if}}
   {{#if description}}<div class="card-description">{{{description}}}</div>{{/if}}
+  {{#if cardNotes.length}}<ul class="card-notes">{{#each cardNotes}}<li>{{{this}}}</li>{{/each}}</ul>{{/if}}
 
   {{#each rolls}}
   <div class="dice-roll tott-roll {{#if critical}}critical{{/if}} {{#if fumble}}fumble{{/if}}">

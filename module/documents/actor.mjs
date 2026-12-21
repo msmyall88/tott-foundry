@@ -72,6 +72,44 @@ export default class TotTActor extends Actor {
   }
 
   /* -------------------------------------------- */
+  /*  Conditions                                  */
+  /* -------------------------------------------- */
+
+  /** Condition Immunity (defense step 2) blocks the condition from being applied. */
+  async toggleStatusEffect(statusId, options = {}) {
+    const adding = options.active ?? !this.statuses.has(statusId);
+    if (adding && this.isCreature && (this.system.defenses?.conditionFinal?.[statusId] ?? 0) >= 2) {
+      ui.notifications.info(game.i18n.format("TOTT.Condition.Immune", { name: this.name, condition: CONFIG.TOTT.conditions[statusId]?.name ?? statusId }));
+      return false;
+    }
+    return super.toggleStatusEffect(statusId, options);
+  }
+
+  /** The active effect that carries a condition, if any. */
+  conditionEffect(statusId) {
+    return this.effects.find(e => e.statuses.has(statusId) && e.statuses.size === 1) ?? this.appliedEffects?.find(e => e.statuses.has(statusId)) ?? null;
+  }
+
+  /** Current stacks of a stacking condition (Bleed, Burn, Electrified, Hindered, Irradiated, Poison). 0 if not active. */
+  getConditionStacks(statusId) {
+    if (!this.statuses.has(statusId)) return 0;
+    return Number(this.conditionEffect(statusId)?.getFlag?.("tott", "stacks")) || 1;
+  }
+
+  /** Set a stacking condition's stacks; 0 removes the condition. */
+  async setConditionStacks(statusId, stacks) {
+    stacks = Math.max(0, Math.floor(stacks));
+    if (!stacks) return this.statuses.has(statusId) ? this.toggleStatusEffect(statusId, { active: false }) : null;
+    if (!this.statuses.has(statusId)) {
+      const ok = await this.toggleStatusEffect(statusId, { active: true });
+      if (ok === false) return null;
+    }
+    const effect = this.conditionEffect(statusId);
+    if (effect?.parent === this) await effect.setFlag("tott", "stacks", stacks);
+    return effect;
+  }
+
+  /* -------------------------------------------- */
   /*  Rolls                                       */
   /* -------------------------------------------- */
 
@@ -95,6 +133,9 @@ export default class TotTActor extends Actor {
     let advantage = 0;
     const rollOptions = {};
     const notes = [];
+    for (const [cond, saves] of Object.entries(CONFIG.TOTT.conditionMechanics.autoFailSave ?? {})) {
+      if (this.statuses.has(cond) && saves.includes(key)) { rollOptions.autoFailure = true; notes.push(`${CONFIG.TOTT.conditions[cond]?.name}: automatic failure`); }
+    }
     if (damageType) {
       const dr = this.system.defenses.drFinal?.[damageType] ?? 0;
       if (dr >= 2) { rollOptions.autoSuccess = true; notes.push("Immunity: automatic success"); }
@@ -126,12 +167,62 @@ export default class TotTActor extends Actor {
   }
 
   /**
-   * Skill check: 1d20 + skill die + attribute modifier.
-   * Having the specific sub-skill grants advantage. A category with no sub-skills is rolled as a flat 1d20.
-   * @param {string} category
-   * @param {object} [options]
-   * @param {string} [options.subSkill]   sub-skill name
-   * @param {string} [options.attribute]  attribute key override
+   * Success Roll dialog (Chapter 2.1): a normal Success Roll (Xd2, even = success) or a Crafting Success Roll
+   * (base die by crafting level, +1 die per point the Crafting check exceeded the DC, +5 on a critical; a die succeeds at or above
+   * the threshold = craft-DC modifier + material difficulty).
+   */
+  async successDialog() {
+    const C = CONFIG.TOTT;
+    const levels = { none: ["No Skill", 3], novice: ["Novice", 6], expert: ["Expert", 10], master: ["Master", 12] };
+    const content = `
+      <div class="tott-success-dialog">
+        <div class="form-group"><label>${game.i18n.localize("TOTT.Success.Kind")}</label>
+          <select name="kind">${Object.entries(C.successKinds).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select></div>
+        <div class="form-group"><label>${game.i18n.localize("TOTT.Success.Dice")}</label><input type="number" name="count" value="1" min="1" max="100"></div>
+        <fieldset class="crafting-only"><legend>${game.i18n.localize("TOTT.Success.Crafting")}</legend>
+          <div class="form-group"><label>${game.i18n.localize("TOTT.Success.CraftLevel")}</label>
+            <select name="level">${Object.entries(levels).map(([k, [l, f]]) => `<option value="${k}">${l} (1d${f})</option>`).join("")}</select></div>
+          <div class="form-group"><label>${game.i18n.localize("TOTT.Success.CraftDC")}</label><input type="number" name="dc" value="10" min="0"></div>
+          <div class="form-group"><label>${game.i18n.localize("TOTT.Success.CheckResult")}</label><input type="number" name="check" value="" placeholder="—"></div>
+          <div class="form-group"><label>${game.i18n.localize("TOTT.Success.Critical")}</label><input type="checkbox" name="critical"></div>
+          <div class="form-group"><label>${game.i18n.localize("TOTT.Success.MaterialDifficulty")}</label><input type="number" name="material" value="0"></div>
+          <p class="hint">${game.i18n.localize("TOTT.Success.CraftHint")}</p>
+        </fieldset>
+      </div>`;
+    const result = await DialogV2.prompt({
+      window: { title: game.i18n.localize("TOTT.Roll.SuccessRoll"), icon: "fa-solid fa-dice-two" }, content,
+      render: (event, dialog) => {
+        const el = dialog.element;
+        const sync = () => { el.querySelector(".crafting-only").hidden = el.querySelector("[name=kind]").value !== "crafting"; };
+        el.querySelector("[name=kind]").addEventListener("change", sync); sync();
+      },
+      ok: { label: game.i18n.localize("TOTT.Roll.Roll"), callback: (ev, btn) => new foundry.applications.ux.FormDataExtended(btn.form).object },
+      rejectClose: false
+    });
+    if (!result) return null;
+    const count = Math.max(1, Number(result.count) || 1);
+    if (result.kind !== "crafting") return this.rollSuccess(count);
+    const faces = levels[result.level]?.[1] ?? 6;
+    const dc = Number(result.dc) || 0;
+    const check = result.check === "" || result.check === null ? null : Number(result.check);
+    if (check !== null && check < dc && !result.critical) {
+      return postInfoCard({ actor: this, title: game.i18n.localize("TOTT.Success.Crafting"), description: `<p>${game.i18n.format("TOTT.Success.CheckFailed", { check, dc })}</p>` });
+    }
+    const dice = check === null ? count : 1 + Math.max(0, check - dc) + (result.critical ? 5 : 0);
+    const threshold = Math.max(1, abilityMod(dc) + (Number(result.material) || 0));
+    return performRoll({
+      actor: this, parts: [`${dice}d${faces}cs>=${threshold}`], rollType: "success", isD20: false, skipDialog: true,
+      title: `${game.i18n.localize("TOTT.Success.Crafting")} (${levels[result.level][0]})`,
+      labels: [game.i18n.format("TOTT.Success.Threshold", { threshold }), game.i18n.format("TOTT.Success.Required", { dc })]
+    });
+  }
+
+  /**
+   * Skill check (Chapter 8).
+   *  Category check:  1d20 + Skill Die.
+   *  Known sub-skill: 1d20 with Advantage + Skill Die + the chosen related Attribute Modifier (asks when several apply).
+   *  Unknown sub-skill: 1d20 + Skill Die, no Attribute and no Advantage.
+   * The category's Bonus, Penalty, Crit and Fumble modifiers always apply.
    */
   async rollSkill(category, { subSkill = null, attribute = null, dc = null, event, ...options } = {}) {
     const C = CONFIG.TOTT;
@@ -139,22 +230,34 @@ export default class TotTActor extends Actor {
     if (!skill) return null;
     const known = subSkill ? skill.list.find(s => s.name.toLowerCase() === subSkill.toLowerCase()) : null;
     const def = subSkill ? (C.subSkills[category] ?? []).find(([n]) => n.toLowerCase() === subSkill.toLowerCase()) : null;
-    const attrs = attribute ? [attribute] : (known?.attr ? [known.attr] : (def?.[1] ?? []));
-    const attr = attrs.length ? attrs.reduce((best, k) => (this.system.attributes[k]?.mod ?? -99) > (this.system.attributes[best]?.mod ?? -99) ? k : best, attrs[0]) : null;
-    const untrained = skill.rank <= 0;
+    let attr = attribute;
+    if (known && !attr) {
+      const attrs = [...new Set([...(String(known.attr || "").split(",").map(a => a.trim()).filter(Boolean)), ...(def?.[1] ?? [])])].filter(k => C.primaryAttributes[k]);
+      if (attrs.length > 1 && !event?.shiftKey) {
+        const best = attrs.reduce((b, k) => (this.system.attributes[k]?.mod ?? -99) > (this.system.attributes[b]?.mod ?? -99) ? k : b, attrs[0]);
+        attr = await DialogV2.wait({
+          window: { title: `${C.skillCategories[category]}: ${known.name}` },
+          content: `<p>${game.i18n.localize("TOTT.Skill.ChooseAttribute")}</p>`,
+          buttons: attrs.map(k => ({ action: k, label: `${C.primaryAttributes[k].label} (${this.system.attributes[k].mod >= 0 ? "+" : ""}${this.system.attributes[k].mod})`, default: k === best })),
+          rejectClose: false
+        });
+        if (!attr) return null;
+      } else attr = attrs[0] ?? null;
+    }
     const parts = ["1d20"];
     const labels = [C.skillCategories[category]];
-    if (!untrained) {
-      parts.push(skill.die);
-      labels.push(`${game.i18n.localize("TOTT.Skill.Die")} ${skill.die}`);
-      if (attr) { parts.push(`@${attr}`); labels.push(C.primaryAttributes[attr]?.label); }
-    } else labels.push(game.i18n.localize("TOTT.Skill.Untrained"));
+    if (skill.rank > 0) { parts.push(skill.die); labels.push(`${game.i18n.localize("TOTT.Skill.Die")} ${skill.die}`); }
+    else labels.push(game.i18n.localize("TOTT.Skill.Untrained"));
+    if (known && attr) { parts.push(`@${attr}`); labels.push(C.primaryAttributes[attr]?.label); }
+    if (skill.rollBonus) { parts.push(String(skill.rollBonus)); labels.push(`${game.i18n.localize("TOTT.Skill.Bonus")} +${skill.rollBonus}`); }
+    if (skill.rollPenalty) { parts.push(`-${skill.rollPenalty}`); labels.push(`${game.i18n.localize("TOTT.Skill.Penalty")} −${skill.rollPenalty}`); }
     if (known) labels.push(`${known.name} (${game.i18n.localize("TOTT.Roll.Advantage")})`);
+    else if (subSkill) labels.push(`${subSkill} (${game.i18n.localize("TOTT.Skill.NotKnown")})`);
     return performRoll({
       actor: this, parts, rollType: "skill", modifierTargets: ["skill", `skill.${category}`], event, labels,
       advantage: known ? 1 : 0,
       title: subSkill ? `${C.skillCategories[category]}: ${subSkill}` : game.i18n.format("TOTT.Roll.SkillCheck", { skill: C.skillCategories[category] }),
-      critSuccess: this.system.critRatio?.success, critFailure: this.system.critRatio?.failure,
+      critSuccess: skill.critSuccess ?? this.system.critRatio?.success, critFailure: skill.critFailure ?? this.system.critRatio?.failure,
       target: dc ? { type: "skill", value: dc } : undefined, ...options
     });
   }
@@ -227,7 +330,36 @@ export default class TotTActor extends Actor {
       }
     }
     await this.update({ [`system.actions.${type}.value`]: Math.max(0, cur - amount) });
+    await this.onActionPerformed(type);
     return true;
+  }
+
+  /**
+   * Condition consequences of performing an Action: Bleeding loses HP equal to its stacks; Overheated suffers 1 Fatigue.
+   * Nauseous: the caller checks failureChance() first.
+   */
+  async onActionPerformed(type) {
+    if (this.statuses.has("bleeding")) {
+      const stacks = this.getConditionStacks("bleeding");
+      if (stacks) await this.applyDamage(stacks, "bleed", { ignoreDefenses: true, source: CONFIG.TOTT.conditions.bleeding.name });
+    }
+    if (this.statuses.has("overheated")) await this.applyDamage(1, "fatigue", { ignoreDefenses: true, source: CONFIG.TOTT.conditions.overheated.name });
+  }
+
+  /**
+   * Nauseous (and similar): roll d% before an Attack Action, Bonus Action or Reaction; 1–50 fails.
+   * @returns {Promise<boolean>} true if the action fails
+   */
+  async actionFails(type) {
+    if (!["attack", "bonus", "reaction"].includes(type)) return false;
+    for (const [cond, chance] of Object.entries(CONFIG.TOTT.conditionMechanics.actionFailChance ?? {})) {
+      if (!this.statuses.has(cond)) continue;
+      const roll = await new TotTRoll("1d100").evaluate();
+      const failed = roll.total <= chance;
+      await roll.toMessage({ speaker: ChatMessage.implementation.getSpeaker({ actor: this }), flavor: `${CONFIG.TOTT.conditions[cond].name}: ${game.i18n.localize(failed ? "TOTT.Condition.ActionFailed" : "TOTT.Condition.ActionProceeds")} (1–${chance} fails)` });
+      if (failed) return true;
+    }
+    return false;
   }
 
   /** Refresh actions at the start of a turn. Free actions persist until the encounter ends. */
@@ -342,6 +474,11 @@ export default class TotTActor extends Actor {
   async shortRest({ dialog = true } = {}) {
     const sys = this.system;
     const r = sys.resources;
+    // Starving / Dehydrated: no recovery from Short Rests (Chapter 21.1).
+    const blocked = CONFIG.TOTT.conditionMechanics.noShortRest.filter(c => this.statuses.has(c));
+    if (blocked.length) {
+      return postInfoCard({ actor: this, title: game.i18n.localize("TOTT.Rest.Short"), description: `<p>${game.i18n.format("TOTT.Rest.NoRecovery", { conditions: blocked.map(c => CONFIG.TOTT.conditions[c].name).join(", ") })}</p>` });
+    }
     let spendHD = null, meditate = false;
     if (dialog) {
       const pools = r.hitDice.pools.filter(p => p.available > 0);
@@ -412,9 +549,13 @@ export default class TotTActor extends Actor {
     }
     const lines = [];
     const conMod = sys.attributes.con.mod;
-    const baseGain = Math.ceil((r.hp.max + sys.attributes.con.score) * 0.33);
+    // Starving / Dehydrated: only half the normal recovery from Long Rests.
+    const halved = CONFIG.TOTT.conditionMechanics.noShortRest.filter(c => this.statuses.has(c));
+    const rf = halved.length ? 0.5 : 1;
+    const baseGain = Math.ceil((r.hp.max + sys.attributes.con.score) * 0.33 * rf);
     let hp = r.hp.value + baseGain;
     lines.push(`+${baseGain} HP (33% of max + CON)`);
+    if (halved.length) lines.push(game.i18n.format("TOTT.Rest.HalfRecovery", { conditions: halved.map(c => CONFIG.TOTT.conditions[c].name).join(", ") }));
     const spent = foundry.utils.deepClone(r.hitDice.spent ?? {});
     // Spend Hit-Dice (largest first); Con modifier added once.
     let hdTotal = 0;
@@ -442,8 +583,8 @@ export default class TotTActor extends Actor {
       if (regain <= 0) break;
     }
     lines.push(`Regained ${Math.max(1, 1 + Math.floor(conMod / 2))} Hit-Dice`);
-    const manaGain = sys.attributes.luk.score + unexpRoll;
-    const exhaustionLoss = Math.max(4, conMod + sys.compounds.end.mod + unexpRoll);
+    const manaGain = Math.floor((sys.attributes.luk.score + unexpRoll) * rf);
+    const exhaustionLoss = Math.floor(Math.max(4, conMod + sys.compounds.end.mod + unexpRoll) * rf);
     // Eldritch: uncast spellpower refunded.
     const prepared = this.items.filter(i => i.type === "spell" && i.system.prepared);
     await this.update({
@@ -519,8 +660,83 @@ export default class TotTActor extends Actor {
       }
       case "weaponProf": return 100 * ((sys.proficiencies.weapons[key] || 0) + 1);
       case "armorProf": return 100 * ((sys.proficiencies.armor[key] || 0) + 1);
+      case "language": return CONFIG.TOTT.languageCost;
+      case "action": return CONFIG.TOTT.actionPurchase.cost;
+      case "feat": return 0; // the feature's own XP cost is used
     }
     return 0;
+  }
+
+  /* -------------------------------------------- */
+  /*  Requirements                                */
+  /* -------------------------------------------- */
+
+  /**
+   * Check a feature's structured requirements against this actor.
+   * @returns {{met:boolean, results:{label:string, met:boolean}[]}}
+   */
+  checkRequirements(item) {
+    const C = CONFIG.TOTT;
+    const req = item.system.requirements ?? {};
+    const sys = this.system;
+    const list = req.list ?? [];
+    const lc = (v) => String(v ?? "").trim().toLowerCase();
+    const results = list.map(r => {
+      const n = Number(r.value) || 0;
+      let met = true, label = "";
+      switch (r.type) {
+        case "attr": met = (sys.attributes?.[r.key]?.score ?? 0) >= n; label = `${C.primaryAttributes[r.key]?.label ?? r.key} ${n}+`; break;
+        case "comp": met = (sys.compounds?.[r.key]?.score ?? 0) >= n; label = `${C.compoundAttributes[r.key]?.label ?? r.key} ${n}+`; break;
+        case "level": met = (sys.level ?? 0) >= n; label = `Level ${n}+`; break;
+        case "firstLevel": met = (sys.level ?? 0) <= 1; label = "1st Level Only"; break;
+        case "feature": met = this.items.some(i => ["feature", "ability", "maneuver", "spell"].includes(i.type) && lc(i.name) === lc(r.value)); label = `Has ${r.value}`; break;
+        case "class": met = this.items.some(i => i.type === "class" && lc(i.name) === lc(r.value)); label = `${r.value} class`; break;
+        case "classLevel": { const [name, lvl] = String(r.value).split(/\s*[:=]\s*/); met = this.items.some(i => i.type === "class" && lc(i.name) === lc(name) && i.system.levels >= (Number(lvl) || 1)); label = `${name} ${lvl}+`; break; }
+        case "race": met = this.items.some(i => i.type === "race" && lc(i.name) === lc(r.value)); label = `Race: ${r.value}`; break;
+        case "folk": met = this.items.some(i => i.type === "race" && lc(i.system.folk) === lc(r.key || r.value)); label = `Folk: ${C.folkTypes[r.key] ?? r.value}`; break;
+        case "subSkill": met = Object.values(sys.skills ?? {}).some(sk => sk.list?.some(x => lc(x.name) === lc(r.value))); label = `Sub-Skill: ${r.value}`; break;
+        case "sex": met = lc(sys.details?.sex) === lc(r.key || r.value); label = C.sexes[r.key] ?? r.value; break;
+        default: met = true; label = r.value || r.key || "—";
+      }
+      return { label, met, enforced: r.type !== "custom" };
+    });
+    const enforced = results.filter(r => r.enforced);
+    const met = !enforced.length || (req.mode === "all" ? enforced.every(r => r.met) : enforced.some(r => r.met));
+    return { met, results };
+  }
+
+  /* -------------------------------------------- */
+  /*  Sub-skills granted by items                 */
+  /* -------------------------------------------- */
+
+  /** Add sub-skills from a class / background / profession. Returns the number added. */
+  async grantSubSkills(source, list) {
+    const C = CONFIG.TOTT;
+    if (!list?.length || !this.system.skills) return 0;
+    const update = {};
+    let added = 0;
+    for (const { category, name } of list) {
+      if (!name || !this.system.skills[category]) continue;
+      const path = `system.skills.${category}.list`;
+      const cur = update[path] ?? foundry.utils.deepClone(this.system.skills[category].list);
+      if (cur.some(s => s.name.toLowerCase() === name.toLowerCase())) continue;
+      const def = (C.subSkills[category] ?? []).find(([n]) => n.toLowerCase() === name.toLowerCase());
+      cur.push({ name: def?.[0] ?? name, attr: (def?.[1] ?? []).join(","), source: source.name });
+      update[path] = cur;
+      added++;
+    }
+    if (added) await this.update(update);
+    return added;
+  }
+
+  /** Remove the sub-skills that a source item added. */
+  async removeSubSkills(source) {
+    const update = {};
+    for (const [k, sk] of Object.entries(this.system.skills ?? {})) {
+      const keep = sk.list.filter(s => s.source !== source.name);
+      if (keep.length !== sk.list.length) update[`system.skills.${k}.list`] = keep;
+    }
+    if (Object.keys(update).length) await this.update(update);
   }
 
   /**
@@ -583,6 +799,43 @@ export default class TotTActor extends Actor {
         await cls.levelUp();
         break;
       }
+      case "language": {
+        // key = language key, name = "spoken" | "written"
+        const mode = name === "written" ? "written" : "spoken";
+        const known = sys.languages?.[mode] ?? [];
+        if (known.includes(key)) { ui.notifications.warn(game.i18n.localize("TOTT.Warn.HaveLanguage")); return false; }
+        update[`system.languages.${mode}`] = [...known, key];
+        label = `${C.languages[key]?.label ?? key} (${game.i18n.localize(mode === "written" ? "TOTT.Language.Written" : "TOTT.Language.Spoken")})`;
+        prev = "—"; next = game.i18n.localize("TOTT.Language.Learned");
+        data.name = mode;
+        break;
+      }
+      case "action": {
+        if (!C.actionPurchase.types.includes(key)) return false;
+        const cur = sys.actions[key].purchased || 0;
+        update[`system.actions.${key}.purchased`] = cur + 1;
+        label = C.actionTypes[key].label; prev = String(sys.actionMax[key]); next = String(sys.actionMax[key] + 1);
+        break;
+      }
+      case "feat": {
+        // key = feature UUID
+        const feat = await fromUuid(key);
+        if (!feat || feat.type !== "feature") return false;
+        const realCost = free ? 0 : (Number(feat.system.xpCost) || 0);
+        if (!free && sys.details.xp.available < realCost) { ui.notifications.warn(game.i18n.format("TOTT.Warn.NotEnoughXP", { cost: realCost })); return false; }
+        const check = this.checkRequirements(feat);
+        if (!check.met && !game.user.isGM) { ui.notifications.warn(game.i18n.format("TOTT.Warn.RequirementsNotMet", { name: feat.name })); return false; }
+        if (this.items.some(i => i.type === "feature" && i.name === feat.name) && !feat.system.repeatable) { ui.notifications.warn(game.i18n.localize("TOTT.Warn.HaveFeat")); return false; }
+        const itemData = feat.toObject(); delete itemData._id;
+        foundry.utils.setProperty(itemData, "_stats.compendiumSource", feat.uuid);
+        const [created] = await this.createEmbeddedDocuments("Item", [itemData], { tottPurchased: true });
+        label = feat.name; prev = "—"; next = game.i18n.localize("TOTT.Advancement.Purchased");
+        data.itemId = created?.id;
+        const history = foundry.utils.deepClone(sys.history ?? []);
+        history.push({ date: new Date().toISOString(), label, prev, next, cost: realCost, source: kind, user: game.user.name, reversed: false, data });
+        await this.update({ "system.details.xp.available": sys.details.xp.available - realCost, "system.details.xp.spent": sys.details.xp.spent + realCost, "system.history": history });
+        return true;
+      }
       default: return false;
     }
     const history = foundry.utils.deepClone(sys.history ?? []);
@@ -609,6 +862,9 @@ export default class TotTActor extends Actor {
       case "weaponProf": update[`system.proficiencies.weapons.${key}`] = Math.max(0, (sys.proficiencies.weapons[key] || 0) - 1); break;
       case "armorProf": update[`system.proficiencies.armor.${key}`] = Math.max(0, (sys.proficiencies.armor[key] || 0) - 1); break;
       case "classLevel": { const cls = this.items.get(key); if (cls) await cls.levelDown(); break; }
+      case "language": { const mode = name === "written" ? "written" : "spoken"; update[`system.languages.${mode}`] = (sys.languages?.[mode] ?? []).filter(l => l !== key); break; }
+      case "action": update[`system.actions.${key}.purchased`] = Math.max(0, (sys.actions[key].purchased || 0) - 1); break;
+      case "feat": { const it = this.items.get(h.data.itemId); if (it) await it.delete(); break; }
     }
     h.reversed = true;
     update["system.history"] = history;
@@ -636,6 +892,27 @@ export default class TotTActor extends Actor {
     return { attributes: race.system.attributes, compounds: race.system.compounds, race };
   }
 
+  /** Sex rule: which attributes reroll 1s during generation (group house rule). */
+  get rerollAttributes() {
+    let on = true;
+    try { on = game.settings.get("tott", "sexModifiers"); } catch { /* not ready */ }
+    if (!on) return [];
+    return CONFIG.TOTT.sexModifiers[this.system.details?.sex]?.reroll ?? [];
+  }
+
+  /** Human-readable note shown in the generator. */
+  get rerollNote() {
+    const keys = this.rerollAttributes;
+    if (!keys.length) return "";
+    return game.i18n.format("TOTT.Generation.RerollOnes", { sex: CONFIG.TOTT.sexes[this.system.details.sex], attrs: keys.map(k => CONFIG.TOTT.primaryAttributes[k].label).join(", ") });
+  }
+
+  /** The formula actually rolled for an attribute (1s rerolled once and kept, per the sex rule). */
+  generationFormula(group, key, formula) {
+    if (group === "attributes" && this.rerollAttributes.includes(key)) return String(formula).replace(/(\d*d\d+)(?!r)/g, "$1r1");
+    return formula;
+  }
+
   /** Roll one full set of attributes from the race formulas. method: "roll" | "average" */
   async rollAttributeSet(method = "roll") {
     const rr = this.raceRolls;
@@ -650,7 +927,7 @@ export default class TotTActor extends Actor {
           const max = (await roll.clone().evaluate({ maximize: true })).total;
           out[group][k] = Math.floor((min + max) / 2);
         } else {
-          out[group][k] = (await new foundry.dice.Roll(formula).evaluate()).total;
+          out[group][k] = (await new foundry.dice.Roll(this.generationFormula(group, k, formula)).evaluate()).total;
         }
       }
     }
@@ -694,6 +971,7 @@ export default class TotTActor extends Actor {
       pending = pending.filter(g => !g.optional || chosen.includes(g));
     }
     const toCreate = [];
+    const toDelete = [];
     for (const g of pending) {
       const doc = await fromUuid(g.uuid);
       if (!doc || !(doc instanceof Item)) { ui.notifications.warn(game.i18n.format("TOTT.Warn.GrantMissing", { name: g.name || g.uuid })); continue; }
@@ -703,10 +981,36 @@ export default class TotTActor extends Actor {
       foundry.utils.setProperty(data, "flags.tott.grantUuid", g.uuid);
       foundry.utils.setProperty(data, "flags.tott.grantLevel", g.level);
       foundry.utils.setProperty(data, "_stats.compendiumSource", g.uuid);
+      // Upgrades replace the earlier rank ("Name II" replaces "Name I"), or the feature named in "replaces".
+      const replaced = this.findReplacedGrant(source, data.name, g.replaces);
+      if (replaced) {
+        const old = replaced.toObject();
+        foundry.utils.setProperty(data, "flags.tott.replacedData", old);
+        toDelete.push(replaced.id);
+      }
       toCreate.push(data);
     }
+    if (toDelete.length) await this.deleteEmbeddedDocuments("Item", toDelete, { tottKeepChildren: true, tottReplaced: true });
     if (!toCreate.length) return [];
     return this.createEmbeddedDocuments("Item", toCreate, { tottGranted: true });
+  }
+
+  /**
+   * The owned item a newly granted item supersedes.
+   * @param {Item} source        granting item
+   * @param {string} name        new item's name
+   * @param {string} [replaces]  explicit name of the replaced item; blank = automatic by roman numeral rank
+   */
+  findReplacedGrant(source, name, replaces = "") {
+    const fromSource = this.items.filter(i => i.getFlag("tott", "sourceId") === source.id);
+    if (replaces) return fromSource.find(i => i.name.toLowerCase() === replaces.toLowerCase()) ?? null;
+    const m = String(name).match(/^(.*?)\s+(I{1,3}|IV|V|VI{0,3}|IX|X)$/);
+    if (!m) return null;
+    const numerals = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
+    const rank = numerals.indexOf(m[2]);
+    if (rank <= 0) return null;
+    const lower = new Set(numerals.slice(0, rank).map(n => `${m[1]} ${n}`.toLowerCase()));
+    return fromSource.filter(i => lower.has(i.name.toLowerCase())).sort((a, b) => b.name.length - a.name.length)[0] ?? null;
   }
 
   /** Items created by a given source item (recursively). */

@@ -1,0 +1,40 @@
+{
+  "_id": "MPW3c7aHtPDq0anL",
+  "_key": "!items!MPW3c7aHtPDq0anL",
+  "name": "Holy Symbol",
+  "type": "equipment",
+  "img": "icons/svg/holy-shield.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "holy-symbol",
+    "quickNotes": "Religious observance and abilities requiring a Holy Symbol.",
+    "description": "<p>Religious observance and abilities requiring a Holy Symbol.</p><p><em>Religious &amp; Ritual</em> · Listed price: 40 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 40.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "object",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "D91n3Cos4ZiP5r7g",
+  "sort": 109,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

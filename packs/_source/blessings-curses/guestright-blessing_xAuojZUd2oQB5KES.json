@@ -1,0 +1,40 @@
+{
+  "_id": "xAuojZUd2oQB5KES",
+  "_key": "!items!xAuojZUd2oQB5KES",
+  "name": "Guestright Blessing",
+  "type": "feature",
+  "img": "icons/svg/angel.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "guestright-blessing",
+    "quickNotes": "Know whether a visible home, inn, camp, or settlement will be friendly to travelers.",
+    "description": "<p><strong>Domains:</strong> Abundance, Blessings, Community, Comfort, Friendship, Generosity, Good, Hearth, Kindness, Peace, Protection, Safety, Settling, Trade, Travel</p><h3>Positive</h3><p>Know whether a visible home, inn, camp, or settlement will be friendly to travelers. Others have Disadvantage on attempts to break into a room or home where you are staying. When ordering a meal, roll 1d10; on 10, it is free.</p>",
+    "featureType": "blessing",
+    "category": "Abundance, Blessings, Community, Comfort, Friendship, Generosity, Good, Hearth, Kindness, Peace, Protection, Safety, Settling, Trade, Travel",
+    "positive": "Know whether a visible home, inn, camp, or settlement will be friendly to travelers. Others have Disadvantage on attempts to break into a room or home where you are staying. When ordering a meal, roll 1d10; on 10, it is free.",
+    "negative": "",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "PwlmRld1dmPoSQO7",
+  "sort": 16,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

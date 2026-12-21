@@ -1,0 +1,39 @@
+{
+  "_id": "zR5NUCjxKTC2Kz7c",
+  "_key": "!items!zR5NUCjxKTC2Kz7c",
+  "name": "Obsessive-Compulsiv e Disorder (Self-Damaging)",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "obsessive-compulsiv-e-disorder-self-damaging",
+    "quickNotes": "Each hour your character is conscious roll 1d10, if the result is 1 you take 1d6 untyped damage inflicted upo…",
+    "description": "<p><strong>Category:</strong> Mental Disorder</p><h3>Negative</h3><ul><li>Each hour your character is conscious roll 1d10, if the result is 1 you take 1d6 untyped damage inflicted upon yourself</li><li>If your character has gone 4 or more hours without harming themselves, then you do so on a 2 or less for the remainder of the day.</li><li>If your character has gone 6 or more hours without harming themselves, then you do so on a 3 or less for the remainder of the day.</li></ul><h3>Positive / Recovery</h3><p>Each time you self inflict damage, you gain a +1 bonus on skill checks for the next hour. (This bonus may stack up to a +2, and is lost if you do not self harm)</p>",
+    "featureType": "flaw",
+    "category": "Mental Disorder",
+    "positive": "Each time you self inflict damage, you gain a +1 bonus on skill checks for the next hour. (This bonus may stack up to a +2, and is lost if you do not self harm)",
+    "negative": "• Each hour your character is conscious roll 1d10, if the result is 1 you take 1d6 untyped damage inflicted upon yourself • If your character has gone 4 or more hours without harming themselves, then you do so on a 2 or less for the remainder of the day. • If your character has gone 6 or more hours without harming themselves, then you do so on a 3 or less for the remainder of the day.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "3csIzqhLPgtKiiS3",
+  "sort": 36,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

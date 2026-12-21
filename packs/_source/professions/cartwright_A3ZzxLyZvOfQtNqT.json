@@ -1,0 +1,55 @@
+{
+  "_id": "A3ZzxLyZvOfQtNqT",
+  "_key": "!items!A3ZzxLyZvOfQtNqT",
+  "name": "Cartwright",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "cartwright",
+    "quickNotes": "Builds and repairs carts, wagons, frames, beds, axles, and related wooden vehicle parts.",
+    "description": "<p>Builds and repairs carts, wagons, frames, beds, axles, and related wooden vehicle parts.</p><p><strong>Attribute:</strong> Dexterity · <strong>Skills:</strong> Carpentry (Crafting), Wood Working (Crafting), Wood Carving (Crafting)</p><p><strong>Wages:</strong> N 25.92 / B 36 / E 55.8 / M 82.8 IP/day</p><p><strong>Tools:</strong> A: Saw, hammer, measuring cord; B: Plane, chisels, auger</p>",
+    "attribute": "dex",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Carpentry"
+      },
+      {
+        "category": "crafting",
+        "name": "Wood Working"
+      },
+      {
+        "category": "crafting",
+        "name": "Wood Carving"
+      }
+    ],
+    "skills": "Carpentry (Crafting), Wood Working (Crafting), Wood Carving (Crafting)",
+    "competency": "base",
+    "wages": {
+      "novice": 25.92,
+      "base": 36.0,
+      "expert": 55.8,
+      "master": 82.8
+    },
+    "toolsA": "Saw, hammer, measuring cord",
+    "toolsB": "Plane, chisels, auger",
+    "toolChoice": "a",
+    "wage": "N 25.92 / B 36 / E 55.8 / M 82.8 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 20,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

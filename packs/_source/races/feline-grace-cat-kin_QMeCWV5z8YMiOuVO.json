@@ -3,15 +3,23 @@
   "_key": "!items!QMeCWV5z8YMiOuVO",
   "name": "Feline Grace (Cat-Kin)",
   "type": "feature",
-  "img": "icons/svg/aura.svg",
+  "img": "systems/tott/assets/folk/paw.webp",
   "system": {
-    "description": "<p>Your movement across surfaces produces no traceable tremors and cannot trigger traps or alarms through pressure or vibration. You may fall: twice the normal distance before taking Fall Damage.</p>",
     "source": "ToTT Players Guide",
+    "identifier": "feline-grace-cat-kin",
+    "quickNotes": "Your movement across surfaces produces no traceable tremors and cannot trigger traps or alarms through pressu…",
+    "description": "<p>Your movement across surfaces produces no traceable tremors and cannot trigger traps or alarms through pressure or vibration. You may fall: twice the normal distance before taking Fall Damage.</p>",
     "featureType": "racial",
-    "durationText": "Permanent"
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
   },
   "effects": [],
-  "folder": "TONtwf9jD0pyHS5n",
+  "folder": "CdrAK967gyUWFLa5",
   "sort": 0,
   "ownership": {
     "default": 0
@@ -20,7 +28,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

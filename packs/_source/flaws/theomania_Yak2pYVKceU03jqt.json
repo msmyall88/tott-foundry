@@ -1,0 +1,39 @@
+{
+  "_id": "Yak2pYVKceU03jqt",
+  "_key": "!items!Yak2pYVKceU03jqt",
+  "name": "Theomania",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "theomania",
+    "quickNotes": "Whenever you encounter a holy site, cleric, religious figure, or divine artifact you must interact with it fo…",
+    "description": "<p><strong>Category:</strong> Mania</p><h3>Negative</h3><ul><li>Whenever you encounter a holy site, cleric, religious figure, or divine artifact you must interact with it for at least 10 minutes.</li><li>Before any short rest you must spend 30 minutes performing religious rituals, prayers, and offerings. If you do not you only gain half the benefits of the short rest.</li><li>Before any long rest you must spend 1 hour performing religious rituals, prayers, and offerings. If you do not you only gain half the benefits of a long rest.</li><li>You are incapable of destroying holy objects, desecrating holy sites, or injuring divine casters.</li></ul><h3>Positive / Recovery</h3><p>• You can identify the name, dogma, and home pantheon of any deity by name or holy symbol. (All other information requires a check) • Any skill checks made in relation to religious artifacts, holy sites, pantheon knowledge, or religious figures are made with advantage.</p>",
+    "featureType": "flaw",
+    "category": "Mania",
+    "positive": "• You can identify the name, dogma, and home pantheon of any deity by name or holy symbol. (All other information requires a check) • Any skill checks made in relation to religious artifacts, holy sites, pantheon knowledge, or religious figures are made with advantage.",
+    "negative": "• Whenever you encounter a holy site, cleric, religious figure, or divine artifact you must interact with it for at least 10 minutes. • Before any short rest you must spend 30 minutes performing religious rituals, prayers, and offerings. If you do not you only gain half the benefits of the short rest. • Before any long rest you must spend 1 hour performing religious rituals, prayers, and offerings. If you do not you only gain half the benefits of a long rest. • You are incapable of destroying holy objects, desecrating holy sites, or injuring divine casters.",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "yltS5hd1qGyQKtbv",
+  "sort": 30,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

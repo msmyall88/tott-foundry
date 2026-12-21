@@ -3,15 +3,23 @@
   "_key": "!items!0OKljFDD15VpQ2Hd",
   "name": "Lockjaw (Cand-Budo Dog-Kin)",
   "type": "feature",
-  "img": "icons/svg/aura.svg",
+  "img": "systems/tott/assets/folk/paw.webp",
   "system": {
-    "description": "<p>Bite gains Grapple; creatures Grappled by you or your Bite have Disadvantage when resisting.</p>",
     "source": "ToTT Players Guide",
+    "identifier": "lockjaw-cand-budo-dog-kin",
+    "quickNotes": "Bite gains Grapple; creatures Grappled by you or your Bite have Disadvantage when resisting.",
+    "description": "<p>Bite gains Grapple; creatures Grappled by you or your Bite have Disadvantage when resisting.</p>",
     "featureType": "ethnic",
-    "durationText": "Permanent"
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
   },
   "effects": [],
-  "folder": "cSEhWw0LLuV9I9vY",
+  "folder": "SWBPSTBgpCO2wbQ4",
   "sort": 0,
   "ownership": {
     "default": 0
@@ -20,7 +28,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

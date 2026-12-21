@@ -1,0 +1,34 @@
+{
+  "_id": "J2On6JX4ki3bNk2S",
+  "_key": "!items!J2On6JX4ki3bNk2S",
+  "name": "Zyzquistal, Immortal of Realms",
+  "type": "faction",
+  "img": "icons/svg/temple.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "zyzquistal-immortal-of-realms",
+    "quickNotes": "Adventure, Exile, Reunion, Sky, Travel, Wanderer",
+    "description": "<p><strong>Chosen Skills:</strong> Personal — Airmanship; Social — Rapport; Survival — Astrogration, Navigation, Trekking.</p><p><strong>Chosen Weapons:</strong> Ranseur; Net.</p><p><strong>Holy Symbol:</strong> A coiled, feather-winged serpent.</p><p><strong>Domains:</strong> Adventure, Exile, Reunion, Sky, Travel, Wanderer.</p><p><strong>Dogma:</strong> The world belongs to those who cross its realms without losing themselves. Followers honor travel, sky, ocean, forest, and stealth, moving between domains as serpents move between roots.</p>",
+    "factionType": "religious",
+    "deity": "Zyzquistal, Immortal of Realms",
+    "domains": "Adventure, Exile, Reunion, Sky, Travel, Wanderer",
+    "headquarters": "",
+    "leader": "Zyzquistal, Immortal of Realms",
+    "member": false
+  },
+  "effects": [],
+  "folder": "sPLb4N22vZfRfwEY",
+  "sort": 21,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

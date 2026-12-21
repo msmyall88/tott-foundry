@@ -1,0 +1,40 @@
+{
+  "_id": "9R7oDVzzwyq5hKWK",
+  "_key": "!items!9R7oDVzzwyq5hKWK",
+  "name": "Hooded Lantern",
+  "type": "equipment",
+  "img": "icons/svg/light.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "hooded-lantern",
+    "quickNotes": "Directional or concealable portable lighting.",
+    "description": "<p>Directional or concealable portable lighting.</p><p><em>Light &amp; Fire</em> · Listed price: 35 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 35.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "lFpxiuDTGqT2a4ie",
+  "sort": 90,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

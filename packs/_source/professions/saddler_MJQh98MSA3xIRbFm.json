@@ -1,0 +1,55 @@
+{
+  "_id": "MJQh98MSA3xIRbFm",
+  "_key": "!items!MJQh98MSA3xIRbFm",
+  "name": "Saddler",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "saddler",
+    "quickNotes": "Makes and repairs saddles, harness, straps, girths, and riding gear for working and war animals.",
+    "description": "<p>Makes and repairs saddles, harness, straps, girths, and riding gear for working and war animals.</p><p><strong>Attribute:</strong> Dexterity · <strong>Skills:</strong> Leather Working (Crafting), Sewing (Crafting), Animal Husbandry (Crafting)</p><p><strong>Wages:</strong> N 27.36 / B 38 / E 58.9 / M 87.4 IP/day</p><p><strong>Tools:</strong> A: Saddler's awl, leather knife, needles; B: Stitching pony, punch, measuring strap</p>",
+    "attribute": "dex",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Leather Working"
+      },
+      {
+        "category": "crafting",
+        "name": "Sewing"
+      },
+      {
+        "category": "crafting",
+        "name": "Animal Husbandry"
+      }
+    ],
+    "skills": "Leather Working (Crafting), Sewing (Crafting), Animal Husbandry (Crafting)",
+    "competency": "base",
+    "wages": {
+      "novice": 27.36,
+      "base": 38.0,
+      "expert": 58.9,
+      "master": 87.4
+    },
+    "toolsA": "Saddler's awl, leather knife, needles",
+    "toolsB": "Stitching pony, punch, measuring strap",
+    "toolChoice": "a",
+    "wage": "N 27.36 / B 38 / E 58.9 / M 87.4 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 78,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

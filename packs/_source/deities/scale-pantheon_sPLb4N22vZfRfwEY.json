@@ -1,0 +1,20 @@
+{
+  "_id": "sPLb4N22vZfRfwEY",
+  "_key": "!folders!sPLb4N22vZfRfwEY",
+  "name": "Scale Pantheon",
+  "type": "Item",
+  "folder": null,
+  "sorting": "a",
+  "sort": 2,
+  "color": "#6b4f1d",
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

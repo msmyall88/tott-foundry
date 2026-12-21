@@ -1,0 +1,293 @@
+{
+  "_id": "ANmoCXxoB7IxyeZf",
+  "_key": "!items!ANmoCXxoB7IxyeZf",
+  "name": "Craftsman",
+  "type": "class",
+  "img": "icons/svg/clockwork.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "craftsman",
+    "quickNotes": "Civilian class · d3 Hit-Die · None",
+    "description": "<p>Craftsmen are skilled makers, repairers, builders, assessors, and practical problem-solvers. Their Class Features improve the reliability, speed, durability, and flexibility of manufactured objects.</p><h3>Statistics</h3><ul><li><strong>Hit-Die:</strong> d3</li><li><strong>Resources:</strong> None</li><li><strong>Armor Proficiencies:</strong> 2</li><li><strong>Weapon Proficiencies:</strong> 1</li></ul><h3>Class Skills</h3><ul><li>Crafting: Any 3 of choice</li><li>Academics: Mathematics, Logistics</li><li>Mercantile: Appraise, Evaluation, Commodities</li><li>Knowledge: Any 2 of choice</li><li>Gathering: Any 2 of choice</li><li>Personal: Creative Thinking</li><li>Sensory: Observation</li><li>Social: Arbitration</li></ul><h3>Starting Equipment</h3><p>A. Dagger, Leather Jerkin, Breeches, Apron, Cap, Leather Belt, Smiths Tools, Hammer, Hand Drill, Whetstone, Chalk Set, Backpack, Hooded Lantern, Small Waterskin, Logbook, Quill, Inkwell.</p><p>B. Hatchet, Leather Jerkin, Breeches, Cap, Leather Belt, Leather Gloves, Carpenters Kit, Hammer, Shovel, Hemp Rope, Backpack, Hooded Lantern, Small Tent, Small Waterskin, Whetstone.</p><h3>Action Progression</h3><ul><li>Attack Action: 1 + 1 at 8th Level</li><li>Bonus Action: 1 + 1 at 8th Level</li><li>Reaction: 1 + 1 at 8th Level</li><li>Move Action: 1 + 1 at 8th Level</li></ul>",
+    "classType": "civilian",
+    "levels": 1,
+    "maxLevel": 10,
+    "hitDie": "d3",
+    "hpRolls": [],
+    "primary": false,
+    "resources": {
+      "stamina": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "mana": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "favor": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "spellpower": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "ki": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      },
+      "influence": {
+        "access": false,
+        "bonus": 0,
+        "perLevel": false
+      }
+    },
+    "resourcesText": "None",
+    "armorProficiencies": 2,
+    "weaponProficiencies": 1,
+    "subSkills": [
+      {
+        "category": "academics",
+        "name": "Mathematics"
+      },
+      {
+        "category": "academics",
+        "name": "Logistics"
+      },
+      {
+        "category": "mercantile",
+        "name": "Appraise"
+      },
+      {
+        "category": "mercantile",
+        "name": "Evaluation"
+      },
+      {
+        "category": "mercantile",
+        "name": "Commodities"
+      },
+      {
+        "category": "personal",
+        "name": "Creative Thinking"
+      },
+      {
+        "category": "sensory",
+        "name": "Observation"
+      },
+      {
+        "category": "social",
+        "name": "Arbitration"
+      }
+    ],
+    "skillChoices": [
+      {
+        "category": "crafting",
+        "count": 3
+      },
+      {
+        "category": "knowledge",
+        "count": 2
+      },
+      {
+        "category": "gathering",
+        "count": 2
+      }
+    ],
+    "classSkills": "Crafting: Any 3 of choice; Academics: Mathematics, Logistics; Mercantile: Appraise, Evaluation, Commodities; Knowledge: Any 2 of choice; Gathering: Any 2 of choice; Personal: Creative Thinking; Sensory: Observation; Social: Arbitration",
+    "startingEquipment": "A: Dagger, Leather Jerkin, Breeches, Apron, Cap, Leather Belt, Smiths Tools, Hammer, Hand Drill, Whetstone, Chalk Set, Backpack, Hooded Lantern, Small Waterskin, Logbook, Quill, Inkwell. | B: Hatchet, Leather Jerkin, Breeches, Cap, Leather Belt, Leather Gloves, Carpenters Kit, Hammer, Shovel, Hemp Rope, Backpack, Hooded Lantern, Small Tent, Small Waterskin, Whetstone.",
+    "progression": "<table><thead><tr><th>Level</th><th>Features</th></tr></thead><tbody><tr><td>1</td><td>@UUID[Compendium.tott.classes.Item.j0PRcRG7wuhmKXoM]{Guild Contacts I}, @UUID[Compendium.tott.classes.Item.gdkM8oOx5UOdLoBj]{Tools of the Trade I}, @UUID[Compendium.tott.classes.Item.y9o0qDHAI36g1KHF]{Field Repair I}</td></tr><tr><td>2</td><td>@UUID[Compendium.tott.classes.Item.XuoFocEHM0Lrw3Gv]{Masterwork Expertise I}</td></tr><tr><td>3</td><td>@UUID[Compendium.tott.classes.Item.WiBcWbM2fasEHeYJ]{Lasting Creation I}, @UUID[Compendium.tott.classes.Item.pU2VUm3RUoVrZUUi]{Efficient Artisan I}</td></tr><tr><td>4</td><td>@UUID[Compendium.tott.classes.Item.YKKovfg0vwDJnhED]{Masterwork Expertise II}</td></tr><tr><td>5</td><td>@UUID[Compendium.tott.classes.Item.rHDDcv7ztQuv1frr]{Guild Contacts II}, @UUID[Compendium.tott.classes.Item.6Q85t0yOV9DDqo9t]{Tools of the Trade II}, @UUID[Compendium.tott.classes.Item.dWjAEsk4nuqVvbpA]{Field Repair II}</td></tr><tr><td>6</td><td>@UUID[Compendium.tott.classes.Item.SF2wF4qgl12G6Uyo]{Lasting Creation II}, @UUID[Compendium.tott.classes.Item.P3ZzDMd2DCVZhNan]{Efficient Artisan II}</td></tr><tr><td>7</td><td>@UUID[Compendium.tott.classes.Item.pQbfww4CyDgdF1Mi]{General Advancement (Craftsman)}</td></tr><tr><td>8</td><td>@UUID[Compendium.tott.classes.Item.WAjJG8frxFeDIAWK]{Masterwork Expertise III}</td></tr><tr><td>9</td><td>@UUID[Compendium.tott.classes.Item.jjNEHaALM5nlDecp]{Lasting Creation III}, @UUID[Compendium.tott.classes.Item.3k6TnSUN5Neo2mGW]{Efficient Artisan III}</td></tr><tr><td>10</td><td>@UUID[Compendium.tott.classes.Item.roEEJd4wgkb9zrFO]{Guild Contacts III}, @UUID[Compendium.tott.classes.Item.TUTyEcb3CIxq3iYv]{Tools of the Trade III}, @UUID[Compendium.tott.classes.Item.yQ0D2ajt3ok9U247]{Field Repair III}</td></tr></tbody></table>",
+    "actions": {
+      "attack": {
+        "base": 0,
+        "per": 0,
+        "at": 8
+      },
+      "bonus": {
+        "base": 0,
+        "per": 0,
+        "at": 8
+      },
+      "move": {
+        "base": 0,
+        "per": 0,
+        "at": 8
+      },
+      "reaction": {
+        "base": 0,
+        "per": 0,
+        "at": 8
+      },
+      "free": {
+        "base": 0,
+        "per": 0,
+        "at": 0
+      },
+      "legendary": {
+        "base": 0,
+        "per": 0,
+        "at": 0
+      },
+      "legendaryReaction": {
+        "base": 0,
+        "per": 0,
+        "at": 0
+      }
+    },
+    "focus": false,
+    "grants": [
+      {
+        "uuid": "Compendium.tott.classes.Item.j0PRcRG7wuhmKXoM",
+        "name": "Guild Contacts I",
+        "level": 1,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.gdkM8oOx5UOdLoBj",
+        "name": "Tools of the Trade I",
+        "level": 1,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.y9o0qDHAI36g1KHF",
+        "name": "Field Repair I",
+        "level": 1,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.XuoFocEHM0Lrw3Gv",
+        "name": "Masterwork Expertise I",
+        "level": 2,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.WiBcWbM2fasEHeYJ",
+        "name": "Lasting Creation I",
+        "level": 3,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.pU2VUm3RUoVrZUUi",
+        "name": "Efficient Artisan I",
+        "level": 3,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.YKKovfg0vwDJnhED",
+        "name": "Masterwork Expertise II",
+        "level": 4,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.rHDDcv7ztQuv1frr",
+        "name": "Guild Contacts II",
+        "level": 5,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.6Q85t0yOV9DDqo9t",
+        "name": "Tools of the Trade II",
+        "level": 5,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.dWjAEsk4nuqVvbpA",
+        "name": "Field Repair II",
+        "level": 5,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.SF2wF4qgl12G6Uyo",
+        "name": "Lasting Creation II",
+        "level": 6,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.P3ZzDMd2DCVZhNan",
+        "name": "Efficient Artisan II",
+        "level": 6,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.pQbfww4CyDgdF1Mi",
+        "name": "General Advancement (Craftsman)",
+        "level": 7,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.WAjJG8frxFeDIAWK",
+        "name": "Masterwork Expertise III",
+        "level": 8,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.jjNEHaALM5nlDecp",
+        "name": "Lasting Creation III",
+        "level": 9,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.3k6TnSUN5Neo2mGW",
+        "name": "Efficient Artisan III",
+        "level": 9,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.roEEJd4wgkb9zrFO",
+        "name": "Guild Contacts III",
+        "level": 10,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.TUTyEcb3CIxq3iYv",
+        "name": "Tools of the Trade III",
+        "level": 10,
+        "optional": false,
+        "replaces": ""
+      },
+      {
+        "uuid": "Compendium.tott.classes.Item.yQ0D2ajt3ok9U247",
+        "name": "Field Repair III",
+        "level": 10,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "TAH2RmWp1hv30tIl",
+  "sort": 1,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

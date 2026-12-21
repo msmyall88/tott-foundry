@@ -1,0 +1,34 @@
+{
+  "_id": "KIEEZlohuK5PLSnX",
+  "_key": "!items!KIEEZlohuK5PLSnX",
+  "name": "Heffnore, Idol of Spring",
+  "type": "faction",
+  "img": "icons/svg/temple.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "heffnore-idol-of-spring",
+    "quickNotes": "Beauty, Fertility, Growth, Innocence, Spring, Youth",
+    "description": "<p><strong>Chosen Skills:</strong> Assist — Dietician; Crafting — Baking, Cooking; Mercantile — Grocer, Trading.</p><p><strong>Chosen Weapons:</strong> Hatchet; Sling.</p><p><strong>Holy Symbol:</strong> A flowering branch.</p><p><strong>Domains:</strong> Beauty, Fertility, Growth, Innocence, Spring, Youth.</p><p><strong>Dogma:</strong> Innocence is meant to bloom, not remain untouched forever. Followers honor beauty, fertility, growth, youth, and spring's eager desire, treating renewal as both blessing and temptation.</p>",
+    "factionType": "religious",
+    "deity": "Heffnore, Idol of Spring",
+    "domains": "Beauty, Fertility, Growth, Innocence, Spring, Youth",
+    "headquarters": "",
+    "leader": "Heffnore, Idol of Spring",
+    "member": false
+  },
+  "effects": [],
+  "folder": "SjBPXHfRqT4MrI7Q",
+  "sort": 12,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

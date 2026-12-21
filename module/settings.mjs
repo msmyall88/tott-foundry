@@ -25,4 +25,23 @@ export function registerSettings() {
     type: String, default: "characterLevel", choices: { characterLevel: "(Character Level + 1) × 100", flat: "100 XP per level" }
   });
   reg("encumbranceAutomation", { name: "Automate Encumbrance Condition", hint: "Toggle the Encumbered condition automatically when Carry Weight is exceeded.", type: Boolean, default: true });
+  reg("sexModifiers", {
+    name: "Apply Sex-Based Modifiers",
+    hint: "Apply the group's male / female adjustments (lifespan, Influence, Mana, Spellpower, vision, hunger, Hit-Points, Stamina, Endurance, Poise, carry and equip weight, and 1-rerolls during attribute generation).",
+    type: Boolean, default: true, onChange: () => { for (const a of game.actors) a.reset(); }
+  });
+  reg("enforceRequirements", { name: "Enforce Feature Requirements", hint: "Block features whose \"Enforce requirements\" box is checked from being added to characters who do not meet them (GMs may override).", type: Boolean, default: true });
+  reg("erp", {
+    name: "Erotic Roleplay (ERP) Content",
+    hint: "When enabled, player character sheets show an ERP tab. The tab is empty for now and is reserved for future content.",
+    type: Boolean, default: false, requiresReload: false,
+    // The tab list changes, so open character sheets are closed and reopened.
+    onChange: async () => {
+      for (const app of [...foundry.applications.instances.values()]) {
+        if (app.document?.type !== "character" || !app.rendered) continue;
+        await app.close();
+        app.render({ force: true });
+      }
+    }
+  });
 }

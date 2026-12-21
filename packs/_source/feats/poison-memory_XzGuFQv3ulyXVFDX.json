@@ -1,0 +1,54 @@
+{
+  "_id": "XzGuFQv3ulyXVFDX",
+  "_key": "!items!XzGuFQv3ulyXVFDX",
+  "name": "Poison Memory",
+  "type": "feature",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "poison-memory",
+    "quickNotes": "Once cured of a poison, or a poison runs its full course future saving throws against that same poison are ma…",
+    "description": "<p>Once cured of a poison, or a poison runs its full course future saving throws against that same poison are made with a +2 bonus.</p>",
+    "featureType": "feat",
+    "category": "General",
+    "xpCost": 200,
+    "requirements": {
+      "text": "",
+      "mode": "any",
+      "enforce": false,
+      "list": []
+    },
+    "durationText": "Permanent",
+    "modifiers": [
+      {
+        "label": "Poison Memory (a poison you had before)",
+        "target": "save.met",
+        "type": "bonus",
+        "value": "2",
+        "optional": true,
+        "enabled": true
+      }
+    ],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "VBl2yunYtNZMbA9Q",
+  "sort": 103,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

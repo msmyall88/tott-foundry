@@ -1,0 +1,56 @@
+{
+  "_id": "a17W51jIU4VsMAiM",
+  "_key": "!items!a17W51jIU4VsMAiM",
+  "name": "Anchor Fighting",
+  "type": "feature",
+  "img": "icons/svg/combat.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "anchor-fighting",
+    "quickNotes": "While fighting suspended by a rope, hanging from a branch, or hanging from a ledge are no longer made with di…",
+    "description": "<p>While fighting suspended by a rope, hanging from a branch, or hanging from a ledge are no longer made with disadvantage, and instead roll with a -2 penalty.</p>",
+    "featureType": "feat",
+    "category": "General, Combat",
+    "xpCost": 200,
+    "requirements": {
+      "text": "Luck 16+ or Poise 16+",
+      "mode": "any",
+      "enforce": true,
+      "list": [
+        {
+          "type": "attr",
+          "key": "luk",
+          "value": "16"
+        },
+        {
+          "type": "comp",
+          "key": "poi",
+          "value": "16"
+        }
+      ]
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "pzOzJdnc9J0bHQoE",
+  "sort": 11,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

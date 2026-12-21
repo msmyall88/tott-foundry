@@ -1,0 +1,40 @@
+{
+  "_id": "AIBQnSq57a10eaQs",
+  "_key": "!items!AIBQnSq57a10eaQs",
+  "name": "Tent Stakes, Set",
+  "type": "equipment",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "tent-stakes-set",
+    "quickNotes": "Anchors tents, tarps, lines, and improvised shelters.",
+    "description": "<p>Anchors tents, tarps, lines, and improvised shelters.</p><p><em>Camp &amp; Shelter</em> · Listed price: ~10 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 10.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "object",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "DGOwzoePl24eftPF",
+  "sort": 2,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

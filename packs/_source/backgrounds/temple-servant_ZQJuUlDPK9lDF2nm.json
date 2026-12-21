@@ -1,0 +1,56 @@
+{
+  "_id": "ZQJuUlDPK9lDF2nm",
+  "_key": "!items!ZQJuUlDPK9lDF2nm",
+  "name": "Temple Servant",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "temple-servant",
+    "quickNotes": "Temple Service: When determining the purpose or pantheon a ritual belongs to, you are granted a +1d4 bonu…",
+    "description": "<p>You lived or worked within a temple, shrine, or holy household without necessarily holding priestly authority. You know the routines of worship, hospitality, upkeep, ceremony, and service that allow a religious institution to function.</p><p><strong>Skills:</strong> Attendant (Academics), Prayer (Magical), Housekeeping (Personal)</p><p><strong>Temple Service:</strong> When determining the purpose or pantheon a ritual belongs to, you are granted a +1d4 bonus. Usable a number of times per day equal to your Wisdom modifier, minimum of one.</p><p><strong>Uses Attribute:</strong> Wisdom</p>",
+    "category": "Religion, Cult & Divine",
+    "subSkills": [
+      {
+        "category": "academics",
+        "name": "Attendant"
+      },
+      {
+        "category": "magical",
+        "name": "Prayer"
+      },
+      {
+        "category": "personal",
+        "name": "Housekeeping"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Attendant (Academics), Prayer (Magical), Housekeeping (Personal)",
+    "feature": "Temple Service: When determining the purpose or pantheon a ritual belongs to, you are granted a +1d4 bonus. Usable a number of times per day equal to your Wisdom modifier, minimum of one.",
+    "attribute": "wis",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.PUQEcl4OItkLUCxv",
+        "name": "Temple Service",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "A4igYBEkWWWQTmvh",
+  "sort": 42,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

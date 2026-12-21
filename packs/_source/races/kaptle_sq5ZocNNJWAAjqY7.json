@@ -3,12 +3,13 @@
   "_key": "!items!sq5ZocNNJWAAjqY7",
   "name": "Kaptle",
   "type": "race",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "systems/tott/assets/folk/scale.webp",
   "system": {
-    "description": "<p>Kaptle are long-lived, contemplative Scale Folk strongly associated with defensive settlements, familiarity, careful consideration, and resistance to rapid change. Their societies value follow-through and established practice. This produces dependable communities but also cultures that can remain committed to familiar assumptions long after those assumptions should have been reconsidered.</p><ul><li><strong>Vulnerability:</strong> Cold Weather</li><li><strong>Damage Protection:</strong> Slashing 2, Piercing 1</li></ul>",
     "source": "ToTT Players Guide",
     "identifier": "kaptle",
-    "folk": "Scale Folk",
+    "quickNotes": "Scale Folk · Short · Lifespan 165",
+    "description": "<p>Kaptle are long-lived, contemplative Scale Folk strongly associated with defensive settlements, familiarity, careful consideration, and resistance to rapid change. Their societies value follow-through and established practice. This produces dependable communities but also cultures that can remain committed to familiar assumptions long after those assumptions should have been reconsidered.</p><ul><li><strong>Vulnerability:</strong> Cold Weather</li><li><strong>Damage Protection:</strong> Slashing 2, Piercing 1</li></ul>",
+    "folk": "scale",
     "playable": true,
     "attributes": {
       "str": {
@@ -119,6 +120,26 @@
     },
     "size": "short",
     "heightWeight": "4'3\"–4'10\", 86–112 lb.; 4'2\"–4'9\", 80–108 lb.",
+    "height": {
+      "male": {
+        "min": 51,
+        "max": 58
+      },
+      "female": {
+        "min": 50,
+        "max": 57
+      }
+    },
+    "bodyWeight": {
+      "male": {
+        "min": 86.0,
+        "max": 112.0
+      },
+      "female": {
+        "min": 80.0,
+        "max": 108.0
+      }
+    },
     "movement": {
       "land": 30,
       "burrow": 0,
@@ -131,11 +152,12 @@
     "senses": {
       "vision": 5,
       "lowlight": 5.0,
-      "duskvision": 0,
-      "darkvision": 0,
       "special": ""
     },
-    "languages": "",
+    "languages": "Common, Scamaka",
+    "languageKeys": [
+      "scamaka"
+    ],
     "drTypes": {
       "cold": -2
     },
@@ -144,6 +166,7 @@
       "piercing": 1
     },
     "dp": 0,
+    "conditionDefenses": {},
     "resourceAccess": {
       "stamina": false,
       "mana": false,
@@ -183,7 +206,8 @@
             "uuid": "Compendium.tott.races.Item.v6UjR59wX8dFPKOz",
             "name": "Gator Shell",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -215,7 +239,8 @@
             "uuid": "Compendium.tott.races.Item.RkIHNwjXXf1weWuW",
             "name": "Basking Recovery",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -247,7 +272,8 @@
             "uuid": "Compendium.tott.races.Item.qhqsKw7QCDZwegCh",
             "name": "Sudden Strike",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -279,7 +305,8 @@
             "uuid": "Compendium.tott.races.Item.sJxndmhjXlTPKMT4",
             "name": "Dead-Leaf Camouflage",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -311,7 +338,8 @@
             "uuid": "Compendium.tott.races.Item.bro3MkJCqWOYj7ER",
             "name": "Snorkel Rest",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -343,7 +371,8 @@
             "uuid": "Compendium.tott.races.Item.w9kzQjA54yhEp32r",
             "name": "Endure the Empty",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -375,7 +404,8 @@
             "uuid": "Compendium.tott.races.Item.jStSU5oJEzfY8UVl",
             "name": "Serpentine Neck",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       },
@@ -407,7 +437,8 @@
             "uuid": "Compendium.tott.races.Item.KGorsFcoFJ2KaS9E",
             "name": "Giant Tortoise Frame",
             "level": 0,
-            "optional": false
+            "optional": false,
+            "replaces": ""
           }
         ]
       }
@@ -418,18 +449,20 @@
         "uuid": "Compendium.tott.races.Item.MzTNb4P3ofnOYCvJ",
         "name": "Scaleblood Recovery (Scale Folk)",
         "level": 0,
-        "optional": false
+        "optional": false,
+        "replaces": ""
       },
       {
         "uuid": "Compendium.tott.races.Item.uC7HC2kcsxXSbgtK",
         "name": "Shell Body",
         "level": 0,
-        "optional": false
+        "optional": false,
+        "replaces": ""
       }
     ]
   },
   "effects": [],
-  "folder": "EYkqsJOaVl0ItgfS",
+  "folder": "LWQryQ2viZuW5HxZ",
   "sort": 7,
   "ownership": {
     "default": 0
@@ -438,7 +471,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

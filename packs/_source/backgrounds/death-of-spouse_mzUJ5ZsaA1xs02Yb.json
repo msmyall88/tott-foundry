@@ -1,0 +1,56 @@
+{
+  "_id": "mzUJ5ZsaA1xs02Yb",
+  "_key": "!items!mzUJ5ZsaA1xs02Yb",
+  "name": "Death of Spouse",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "death-of-spouse",
+    "quickNotes": "Grieving Widow: Whenever you speak with someone who has recently lost a loved one, you are granted a +1d4…",
+    "description": "<p>Your spouse died and left behind a life you had expected to share. Grief forces you to reconsider who you are without them, sending you toward travel, purpose, companionship, or simply somewhere the memories hurt less.</p><p><strong>Skills:</strong> Empathy (Sensory), Memory (Personal), Trauma Counseling (Assist)</p><p><strong>Grieving Widow:</strong> Whenever you speak with someone who has recently lost a loved one, you are granted a +1d4 bonus. Usable a number of times per day equal to your Charisma modifier, minimum of one.</p><p><strong>Uses Attribute:</strong> Charisma</p>",
+    "category": "Loss, Death & Trauma",
+    "subSkills": [
+      {
+        "category": "sensory",
+        "name": "Empathy"
+      },
+      {
+        "category": "personal",
+        "name": "Memory"
+      },
+      {
+        "category": "assist",
+        "name": "Trauma Counseling"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Empathy (Sensory), Memory (Personal), Trauma Counseling (Assist)",
+    "feature": "Grieving Widow: Whenever you speak with someone who has recently lost a loved one, you are granted a +1d4 bonus. Usable a number of times per day equal to your Charisma modifier, minimum of one.",
+    "attribute": "cha",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.JRmeU7BaptLZG7DQ",
+        "name": "Grieving Widow",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "PT3PX7vp6BjeaYkP",
+  "sort": 24,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

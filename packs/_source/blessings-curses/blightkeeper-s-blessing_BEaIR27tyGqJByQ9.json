@@ -1,0 +1,40 @@
+{
+  "_id": "BEaIR27tyGqJByQ9",
+  "_key": "!items!BEaIR27tyGqJByQ9",
+  "name": "Blightkeeper’s Blessing",
+  "type": "feature",
+  "img": "icons/svg/angel.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "blightkeeper-s-blessing",
+    "quickNotes": "Diseases cannot negatively affect you.",
+    "description": "<p><strong>Domains:</strong> Antidote, Blessings, Body, Cleansing, Corruption, Decay, Disease, Filth, Fungi, Growth, Health, Healing, Life, Nature, Poison, Purity, Resilience, Sickness, Spores, Survival, Swamp, Venom</p><h3>Positive</h3><p>Diseases cannot negatively affect you. While carrying a disease, Short Rests are 50% more effective and Long Rests 100% more effective. You cannot transmit diseases you carry.</p>",
+    "featureType": "blessing",
+    "category": "Antidote, Blessings, Body, Cleansing, Corruption, Decay, Disease, Filth, Fungi, Growth, Health, Healing, Life, Nature, Poison, Purity, Resilience, Sickness, Spores, Survival, Swamp, Venom",
+    "positive": "Diseases cannot negatively affect you. While carrying a disease, Short Rests are 50% more effective and Long Rests 100% more effective. You cannot transmit diseases you carry.",
+    "negative": "",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "PwlmRld1dmPoSQO7",
+  "sort": 2,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

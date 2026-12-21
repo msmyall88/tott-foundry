@@ -1,0 +1,34 @@
+{
+  "_id": "wKcfHs40mPSvjArJ",
+  "_key": "!items!wKcfHs40mPSvjArJ",
+  "name": "Craftsman & The Brown Elf",
+  "type": "faction",
+  "img": "icons/svg/temple.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "craftsman-the-brown-elf",
+    "quickNotes": "Clay, Creation, Earth, Labor, Metal",
+    "description": "<p><strong>Chosen Skills:</strong> Personal — Sailing; Sensory — Awareness; Survival — Map Reading, Navigation, Trekking.</p><p><strong>Chosen Weapons:</strong> Cutlass; Harpoon.</p><p><strong>Holy Symbol:</strong> A hammer laid over a chisel.</p><p><strong>Domains:</strong> Clay, Creation, Earth, Labor, Metal.</p><p><strong>Dogma:</strong> Creation is worship when it is useful, enduring, and made with honest labor. Followers must shape raw earth, clay, metal, and material into things that serve life, memory, and civilization; wasteful hands and careless craft are insults to the world's substance.</p>",
+    "factionType": "religious",
+    "deity": "Craftsman & The Brown Elf",
+    "domains": "Clay, Creation, Earth, Labor, Metal",
+    "headquarters": "",
+    "leader": "Craftsman & The Brown Elf",
+    "member": false
+  },
+  "effects": [],
+  "folder": "1Ar6FTJQvMzRstPO",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

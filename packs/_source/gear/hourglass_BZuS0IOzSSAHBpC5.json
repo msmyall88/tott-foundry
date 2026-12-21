@@ -1,0 +1,40 @@
+{
+  "_id": "BZuS0IOzSSAHBpC5",
+  "_key": "!items!BZuS0IOzSSAHBpC5",
+  "name": "Hourglass",
+  "type": "equipment",
+  "img": "icons/svg/eye.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "hourglass",
+    "quickNotes": "Measures elapsed time accurately.",
+    "description": "<p>Measures elapsed time accurately.</p><p><em>Navigation &amp; Observation</em> · Listed price: 122 IP</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 122.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "h7Bb9k3YZDcrROS6",
+  "sort": 101,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

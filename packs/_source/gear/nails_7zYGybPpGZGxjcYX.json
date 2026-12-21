@@ -1,0 +1,40 @@
+{
+  "_id": "7zYGybPpGZGxjcYX",
+  "_key": "!items!7zYGybPpGZGxjcYX",
+  "name": "Nails",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "nails",
+    "quickNotes": "Repairs, construction, barricades, traps, and improvised structures.",
+    "description": "<p>Repairs, construction, barricades, traps, and improvised structures.</p><p><em>Exploration &amp; Delving</em> · Listed price: 5 IP each / 4 IP per lb</p>",
+    "quantity": 1,
+    "weight": 0,
+    "value": 5.0,
+    "location": "carried",
+    "identified": true,
+    "equipmentType": "tool",
+    "consumable": false,
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "ulSn2oegM6varpGp",
+  "sort": 62,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

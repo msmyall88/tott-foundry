@@ -1,0 +1,56 @@
+{
+  "_id": "5JKp16OPMgVKiEpw",
+  "_key": "!items!5JKp16OPMgVKiEpw",
+  "name": "Inheritance (Item)",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "inheritance-item",
+    "quickNotes": "Inherited Trinket: You are granted a low level magical item whose spell level equivalent is equal to no more…",
+    "description": "<p>A valuable or significant family possession has passed into your hands. The object may represent wealth, lineage, obligation, or a mystery whose importance extends beyond its obvious value.</p><p><strong>Skills:</strong> Genealogy (Knowledge), Appraise (Mercantile), Analysis (Academics)</p><p><strong>Inherited Trinket:</strong> You are granted a low level magical item whose spell level equivalent is equal to no more than half your Luck modifier, minimum of one.</p><p><strong>Uses Attribute:</strong> Luck</p>",
+    "category": "Nobility, Royalty & Inheritance",
+    "subSkills": [
+      {
+        "category": "knowledge",
+        "name": "Genealogy"
+      },
+      {
+        "category": "mercantile",
+        "name": "Appraise"
+      },
+      {
+        "category": "academics",
+        "name": "Analysis"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Genealogy (Knowledge), Appraise (Mercantile), Analysis (Academics)",
+    "feature": "Inherited Trinket: You are granted a low level magical item whose spell level equivalent is equal to no more than half your Luck modifier, minimum of one.",
+    "attribute": "luk",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.ILKVhu1AgeV0vcWY",
+        "name": "Inherited Trinket",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "Yp3YWnwb6QlqWrOX",
+  "sort": 29,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

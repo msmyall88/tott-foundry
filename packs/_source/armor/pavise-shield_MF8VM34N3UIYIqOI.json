@@ -3,15 +3,17 @@
   "_key": "!items!MF8VM34N3UIYIqOI",
   "name": "Pavise Shield",
   "type": "armor",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/tott/assets/equipment/heavy-shield.webp",
   "system": {
-    "description": "<p>Tall, center-ridged, plantable shield suited to crossbow screens and siege work.</p>",
     "source": "ToTT Players Guide",
     "identifier": "pavise-shield",
+    "quickNotes": "AC 2.02, Cover 44% · 1d2 bash",
+    "description": "<p>Tall, center-ridged, plantable shield suited to crossbow screens and siege work.</p>",
     "quantity": 1,
     "weight": 16.0,
     "value": 460,
     "location": "carried",
+    "identified": true,
     "durability": 26,
     "hp": {
       "value": 99,
@@ -34,7 +36,7 @@
     }
   },
   "effects": [],
-  "folder": "BHUPO41DdGZ9UH7P",
+  "folder": "PWoJkMi4rHlL9Dvg",
   "sort": 9,
   "ownership": {
     "default": 0
@@ -43,7 +45,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

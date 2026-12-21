@@ -1,0 +1,49 @@
+{
+  "_id": "WAjJG8frxFeDIAWK",
+  "_key": "!items!WAjJG8frxFeDIAWK",
+  "name": "Masterwork Expertise III",
+  "type": "feature",
+  "img": "icons/svg/clockwork.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "masterwork-expertise-iii",
+    "quickNotes": "Roll one additional Success Die when Crafting. (Roll three additional Success Dice)",
+    "description": "<p>Roll three additional Success Dice.</p><p><em>Upgrades Masterwork Expertise II:</em> Roll one additional Success Die when Crafting. Roll two additional Success Dice.</p>",
+    "featureType": "class",
+    "category": "Craftsman",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Craftsman 8",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Craftsman: 8"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "bpaJg9vSLAdoZX90",
+  "sort": 80,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

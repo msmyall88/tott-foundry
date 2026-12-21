@@ -1,0 +1,39 @@
+{
+  "_id": "3jbvvDwUYsrpFj8r",
+  "_key": "!items!3jbvvDwUYsrpFj8r",
+  "name": "Stutter",
+  "type": "feature",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "stutter",
+    "quickNotes": "Whenever you make a Social check where you speak or cast a spell with verbal components roll a 1d10, on the r…",
+    "description": "<p><strong>Category:</strong> Disability</p><h3>Negative</h3><p>Whenever you make a Social check where you speak or cast a spell with verbal components roll a 1d10, on the result of a 3 or less the attempt is considered a failure. (the spell still consumes resources)</p>",
+    "featureType": "flaw",
+    "category": "Disability",
+    "positive": "",
+    "negative": "Whenever you make a Social check where you speak or cast a spell with verbal components roll a 1d10, on the result of a 3 or less the attempt is considered a failure. (the spell still consumes resources)",
+    "durationText": "Permanent",
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "UYiYiOARbKPu5fJl",
+  "sort": 15,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

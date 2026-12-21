@@ -1,0 +1,49 @@
+{
+  "_id": "npttxIxbWjk0ECEE",
+  "_key": "!items!npttxIxbWjk0ECEE",
+  "name": "Berserk Fury III",
+  "type": "feature",
+  "img": "systems/tott/assets/equipment/axe.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "berserk-fury-iii",
+    "quickNotes": "Below half HP, +1 Attack and Damage. (Bonus becomes +5)",
+    "description": "<p>Bonus becomes +5.</p><p><em>Upgrades Berserk Fury II:</em> Below half HP, +1 Attack and Damage. Bonus becomes +3.</p>",
+    "featureType": "class",
+    "category": "Berserker",
+    "durationText": "Permanent",
+    "requirements": {
+      "text": "Berserker 10",
+      "mode": "all",
+      "enforce": false,
+      "list": [
+        {
+          "type": "classLevel",
+          "key": "",
+          "value": "Berserker: 10"
+        }
+      ]
+    },
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "Y4nw9eOoKrTPTpI0",
+  "sort": 101,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

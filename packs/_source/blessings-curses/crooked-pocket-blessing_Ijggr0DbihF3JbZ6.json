@@ -1,0 +1,40 @@
+{
+  "_id": "Ijggr0DbihF3JbZ6",
+  "_key": "!items!Ijggr0DbihF3JbZ6",
+  "name": "Crooked Pocket Blessing",
+  "type": "feature",
+  "img": "icons/svg/angel.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "crooked-pocket-blessing",
+    "quickNotes": "Reach into a pocket and retrieve property from bags, banks, or chests you own regardless of distance if the I…",
+    "description": "<p><strong>Domains:</strong> Arcane, Blessings, Crime, Dimensions, Eldritch, Magic, Obscurity, Protection, Safety, Space, Stealth, Theft, Trade, Travel, Treasure, Wealth</p><h3>Positive</h3><p>Reach into a pocket and retrieve property from bags, banks, or chests you own regardless of distance if the Item fits through the pocket. Know when someone accesses your containers. Closed bags and chests you carry and their contents weigh 50% less. All pockets on your person are interconnected.</p>",
+    "featureType": "blessing",
+    "category": "Arcane, Blessings, Crime, Dimensions, Eldritch, Magic, Obscurity, Protection, Safety, Space, Stealth, Theft, Trade, Travel, Treasure, Wealth",
+    "positive": "Reach into a pocket and retrieve property from bags, banks, or chests you own regardless of distance if the Item fits through the pocket. Know when someone accesses your containers. Closed bags and chests you carry and their contents weigh 50% less. All pockets on your person are interconnected.",
+    "negative": "",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "PwlmRld1dmPoSQO7",
+  "sort": 6,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

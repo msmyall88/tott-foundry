@@ -1,0 +1,40 @@
+{
+  "_id": "E23MFLW1Jp09vKbx",
+  "_key": "!items!E23MFLW1Jp09vKbx",
+  "name": "Open Palm Curse",
+  "type": "feature",
+  "img": "systems/tott/assets/conditions/cursed.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "open-palm-curse",
+    "quickNotes": "Whenever you take Damage, lose currency equal to that Damage, beginning with the highest denominations.",
+    "description": "<p><strong>Domains:</strong> Abundance, Community, Compassion, Comfort, Curses, Debt, Forgiveness, Generosity, Good, Healing, Hope, Humility, Kindness, Love, Mercy, Poverty, Protection, Sacrifice, Safety, Tithes, Trade, Treasure, Wealth</p><h3>Negative</h3><p>Whenever you take Damage, lose currency equal to that Damage, beginning with the highest denominations. Healing from Rests costs currency equal to Hit-Points regained; without sufficient currency, those Hit-Points are not recovered. When asked for belongings, money, or service, roll 1d10; on 1, provide it freely.</p>",
+    "featureType": "curse",
+    "category": "Abundance, Community, Compassion, Comfort, Curses, Debt, Forgiveness, Generosity, Good, Healing, Hope, Humility, Kindness, Love, Mercy, Poverty, Protection, Sacrifice, Safety, Tithes, Trade, Treasure, Wealth",
+    "positive": "",
+    "negative": "Whenever you take Damage, lose currency equal to that Damage, beginning with the highest denominations. Healing from Rests costs currency equal to Hit-Points regained; without sufficient currency, those Hit-Points are not recovered. When asked for belongings, money, or service, roll 1d10; on 1, provide it freely.",
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "HLtYcOPXaIf1GCPN",
+  "sort": 24,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

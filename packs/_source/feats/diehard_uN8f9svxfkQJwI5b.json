@@ -1,0 +1,45 @@
+{
+  "_id": "uN8f9svxfkQJwI5b",
+  "_key": "!items!uN8f9svxfkQJwI5b",
+  "name": "Diehard",
+  "type": "feature",
+  "img": "icons/svg/combat.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "diehard",
+    "quickNotes": "Doubles your negative hit-point maximum before your character is considered dead.",
+    "description": "<p>Doubles your negative hit-point maximum before your character is considered dead.</p>",
+    "featureType": "feat",
+    "category": "General, Combat",
+    "xpCost": 700,
+    "requirements": {
+      "text": "",
+      "mode": "any",
+      "enforce": false,
+      "list": []
+    },
+    "durationText": "Permanent",
+    "modifiers": [],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "pzOzJdnc9J0bHQoE",
+  "sort": 31,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

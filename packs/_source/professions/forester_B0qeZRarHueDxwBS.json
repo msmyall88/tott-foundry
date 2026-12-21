@@ -1,0 +1,55 @@
+{
+  "_id": "B0qeZRarHueDxwBS",
+  "_key": "!items!B0qeZRarHueDxwBS",
+  "name": "Forester",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "forester",
+    "quickNotes": "Manages woodland, timber, hunting rights, grazing, charcoal resources, and forest boundaries.",
+    "description": "<p>Manages woodland, timber, hunting rights, grazing, charcoal resources, and forest boundaries.</p><p><strong>Attribute:</strong> Perception · <strong>Skills:</strong> Foresting (Crafting), Tracking (Survival), Wood Gathering (Gathering)</p><p><strong>Wages:</strong> N 21.84 / B 28 / E 36.4 / M 47.6 IP/day</p><p><strong>Tools:</strong> A: Hatchet, hunting knife, rope; B: Snares, field bag, whetstone</p>",
+    "attribute": "per",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Foresting"
+      },
+      {
+        "category": "survival",
+        "name": "Tracking"
+      },
+      {
+        "category": "gathering",
+        "name": "Wood Gathering"
+      }
+    ],
+    "skills": "Foresting (Crafting), Tracking (Survival), Wood Gathering (Gathering)",
+    "competency": "base",
+    "wages": {
+      "novice": 21.84,
+      "base": 28.0,
+      "expert": 36.4,
+      "master": 47.6
+    },
+    "toolsA": "Hatchet, hunting knife, rope",
+    "toolsB": "Snares, field bag, whetstone",
+    "toolChoice": "a",
+    "wage": "N 21.84 / B 28 / E 36.4 / M 47.6 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 38,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

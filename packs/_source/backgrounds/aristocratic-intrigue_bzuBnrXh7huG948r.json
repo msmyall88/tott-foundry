@@ -1,0 +1,42 @@
+{
+  "_id": "bzuBnrXh7huG948r",
+  "_key": "!items!bzuBnrXh7huG948r",
+  "name": "Aristocratic Intrigue",
+  "type": "feature",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "aristocratic-intrigue",
+    "quickNotes": "When dealing with affluent nobles, you may innately know how affluent they are among other nobles.",
+    "description": "<p>When dealing with affluent nobles, you may innately know how affluent they are among other nobles. Usable a number of times per day equal to your Luck modifier, minimum of one.</p>",
+    "featureType": "background",
+    "category": "Aristocrat",
+    "durationText": "Permanent",
+    "activationMode": "limited",
+    "uses": {
+      "value": 1,
+      "max": "max(1, @luk)",
+      "per": "day"
+    },
+    "activation": {
+      "type": "special",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "eJgvnfsxV7bfSdvK",
+  "sort": 27,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

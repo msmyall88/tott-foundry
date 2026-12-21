@@ -1,0 +1,46 @@
+<section class="tab crafting {{tab.cssClass}}" data-group="primary" data-tab="crafting">
+  <fieldset class="materials-drop drop-zone">
+    <legend>{{localize "TOTT.Craft.Materials"}}</legend>
+    <p class="hint">{{localize "TOTT.Craft.MaterialsHint"}}</p>
+    <table class="material-table">
+      <thead><tr><th></th><th>{{localize "TYPES.Item.material"}}</th><th>{{localize "TOTT.Material.Category"}}</th><th data-tooltip="TOTT.Craft.PercentHint">%</th><th>{{localize "TOTT.Craft.Effects"}}</th><th></th></tr></thead>
+      <tbody>
+        {{#each materials}}
+        <tr>
+          <td><img class="cell-icon" src="{{img}}" alt=""></td>
+          <td><a data-action="materialOpen" data-uuid="{{uuid}}">{{name}}</a>{{#if data.magical}} <i class="fa-solid fa-wand-sparkles" data-tooltip="TOTT.Material.Magical"></i>{{/if}}</td>
+          <td>{{category}}</td>
+          <td><input type="number" name="system.materials.{{index}}.percent" value="{{percent}}" min="0" step="1"></td>
+          <td class="hint">{{effects}}</td>
+          <td>{{#if @root.editable}}<a data-action="arrayRemove" data-path="system.materials" data-index="{{index}}"><i class="fa-solid fa-trash"></i></a>{{/if}}</td>
+        </tr>
+        {{else}}<tr><td colspan="6" class="empty drop-hint">{{localize "TOTT.Craft.DropMaterial"}}</td></tr>{{/each}}
+      </tbody>
+      {{#if materials.length}}<tfoot><tr><td></td><td colspan="2">{{localize "TOTT.Craft.Total"}}</td><td class="{{#if (gt totalPercent 100)}}over{{/if}}">{{totalPercent}}%</td><td colspan="2" class="hint">{{#if (gt totalPercent 100)}}{{localize "TOTT.Craft.OverHint"}}{{/if}}</td></tr></tfoot>{{/if}}
+    </table>
+  </fieldset>
+
+  <fieldset>
+    <legend>{{localize "TOTT.Craft.Result"}}</legend>
+    {{#if craftInfo}}<p><span class="tag craft" style="border-color: {{craftInfo.color}}; color: {{craftInfo.color}}">{{craftInfo.label}}</span> <span class="hint">{{craftInfo.magicLabel}}{{#if craftInfo.dmgPerDie}} · +{{craftInfo.dmgPerDie}} {{localize "TOTT.Craft.PerDie"}}{{/if}}{{#if craftInfo.dmgSteps}} · {{tottSigned craftInfo.dmgSteps}} {{localize "TOTT.Craft.DieSteps"}}{{/if}}</span></p>{{/if}}
+    <table class="final-table">
+      <thead><tr><th></th><th>{{localize "TOTT.Craft.Base"}}</th><th>{{localize "TOTT.Craft.Final"}}</th></tr></thead>
+      <tbody>{{#each finalStats}}<tr><td>{{label}}</td><td>{{base}}</td><td class="{{#if (tottNe base final)}}changed{{/if}}">{{final}}{{#if units}} {{units}}{{/if}}</td></tr>{{/each}}</tbody>
+    </table>
+    {{#if finalDR}}<p><strong>{{localize "TOTT.Material.Resistances"}}:</strong> {{finalDR}}</p>{{/if}}
+    {{#if finalExtraDamage}}<p><strong>{{localize "TOTT.Material.ExtraDamage"}}:</strong> {{finalExtraDamage}}</p>{{/if}}
+  </fieldset>
+
+  <fieldset>
+    <legend>{{localize "TOTT.Craft.Project"}}</legend>
+    <div class="form-grid">
+      <div class="form-group"><label>{{localize "TOTT.Craft.DC"}}</label><input type="number" name="system.crafting.dc" value="{{source.crafting.dc}}" min="0"></div>
+      <div class="form-group"><label>{{localize "TOTT.Craft.Progress"}}</label><input type="number" name="system.crafting.progress" value="{{source.crafting.progress}}" min="0"> / {{source.crafting.dc}}</div>
+      <div class="form-group"><label>{{localize "TOTT.Craft.Skill"}}</label><input type="text" name="system.crafting.skill" value="{{source.crafting.skill}}" placeholder="Weapon Smithing"></div>
+      <div class="form-group"><label>{{localize "TOTT.Craft.Time"}}</label><input type="text" name="system.crafting.time" value="{{source.crafting.time}}"></div>
+      <div class="form-group wide"><label>{{localize "TOTT.Craft.Tools"}}</label><input type="text" name="system.crafting.tools" value="{{source.crafting.tools}}"></div>
+      <div class="form-group wide"><label>{{localize "TOTT.Item.Notes"}}</label><input type="text" name="system.crafting.notes" value="{{source.crafting.notes}}"></div>
+    </div>
+    <p class="hint">{{localize "TOTT.Craft.ProjectHint"}}</p>
+  </fieldset>
+</section>

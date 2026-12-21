@@ -1,0 +1,49 @@
+{
+  "_id": "fPMWh3m2BIAxsvy8",
+  "_key": "!items!fPMWh3m2BIAxsvy8",
+  "name": "Stonedebt Curse",
+  "type": "feature",
+  "img": "systems/tott/assets/conditions/cursed.webp",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "stonedebt-curse",
+    "quickNotes": "Currency you touch permanently turns to stone.",
+    "description": "<p><strong>Domains:</strong> Cessation, Clay, Crystal, Curses, Debt, Decay, Earth, Greed, Labor, Metal, Poverty, Scarcity, Stone, Tithes, Trade, Treasure, Wealth</p><h3>Positive</h3><p>Carry Weight increases by 10 lb.</p><h3>Negative</h3><p>Currency you touch permanently turns to stone. Precious gemstones you touch turn to dust. Metal Items you touch immediately rust.</p>",
+    "featureType": "curse",
+    "category": "Cessation, Clay, Crystal, Curses, Debt, Decay, Earth, Greed, Labor, Metal, Poverty, Scarcity, Stone, Tithes, Trade, Treasure, Wealth",
+    "positive": "Carry Weight increases by 10 lb.",
+    "negative": "Currency you touch permanently turns to stone. Precious gemstones you touch turn to dust. Metal Items you touch immediately rust.",
+    "durationText": "Permanent",
+    "modifiers": [
+      {
+        "label": "Stonedebt",
+        "target": "stat.carryMax",
+        "type": "bonus",
+        "value": "10",
+        "optional": false,
+        "enabled": true
+      }
+    ],
+    "activationMode": "passive",
+    "activation": {
+      "type": "none",
+      "cost": 0,
+      "trigger": ""
+    }
+  },
+  "effects": [],
+  "folder": "HLtYcOPXaIf1GCPN",
+  "sort": 29,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

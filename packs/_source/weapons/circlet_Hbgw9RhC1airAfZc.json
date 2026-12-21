@@ -3,16 +3,18 @@
   "_key": "!items!Hbgw9RhC1airAfZc",
   "name": "Circlet",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/tott/assets/equipment/mystic-focus.webp",
   "system": {
-    "description": "<p><em>Mystic Foci</em></p><p>Concentrate on an additional spell</p>",
     "source": "ToTT Players Guide",
     "identifier": "circlet",
+    "quickNotes": "Focus",
+    "description": "<p><em>Mystic Foci</em></p><p>Concentrate on an additional spell</p>",
     "quantity": 1,
     "weight": 1.5,
     "value": 470,
     "location": "carried",
     "craftLevel": "common",
+    "identified": true,
     "durability": 4,
     "hp": {
       "value": 8,
@@ -34,10 +36,14 @@
       "Focus"
     ],
     "notes": "Concentrate on an additional spell",
-    "acTarget": "gac"
+    "range": {
+      "normal": 0,
+      "long": 0,
+      "reach": 5
+    }
   },
   "effects": [],
-  "folder": "FSNVE7F1rCAcxfys",
+  "folder": "lnWkeSNqfXggfsYB",
   "sort": 48,
   "ownership": {
     "default": 0
@@ -46,7 +52,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

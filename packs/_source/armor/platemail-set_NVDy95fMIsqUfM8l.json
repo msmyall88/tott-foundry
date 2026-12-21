@@ -3,15 +3,17 @@
   "_key": "!items!NVDy95fMIsqUfM8l",
   "name": "Platemail Set",
   "type": "armor",
-  "img": "icons/svg/statue.svg",
+  "img": "systems/tott/assets/equipment/heavy-armor.webp",
   "system": {
-    "description": "",
     "source": "ToTT Players Guide",
     "identifier": "platemail-set",
+    "quickNotes": "Heavy Armor · AC 10.88, DP 4.16, CP 5.64",
+    "description": "<p>Heavy Armor set of 5 pieces.</p>",
     "quantity": 1,
     "weight": 53.5,
     "value": 4899,
     "location": "carried",
+    "identified": true,
     "hp": {
       "value": 530,
       "max": 530
@@ -27,7 +29,7 @@
     "cover": 0
   },
   "effects": [],
-  "folder": "iLv2YCZOJ3PFLXBt",
+  "folder": "8rT0oAER8oBLToMb",
   "sort": 22,
   "ownership": {
     "default": 0
@@ -36,7 +38,7 @@
   "_stats": {
     "coreVersion": "14",
     "systemId": "tott",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.2.0",
     "createdTime": 0,
     "modifiedTime": 0,
     "lastModifiedBy": "tottbuilder00000"

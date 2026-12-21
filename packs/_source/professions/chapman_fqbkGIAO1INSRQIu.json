@@ -1,0 +1,55 @@
+{
+  "_id": "fqbkGIAO1INSRQIu",
+  "_key": "!items!fqbkGIAO1INSRQIu",
+  "name": "Chapman",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "chapman",
+    "quickNotes": "Travels from place to place selling small goods and profiting from bargaining and local demand.",
+    "description": "<p>Travels from place to place selling small goods and profiting from bargaining and local demand.</p><p><strong>Attribute:</strong> Charisma · <strong>Skills:</strong> Merchanting (Mercantile), Haggling (Mercantile), Appraise (Mercantile)</p><p><strong>Wages:</strong> N 16.8 / B 24 / E 39.6 / M 64.8 IP/day</p><p><strong>Tools:</strong> A: Pack, scale, weights; B: Ledger, sample goods, coin purse</p>",
+    "attribute": "cha",
+    "subSkills": [
+      {
+        "category": "mercantile",
+        "name": "Merchanting"
+      },
+      {
+        "category": "mercantile",
+        "name": "Haggling"
+      },
+      {
+        "category": "mercantile",
+        "name": "Appraise"
+      }
+    ],
+    "skills": "Merchanting (Mercantile), Haggling (Mercantile), Appraise (Mercantile)",
+    "competency": "base",
+    "wages": {
+      "novice": 16.8,
+      "base": 24.0,
+      "expert": 39.6,
+      "master": 64.8
+    },
+    "toolsA": "Pack, scale, weights",
+    "toolsB": "Ledger, sample goods, coin purse",
+    "toolChoice": "a",
+    "wage": "N 16.8 / B 24 / E 39.6 / M 64.8 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 22,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

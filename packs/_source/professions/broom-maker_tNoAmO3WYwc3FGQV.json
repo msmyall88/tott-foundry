@@ -1,0 +1,55 @@
+{
+  "_id": "tNoAmO3WYwc3FGQV",
+  "_key": "!items!tNoAmO3WYwc3FGQV",
+  "name": "Broom Maker",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "broom-maker",
+    "quickNotes": "Binds twigs, straw, rushes, or broomcorn to handles to make household and stable brooms.",
+    "description": "<p>Binds twigs, straw, rushes, or broomcorn to handles to make household and stable brooms.</p><p><strong>Attribute:</strong> Dexterity · <strong>Skills:</strong> Wicker Work (Crafting), Wood Gathering (Gathering), Rope Making (Crafting)</p><p><strong>Wages:</strong> N 11.2 / B 16 / E 23.2 / M 32.8 IP/day</p><p><strong>Tools:</strong> A: Binding knife, hand drill, cord; B: Straw comb, trimming shears, handles</p>",
+    "attribute": "dex",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Wicker Work"
+      },
+      {
+        "category": "gathering",
+        "name": "Wood Gathering"
+      },
+      {
+        "category": "crafting",
+        "name": "Rope Making"
+      }
+    ],
+    "skills": "Wicker Work (Crafting), Wood Gathering (Gathering), Rope Making (Crafting)",
+    "competency": "base",
+    "wages": {
+      "novice": 11.2,
+      "base": 16.0,
+      "expert": 23.2,
+      "master": 32.8
+    },
+    "toolsA": "Binding knife, hand drill, cord",
+    "toolsB": "Straw comb, trimming shears, handles",
+    "toolChoice": "a",
+    "wage": "N 11.2 / B 16 / E 23.2 / M 32.8 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 16,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

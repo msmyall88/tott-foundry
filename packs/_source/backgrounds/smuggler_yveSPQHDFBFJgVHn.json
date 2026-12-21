@@ -1,0 +1,56 @@
+{
+  "_id": "yveSPQHDFBFJgVHn",
+  "_key": "!items!yveSPQHDFBFJgVHn",
+  "name": "Smuggler",
+  "type": "background",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "smuggler",
+    "quickNotes": "Everyday I’m Smuggling: When concealing cargo, goods, or items you may add a +1d4 bonus to skill checks made to h…",
+    "description": "<p>You made a living moving forbidden, taxed, stolen, or politically sensitive goods past guards and customs officials. Hidden routes, corrupt contacts, coded arrangements, and suspicious cargo became ordinary parts of your work.</p><p><strong>Skills:</strong> Smuggling (Covert), Customs (Mercantile), Navigation (Survival)</p><p><strong>Everyday I’m Smuggling:</strong> When concealing cargo, goods, or items you may add a +1d4 bonus to skill checks made to hide the items or avoid their detection. This is usable a number of times per day equal to your Wisdom modifier, minimum of one..</p><p><strong>Uses Attribute:</strong> Wisdom</p>",
+    "category": "Crime, Captivity & Law",
+    "subSkills": [
+      {
+        "category": "covert",
+        "name": "Smuggling"
+      },
+      {
+        "category": "mercantile",
+        "name": "Customs"
+      },
+      {
+        "category": "survival",
+        "name": "Navigation"
+      }
+    ],
+    "skillChoices": [],
+    "skills": "Smuggling (Covert), Customs (Mercantile), Navigation (Survival)",
+    "feature": "Everyday I’m Smuggling: When concealing cargo, goods, or items you may add a +1d4 bonus to skill checks made to hide the items or avoid their detection. This is usable a number of times per day equal to your Wisdom modifier, minimum of one..",
+    "attribute": "wis",
+    "grants": [
+      {
+        "uuid": "Compendium.tott.backgrounds.Item.VEU2m8SCkIVxJ2AB",
+        "name": "Everyday I’m Smuggling",
+        "level": 0,
+        "optional": false,
+        "replaces": ""
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "VUVRENQBj3wJQSBa",
+  "sort": 16,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

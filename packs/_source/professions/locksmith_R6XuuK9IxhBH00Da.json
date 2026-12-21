@@ -1,0 +1,55 @@
+{
+  "_id": "R6XuuK9IxhBH00Da",
+  "_key": "!items!R6XuuK9IxhBH00Da",
+  "name": "Locksmith",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "locksmith",
+    "quickNotes": "Makes, repairs, opens, and fits locks, keys, bolts, and secure mechanisms.",
+    "description": "<p>Makes, repairs, opens, and fits locks, keys, bolts, and secure mechanisms.</p><p><strong>Attribute:</strong> Dexterity · <strong>Skills:</strong> Locksmith (Crafting), Lockpicking (Covert), Tinkering (Crafting)</p><p><strong>Wages:</strong> N 33.75 / B 45 / E 74.25 / M 117 IP/day</p><p><strong>Tools:</strong> A: Lockpicks, key blanks, fine files; B: Pin vise, small hammer, warding tools</p>",
+    "attribute": "dex",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Locksmith"
+      },
+      {
+        "category": "covert",
+        "name": "Lockpicking"
+      },
+      {
+        "category": "crafting",
+        "name": "Tinkering"
+      }
+    ],
+    "skills": "Locksmith (Crafting), Lockpicking (Covert), Tinkering (Crafting)",
+    "competency": "base",
+    "wages": {
+      "novice": 33.75,
+      "base": 45.0,
+      "expert": 74.25,
+      "master": 117.0
+    },
+    "toolsA": "Lockpicks, key blanks, fine files",
+    "toolsB": "Pin vise, small hammer, warding tools",
+    "toolChoice": "a",
+    "wage": "N 33.75 / B 45 / E 74.25 / M 117 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 54,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

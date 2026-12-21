@@ -1,0 +1,55 @@
+{
+  "_id": "H6PF3bjdGfwEp5VT",
+  "_key": "!items!H6PF3bjdGfwEp5VT",
+  "name": "Beekeeper",
+  "type": "profession",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "source": "ToTT Players Guide",
+    "identifier": "beekeeper",
+    "quickNotes": "Keeps hives for honey, wax, pollination, and swarms and manages them through the seasons.",
+    "description": "<p>Keeps hives for honey, wax, pollination, and swarms and manages them through the seasons.</p><p><strong>Attribute:</strong> Wisdom · <strong>Skills:</strong> Beekeeping (Crafting), Bug Catching (Gathering), Entomology (Knowledge)</p><p><strong>Wages:</strong> N 14.04 / B 18 / E 23.4 / M 30.6 IP/day</p><p><strong>Tools:</strong> A: Bee veil, smoker, hive knife; B: Honey jars, wax scraper, swarm basket</p>",
+    "attribute": "wis",
+    "subSkills": [
+      {
+        "category": "crafting",
+        "name": "Beekeeping"
+      },
+      {
+        "category": "gathering",
+        "name": "Bug Catching"
+      },
+      {
+        "category": "knowledge",
+        "name": "Entomology"
+      }
+    ],
+    "skills": "Beekeeping (Crafting), Bug Catching (Gathering), Entomology (Knowledge)",
+    "competency": "base",
+    "wages": {
+      "novice": 14.04,
+      "base": 18.0,
+      "expert": 23.4,
+      "master": 30.6
+    },
+    "toolsA": "Bee veil, smoker, hive knife",
+    "toolsB": "Honey jars, wax scraper, swarm basket",
+    "toolChoice": "a",
+    "wage": "N 14.04 / B 18 / E 23.4 / M 30.6 IP/day"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 10,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.2.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}
