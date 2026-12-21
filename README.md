@@ -12,7 +12,7 @@ A game system for playing **Tomes of Tales & Treasures (ToTT)** in Foundry Virtu
 2. Paste this into **Manifest URL** at the bottom and click **Install**:
 
    ```
-   https://github.com/OWNER/REPO/releases/latest/download/system.json
+   https://github.com/msmyall88/tott-foundry/releases/latest/download/system.json
    ```
 
 3. Create a world with **Tomes of Tales & Treasures**.
@@ -25,7 +25,7 @@ The repository must be **public** for this to work: Foundry downloads the files 
 
 ### Manual install
 
-1. Download `tott.zip` from the latest release on the repository's **Releases** page.
+1. Download `tott.zip` from the [latest release](https://github.com/msmyall88/tott-foundry/releases/latest).
 2. Close Foundry. Create a folder named exactly `tott` in your Foundry **Data** folder's `systems` directory, and unzip the archive into it, so you end up with `Data/systems/tott/system.json`.
    - Windows: `%localappdata%/FoundryVTT/Data/systems/`
    - macOS: `~/Library/Application Support/FoundryVTT/Data/systems/`

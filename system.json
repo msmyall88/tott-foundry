@@ -357,8 +357,10 @@
       ]
     }
   ],
-  "url": "",
-  "manifest": "",
-  "download": "",
-  "license": ""
+  "url": "https://github.com/msmyall88/tott-foundry",
+  "manifest": "https://github.com/msmyall88/tott-foundry/releases/latest/download/system.json",
+  "download": "https://github.com/msmyall88/tott-foundry/releases/download/v0.2.0/tott.zip",
+  "license": "",
+  "bugs": "https://github.com/msmyall88/tott-foundry/issues",
+  "changelog": "https://github.com/msmyall88/tott-foundry/releases/tag/v0.2.0"
 }
