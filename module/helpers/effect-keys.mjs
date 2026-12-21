@@ -56,7 +56,8 @@ export function onRenderEffectConfig(app, html) {
     }
     root.append(list);
   }
-  root.querySelectorAll('input[name^="changes."][name$=".key"]').forEach(input => {
+  // v13 names the inputs "changes.N.key"; v14 may nest them ("system.changes.N.key").
+  root.querySelectorAll('input[name^="changes."][name$=".key"], input[name*=".changes."][name$=".key"]').forEach(input => {
     input.setAttribute("list", "tott-effect-keys");
     input.setAttribute("autocomplete", "off");
     input.placeholder ||= game.i18n.localize("TOTT.Effect.KeyHint");

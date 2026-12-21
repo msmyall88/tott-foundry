@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1
+- Declares compatibility with Foundry v13 as well as v14, so the system no longer shows "Compatibility Unknown" and is offered when creating a world on v13.
+- Active Effect key autocomplete works with both the v13 and v14 effect forms.
+- Releases include a manual-install zip with a `tott/` folder inside, to unzip straight into `Data/systems/`.
+
 ## 0.2.0
 
 ### Content

@@ -1,5 +1,6 @@
 # Builds the installable system whenever a GitHub release is published.
-# The release gets two files: system.json (the manifest URL Foundry installs from) and tott.zip.
+# The release gets system.json (the manifest URL Foundry installs from), tott.zip (what Foundry downloads)
+# and tott-v<version>-manual-install.zip (to unzip into Data/systems/ by hand).
 # Tag releases as v<version>, e.g. v0.2.0. The version in the package is taken from the tag.
 name: Release
 
@@ -29,7 +30,7 @@ jobs:
       - name: Package the system
         run: python3 tools/package.py --repo "${{ github.repository }}" --tag "${{ github.event.release.tag_name }}"
 
-      - name: Attach system.json and tott.zip to the release
+      - name: Attach system.json and the zips to the release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "${{ github.event.release.tag_name }}" dist/system.json dist/tott.zip --clobber
+        run: gh release upload "${{ github.event.release.tag_name }}" dist/system.json dist/tott.zip dist/tott-v*-manual-install.zip --clobber

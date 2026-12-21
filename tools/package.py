@@ -4,6 +4,7 @@
 Produces:
   dist/tott/                  the folder to copy into  <Foundry Data>/systems/
   dist/tott.zip               the same files, zipped with system.json at the archive root (manifest "download")
+  dist/tott-v<version>-manual-install.zip   the same files inside a "tott/" folder, to unzip into Data/systems/
   dist/system.json            copy of the manifest (host it next to the zip; this is the "manifest" URL)
 
 Only runtime files are included: JSON pack sources, build tools and repo files are left out.
@@ -79,9 +80,16 @@ text = json.dumps(manifest, indent=2, ensure_ascii=False) + "\n"
 zip_path = DIST / f"{sid}.zip"
 with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
     for f in sorted(target.rglob("*")):
-        z.write(f, f.relative_to(target).as_posix())   # system.json sits at the archive root
+        z.write(f, f.relative_to(target).as_posix())   # system.json at the archive root (Foundry's installer)
+
+# Manual install: everything inside a "tott/" folder, so it can be unzipped straight into Data/systems/.
+manual_path = DIST / f"{sid}-v{manifest['version']}-manual-install.zip"
+with zipfile.ZipFile(manual_path, "w", zipfile.ZIP_DEFLATED) as z:
+    for f in sorted(target.rglob("*")):
+        z.write(f, f.relative_to(DIST).as_posix())     # entries start with "tott/"
 
 files = sum(1 for f in target.rglob("*") if f.is_file())
-print(f"version {manifest['version']}\n{target}  ({files} files)\n{zip_path}  ({zip_path.stat().st_size // 1024} KiB)")
+print(f"version {manifest['version']} (compatibility {manifest['compatibility']})\n{target}  ({files} files)")
+for p in (zip_path, manual_path): print(f"{p}  ({p.stat().st_size // 1024} KiB)")
 if manifest.get("manifest"):
     print(f"manifest: {manifest['manifest']}\ndownload: {manifest['download']}")

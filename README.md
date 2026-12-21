@@ -2,7 +2,7 @@
 
 A game system for playing **Tomes of Tales & Treasures (ToTT)** in Foundry Virtual Tabletop **v14**. Its sheets, roll workflow and chat-card automation are modelled on the D&D 5e system for Foundry.
 
-> **Status: 0.2.0, not yet tested in a running Foundry world.** The system was built against the Foundry v14 API reference. Every script passes a syntax check, every template compiles and renders in a test harness, every compendium document passes a schema check, and the dice compiler, derived-stat maths and damage engine pass standalone tests. Expect a round of small fixes on first launch: check the browser console (F12) for errors and report them as issues.
+> **Status: 0.2.1, not yet tested in a running Foundry world.** The system was built against the Foundry v14 API reference (build 14.368) and declares support for Foundry **v13 and v14**; v13 uses the same APIs but is less certain. Every script passes a syntax check, every template compiles and renders in a test harness, every compendium document passes a schema check, and the dice compiler, derived-stat maths and damage engine pass standalone tests. Expect a round of small fixes on first launch: check the browser console (F12) for errors and report them as issues.
 
 ## Installation
 
@@ -25,12 +25,21 @@ The repository must be **public** for this to work: Foundry downloads the files 
 
 ### Manual install
 
-1. Download `tott.zip` from the [latest release](https://github.com/msmyall88/tott-foundry/releases/latest).
-2. Close Foundry. Create a folder named exactly `tott` in your Foundry **Data** folder's `systems` directory, and unzip the archive into it, so you end up with `Data/systems/tott/system.json`.
+1. Download `tott-v<version>-manual-install.zip` from the [latest release](https://github.com/msmyall88/tott-foundry/releases/latest).
+2. Close Foundry. Unzip the archive into your Foundry **Data** folder's `systems` directory. It contains a `tott` folder, so you end up with `Data/systems/tott/system.json`. The folder name must be exactly `tott`.
    - Windows: `%localappdata%/FoundryVTT/Data/systems/`
    - macOS: `~/Library/Application Support/FoundryVTT/Data/systems/`
    - Linux: `~/.local/share/FoundryVTT/Data/systems/`
+   - Hosted servers: upload the `tott` folder to `Data/systems/` with the host's file manager.
 3. Start Foundry and create a world with the system.
+
+If you already have a `tott` folder there, delete it first so no old files are left behind.
+
+### Troubleshooting
+
+- **"Compatibility Unknown" and the system is missing from *Create World*.** Your Foundry is older than the versions this system supports. Check the version number on Foundry's setup screen and use v13 or v14.
+- **The system does not appear at all.** Check that the path is exactly `Data/systems/tott/system.json`, not `Data/systems/tott/tott/system.json`.
+- **A sheet or button misbehaves.** Press F12, open the *Console* tab, and send the red error lines.
 
 ## What's included
 
