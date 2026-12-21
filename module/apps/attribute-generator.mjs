@@ -1,4 +1,5 @@
 import { getRuleset } from "../data/derived.mjs";
+import { applyTotTTheme } from "../helpers/theme.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -36,6 +37,11 @@ export default class AttributeGenerator extends HandlebarsApplicationMixin(Appli
   };
 
   static PARTS = { main: { template: "systems/tott/templates/apps/attribute-generator.hbs" } };
+
+  _onRender(context, options) {
+    super._onRender(context, options);
+    applyTotTTheme(this.element);
+  }
 
   async _prepareContext() {
     const C = CONFIG.TOTT;
@@ -109,7 +115,7 @@ export default class AttributeGenerator extends HandlebarsApplicationMixin(Appli
     await this.actor.update({ "system.generation.used": true, "system.generation.unlocked": false, "flags.tott.-=generationSets": null });
     ChatMessage.implementation.create({
       speaker: ChatMessage.implementation.getSpeaker({ actor: this.actor }),
-      content: `<div class="tott-card"><h3>${game.i18n.localize("TOTT.Generation.Title")} (${CONFIG.TOTT.rulesets[this.method]})</h3><p>${Object.entries({ ...set.attributes, ...set.compounds }).map(([k, v]) => `<strong>${k.toUpperCase()}</strong> ${v}`).join(", ")}</p></div>`
+      content: `<div class="tott-card themed theme-light"><h3>${game.i18n.localize("TOTT.Generation.Title")} (${CONFIG.TOTT.rulesets[this.method]})</h3><p>${Object.entries({ ...set.attributes, ...set.compounds }).map(([k, v]) => `<strong>${k.toUpperCase()}</strong> ${v}`).join(", ")}</p></div>`
     });
     this.close();
   }

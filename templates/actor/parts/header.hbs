@@ -4,6 +4,7 @@
     <div class="header-row name-row">
       <input class="actor-name" type="text" name="name" value="{{actor.name}}" placeholder="{{localize 'TOTT.Sheet.Name'}}" {{#unless editMode}}readonly{{/unless}}>
       <div class="header-controls">
+        {{> "systems/tott/templates/parts/edit-toggle.hbs"}}
         {{#if generation.visible}}
         <button type="button" class="generate-btn" data-action="generateAttributes" {{#if generation.disabled}}disabled{{/if}} data-tooltip="{{#if generation.disabled}}TOTT.Generation.Used{{else}}TOTT.Generation.Hint{{/if}}"><i class="fa-solid fa-dice"></i> {{localize "TOTT.Generation.Open"}}</button>
         {{#if isGM}}<label class="gen-reopen" data-tooltip="TOTT.Generation.ReopenHint"><input type="checkbox" name="system.generation.unlocked" {{checked generation.unlocked}}> {{localize "TOTT.Generation.Reopen"}}</label>{{/if}}

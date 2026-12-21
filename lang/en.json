@@ -692,7 +692,9 @@
       "Mount": "ToTT Mount Sheet",
       "NPC": "ToTT NPC Sheet",
       "Structure": "ToTT Structure Sheet",
-      "Name": "Name"
+      "Name": "Name",
+      "Edit": "Edit",
+      "Editing": "Editing"
     },
     "Skill": {
       "Add": "Add",

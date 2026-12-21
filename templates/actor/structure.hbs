@@ -1,8 +1,11 @@
 <section class="structure-body">
   <header class="sheet-header">
-    <img class="profile-img" src="{{actor.img}}" data-action="editImage" data-edit="img">
+    <img class="profile-img" src="{{actor.img}}" {{#if editable}}data-action="editImage" data-edit="img"{{/if}} alt="{{actor.name}}">
     <div class="header-main">
-      <input class="actor-name" type="text" name="name" value="{{actor.name}}">
+      <div class="header-row name-row">
+        <input class="actor-name" type="text" name="name" value="{{actor.name}}" placeholder="{{localize 'TOTT.Sheet.Name'}}" {{#unless editMode}}readonly{{/unless}}>
+        <div class="header-controls">{{> "systems/tott/templates/parts/edit-toggle.hbs"}}</div>
+      </div>
       <div class="header-row">
         <div class="form-group"><label>{{localize "TOTT.Structure.Type"}}</label><select name="system.structureType">{{selectOptions config.structureTypes selected=source.structureType}}</select></div>
         <div class="form-group"><label>HP</label><input type="number" name="system.hp.value" value="{{source.hp.value}}"> / <input type="number" name="system.hp.max" value="{{source.hp.max}}"></div>
@@ -31,12 +34,12 @@
   </div>
   {{#each (tottConfig "structureLists") as |def key|}}
   <div class="panel">
-    <h3>{{def.label}} <a data-action="arrayAdd" data-path="system.{{key}}" data-default='{{def.default}}'><i class="fa-solid fa-plus"></i></a></h3>
+    <h3>{{def.label}} {{#if @root.editMode}}<a data-action="arrayAdd" data-path="system.{{key}}" data-default='{{def.default}}'><i class="fa-solid fa-plus"></i></a>{{/if}}</h3>
     <table class="structure-table">
       {{#each (lookup @root.source key) as |row idx|}}
       <tr>{{#each def.fields as |f|}}<td><input type="{{#if (tottEq f.type 'number')}}number{{else if (tottEq f.type 'boolean')}}checkbox{{else}}text{{/if}}" name="system.{{key}}.{{idx}}.{{f.key}}" {{#if (tottEq f.type 'boolean')}}{{checked (lookup row f.key)}}{{else}}value="{{lookup row f.key}}"{{/if}} placeholder="{{f.label}}" data-tooltip="{{f.label}}"></td>{{/each}}
         {{#if row.uuid}}<td><a data-action="openLinked" data-uuid="{{row.uuid}}"><i class="fa-solid fa-up-right-from-square"></i></a></td>{{/if}}
-        <td><a data-action="arrayRemove" data-path="system.{{key}}" data-index="{{idx}}"><i class="fa-solid fa-trash"></i></a></td></tr>
+        {{#if @root.editMode}}<td><a data-action="arrayRemove" data-path="system.{{key}}" data-index="{{idx}}"><i class="fa-solid fa-trash"></i></a></td>{{/if}}</tr>
       {{/each}}
     </table>
   </div>

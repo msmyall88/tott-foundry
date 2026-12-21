@@ -1,9 +1,12 @@
 /**
  * Shared behaviour for every ToTT document sheet:
  *  • per-field saving — a changed input updates only its own data path (no whole-form validation failures);
- *  • an Edit Mode toggle in the window title bar;
+ *  • an Edit Mode toggle (rendered in each sheet's header by templates/parts/edit-toggle.hbs);
+ *  • the light (parchment) theme, whatever Foundry's interface theme is;
  *  • helpers for tooltips.
  */
+import { applyTotTTheme } from "../helpers/theme.mjs";
+
 const F = () => foundry.data.fields;
 
 /** Find the schema field for a document data path (handles array indices). */
@@ -144,30 +147,9 @@ export function TotTSheetMixin(Base) {
       }
     }
 
-    /** Add the Edit Mode toggle to the title bar. */
-    async _renderFrame(options) {
-      const frame = await super._renderFrame(options);
-      if (this.isEditable) {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "header-control icon fa-solid fa-lock tott-edit-toggle";
-        btn.dataset.action = "toggleEdit";
-        btn.dataset.tooltip = game.i18n.localize("TOTT.Sheet.EditMode");
-        btn.setAttribute("aria-label", game.i18n.localize("TOTT.Sheet.EditMode"));
-        const close = frame.querySelector('.window-header [data-action="close"]');
-        if (close) close.before(btn); else frame.querySelector(".window-header")?.append(btn);
-      }
-      return frame;
-    }
-
     _onRender(context, options) {
       super._onRender(context, options);
-      const btn = this.element.querySelector(".tott-edit-toggle");
-      if (btn) {
-        btn.classList.toggle("fa-lock", !this.isEditMode);
-        btn.classList.toggle("fa-lock-open", this.isEditMode);
-        btn.classList.toggle("active", this.isEditMode);
-      }
+      applyTotTTheme(this.element);
       this.element.classList.toggle("edit-mode", this.isEditMode);
       this.element.classList.toggle("play-mode", !this.isEditMode);
     }

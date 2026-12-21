@@ -213,7 +213,7 @@ async function checkTargets(message) {
   const lines = results.map(r => `<li class="outcome-${r.result}"><img src="${r.img}" width="24" height="24"/> <strong>${r.name}</strong>: ${r.label}${(!game.settings.get("tott", "hideAC") || game.user.isGM) ? ` <span class="target-ac">(AC ${r.ac})</span>` : ""}</li>`).join("");
   ChatMessage.implementation.create({
     speaker: message.speaker,
-    content: `<div class="tott-card tott-target-check"><h4>${game.i18n.localize("TOTT.Chat.TargetCheck")}</h4><ul class="tott-target-list">${lines}</ul></div>`,
+    content: `<div class="tott-card tott-target-check themed theme-light"><h4>${game.i18n.localize("TOTT.Chat.TargetCheck")}</h4><ul class="tott-target-list">${lines}</ul></div>`,
     whisper: game.settings.get("tott", "hideAC") ? ChatMessage.implementation.getWhisperRecipients("GM").map(u => u.id).concat(game.user.id) : []
   });
 }

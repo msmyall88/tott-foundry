@@ -1,7 +1,10 @@
 <header class="sheet-header item-header">
   <img class="profile-img" src="{{item.img}}" {{#if editable}}data-action="editImage" data-edit="img"{{/if}} alt="{{item.name}}">
   <div class="header-main">
-    <input class="item-name {{#if system.broken}}item-broken{{else if system.damaged}}item-damaged{{/if}}" type="text" name="name" value="{{item.name}}" style="{{nameStyle}}" placeholder="{{localize 'TOTT.Sheet.Name'}}" {{#unless editMode}}readonly{{/unless}}>
+    <div class="header-row name-row">
+      <input class="item-name {{#if system.broken}}item-broken{{else if system.damaged}}item-damaged{{/if}}" type="text" name="name" value="{{item.name}}" style="{{nameStyle}}" placeholder="{{localize 'TOTT.Sheet.Name'}}" {{#unless editMode}}readonly{{/unless}}>
+      <div class="header-controls">{{> "systems/tott/templates/parts/edit-toggle.hbs"}}</div>
+    </div>
     <div class="header-row">
       <span class="tag type">{{typeLabel}}</span>
       {{#if system.summary}}<span class="tag">{{system.summary}}</span>{{/if}}

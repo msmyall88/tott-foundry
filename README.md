@@ -2,7 +2,7 @@
 
 A game system for playing **Tomes of Tales & Treasures (ToTT)** in Foundry Virtual Tabletop **v14**. Its sheets, roll workflow and chat-card automation are modelled on the D&D 5e system for Foundry.
 
-> **Status: 0.2.1, not yet tested in a running Foundry world.** The system was built against the Foundry v14 API reference (build 14.368) and declares support for Foundry **v13 and v14**; v13 uses the same APIs but is less certain. Every script passes a syntax check, every template compiles and renders in a test harness, every compendium document passes a schema check, and the dice compiler, derived-stat maths and damage engine pass standalone tests. Expect a round of small fixes on first launch: check the browser console (F12) for errors and report them as issues.
+> **Status: 0.2.2, in early testing in a running Foundry world.** The system was built against the Foundry v14 API reference (build 14.368) and declares support for Foundry **v13 and v14**; v13 uses the same APIs but is less certain. Every script passes a syntax check, every template compiles and renders in a test harness, every compendium document passes a schema check, and the dice compiler, derived-stat maths and damage engine pass standalone tests. Expect a round of small fixes on first launch: check the browser console (F12) for errors and report them as issues.
 
 ## Installation
 
@@ -112,7 +112,7 @@ These are places where the rules were ambiguous or needed a mechanical interpret
 ## Releasing a new version
 
 1. Commit and push your changes.
-2. On GitHub, create a release with a tag of the form `v0.2.1` and publish it.
+2. On GitHub, create a release with a tag of the form `v0.2.2` and publish it.
 3. The **Release** workflow compiles the packs, sets the version from the tag, fills in the manifest and download URLs, and attaches `system.json` and `tott.zip` to the release. Foundry then offers the update.
 
 ## Building from source

@@ -1,4 +1,5 @@
 import { buildFormula } from "../dice/rolls.mjs";
+import { applyTotTTheme } from "../helpers/theme.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -95,6 +96,7 @@ export default class RollDialog extends HandlebarsApplicationMixin(ApplicationV2
 
   _onRender(context, options) {
     super._onRender?.(context, options);
+    applyTotTTheme(this.element);
     const update = () => {
       this.#readForm();
       const el = this.element.querySelector(".formula-preview");

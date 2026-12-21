@@ -1,3 +1,4 @@
+import { applyTotTTheme } from "../helpers/theme.mjs";
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 /**
@@ -258,6 +259,7 @@ export default class CompendiumBrowser extends HandlebarsApplicationMixin(Applic
   /** Make result rows draggable onto sheets. */
   _onRender(context, options) {
     super._onRender(context, options);
+    applyTotTTheme(this.element);
     this.element.querySelectorAll(".result[data-uuid]").forEach(row => {
       row.setAttribute("draggable", "true");
       row.addEventListener("dragstart", ev => {

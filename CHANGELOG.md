@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.2
+- The Edit button is back on the character sheet. Every sheet (character, NPC, mount, item, structure) now has the same Edit button next to its name, in place of the title-bar lock that did not show.
+- Headings use one colour and font everywhere: panel titles, sub-headings, fieldset titles, item-table titles, skill names, tabs and chat-card titles.
+- ToTT windows and chat cards keep their parchment colours when Foundry's interface uses its dark theme.
+- The structure sheet follows edit mode: the name and the add / remove buttons of its lists are locked in play mode.
+
 ## 0.2.1
 - Declares compatibility with Foundry v13 as well as v14, so the system no longer shows "Compatibility Unknown" and is offered when creating a world on v13.
 - Active Effect key autocomplete works with both the v13 and v14 effect forms.

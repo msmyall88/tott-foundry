@@ -743,7 +743,7 @@ export default class TotTItem extends Item {
     if (s.stance && s.school === "stance") await actor.toggleStatusEffect("stance", { active: true });
     const extraDamage = mode === "enhanced" ? s.enhancedDamage : "";
     const effectText = mode === "none" ? s.noStaminaEffect : "";
-    if (effectText) ChatMessage.implementation.create({ speaker: ChatMessage.implementation.getSpeaker({ actor }), content: `<div class="tott-card"><p><strong>${this.name}</strong>: ${effectText}</p></div>` });
+    if (effectText) ChatMessage.implementation.create({ speaker: ChatMessage.implementation.getSpeaker({ actor }), content: `<div class="tott-card themed theme-light"><p><strong>${this.name}</strong>: ${effectText}</p></div>` });
     // Weapon maneuvers attack with the first equipped weapon.
     if (s.usesWeapon && s.resolution === "attack") {
       const weapon = actor.items.find(i => i.type === "weapon" && i.system.location === "equipped" && (!s.weaponRequirement.length || s.weaponRequirement.includes(i.system.category)));
