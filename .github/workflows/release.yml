@@ -1,6 +1,6 @@
 # Builds the installable system whenever a GitHub release is published.
-# The release gets system.json (the manifest URL Foundry installs from), tott.zip (what Foundry downloads)
-# and tott-v<version>-manual-install.zip (to unzip into Data/systems/ by hand).
+# The release gets system.json (the manifest URL Foundry installs from, public repositories only),
+# tott.zip (what Foundry downloads) and tott-v<version>-manual-install.zip (to unzip into Data/systems/ by hand).
 # Tag releases as v<version>, e.g. v0.2.0. The version in the package is taken from the tag.
 name: Release
 
@@ -27,8 +27,15 @@ jobs:
       - name: Compile compendium packs
         run: npm run build:packs
 
+      # A private repository cannot serve a manifest to Foundry (it downloads without signing in),
+      # so its builds leave the manifest and download URLs out and are installed with the manual zip.
       - name: Package the system
-        run: python3 tools/package.py --repo "${{ github.repository }}" --tag "${{ github.event.release.tag_name }}"
+        env:
+          REPO_PRIVATE: ${{ github.event.repository.private }}
+        run: |
+          extra=""
+          if [ "$REPO_PRIVATE" = "true" ]; then extra="--private"; fi
+          python3 tools/package.py --repo "${{ github.repository }}" --tag "${{ github.event.release.tag_name }}" $extra
 
       - name: Attach system.json and the zips to the release
         env:

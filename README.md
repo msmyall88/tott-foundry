@@ -2,41 +2,41 @@
 
 A game system for playing **Tomes of Tales & Treasures (ToTT)** in Foundry Virtual Tabletop **v14**. Its sheets, roll workflow and chat-card automation are modelled on the D&D 5e system for Foundry.
 
-> **Status: 0.2.2, in early testing in a running Foundry world.** The system was built against the Foundry v14 API reference (build 14.368) and declares support for Foundry **v13 and v14**; v13 uses the same APIs but is less certain. Every script passes a syntax check, every template compiles and renders in a test harness, every compendium document passes a schema check, and the dice compiler, derived-stat maths and damage engine pass standalone tests. Expect a round of small fixes on first launch: check the browser console (F12) for errors and report them as issues.
+> **Status: 0.2.3, in early testing in a running Foundry world.** The system was built against the Foundry v14 API reference (build 14.368) and declares support for Foundry **v13 and v14**; v13 uses the same APIs but is less certain. Every script passes a syntax check, every template compiles and renders in a test harness, every compendium document passes a schema check, and the dice compiler, derived-stat maths and damage engine pass standalone tests. Expect a round of small fixes on first launch: check the browser console (F12) for errors and report them as issues.
 
 ## Installation
 
-### From the manifest URL (recommended)
+This repository is **private**, so install and update the system with the **manual-install zip**.
 
-1. In Foundry's setup screen, open **Game Systems → Install System**.
-2. Paste this into **Manifest URL** at the bottom and click **Install**:
+Foundry's *Install System → Manifest URL* box cannot use this repository while it is private. Foundry downloads without signing in to GitHub, GitHub answers "404 Not Found", and Foundry reports **"No system manifest found"**. For the same reason the system's `system.json` has no manifest or download URL, so Foundry does not try to check GitHub for updates.
 
-   ```
-   https://github.com/msmyall88/tott-foundry/releases/latest/download/system.json
-   ```
+### Install or update by hand
 
-3. Create a world with **Tomes of Tales & Treasures**.
-4. In the world, open **Settings → System Settings** and pick the **Campaign Ruleset**.
-5. Open the **ToTT System Guide** journal in the *ToTT Rules Reference* compendium.
-
-Foundry checks the same URL for updates, so new releases show up under *Update* on the Game Systems tab.
-
-The repository must be **public** for this to work: Foundry downloads the files without signing in to GitHub.
-
-### Manual install
-
-1. Download `tott-v<version>-manual-install.zip` from the [latest release](https://github.com/msmyall88/tott-foundry/releases/latest).
-2. Close Foundry. Unzip the archive into your Foundry **Data** folder's `systems` directory. It contains a `tott` folder, so you end up with `Data/systems/tott/system.json`. The folder name must be exactly `tott`.
+1. Get the newest `tott-v<version>-manual-install.zip`: from this repository's **Releases** page (signed in to GitHub with access to the repository), or from whoever looks after the system for your group.
+2. Close Foundry, or stop your server.
+3. If there is already a `tott` folder in `Data/systems/`, delete it, so no old files are left behind. Your worlds, with their actors, items and journals, are stored in `Data/worlds/` and are kept. Edits made directly inside the system's own compendiums are replaced, so copy anything you changed there into a world compendium first.
+4. Unzip the archive into your Foundry **Data** folder's `systems` directory. It contains a `tott` folder, so you end up with `Data/systems/tott/system.json`. The folder name must be exactly `tott`.
    - Windows: `%localappdata%/FoundryVTT/Data/systems/`
    - macOS: `~/Library/Application Support/FoundryVTT/Data/systems/`
    - Linux: `~/.local/share/FoundryVTT/Data/systems/`
-   - Hosted servers: upload the `tott` folder to `Data/systems/` with the host's file manager.
-3. Start Foundry and create a world with the system.
+   - Hosted servers (The Forge, Molten and others): upload the `tott` folder to `Data/systems/` with the host's file manager, or use the host's "install from zip" option if it has one.
+5. Start Foundry. For a new install, create a world with **Tomes of Tales & Treasures**, then in the world open **Settings → System Settings**, pick the **Campaign Ruleset**, and read the **ToTT System Guide** journal in the *ToTT Rules Reference* compendium.
 
-If you already have a `tott` folder there, delete it first so no old files are left behind.
+The Game Systems tab shows the installed version, so you can check the update worked.
+
+### If the repository is made public
+
+Installing from a link only works when the repository is public (anyone can then see and download the system, including the compendium text). Once it is public and a release has been published (see [Releasing a new version](#releasing-a-new-version)), paste this into **Manifest URL**:
+
+```
+https://github.com/msmyall88/tott-foundry/releases/latest/download/system.json
+```
+
+Releases built from a public repository carry that manifest URL, so Foundry then offers updates on the Game Systems tab.
 
 ### Troubleshooting
 
+- **"No system manifest found" when installing from the manifest URL.** The repository is private or has no published release. Use the manual-install zip as described above.
 - **"Compatibility Unknown" and the system is missing from *Create World*.** Your Foundry is older than the versions this system supports. Check the version number on Foundry's setup screen and use v13 or v14.
 - **The system does not appear at all.** Check that the path is exactly `Data/systems/tott/system.json`, not `Data/systems/tott/tott/system.json`.
 - **A sheet or button misbehaves.** Press F12, open the *Console* tab, and send the red error lines.
@@ -111,9 +111,11 @@ These are places where the rules were ambiguous or needed a mechanical interpret
 
 ## Releasing a new version
 
-1. Commit and push your changes.
-2. On GitHub, create a release with a tag of the form `v0.2.2` and publish it.
-3. The **Release** workflow compiles the packs, sets the version from the tag, fills in the manifest and download URLs, and attaches `system.json` and `tott.zip` to the release. Foundry then offers the update.
+1. Commit and push your changes, with the new version in `system.json`, `package.json` and `CHANGELOG.md`.
+2. On GitHub, open **Releases → Draft a new release**, create a tag of the form `v0.2.3` on `main`, and click **Publish release**. Do not tick *Set as a pre-release*.
+3. The **Release** workflow compiles the packs, sets the version from the tag and attaches `tott-v<version>-manual-install.zip`, `tott.zip` and `system.json` to the release about a minute later.
+   - Private repository: the build has no manifest or download URL. Members download the manual-install zip from the release.
+   - Public repository: the build carries the manifest and download URLs, and Foundry offers the update by itself.
 
 ## Building from source
 

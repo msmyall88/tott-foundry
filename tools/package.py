@@ -10,9 +10,12 @@ Produces:
 Only runtime files are included: JSON pack sources, build tools and repo files are left out.
 
 Usage:
-  python3 tools/package.py                                  local build, manifest URLs as they are in system.json
+  python3 tools/package.py                                  local build, system.json as it is in the repository
   python3 tools/package.py --repo OWNER/REPO --tag v0.2.0   release build: version, url, manifest and download
                                                             are filled in for a GitHub release of that tag
+  ... --private                                             release build of a private repository: no manifest or
+                                                            download URL, since Foundry cannot fetch them (it does
+                                                            not sign in to GitHub); install with the manual zip
 Rebuild the packs first (npm run build:packs) if you edited packs/_source.
 """
 import argparse, json, shutil, sys, zipfile
@@ -24,6 +27,7 @@ DIST = ROOT / "dist"
 ap = argparse.ArgumentParser()
 ap.add_argument("--repo", help="GitHub OWNER/REPO the release is published from")
 ap.add_argument("--tag", help="release tag, e.g. v0.2.0 (the version is taken from it)")
+ap.add_argument("--private", action="store_true", help="the repository is private: leave out the manifest and download URLs")
 args = ap.parse_args()
 
 manifest = json.loads((ROOT / "system.json").read_text(encoding="utf-8"))
@@ -39,6 +43,11 @@ if args.repo and args.tag:
         "bugs": f"{base}/issues",
         "changelog": f"{base}/releases/tag/{args.tag}"
     })
+    if args.private:
+        # Foundry fetches manifests without signing in, so private-repository URLs always fail
+        # ("No system manifest found"). Without them Foundry treats the system as manually updated.
+        manifest.pop("manifest", None)
+        manifest.pop("download", None)
 elif args.repo or args.tag:
     sys.exit("--repo and --tag must be given together")
 
@@ -93,3 +102,5 @@ print(f"version {manifest['version']} (compatibility {manifest['compatibility']}
 for p in (zip_path, manual_path): print(f"{p}  ({p.stat().st_size // 1024} KiB)")
 if manifest.get("manifest"):
     print(f"manifest: {manifest['manifest']}\ndownload: {manifest['download']}")
+else:
+    print("no manifest URL: install and update with the manual-install zip")

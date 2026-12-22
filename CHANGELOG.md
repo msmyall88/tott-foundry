@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.3
+- `system.json` no longer names a manifest or download URL. The repository is private, so Foundry could not fetch them and reported "No system manifest found". Install and update with the manual-install zip.
+- Releases built from a private repository leave those URLs out; releases built after the repository is made public put them back, so Foundry can install and update from the link.
+- README: installation rewritten around the manual-install zip, with update steps and troubleshooting for "No system manifest found".
+
 ## 0.2.2
 - The Edit button is back on the character sheet. Every sheet (character, NPC, mount, item, structure) now has the same Edit button next to its name, in place of the title-bar lock that did not show.
 - Headings use one colour and font everywhere: panel titles, sub-headings, fieldset titles, item-table titles, skill names, tabs and chat-card titles.
