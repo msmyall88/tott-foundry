@@ -35,7 +35,9 @@
     "toolsA": "Yoke, buckets, rope",
     "toolsB": "Handcart, waterskins, ladle",
     "toolChoice": "a",
-    "wage": "N 9.6 / B 12 / E 15 / M 18 IP/day"
+    "wage": "N 9.6 / B 12 / E 15 / M 18 IP/day",
+    "category": "athletics",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

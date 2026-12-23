@@ -35,7 +35,9 @@
     "toolsA": "Weapon, armor-care kit, whetstone",
     "toolsB": "Bedroll, rope, contract papers",
     "toolChoice": "a",
-    "wage": "N 39 / B 60 / E 102 / M 168 IP/day"
+    "wage": "N 39 / B 60 / E 102 / M 168 IP/day",
+    "category": "combat",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

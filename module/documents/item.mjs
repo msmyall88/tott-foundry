@@ -63,6 +63,8 @@ export default class TotTItem extends Item {
     if (this.system.grants?.length) await this.actor.applyGrants(this, { maxLevel: level });
     if (this.type === "race") await this.#applyEthnicityGrants();
     if (this.type === "class" && !this.system.hpRolls.length && this.system.levels > 0) await this.#rollMissingHP();
+    // The Character Creator grants every source's sub-skills together in its Skills step (duplicates, choices).
+    if (options.tottCreator) return;
     await this.#grantSubSkills();
   }
 

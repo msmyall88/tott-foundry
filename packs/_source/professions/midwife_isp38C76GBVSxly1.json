@@ -35,7 +35,9 @@
     "toolsA": "Clean linens, birthing cord, wash basin",
     "toolsB": "Medicinal herbs, lancet, swaddling kit",
     "toolChoice": "a",
-    "wage": "N 16.24 / B 28 / E 53.2 / M 95.2 IP/day"
+    "wage": "N 16.24 / B 28 / E 53.2 / M 95.2 IP/day",
+    "category": "assist",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

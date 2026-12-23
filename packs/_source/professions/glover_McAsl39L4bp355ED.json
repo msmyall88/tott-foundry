@@ -35,7 +35,9 @@
     "toolsA": "Leather shears, fine needles, patterns",
     "toolsB": "Awl, waxed thread, stretching form",
     "toolChoice": "a",
-    "wage": "N 18.2 / B 26 / E 37.7 / M 53.3 IP/day"
+    "wage": "N 18.2 / B 26 / E 37.7 / M 53.3 IP/day",
+    "category": "crafting",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

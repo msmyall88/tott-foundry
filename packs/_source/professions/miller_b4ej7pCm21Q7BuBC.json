@@ -35,7 +35,9 @@
     "toolsA": "Grain scoop, hand sieve, toll measure",
     "toolsB": "Millstone tools, grease pot, adjustment wedges",
     "toolChoice": "a",
-    "wage": "N 23.04 / B 32 / E 49.6 / M 73.6 IP/day"
+    "wage": "N 23.04 / B 32 / E 49.6 / M 73.6 IP/day",
+    "category": "crafting",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

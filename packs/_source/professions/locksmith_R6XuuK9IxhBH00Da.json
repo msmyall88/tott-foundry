@@ -35,7 +35,9 @@
     "toolsA": "Lockpicks, key blanks, fine files",
     "toolsB": "Pin vise, small hammer, warding tools",
     "toolChoice": "a",
-    "wage": "N 33.75 / B 45 / E 74.25 / M 117 IP/day"
+    "wage": "N 33.75 / B 45 / E 74.25 / M 117 IP/day",
+    "category": "crafting",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

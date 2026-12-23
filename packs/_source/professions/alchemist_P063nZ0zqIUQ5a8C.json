@@ -35,7 +35,9 @@
     "toolsA": "Alembic, crucible, mortar & pestle",
     "toolsB": "Balance scale, reagent vials, furnace tools",
     "toolChoice": "a",
-    "wage": "N 38.25 / B 85 / E 170 / M 340 IP/day"
+    "wage": "N 38.25 / B 85 / E 170 / M 340 IP/day",
+    "category": "crafting",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

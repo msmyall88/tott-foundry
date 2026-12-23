@@ -35,7 +35,9 @@
     "toolsA": "Fine tools, calipers, rune chisels",
     "toolsB": "Arcane focus, wire, reagent case",
     "toolChoice": "a",
-    "wage": "N 40.5 / B 90 / E 180 / M 360 IP/day"
+    "wage": "N 40.5 / B 90 / E 180 / M 360 IP/day",
+    "category": "crafting",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

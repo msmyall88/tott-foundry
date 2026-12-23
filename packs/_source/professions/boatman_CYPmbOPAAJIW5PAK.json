@@ -35,7 +35,9 @@
     "toolsA": "Oars, boat hook, mooring rope",
     "toolsB": "Sounding line, repair mallet, lantern",
     "toolChoice": "a",
-    "wage": "N 12.6 / B 18 / E 27.9 / M 43.2 IP/day"
+    "wage": "N 12.6 / B 18 / E 27.9 / M 43.2 IP/day",
+    "category": "personal",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

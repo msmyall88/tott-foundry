@@ -35,7 +35,9 @@
     "toolsA": "Marlinspike, rope, sailor's knife",
     "toolsB": "Belaying pin, lantern, sounding line",
     "toolChoice": "a",
-    "wage": "N 18.2 / B 26 / E 40.3 / M 62.4 IP/day"
+    "wage": "N 18.2 / B 26 / E 40.3 / M 62.4 IP/day",
+    "category": "personal",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

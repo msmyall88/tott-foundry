@@ -106,10 +106,12 @@ export class TotTActorSheet extends TotTSheetMixin(HandlebarsApplicationMixin(Ac
 
     /* Generation button: visible to GM and owner; the owner may use it once (a GM can reopen it). */
     const gen = sys.generation ?? { used: false, unlocked: false };
+    // Shown until the character is finished in the creator; after that it is hidden unless a GM ticks Reopen.
+    const finished = !!sys.details?.finalized;
     context.generation = {
-      visible: isChar && (game.user.isGM || actor.isOwner),
-      // Players may come back to the creator until they press Finish; a GM can reopen it.
-      disabled: !game.user.isGM && !!sys.details?.finalized && !gen.unlocked,
+      visible: isChar && (game.user.isGM || actor.isOwner) && (!finished || gen.unlocked),
+      showReopen: isChar && game.user.isGM && finished,
+      disabled: false,
       used: gen.used, unlocked: gen.unlocked
     };
 
@@ -399,8 +401,9 @@ export class TotTActorSheet extends TotTSheetMixin(HandlebarsApplicationMixin(Ac
     const materials = by("material").sort(sortName).map(row);
     context.weapons = weapons;
     context.armor = armor;
-    context.weaponTable = this.#table("weapon", L("TOTT.Combat.Weapons"), weapons, { weapon: true });
-    context.armorTable = this.#table("armor", L("TOTT.Combat.Armor"), armor);
+    // The Combat tab shows only what is equipped; the Inventory tab lists everything.
+    context.weaponTable = this.#table("weapon", L("TOTT.Combat.Weapons"), weapons.filter(r => r.equipped), { weapon: true, emptyText: L("TOTT.Combat.NoneEquipped") });
+    context.armorTable = this.#table("armor", L("TOTT.Combat.Armor"), armor.filter(r => r.equipped), { emptyText: L("TOTT.Combat.NoneEquipped") });
     context.inventory = [
       this.#table("weapon", L("TYPES.Item.weapon"), weapons),
       this.#table("armor", L("TYPES.Item.armor"), armor),
@@ -870,7 +873,7 @@ export class TotTActorSheet extends TotTSheetMixin(HandlebarsApplicationMixin(Ac
 
   static async #onGenerateAttributes() {
     const gen = this.actor.system.generation;
-    if (!game.user.isGM && this.actor.system.details.finalized && !gen?.unlocked) return ui.notifications.warn(L("TOTT.Creator.Used"));
+    if (this.actor.system.details.finalized && !gen?.unlocked) return ui.notifications.warn(L("TOTT.Creator.Used"));
     const { default: CharacterCreator } = await import("../apps/character-creator.mjs");
     const app = foundry.applications.instances.get(`tott-creator-${this.actor.id}`) ?? new CharacterCreator({ actor: this.actor });
     return app.render({ force: true });
@@ -951,7 +954,7 @@ export class TotTCharacterSheet extends TotTActorSheet {
     { id: "combat", icon: "fa-solid fa-shield-halved", label: "TOTT.Tab.Combat" },
     { id: "skills", icon: "fa-solid fa-list-check", label: "TOTT.Tab.Skills" },
     { id: "powers", icon: "fa-solid fa-wand-sparkles", label: "TOTT.Tab.Powers" },
-    { id: "equipment", icon: "fa-solid fa-sack", label: "TOTT.Tab.Equipment" },
+    { id: "equipment", icon: "fa-solid fa-sack", label: "TOTT.Tab.Inventory" },
     { id: "character", icon: "fa-solid fa-id-card", label: "TOTT.Tab.Character" },
     { id: "roleplay", icon: "fa-solid fa-masks-theater", label: "TOTT.Tab.Roleplay" },
     { id: "advancement", icon: "fa-solid fa-arrow-trend-up", label: "TOTT.Tab.Advancement" },

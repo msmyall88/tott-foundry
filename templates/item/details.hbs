@@ -173,6 +173,8 @@
   <div class="form-group"><label data-tooltip="TOTT.Profession.AttributeHint">{{localize "TOTT.Profession.Attribute"}}</label><select name="system.attribute">{{selectOptions primaryAttributes selected=source.attribute}}</select></div>
   <div class="form-group"><label>{{localize "TOTT.Profession.Competency"}}</label><select name="system.competency">{{selectOptions competencies selected=source.competency}}</select></div>
   <div class="form-group"><label data-tooltip="TOTT.Profession.PrimaryHint">{{localize "TOTT.Profession.Primary"}}</label><input type="checkbox" name="system.primary" {{checked source.primary}}></div>
+  <div class="form-group"><label data-tooltip="TOTT.Profession.CategoryHint">{{localize "TOTT.Profession.Category"}}</label><select name="system.category"><option value=""></option>{{selectOptions config.skillCategories selected=source.category}}</select></div>
+  <div class="form-group"><label data-tooltip="TOTT.Profession.SexHint">{{localize "TOTT.Profession.Sex"}}</label><select name="system.sex"><option value="">{{localize "TOTT.Profession.AnySex"}}</option>{{selectOptions config.sexes selected=source.sex}}</select></div>
   {{#if wageDice}}<div class="form-group"><label>{{localize "TOTT.Profession.WageDice"}}</label><span class="value">{{wageDice}}d2</span></div>{{/if}}
 </div>
 <fieldset><legend>{{localize "TOTT.Profession.Wages"}}</legend>
@@ -339,6 +341,20 @@
       <td><a data-action="arrayRemove" data-path="system.requirements.list" data-index="{{index}}"><i class="fa-solid fa-trash"></i></a></td>
     </tr>
     {{else}}<tr><td class="hint">{{localize "TOTT.Feature.RequirementsHint"}}</td></tr>{{/each}}
+  </table>
+</fieldset>
+<fieldset><legend data-tooltip="TOTT.Feature.LearnsHint">{{localize "TOTT.Feature.Learns"}} {{#if editable}}<a data-action="arrayAdd" data-path="system.learns" data-default='{"kind":"spell","count":"1","minLevel":0,"maxLevel":10,"filter":"","note":""}' data-tooltip="TOTT.Feature.AddLearns"><i class="fa-solid fa-plus"></i></a>{{/if}}</legend>
+  <table class="requirement-table learns-table">
+    {{#if source.learns.length}}<tr><th>{{localize "TOTT.Feature.LearnKind"}}</th><th>{{localize "TOTT.Feature.LearnCount"}}</th><th>{{localize "TOTT.Feature.LearnLevels"}}</th><th>{{localize "TOTT.Feature.LearnFilter"}}</th><th></th></tr>{{/if}}
+    {{#each source.learns}}
+    <tr>
+      <td><select name="system.learns.{{@index}}.kind">{{selectOptions @root.config.learnKinds selected=kind}}</select></td>
+      <td><input type="text" name="system.learns.{{@index}}.count" value="{{count}}" placeholder="1 / @dis"></td>
+      <td><input type="number" name="system.learns.{{@index}}.minLevel" value="{{minLevel}}" min="0"> – <input type="number" name="system.learns.{{@index}}.maxLevel" value="{{maxLevel}}" min="0"></td>
+      <td><input type="text" name="system.learns.{{@index}}.filter" value="{{filter}}" placeholder="fire, water / faith"></td>
+      <td><a data-action="arrayRemove" data-path="system.learns" data-index="{{@index}}"><i class="fa-solid fa-trash"></i></a></td>
+    </tr>
+    {{else}}<tr><td class="hint">{{localize "TOTT.Feature.LearnsNone"}}</td></tr>{{/each}}
   </table>
 </fieldset>
 {{#if system.showActivation}}

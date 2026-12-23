@@ -35,7 +35,9 @@
     "toolsA": "Broom, bucket, cloths",
     "toolsB": "Soap, brush, laundry tub",
     "toolChoice": "a",
-    "wage": "N 6 / B 8 / E 10.4 / M 13.2 IP/day"
+    "wage": "N 6 / B 8 / E 10.4 / M 13.2 IP/day",
+    "category": "personal",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

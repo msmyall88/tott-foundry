@@ -35,7 +35,9 @@
     "toolsA": "Bandages, linens, wash basin",
     "toolsB": "Herb pouch, needles, splints",
     "toolChoice": "a",
-    "wage": "N 13.5 / B 18 / E 23.4 / M 29.7 IP/day"
+    "wage": "N 13.5 / B 18 / E 23.4 / M 29.7 IP/day",
+    "category": "assist",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

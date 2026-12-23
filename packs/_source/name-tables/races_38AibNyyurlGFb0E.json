@@ -1,0 +1,20 @@
+{
+  "_id": "38AibNyyurlGFb0E",
+  "_key": "!folders!38AibNyyurlGFb0E",
+  "name": "Races",
+  "type": "RollTable",
+  "folder": null,
+  "sorting": "a",
+  "sort": 100,
+  "color": "#7a1f1f",
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.3.1",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

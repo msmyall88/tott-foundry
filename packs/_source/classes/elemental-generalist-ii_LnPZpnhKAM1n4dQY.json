@@ -29,7 +29,17 @@
       "type": "none",
       "cost": 0,
       "trigger": ""
-    }
+    },
+    "learns": [
+      {
+        "kind": "spell",
+        "count": "6",
+        "minLevel": 4,
+        "maxLevel": 6,
+        "filter": "fire, water, earth, ice, wind, lightning",
+        "note": "Gain another Spell from each elemental Domain, using 4th-, 5th-, and 6th-Level"
+      }
+    ]
   },
   "effects": [],
   "folder": "w9I9FA3CDK7hATrS",

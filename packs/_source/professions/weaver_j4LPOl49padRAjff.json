@@ -35,7 +35,9 @@
     "toolsA": "Loom, shuttle, heddle hook",
     "toolsB": "Spindle, bobbins, cloth shears",
     "toolChoice": "a",
-    "wage": "N 17.5 / B 25 / E 36.25 / M 51.25 IP/day"
+    "wage": "N 17.5 / B 25 / E 36.25 / M 51.25 IP/day",
+    "category": "crafting",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

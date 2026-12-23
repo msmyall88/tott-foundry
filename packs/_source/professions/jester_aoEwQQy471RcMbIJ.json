@@ -35,7 +35,9 @@
     "toolsA": "Costume, props, instrument",
     "toolsB": "Make-up kit, travel case, collection bowl",
     "toolChoice": "a",
-    "wage": "N 19.5 / B 30 / E 51 / M 84 IP/day"
+    "wage": "N 19.5 / B 30 / E 51 / M 84 IP/day",
+    "category": "performance",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

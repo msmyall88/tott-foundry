@@ -35,7 +35,9 @@
     "toolsA": "Harness tools, rope, cargo hooks",
     "toolsB": "Map case, spare tack, grease pot",
     "toolChoice": "a",
-    "wage": "N 12.8 / B 16 / E 20 / M 24 IP/day"
+    "wage": "N 12.8 / B 16 / E 20 / M 24 IP/day",
+    "category": "athletics",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

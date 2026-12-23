@@ -29,7 +29,17 @@
       "type": "none",
       "cost": 0,
       "trigger": ""
-    }
+    },
+    "learns": [
+      {
+        "kind": "maneuver",
+        "count": "@dis",
+        "minLevel": 0,
+        "maxLevel": 10,
+        "filter": "",
+        "note": "Learn Martial Maneuvers equal to Discipline Modifier"
+      }
+    ]
   },
   "effects": [],
   "folder": "Y4nw9eOoKrTPTpI0",

@@ -35,7 +35,9 @@
     "toolsA": "Fleshing knife, scraper, tanning vat",
     "toolsB": "Stretching frame, awl, oiling tools",
     "toolChoice": "a",
-    "wage": "N 21.32 / B 26 / E 35.1 / M 46.8 IP/day"
+    "wage": "N 21.32 / B 26 / E 35.1 / M 46.8 IP/day",
+    "category": "crafting",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

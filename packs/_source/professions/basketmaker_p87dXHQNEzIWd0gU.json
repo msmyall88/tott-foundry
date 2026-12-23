@@ -35,7 +35,9 @@
     "toolsA": "Basket knife, bodkin, reed splitter",
     "toolsB": "Soaking tub, awl, binding cord",
     "toolChoice": "a",
-    "wage": "N 14 / B 20 / E 29 / M 41 IP/day"
+    "wage": "N 14 / B 20 / E 29 / M 41 IP/day",
+    "category": "crafting",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

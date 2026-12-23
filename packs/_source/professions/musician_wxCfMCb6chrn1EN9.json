@@ -35,7 +35,9 @@
     "toolsA": "Instrument, tuning tools, music folio",
     "toolsB": "Travel case, spare strings, collection bowl",
     "toolChoice": "a",
-    "wage": "N 14.3 / B 22 / E 37.4 / M 61.6 IP/day"
+    "wage": "N 14.3 / B 22 / E 37.4 / M 61.6 IP/day",
+    "category": "performance",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

@@ -35,7 +35,9 @@
     "toolsA": "Armor-care kit, whetstone, shield tools",
     "toolsB": "Riding tack, grooming brush, heraldic gear",
     "toolChoice": "a",
-    "wage": "N 29.25 / B 45 / E 76.5 / M 126 IP/day"
+    "wage": "N 29.25 / B 45 / E 76.5 / M 126 IP/day",
+    "category": "combat",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

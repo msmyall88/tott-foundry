@@ -35,7 +35,9 @@
     "toolsA": "Hoof knife, rasp, pincers",
     "toolsB": "Portable hammer, tongs, horseshoe nails",
     "toolChoice": "a",
-    "wage": "N 27.36 / B 38 / E 58.9 / M 87.4 IP/day"
+    "wage": "N 27.36 / B 38 / E 58.9 / M 87.4 IP/day",
+    "category": "crafting",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

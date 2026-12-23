@@ -23,6 +23,8 @@ export default class TotTActor extends Actor {
     for (const k of Object.keys(CONFIG.TOTT.primaryAttributes)) data[k] = sys.attributes[k]?.mod ?? 0;
     for (const k of Object.keys(CONFIG.TOTT.compoundAttributes)) data[k] = sys.compounds[k]?.mod ?? 0;
     data.level = sys.level ?? 0;
+    // Number of domains of the character's faith (for "one spell from each deity Domain").
+    data.faithDomains = String(sys.details?.faith?.domains ?? "").split(/[,;]/).map(s => s.trim()).filter(Boolean).length;
     data.proficiency = {};
     for (const [k, die] of Object.entries(sys.profDice?.weapons ?? {})) data.proficiency[k] = { rank: sys.proficiencies.weapons[k] ?? 0, die };
     for (const [k, die] of Object.entries(sys.profDice?.armor ?? {})) data.proficiency[`armor_${k}`] = { rank: sys.proficiencies.armor[k] ?? 0, die };

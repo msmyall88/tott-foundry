@@ -1,0 +1,32 @@
+{
+  "_id": "1N7eWPFlRX0c0KAd",
+  "_key": "!tables!1N7eWPFlRX0c0KAd",
+  "name": "Paw Folk — Last Names",
+  "img": "icons/svg/book.svg",
+  "description": "<p>Name table used by the Character Creator's <em>Randomize</em> button. It is empty: import it into the world (right-click → Import), then add one result per name. The world copy is used before this one. The creator looks for the race's table first, then the folk type's.</p>",
+  "results": [],
+  "formula": "",
+  "replacement": true,
+  "displayRoll": true,
+  "folder": "kjKWREhbiGjlvhkT",
+  "sort": 121,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "tott": {
+      "nameTable": {
+        "key": "folk:paw",
+        "part": "last"
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.3.1",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

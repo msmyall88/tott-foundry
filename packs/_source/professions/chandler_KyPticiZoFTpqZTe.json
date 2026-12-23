@@ -35,7 +35,9 @@
     "toolsA": "Candle molds, wick shears, melting pot",
     "toolsB": "Soap kettle, ladle, scent jars",
     "toolChoice": "a",
-    "wage": "N 16.8 / B 24 / E 34.8 / M 49.2 IP/day"
+    "wage": "N 16.8 / B 24 / E 34.8 / M 49.2 IP/day",
+    "category": "crafting",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

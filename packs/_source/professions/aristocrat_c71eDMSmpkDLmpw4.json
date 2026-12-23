@@ -35,7 +35,9 @@
     "toolsA": "Signet ring, correspondence case, seal",
     "toolsB": "Formal attire, heraldic papers, purse",
     "toolChoice": "a",
-    "wage": "N 56 / B 140 / E 280 / M 700 IP/day"
+    "wage": "N 56 / B 140 / E 280 / M 700 IP/day",
+    "category": "knowledge",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

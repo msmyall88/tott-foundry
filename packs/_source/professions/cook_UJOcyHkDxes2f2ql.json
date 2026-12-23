@@ -35,7 +35,9 @@
     "toolsA": "Cookpot, kitchen knife, ladle",
     "toolsB": "Skillet, spice box, fire iron",
     "toolChoice": "a",
-    "wage": "N 13.5 / B 18 / E 24.3 / M 32.4 IP/day"
+    "wage": "N 13.5 / B 18 / E 24.3 / M 32.4 IP/day",
+    "category": "crafting",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

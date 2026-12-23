@@ -35,7 +35,9 @@
     "toolsA": "Saw, hammer, measuring cord",
     "toolsB": "Plane, chisels, auger",
     "toolChoice": "a",
-    "wage": "N 25.92 / B 36 / E 55.8 / M 82.8 IP/day"
+    "wage": "N 25.92 / B 36 / E 55.8 / M 82.8 IP/day",
+    "category": "crafting",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

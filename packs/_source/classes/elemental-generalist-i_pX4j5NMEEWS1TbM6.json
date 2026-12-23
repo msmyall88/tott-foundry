@@ -29,7 +29,17 @@
       "type": "none",
       "cost": 0,
       "trigger": ""
-    }
+    },
+    "learns": [
+      {
+        "kind": "spell",
+        "count": "6",
+        "minLevel": 1,
+        "maxLevel": 3,
+        "filter": "fire, water, earth, ice, wind, lightning",
+        "note": "Gain one Spell from each of Fire, Water, Earth, Ice, Wind, and Lightning"
+      }
+    ]
   },
   "effects": [],
   "folder": "w9I9FA3CDK7hATrS",

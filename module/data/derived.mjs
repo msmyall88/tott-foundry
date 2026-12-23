@@ -330,6 +330,11 @@ export function computeCreatureData(sys) {
   def.drList = Object.entries(def.drFinal).filter(([, v]) => v !== 0).map(([t, v]) => ({ type: t, label: C.damageTypes[t].label, value: v, state: C.drStates[String(v)] }));
   // Every damage type with its state and Damage Protection (shown even without a resistance).
   def.drAll = Object.entries(def.drFinal).map(([t, v]) => ({ type: t, label: C.damageTypes[t].label, value: v, state: C.drStates[String(v)], dp: def.dpFinal[t] }));
+  // Shown on the Combat tab: only damage types with DP above 0 or a state other than Normal. General DP (armor, etc.)
+  // covers every type, so it is shown once as "All damage types" and a type is listed when it differs from it.
+  const generalDP = Number(def.dp.value) || 0;
+  def.drGeneralDP = generalDP;
+  def.drShown = def.drAll.filter(d => d.value !== 0 || (Number(d.dp) || 0) > generalDP);
   // Magic resistances: spell schools and divine domains (sheet list + "stat.drSchool.*" / "stat.dpDomain.*" modifiers).
   def.magicFinal = { school: {}, domain: {} };
   const addMagic = (kind, key, dr, dp) => {

@@ -35,7 +35,9 @@
     "toolsA": "Fletching jig, knife, feather shears",
     "toolsB": "Shaft plane, glue pot, straightening block",
     "toolChoice": "a",
-    "wage": "N 20.16 / B 28 / E 43.4 / M 64.4 IP/day"
+    "wage": "N 20.16 / B 28 / E 43.4 / M 64.4 IP/day",
+    "category": "crafting",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

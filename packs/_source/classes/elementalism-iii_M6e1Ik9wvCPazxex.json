@@ -29,7 +29,17 @@
       "type": "none",
       "cost": 0,
       "trigger": ""
-    }
+    },
+    "learns": [
+      {
+        "kind": "spell",
+        "count": "floor(@luk / 2)",
+        "minLevel": 7,
+        "maxLevel": 9,
+        "filter": "fire, water, earth, ice, wind, lightning",
+        "note": "Learn 7th–9th-Level elemental Spells up to half Luck Modifier"
+      }
+    ]
   },
   "effects": [],
   "folder": "w9I9FA3CDK7hATrS",

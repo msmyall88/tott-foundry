@@ -35,7 +35,9 @@
     "toolsA": "Brewing kettle, stirring paddle, cask",
     "toolsB": "Fermentation jars, strainer, serving measures",
     "toolChoice": "a",
-    "wage": "N 12 / B 16 / E 20.8 / M 26.4 IP/day"
+    "wage": "N 12 / B 16 / E 20.8 / M 26.4 IP/day",
+    "category": "crafting",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

@@ -35,7 +35,9 @@
     "toolsA": "Tale book, props, collection bowl",
     "toolsB": "Costume pieces, travel case, writing kit",
     "toolChoice": "a",
-    "wage": "N 11.7 / B 18 / E 30.6 / M 50.4 IP/day"
+    "wage": "N 11.7 / B 18 / E 30.6 / M 50.4 IP/day",
+    "category": "performance",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

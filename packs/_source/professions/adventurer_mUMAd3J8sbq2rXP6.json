@@ -35,7 +35,9 @@
     "toolsA": "Backpack, rope, lantern",
     "toolsB": "Bedroll, field tools, first-aid kit",
     "toolChoice": "a",
-    "wage": "N 24.75 / B 55 / E 121 / M 247.5 IP/day"
+    "wage": "N 24.75 / B 55 / E 121 / M 247.5 IP/day",
+    "category": "covert",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

@@ -35,7 +35,9 @@
     "toolsA": "Forge hammer, tongs, anvil tools",
     "toolsB": "Files, chisels, punches, quench gear",
     "toolChoice": "a",
-    "wage": "N 25.92 / B 36 / E 55.8 / M 82.8 IP/day"
+    "wage": "N 25.92 / B 36 / E 55.8 / M 82.8 IP/day",
+    "category": "crafting",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

@@ -35,7 +35,9 @@
     "toolsA": "Instrument, travel case, songbook",
     "toolsB": "Costume, tuning tools, collection bowl",
     "toolChoice": "a",
-    "wage": "N 15.6 / B 24 / E 40.8 / M 67.2 IP/day"
+    "wage": "N 15.6 / B 24 / E 40.8 / M 67.2 IP/day",
+    "category": "performance",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

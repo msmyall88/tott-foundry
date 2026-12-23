@@ -600,6 +600,10 @@ TOTT.defaultIcons = {
 
 /** Physical item types (count toward inventory and weight). */
 TOTT.physicalTypes = ["weapon", "armor", "equipment", "material"];
+/** What a feature can let a character learn (Character Creator step 4k). */
+TOTT.learnKinds = { spell: "Spells", maneuver: "Maneuvers", ability: "Abilities" };
+/** Class types used by the class compendium (free text on the class; these are the labels for the known ones). */
+TOTT.classTypes = { arcane: "Arcane", civilian: "Civilian", divine: "Divine", eldritch: "Eldritch", martial: "Martial", social: "Social", stealth: "Stealth" };
 /** Physical types that accept Materials on their Crafting tab. */
 TOTT.craftableTypes = ["weapon", "armor", "equipment"];
 /** Item types that represent "Powers". */

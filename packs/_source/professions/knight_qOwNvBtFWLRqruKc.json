@@ -35,7 +35,9 @@
     "toolsA": "Lance, sword, armor-care kit",
     "toolsB": "Riding tack, shield, heraldic surcoat",
     "toolChoice": "a",
-    "wage": "N 120 / B 240 / E 480 / M 960 IP/day"
+    "wage": "N 120 / B 240 / E 480 / M 960 IP/day",
+    "category": "combat",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

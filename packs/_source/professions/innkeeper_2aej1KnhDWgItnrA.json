@@ -35,7 +35,9 @@
     "toolsA": "Ledger, room keys, service bell",
     "toolsB": "Serving tray, lantern, cleaning kit",
     "toolChoice": "a",
-    "wage": "N 26.52 / B 34 / E 49.3 / M 68 IP/day"
+    "wage": "N 26.52 / B 34 / E 49.3 / M 68 IP/day",
+    "category": "academics",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

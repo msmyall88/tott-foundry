@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.3.1
+
+### Fixes
+- **Generate Character now opens.** The creator, the Compendium Browser (and with it the old Buy Feat path) and the Shift+Click roll window all failed to open in Foundry because they reused a property name Foundry reserves for windows.
+
+### Player character sheet
+- Combat tab: damage types are listed only when they have DP or are not Normal; general DP (from armor) is shown once as "All damage types". Weapons and armor show only what is equipped.
+- The Equipment tab is renamed **Inventory**.
+- The Generate Character button disappears once the character is finished; a GM can tick Reopen to show it again.
+
+### Character Creator
+- New order: race and ethnicity, details (with a name randomizer), attributes, background, profession, class, starting skills, feat and flaws, starting wealth, equipment shop, spells / maneuvers / abilities, bonus languages, starting experience. The ruleset is the one the GM set.
+- Races sort by the highest rolls of any attribute, by resistances or by folk type; then you choose an ethnicity.
+- Backgrounds and professions are grouped by type. Professions filter by type, attribute, wage and who may take them; classes sort and filter by type, resource and Hit-Die. Equipment set A or B is chosen with the class and the profession.
+- Starting skills from all sources are added together; a duplicate gives a free pick in the same category.
+- Starting wealth is generated, starting equipment is given, and extra items can be bought (and returned) with the money.
+- Spells, maneuvers and abilities can be learned where a feature allows it. Features have a new **Learns at Creation** list; the martial and elemental class features are filled in.
+
+### Content
+- New **Name Tables** compendium: an empty first-name and last-name table for every race and folk type.
+- Professions have a Type (filled from their skills) and a "who may take it" field.
+
 ## 0.3.0
 
 Player character sheet.

@@ -35,7 +35,9 @@
     "toolsA": "Hatchet, hunting knife, rope",
     "toolsB": "Snares, field bag, whetstone",
     "toolChoice": "a",
-    "wage": "N 18.72 / B 24 / E 31.2 / M 40.8 IP/day"
+    "wage": "N 18.72 / B 24 / E 31.2 / M 40.8 IP/day",
+    "category": "survival",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

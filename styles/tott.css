@@ -520,7 +520,7 @@
 .tott-character-creator .creator-step.done .num { background: #2e7d32; border-color: #2e7d32; color: #fff; }
 .tott-character-creator .creator-step.active { background: var(--tott-accent); color: #fff; }
 .tott-character-creator .creator-step.active .num { border-color: #fff; }
-.tott-character-creator .creator-ruleset { margin-top: auto; }
+
 .tott-character-creator .creator-main { display: flex; flex-direction: column; min-height: 0; padding: 8px 10px; }
 .tott-character-creator .creator-head h2 { margin: 0; border: none; }
 .tott-character-creator .creator-head .hint { margin: 2px 0 6px; }
@@ -615,3 +615,47 @@
 .tott .panel.needs input[type="number"] { width: 52px; }
 .tott .details-grid .birth-group .form-fields { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; }
 .tott .details-grid .birth-group label.mini { font-size: 11px; font-weight: 400; color: var(--tott-ink-light); }
+
+/* ---------- Character Creator (0.3.1 flow) ---------- */
+.tott-character-creator .creator-ruleset { margin: 0 0 6px; padding: 4px 6px; border: 1px solid var(--tott-border); border-radius: 4px; background: rgba(255, 255, 255, 0.4); font-size: 12px; cursor: help; }
+.tott-character-creator .creator-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 4px 0 6px; padding: 4px 6px; border: 1px solid var(--tott-border); border-radius: 4px; background: rgba(255, 255, 255, 0.35); }
+.tott-character-creator .creator-filters label { display: flex; align-items: center; gap: 4px; font-size: 12px; white-space: nowrap; }
+.tott-character-creator .creator-filters select { width: auto; max-width: 180px; }
+.tott-character-creator .creator-filters input.short { width: 60px; }
+.tott-character-creator .creator-filters .creator-filter { flex: 1 1 160px; width: auto; margin: 0; }
+.tott-character-creator .pick-group[hidden] { display: none; }
+.tott-character-creator .pick-group h3 { margin: 8px 0 2px; font-size: 14px; }
+.tott-character-creator .pick-text .attr-dice { display: flex; flex-wrap: wrap; gap: 0 8px; font-size: 11px; }
+.tott-character-creator .pick-text .attr-dice .sorted { color: var(--tott-accent); font-weight: 700; }
+.tott-character-creator .pick-text .defenses { display: flex; flex-wrap: wrap; gap: 2px 6px; font-size: 11px; }
+.tott-character-creator .def.good { color: #2e7d32; }
+.tott-character-creator .def.bad { color: #b71c1c; }
+.tott-character-creator .change-link { margin-left: auto; font-size: 12px; }
+.tott-character-creator .ethnicity-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; margin-bottom: 8px; }
+.tott-character-creator .ethnicity-card { display: flex; flex-direction: column; gap: 2px; padding: 6px; border: 1px solid var(--tott-border); border-radius: 6px; background: rgba(255, 255, 255, 0.45); cursor: pointer; }
+.tott-character-creator .ethnicity-card:hover { border-color: var(--tott-accent); }
+.tott-character-creator .ethnicity-card.selected { background: rgba(46, 125, 50, 0.15); border-color: #2e7d32; }
+.tott-character-creator .ethnicity-card .bonuses { font-weight: 700; font-size: 12px; }
+.tott-character-creator .ethnicity-card .grants, .tott-character-creator .ethnicity-card .trait { font-size: 11px; color: var(--tott-ink-light); }
+.tott-character-creator .ethnicity-card .chosen { color: #2e7d32; font-weight: 700; font-size: 12px; }
+.tott-character-creator .name-group { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+.tott-character-creator .name-group input { flex: 1; font-size: 16px; }
+.tott-character-creator .name-group button { flex: 0 0 auto; width: auto; }
+.tott-character-creator .birth-group .form-fields { display: flex; align-items: center; gap: 4px; }
+.tott-character-creator .birth-group input { width: 64px; }
+.tott-character-creator .birth-group label.mini { font-size: 11px; color: var(--tott-ink-light); }
+.tott-character-creator .pick-row .price { white-space: nowrap; font-size: 12px; font-weight: 700; }
+.tott-character-creator .sex-tag { font-size: 10px; margin-left: 4px; }
+.tott-character-creator .skill-source { margin: 0 0 8px; }
+.tott-character-creator .granted-skills { display: flex; flex-wrap: wrap; gap: 3px; margin: 2px 0 4px; }
+.tott-character-creator .skill-slot { display: flex; align-items: center; gap: 8px; }
+.tott-character-creator .skill-slot label { flex: 1; font-size: 12px; }
+.tott-character-creator .skill-slot.duplicate label { color: #8a5a00; }
+.tott-character-creator .skill-slot select { flex: 0 0 220px; }
+.tott-character-creator .shop-top h3 { margin-top: 0; }
+.tott-character-creator .store-list { max-height: none; }
+.tott-character-creator .allowances th { width: 200px; }
+.tott-character-creator .learned .tag { margin-right: 4px; }
+.tott-character-creator .language-table { width: 100%; }
+.tott-character-creator .language-table tr.pick-row[hidden] { display: none; }
+.tott-character-creator .language-table .buy { border: 1px solid var(--tott-border); border-radius: 8px; padding: 0 6px; font-size: 11px; }

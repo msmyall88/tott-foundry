@@ -35,7 +35,9 @@
     "toolsA": "Herb knife, basket, drying rack",
     "toolsB": "Mortar & pestle, vials, specimen journal",
     "toolChoice": "a",
-    "wage": "N 18.56 / B 32 / E 60.8 / M 108.8 IP/day"
+    "wage": "N 18.56 / B 32 / E 60.8 / M 108.8 IP/day",
+    "category": "crafting",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

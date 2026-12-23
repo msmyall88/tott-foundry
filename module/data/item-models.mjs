@@ -355,6 +355,10 @@ export class ProfessionData extends ItemData {
       toolChoice: str("a"),
       tools: str(""),
       equipment: str(""),
+      /** Type of profession (Character Creator grouping), e.g. "crafting"; filled from its skills when blank. */
+      category: str(""),
+      /** "" (anyone), "female" or "male": who may take the profession. */
+      sex: str(""),
       primary: bool(true),
       tier: int(1, { min: 0 }),
       wage: str("")
@@ -542,7 +546,13 @@ export class FeatureData extends ItemData {
       negative: str(""),
       resourceAccess: obj(Object.fromEntries(CONFIG.TOTT.accessResources.map(r => [r, bool(false)]))),
       disabled: bool(false),
-      grantsFeat: int(0)
+      grantsFeat: int(0),
+      /**
+       * Spells, maneuvers or abilities the feature lets the character learn (Character Creator, step 4k).
+       * count: number or formula (e.g. "@dis" for the Discipline modifier, "@attributes.luk.score");
+       * filter: comma list of spell domains / schools or maneuver schools ("faith" = the character's deity domains).
+       */
+      learns: arr(obj({ kind: str("spell"), count: str("1"), minLevel: int(0, { min: 0 }), maxLevel: int(10, { min: 0 }), filter: str(""), note: str("") }))
     };
   }
   static migrateData(source) {

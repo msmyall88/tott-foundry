@@ -35,7 +35,9 @@
     "toolsA": "Ropewalk hooks, twisting spindle, fiber knife",
     "toolsB": "Tar pot, measuring line, marlinspike",
     "toolChoice": "a",
-    "wage": "N 16.8 / B 24 / E 34.8 / M 49.2 IP/day"
+    "wage": "N 16.8 / B 24 / E 34.8 / M 49.2 IP/day",
+    "category": "crafting",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

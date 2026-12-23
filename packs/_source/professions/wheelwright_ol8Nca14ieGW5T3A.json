@@ -35,7 +35,9 @@
     "toolsA": "Spokeshave, auger, wheel gauge",
     "toolsB": "Adze, mallet, tire-setting tools",
     "toolChoice": "a",
-    "wage": "N 28.8 / B 40 / E 62 / M 92 IP/day"
+    "wage": "N 28.8 / B 40 / E 62 / M 92 IP/day",
+    "category": "crafting",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

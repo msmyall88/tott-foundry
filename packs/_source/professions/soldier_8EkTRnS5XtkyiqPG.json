@@ -35,7 +35,9 @@
     "toolsA": "Weapon, shield, armor-care kit",
     "toolsB": "Bedroll, mess kit, field shovel",
     "toolChoice": "a",
-    "wage": "N 21 / B 28 / E 40.6 / M 56 IP/day"
+    "wage": "N 21 / B 28 / E 40.6 / M 56 IP/day",
+    "category": "combat",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

@@ -35,7 +35,9 @@
     "toolsA": "Grooming kit, perfume, clean linens",
     "toolsB": "Cosmetics, spare clothing, personal protection",
     "toolChoice": "a",
-    "wage": "N 9 / B 12 / E 15.6 / M 19.8 IP/day"
+    "wage": "N 9 / B 12 / E 15.6 / M 19.8 IP/day",
+    "category": "personal",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

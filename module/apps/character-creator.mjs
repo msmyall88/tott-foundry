@@ -3,41 +3,93 @@ import { applyTotTTheme } from "../helpers/theme.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
 const L = (k) => game.i18n.localize(k);
+const F = (k, d) => game.i18n.format(k, d);
 const esc = (t) => foundry.utils.escapeHTML(String(t ?? ""));
+const lc = (t) => String(t ?? "").trim().toLowerCase();
+const slug = (t) => lc(t).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-/** The creation steps, in the order of Chapter 6. */
+/**
+ * The creation steps, in the order the group plays them (Chapter 6, with the ruleset fixed by the GM's setting):
+ * race & ethnicity → details → attributes → background → profession → class → skills → feats & flaws →
+ * starting wealth → equipment purchases → spells / maneuvers / abilities → bonus languages → starting experience.
+ */
 const STEPS = [
-  { id: "ruleset", icon: "fa-solid fa-scale-balanced" },
   { id: "race", icon: "fa-solid fa-people-group" },
-  { id: "body", icon: "fa-solid fa-ruler-vertical" },
+  { id: "details", icon: "fa-solid fa-id-card" },
   { id: "attributes", icon: "fa-solid fa-dice" },
   { id: "background", icon: "fa-solid fa-scroll" },
   { id: "profession", icon: "fa-solid fa-hammer" },
   { id: "class", icon: "fa-solid fa-shield-halved" },
+  { id: "skills", icon: "fa-solid fa-list-check" },
   { id: "feats", icon: "fa-solid fa-star" },
-  { id: "equipment", icon: "fa-solid fa-sack-xmark" },
-  { id: "finish", icon: "fa-solid fa-flag-checkered" }
+  { id: "wealth", icon: "fa-solid fa-coins" },
+  { id: "shop", icon: "fa-solid fa-store" },
+  { id: "powers", icon: "fa-solid fa-wand-sparkles" },
+  { id: "languages", icon: "fa-solid fa-language" },
+  { id: "experience", icon: "fa-solid fa-flag-checkered" }
 ];
 
 /** Hardcore starting experience multipliers by age group (Chapter 6.1). */
 const AGE_MULTIPLIERS = { baby: 0.25, toddler: 0.75, child: 2.75, preteen: 5.5, teenager: 8.75, youngAdult: 10.25, adult: 13.5, matureAdult: 18.25, senior: 25.75, elder: 33.5 };
 const STARTING_XP = { casual: 100, standard: 100, heroic: 200 };
 
-/** Which item type (and feature type) each picking step chooses. */
-const PICK_TYPES = { race: { type: "race" }, background: { type: "background" }, profession: { type: "profession" }, class: { type: "class" } };
+/** The source item types of the skills step, in the order their duplicates are resolved (class first). */
+const SKILL_SOURCES = ["class", "background", "profession"];
+
+const defaults = () => ({
+  step: "race", raceList: false,
+  filters: {
+    race: { sort: "name", folk: "", resist: "" },
+    background: { category: "" },
+    profession: { category: "", attribute: "", wageMin: "", wageMax: "", sex: "" },
+    class: { type: "", resource: "", hitDie: "", sort: "name" },
+    shop: { type: "", sort: "name" },
+    powers: { kind: "spell", domain: "", school: "", level: "", classification: "" }
+  },
+  equipment: { class: "a", profession: "a" },
+  skillPicks: {},
+  feats: [], flaws: [],
+  wealth: null,
+  packages: null,
+  purchases: []
+});
+
+/** Average and highest result of a dice formula such as "6d4" or "3d6+2" (for sorting races). */
+function diceStats(formula) {
+  let avg = 0, max = 0;
+  const f = String(formula ?? "").replace(/\s+/g, "");
+  if (!f) return { avg: 0, max: 0 };
+  for (const m of f.matchAll(/([+-]?)(\d*)d(\d+)|([+-]?)(\d+)(?!d)/g)) {
+    if (m[3]) { const n = Number(m[2] || 1) * (m[1] === "-" ? -1 : 1); const d = Number(m[3]); avg += n * (d + 1) / 2; max += n * d; }
+    else if (m[5]) { const k = Number(m[5]) * (m[4] === "-" ? -1 : 1); avg += k; max += k; }
+  }
+  return { avg, max };
+}
+
+/** Evaluate a count such as "3", "@dis", "@attributes.luk.score" or "floor(@attributes.dis.score / 2)". */
+function evalCount(formula, data) {
+  const raw = String(formula ?? "").trim();
+  if (!raw) return 0;
+  if (/^-?\d+(\.\d+)?$/.test(raw)) return Number(raw);
+  const replaced = foundry.dice.Roll.replaceFormulaData(raw, data, { missing: "0" });
+  const expr = replaced.replace(/\b(floor|ceil|round|min|max|abs)\(/g, "Math.$1(");
+  if (!/^[\d\s+\-*/().,]*(Math\.(floor|ceil|round|min|max|abs)[\d\s+\-*/().,]*)*$/.test(expr)) return 0;
+  try { return Number(Function(`"use strict"; return (${expr});`)()) || 0; } catch { return 0; }
+}
 
 /**
- * Generate Character: a step-by-step character creator following Chapter 6.
- * Ruleset → Race & Ethnicity → Body → Attributes → Background → Profession → Class → Feats & Flaws → Equipment → Starting XP & Wealth.
- * Each choice is applied to the actor as it is made, so the sheet updates as the player goes; the state is kept
- * on the actor so the creator can be closed and reopened.
+ * Generate Character: a step-by-step character creator.
+ * Each choice is applied to the actor as it is made, so the sheet updates as the player goes; progress is kept
+ * on the actor so the creator can be closed and reopened. Finishing grants starting experience and hides the button.
  */
 export default class CharacterCreator extends HandlebarsApplicationMixin(ApplicationV2) {
   constructor({ actor, ...options } = {}) {
     super({ id: `tott-creator-${actor.id}`, ...options });
     this.actor = actor;
     const saved = actor.getFlag("tott", "creator") ?? {};
-    this.state = foundry.utils.mergeObject({ step: "ruleset", feats: [], flaws: [], equipment: { class: "a", profession: "a" }, granted: false }, saved, { inplace: false });
+    // A finished creation that the GM reopened starts again from the first step.
+    this.progress = foundry.utils.mergeObject(defaults(), saved.finished ? { reopened: true } : saved, { inplace: false });
+    if (!STEPS.some(s => s.id === this.progress.step)) this.progress.step = "race";
     this.method = getRuleset();
     this.sets = foundry.utils.deepClone(actor.getFlag("tott", "generationSets") ?? []);
     this.choice = 0;
@@ -50,7 +102,7 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
     tag: "form",
     classes: ["tott", "tott-character-creator"],
     window: { title: "TOTT.Creator.Title", icon: "fa-solid fa-user-plus", resizable: true },
-    position: { width: 860, height: 700 },
+    position: { width: 920, height: 740 },
     form: { handler: CharacterCreator.#onSubmit, submitOnChange: true, closeOnSubmit: false },
     actions: {
       goto: CharacterCreator.#onGoto,
@@ -58,6 +110,9 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
       back: CharacterCreator.#onBack,
       select: CharacterCreator.#onSelect,
       view: CharacterCreator.#onView,
+      changeRace: CharacterCreator.#onChangeRace,
+      ethnicity: CharacterCreator.#onEthnicity,
+      randomName: CharacterCreator.#onRandomName,
       bodyRoll: CharacterCreator.#onBodyRoll,
       generate: CharacterCreator.#onGenerate,
       choose: CharacterCreator.#onChoose,
@@ -65,6 +120,12 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
       reroll: CharacterCreator.#onReroll,
       applyAttributes: CharacterCreator.#onApplyAttributes,
       toggleFeat: CharacterCreator.#onToggleFeat,
+      generateWealth: CharacterCreator.#onGenerateWealth,
+      buy: CharacterCreator.#onBuy,
+      refund: CharacterCreator.#onRefund,
+      learn: CharacterCreator.#onLearn,
+      unlearn: CharacterCreator.#onUnlearn,
+      language: CharacterCreator.#onLanguage,
       finish: CharacterCreator.#onFinish
     }
   };
@@ -80,30 +141,36 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
     applyTotTTheme(this.element);
     // Live text filter for long compendium lists (no re-render while typing).
     const filter = this.element.querySelector("input.creator-filter");
-    filter?.addEventListener("input", () => {
-      const q = filter.value.trim().toLowerCase();
-      for (const row of this.element.querySelectorAll(".pick-row")) row.hidden = q && !row.dataset.search.includes(q);
-    });
+    if (filter) {
+      if (this._search) filter.value = this._search;
+      const apply = () => {
+        const q = (this._search = filter.value.trim().toLowerCase());
+        for (const row of this.element.querySelectorAll(".pick-row[data-search]")) row.hidden = !!q && !row.dataset.search.includes(q);
+        for (const g of this.element.querySelectorAll(".pick-group")) g.hidden = !g.querySelector(".pick-row:not([hidden])");
+      };
+      filter.addEventListener("input", apply);
+      apply();
+    }
   }
 
   /* -------------------------------------------- */
   /*  Data                                        */
   /* -------------------------------------------- */
 
-  /** Every item of a type from the world and all Item compendiums, compendium copies after world copies. */
+  /** Every item of a type from the world and all Item compendiums, world copies first. */
   async #documents(type, featureType = null) {
     const key = `${type}:${featureType ?? ""}`;
     if (this.cache[key]) return this.cache[key];
     const out = [];
     const seen = new Set();
     const keep = (d) => d.type === type && (!featureType || d.system.featureType === featureType);
-    for (const d of game.items.filter(keep)) { out.push(d); seen.add(d.name.toLowerCase()); }
-    for (const pack of game.packs.filter(p => p.documentName === "Item" && p.visible)) {
+    for (const d of game.items.filter(keep)) { out.push(d); seen.add(lc(d.name)); }
+    for (const pack of game.packs.filter(p => p.documentName === "Item" && (p.visible || game.user.isGM))) {
       let docs = [];
       try { docs = await pack.getDocuments({ type }); } catch { docs = (await pack.getDocuments()).filter(d => d.type === type); }
       for (const d of docs.filter(keep)) {
-        if (seen.has(d.name.toLowerCase())) continue;
-        seen.add(d.name.toLowerCase());
+        if (seen.has(lc(d.name))) continue;
+        seen.add(lc(d.name));
         out.push(d);
       }
     }
@@ -111,7 +178,6 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
     return (this.cache[key] = out);
   }
 
-  /** The owned item that came from a given source document, or the only owned item of that type. */
   #owned(type) {
     return this.actor.items.filter(i => i.type === type);
   }
@@ -124,81 +190,128 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
     return this.#owned(type).some(i => CharacterCreator.#sourceOf(i) === doc.uuid || i.name === doc.name);
   }
 
+  #sexRules() {
+    try { return game.settings.get("tott", "sexModifiers"); } catch { return true; }
+  }
+
   async _prepareContext() {
     const C = CONFIG.TOTT;
-    const actor = this.actor;
-    const sys = actor.system;
-    const stepIdx = Math.max(0, STEPS.findIndex(s => s.id === this.state.step));
+    const step = this.progress.step;
+    const stepIdx = Math.max(0, STEPS.findIndex(s => s.id === step));
     const done = this.#completion();
     const ctx = {
-      actor, sys, isGM: game.user.isGM, step: this.state.step, stepLabel: L(`TOTT.Creator.Step.${this.state.step}`),
-      stepHint: L(`TOTT.Creator.Hint.${this.state.step}`),
+      actor: this.actor, isGM: game.user.isGM, step, stepLabel: L(`TOTT.Creator.Step.${step}`), stepHint: L(`TOTT.Creator.Hint.${step}`),
       steps: STEPS.map((s, i) => ({ ...s, label: L(`TOTT.Creator.Step.${s.id}`), active: i === stepIdx, done: done[s.id], index: i + 1 })),
       isFirst: stepIdx === 0, isLast: stepIdx === STEPS.length - 1,
-      method: this.method, methodLabel: C.rulesets[this.method]
+      method: this.method, methodLabel: C.rulesets[this.method], rulesTooltip: this.#rulesTooltip(),
+      reopened: !!this.progress.reopened, filters: this.progress.filters, config: C
     };
-    ctx[`is_${this.state.step}`] = true;
-    switch (this.state.step) {
-      case "ruleset": Object.assign(ctx, this.#rulesetContext()); break;
+    ctx[`is_${step}`] = true;
+    switch (step) {
       case "race": Object.assign(ctx, await this.#raceContext()); break;
-      case "body": Object.assign(ctx, this.#bodyContext()); break;
+      case "details": Object.assign(ctx, this.#detailsContext()); break;
       case "attributes": Object.assign(ctx, this.#attributeContext()); break;
-      case "background": case "profession": case "class": Object.assign(ctx, await this.#pickContext(this.state.step)); break;
+      case "background": Object.assign(ctx, await this.#backgroundContext()); break;
+      case "profession": Object.assign(ctx, await this.#professionContext()); break;
+      case "class": Object.assign(ctx, await this.#classContext()); break;
+      case "skills": Object.assign(ctx, this.#skillsContext()); break;
       case "feats": Object.assign(ctx, await this.#featContext()); break;
-      case "equipment": Object.assign(ctx, await this.#equipmentContext()); break;
-      case "finish": Object.assign(ctx, this.#finishContext()); break;
+      case "wealth": Object.assign(ctx, this.#wealthContext()); break;
+      case "shop": Object.assign(ctx, await this.#shopContext()); break;
+      case "powers": Object.assign(ctx, await this.#powersContext()); break;
+      case "languages": Object.assign(ctx, this.#languagesContext()); break;
+      case "experience": Object.assign(ctx, this.#experienceContext()); break;
     }
     return ctx;
   }
 
-  /** Which steps have what they need. */
+  /** Which steps have what they need (check marks in the step list). */
   #completion() {
     const sys = this.actor.system;
     const has = (t) => this.actor.items.some(i => i.type === t);
+    const race = this.#owned("race")[0];
     return {
-      ruleset: !!this.actor.name && !!sys.details.sex,
-      race: has("race"),
-      body: !!sys.details.age && !!(sys.details.height.ft || sys.details.height.in),
+      race: !!race && (!(race.system.ethnicities?.length) || race.system.ethnicity >= 0),
+      details: !!this.actor.name && !!sys.details.sex && !!sys.details.age,
       attributes: !!sys.generation?.used,
       background: has("background"),
       profession: has("profession"),
       class: has("class"),
-      feats: this.method !== "hardcore" || this.actor.items.some(i => i.type === "feature" && i.system.featureType === "flaw"),
-      equipment: !!this.state.equipmentGiven,
-      finish: !!this.state.granted
+      skills: !!this.progress.skillsApplied,
+      feats: !!this.progress.featsApplied && (this.method !== "hardcore" || this.actor.items.some(i => i.type === "feature" && i.system.featureType === "flaw")),
+      wealth: !!this.progress.wealth,
+      shop: !!this.progress.packages,
+      powers: !!this.progress.powersSeen,
+      languages: !!this.progress.languagesSeen,
+      experience: false
     };
   }
 
-  #rulesetContext() {
+  #rulesTooltip() {
     const m = this.method;
-    return {
-      name: this.actor.name, sex: this.actor.system.details.sex, sexes: CONFIG.TOTT.sexes,
-      rules: [
-        { label: L("TOTT.Creator.Rules.Attributes"), text: L(`TOTT.Generation.${m}`) },
-        { label: L("TOTT.Creator.Rules.Experience"), text: m === "hardcore" ? L("TOTT.Creator.Rules.XPHardcore") : game.i18n.format("TOTT.Creator.Rules.XPFixed", { xp: STARTING_XP[m] }) },
-        { label: L("TOTT.Creator.Rules.Flaws"), text: L(m === "hardcore" ? "TOTT.Creator.Rules.FlawsHardcore" : "TOTT.Creator.Rules.FlawsOptional") },
-        { label: L("TOTT.Creator.Rules.Feat"), text: L("TOTT.Creator.Rules.FeatText") },
-        { label: L("TOTT.Creator.Rules.Wealth"), text: L("TOTT.Creator.Rules.WealthText") }
-      ]
-    };
+    return [
+      `<strong>${CONFIG.TOTT.rulesets[m]}</strong>`,
+      `${L("TOTT.Creator.Rules.Attributes")}: ${L(`TOTT.Generation.${m}`)}`,
+      `${L("TOTT.Creator.Rules.Experience")}: ${m === "hardcore" ? L("TOTT.Creator.Rules.XPHardcore") : F("TOTT.Creator.Rules.XPFixed", { xp: STARTING_XP[m] })}`,
+      `${L("TOTT.Creator.Rules.Flaws")}: ${L(m === "hardcore" ? "TOTT.Creator.Rules.FlawsHardcore" : "TOTT.Creator.Rules.FlawsOptional")}`
+    ].join("<br>");
   }
+
+  /* ---------- 4a Race & ethnicity ---------- */
 
   async #raceContext() {
     const C = CONFIG.TOTT;
-    const races = await this.#documents("race");
+    const f = this.progress.filters.race;
     const owned = this.#owned("race")[0] ?? null;
+    const races = (await this.#documents("race")).filter(r => r.system.playable !== false || game.user.isGM);
+    let rows = races.map(r => {
+      const s = r.system;
+      const attrs = Object.entries(C.primaryAttributes).map(([k, a]) => {
+        const formula = s.attributes?.[k]?.formula ?? "";
+        return { key: k, abbr: a.abbr, formula, ...diceStats(formula) };
+      });
+      const resist = Object.entries(s.drTypes ?? {}).filter(([, v]) => v).map(([t, v]) => ({ type: t, value: v, cls: v > 0 ? "good" : "bad",
+        label: `${C.damageTypes[t]?.label ?? t} ${C.drStates[String(v)] ?? v}` }));
+      const dp = Object.entries(s.dpTypes ?? {}).filter(([, v]) => v).map(([t, v]) => ({ cls: "good", label: `DP ${C.damageTypes[t]?.label ?? t} ${v}` }));
+      return {
+        uuid: r.uuid, name: r.name, img: r.img, folk: s.folk, folkLabel: C.folkTypes[s.folk] ?? s.folk, size: C.sizes[s.size]?.label ?? "",
+        lifespan: s.lifespan, attrs, defenses: [...resist, ...dp], resistScore: resist.reduce((n, x) => n + x.value, 0) + dp.length,
+        drTypes: s.drTypes ?? {}, picked: owned && (CharacterCreator.#sourceOf(owned) === r.uuid || owned.name === r.name),
+        notes: s.quickNotes || "", search: `${r.name} ${C.folkTypes[s.folk] ?? s.folk}`.toLowerCase()
+      };
+    });
+    if (f.folk) rows = rows.filter(r => r.folk === f.folk);
+    if (f.resist) rows = rows.filter(r => (r.drTypes[f.resist] ?? 0) > 0);
+    const sort = f.sort || "name";
+    rows.sort((a, b) => {
+      if (sort === "folk") return a.folkLabel.localeCompare(b.folkLabel) || a.name.localeCompare(b.name);
+      if (sort === "resist") return b.resistScore - a.resistScore || a.name.localeCompare(b.name);
+      if (sort.startsWith("attr:")) {
+        const k = sort.slice(5);
+        const x = a.attrs.find(t => t.key === k), y = b.attrs.find(t => t.key === k);
+        return (y.avg - x.avg) || (y.max - x.max) || a.name.localeCompare(b.name);
+      }
+      return a.name.localeCompare(b.name);
+    });
+    for (const r of rows) if (sort.startsWith("attr:")) for (const t of r.attrs) t.sorted = t.key === sort.slice(5);
+    const sorts = { name: L("TOTT.Creator.Sort.Name"), folk: L("TOTT.Creator.Sort.Folk"), resist: L("TOTT.Creator.Sort.Resist"),
+      ...Object.fromEntries(Object.entries(C.primaryAttributes).map(([k, a]) => [`attr:${k}`, F("TOTT.Creator.Sort.Attr", { attr: a.label })])) };
+    const ethnicities = owned ? (owned.system.ethnicities ?? []).map((e, i) => ({
+      index: i, name: e.name, trait: e.trait, selected: owned.system.ethnicity === i,
+      bonuses: Object.entries(e.bonuses ?? {}).filter(([, v]) => v).map(([k, v]) => `${(C.primaryAttributes[k] ?? C.compoundAttributes[k])?.abbr ?? k} ${v > 0 ? "+" : ""}${v}`).join(", "),
+      grants: (e.grants ?? []).map(g => g.name).filter(Boolean).join(", ")
+    })) : [];
     return {
-      owned, ethnicities: owned ? (owned.system.ethnicities ?? []).map((e, i) => ({ index: i, name: e.name, trait: e.trait, selected: owned.system.ethnicity === i })) : [],
-      list: races.filter(r => r.system.playable !== false || game.user.isGM).map(r => ({
-        uuid: r.uuid, name: r.name, img: r.img, picked: this.#isPicked(r, "race"),
-        search: `${r.name} ${C.folkTypes[r.system.folk] ?? r.system.folk}`.toLowerCase(),
-        summary: [C.folkTypes[r.system.folk] ?? r.system.folk, C.sizes[r.system.size]?.label, r.system.lifespan ? `${r.system.lifespan} yr` : null].filter(Boolean).join(" · "),
-        notes: r.system.quickNotes || ""
-      }))
+      owned, ethnicities, needEthnicity: !!ethnicities.length && owned.system.ethnicity < 0,
+      showList: !owned || this.progress.raceList, list: rows, sorts,
+      folkChoices: Object.fromEntries([...new Set(races.map(r => r.system.folk))].map(k => [k, C.folkTypes[k] ?? k])),
+      resistChoices: Object.fromEntries(Object.entries(C.damageTypes).map(([k, d]) => [k, d.label]))
     };
   }
 
-  #bodyContext() {
+  /* ---------- 4b Details ---------- */
+
+  #detailsContext() {
     const C = CONFIG.TOTT;
     const sys = this.actor.system;
     const race = this.#owned("race")[0];
@@ -207,12 +320,15 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
     const w = race?.system.bodyWeight?.[sex] ?? { min: 0, max: 0 };
     const ft = (i) => `${Math.floor(i / 12)}'${Math.round(i % 12)}"`;
     return {
-      race, details: sys.details, lifeStage: sys.lifeStageLabel, lifespan: sys.lifespan,
+      race, name: this.actor.name, details: sys.details, lifeStage: sys.lifeStageLabel, lifespan: sys.lifespan,
+      sexes: C.sexes, sexualities: C.sexualities, alignments: C.alignments,
       heightRange: h.max ? `${ft(h.min)} – ${ft(h.max)}` : "", weightRange: w.max ? `${w.min} – ${w.max} lb` : "",
       hasRanges: !!(h.max || w.max), size: sys.sizeLabel,
       stages: race ? C.lifeStages.map(k => ({ label: C.lifeStageLabels[k], value: race.system.stages?.[k] || "" })).filter(s => s.value) : []
     };
   }
+
+  /* ---------- 4c Attributes ---------- */
 
   #attributeContext() {
     const C = CONFIG.TOTT;
@@ -237,62 +353,338 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
     };
   }
 
-  async #pickContext(step) {
+  /* ---------- 4d Background ---------- */
+
+  #skillText(s) {
     const C = CONFIG.TOTT;
-    const docs = await this.#documents(PICK_TYPES[step].type);
-    const owned = this.#owned(PICK_TYPES[step].type);
-    const describe = (d) => {
+    const skills = (s.subSkills ?? []).filter(x => x.name).map(x => x.name);
+    const choice = (s.skillChoices ?? []).filter(x => x.category && x.count).map(x => F("TOTT.Creator.AnyOf", { n: x.count, category: C.skillCategories[x.category] }));
+    return [...skills, ...choice].join(", ");
+  }
+
+  /** Group rows by a label, groups and rows sorted by name. */
+  static #group(rows, key) {
+    const map = new Map();
+    for (const r of rows) {
+      const g = r[key] || L("TOTT.Creator.Other");
+      if (!map.has(g)) map.set(g, []);
+      map.get(g).push(r);
+    }
+    return [...map.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([label, list]) => ({ label, rows: list.sort((a, b) => a.name.localeCompare(b.name)) }));
+  }
+
+  async #backgroundContext() {
+    const f = this.progress.filters.background;
+    const docs = await this.#documents("background");
+    let rows = docs.map(d => ({
+      uuid: d.uuid, name: d.name, img: d.img, category: d.system.category || "", picked: this.#isPicked(d, "background"),
+      summary: this.#skillText(d.system), notes: d.system.quickNotes || "", search: `${d.name} ${d.system.category ?? ""} ${this.#skillText(d.system)}`.toLowerCase()
+    }));
+    const categories = Object.fromEntries([...new Set(rows.map(r => r.category).filter(Boolean))].sort().map(c => [c, c]));
+    if (f.category) rows = rows.filter(r => r.category === f.category);
+    return { owned: this.#owned("background"), groups: CharacterCreator.#group(rows, "category"), categories };
+  }
+
+  /* ---------- 4e Profession ---------- */
+
+  /** A profession's type: its own Type field, else the category of most of its sub-skills. */
+  static #professionType(s) {
+    if (s.category) return s.category;
+    const cats = (s.subSkills ?? []).map(x => x.category).filter(Boolean);
+    if (!cats.length) return "";
+    const n = (c) => cats.filter(x => x === c).length;
+    return cats.reduce((best, c) => (n(c) > n(best) ? c : best), cats[0]);
+  }
+
+  async #professionContext() {
+    const C = CONFIG.TOTT;
+    const f = this.progress.filters.profession;
+    const sex = this.actor.system.details.sex;
+    const docs = await this.#documents("profession");
+    let rows = docs.map(d => {
       const s = d.system;
-      const skills = (s.subSkills ?? []).filter(x => x.name).map(x => x.name);
-      const choice = (s.skillChoices ?? []).filter(x => x.category && x.count).map(x => `${C.skillCategories[x.category]} ×${x.count}`);
-      if (step === "class") return [`${s.hitDie} Hit-Die`, C.classTypes?.[s.classType] ?? s.classType, (s.grants ?? []).filter(g => g.level <= 1).map(g => g.name).join(", ")].filter(Boolean).join(" · ");
-      if (step === "profession") return [C.primaryAttributes[s.attribute]?.label, s.dailyWage ? `${s.dailyWage} IP/day` : null, skills.join(", ")].filter(Boolean).join(" · ");
-      return [s.category, [...skills, ...choice].join(", ")].filter(Boolean).join(" · ");
-    };
+      const type = CharacterCreator.#professionType(s);
+      const wage = Number(s.wages?.base) || Number(s.wages?.[s.competency]) || 0;
+      const restricted = !!s.sex && !!sex && s.sex !== sex;
+      return {
+        uuid: d.uuid, name: d.name, img: d.img, type, typeLabel: C.skillCategories[type] ?? "", attribute: s.attribute,
+        wage, wageText: `${wage} IP/${L("TOTT.Creator.Day")}`, sex: s.sex || "", sexLabel: s.sex ? C.sexes[s.sex] ?? s.sex : "",
+        picked: this.#isPicked(d, "profession"), restricted, disabled: restricted && !game.user.isGM,
+        summary: [C.primaryAttributes[s.attribute]?.label, this.#skillText(s)].filter(Boolean).join(" · "),
+        notes: s.quickNotes || "", search: `${d.name} ${C.skillCategories[type] ?? ""} ${this.#skillText(s)}`.toLowerCase()
+      };
+    });
+    const types = Object.fromEntries([...new Set(rows.map(r => r.type).filter(Boolean))].map(t => [t, C.skillCategories[t] ?? t]).sort((a, b) => a[1].localeCompare(b[1])));
+    if (f.category) rows = rows.filter(r => r.type === f.category);
+    if (f.attribute) rows = rows.filter(r => r.attribute === f.attribute);
+    if (f.wageMin !== "" && f.wageMin !== null && !Number.isNaN(Number(f.wageMin))) rows = rows.filter(r => r.wage >= Number(f.wageMin));
+    if (f.wageMax !== "" && f.wageMax !== null && Number(f.wageMax) > 0) rows = rows.filter(r => r.wage <= Number(f.wageMax));
+    if (f.sex === "open") rows = rows.filter(r => !r.sex);
+    else if (f.sex) rows = rows.filter(r => r.sex === f.sex);
+    const prof = this.#owned("profession")[0];
+    let sets = [];
+    if (prof && (prof.system.toolsA || prof.system.toolsB)) {
+      sets = await Promise.all(Object.entries({ a: prof.system.toolsA, b: prof.system.toolsB }).filter(([, t]) => t)
+        .map(async ([k, t]) => ({ key: k, label: k.toUpperCase(), checked: this.progress.equipment.profession === k, items: await this.#resolve(t) })));
+    }
     return {
-      owned, ownedNames: owned.map(i => i.name).join(", "),
-      list: docs.map(d => ({ uuid: d.uuid, name: d.name, img: d.img, picked: this.#isPicked(d, PICK_TYPES[step].type), summary: describe(d), notes: d.system.quickNotes || "", search: `${d.name} ${describe(d)}`.toLowerCase() }))
+      owned: this.#owned("profession"), groups: CharacterCreator.#group(rows, "typeLabel"), types, sets, setGroup: "profession",
+      attributes: Object.fromEntries(Object.entries(C.primaryAttributes).map(([k, a]) => [k, a.label])),
+      sexFilters: { female: L("TOTT.Creator.FemaleOnly"), male: L("TOTT.Creator.MaleOnly"), open: L("TOTT.Creator.OpenToAll") }
     };
   }
 
+  /* ---------- 4f Class ---------- */
+
+  async #classContext() {
+    const C = CONFIG.TOTT;
+    const f = this.progress.filters.class;
+    const docs = await this.#documents("class");
+    let rows = docs.map(d => {
+      const s = d.system;
+      const resources = C.accessResources.filter(r => s.resources?.[r]?.access);
+      const faces = Number(String(s.hitDie).replace(/\D/g, "")) || 0;
+      return {
+        uuid: d.uuid, name: d.name, img: d.img, type: s.classType || "", typeLabel: C.classTypes[s.classType] ?? (s.classType || ""),
+        hitDie: s.hitDie, faces, resources, resourceText: resources.map(r => C.resources[r]?.label ?? r).join(", "),
+        features: (s.grants ?? []).filter(g => (g.level ?? 1) <= 1).map(g => g.name).filter(Boolean).join(", "),
+        picked: this.#isPicked(d, "class"), notes: s.quickNotes || "", search: `${d.name} ${s.classType ?? ""}`.toLowerCase()
+      };
+    });
+    const types = Object.fromEntries([...new Set(rows.map(r => r.type).filter(Boolean))].sort().map(t => [t, C.classTypes[t] ?? t]));
+    const dice = Object.fromEntries([...new Set(rows.map(r => r.hitDie).filter(Boolean))].sort((a, b) => Number(a.slice(1)) - Number(b.slice(1))).map(d => [d, d]));
+    if (f.type) rows = rows.filter(r => r.type === f.type);
+    if (f.resource) rows = rows.filter(r => r.resources.includes(f.resource));
+    if (f.hitDie) rows = rows.filter(r => r.hitDie === f.hitDie);
+    const sort = f.sort || "name";
+    rows.sort((a, b) => sort === "hitDie" ? (b.faces - a.faces || a.name.localeCompare(b.name))
+      : sort === "type" ? (a.typeLabel.localeCompare(b.typeLabel) || a.name.localeCompare(b.name)) : a.name.localeCompare(b.name));
+    const cls = this.#owned("class")[0];
+    let sets = [];
+    if (cls?.system.startingEquipment) {
+      const opts = CharacterCreator.#options(cls.system.startingEquipment);
+      sets = await Promise.all(Object.entries(opts).filter(([, t]) => t).map(async ([k, t]) => ({ key: k, label: k.toUpperCase(), checked: this.progress.equipment.class === k, items: await this.#resolve(t) })));
+    }
+    return {
+      owned: this.#owned("class"), list: rows, types, dice, sets, setGroup: "class",
+      resourceChoices: Object.fromEntries(C.accessResources.map(r => [r, C.resources[r]?.label ?? r])),
+      sorts: { name: L("TOTT.Creator.Sort.Name"), hitDie: L("TOTT.Creator.Sort.HitDie"), type: L("TOTT.Creator.Sort.Type") }
+    };
+  }
+
+  /* ---------- 4g Skills ---------- */
+
+  /**
+   * Every sub-skill granted by the class, background and profession. A sub-skill already known from another source
+   * gives a free pick in the same category instead (Chapter 8.10); "any N of choice" entries are picks too.
+   */
+  #skillPlan() {
+    const C = CONFIG.TOTT;
+    const sys = this.actor.system;
+    const sources = SKILL_SOURCES.map(t => this.#owned(t)[0]).filter(Boolean);
+    const names = new Set(sources.map(s => s.name));
+    const known = new Map();
+    for (const [cat, sk] of Object.entries(sys.skills ?? {})) for (const s of sk.list) if (!names.has(s.source)) known.set(`${cat}|${lc(s.name)}`, s.source || L("TOTT.Creator.YourSheet"));
+    const canonical = (cat, name) => (C.subSkills[cat] ?? []).find(([n]) => lc(n) === lc(name))?.[0] ?? name;
+    const grants = [];
+    const slots = [];
+    for (const src of sources) {
+      (src.system.subSkills ?? []).forEach((x, i) => {
+        if (!x.name || !sys.skills?.[x.category]) return;
+        const k = `${x.category}|${lc(x.name)}`;
+        if (known.has(k)) slots.push({ id: `dup|${src.type}|${i}`, kind: "duplicate", category: x.category, source: src, dupOf: canonical(x.category, x.name), from: known.get(k) });
+        else { known.set(k, src.name); grants.push({ category: x.category, name: canonical(x.category, x.name), source: src }); }
+      });
+      (src.system.skillChoices ?? []).forEach((x, j) => {
+        if (!x.category || !x.count || !sys.skills?.[x.category]) return;
+        for (let i = 0; i < x.count; i++) slots.push({ id: `choice|${src.type}|${j}|${i}`, kind: "choice", category: x.category, source: src });
+      });
+    }
+    for (const slot of slots) {
+      const pick = this.progress.skillPicks[slot.id];
+      const valid = pick && (C.subSkills[slot.category] ?? []).some(([n]) => n === pick) && !known.has(`${slot.category}|${lc(pick)}`);
+      slot.pick = valid ? pick : "";
+      if (valid) known.set(`${slot.category}|${lc(pick)}`, slot.source.name);
+    }
+    for (const slot of slots) {
+      slot.options = (C.subSkills[slot.category] ?? []).map(([n]) => n).filter(n => n === slot.pick || !known.has(`${slot.category}|${lc(n)}`));
+    }
+    return { sources, grants, slots };
+  }
+
+  #skillsContext() {
+    const C = CONFIG.TOTT;
+    const plan = this.#skillPlan();
+    return {
+      skillSources: plan.sources.map(src => ({
+        name: src.name, typeLabel: L(`TYPES.Item.${src.type}`),
+        grants: plan.grants.filter(g => g.source === src).map(g => `${g.name} (${C.skillCategories[g.category]})`),
+        slots: plan.slots.filter(s => s.source === src).map(s => ({
+          id: s.id, kind: s.kind, category: C.skillCategories[s.category], pick: s.pick, options: s.options,
+          label: s.kind === "duplicate" ? F("TOTT.Creator.Duplicate", { skill: s.dupOf, from: s.from, category: C.skillCategories[s.category] }) : F("TOTT.Creator.ChoiceSlot", { category: C.skillCategories[s.category] })
+        }))
+      })),
+      openSlots: plan.slots.filter(s => !s.pick).length,
+      applied: !!this.progress.skillsApplied
+    };
+  }
+
+  async #applySkills() {
+    const plan = this.#skillPlan();
+    for (const src of plan.sources) await this.actor.removeSubSkills(src);
+    for (const src of plan.sources) {
+      const list = [...plan.grants.filter(g => g.source === src), ...plan.slots.filter(s => s.source === src && s.pick).map(s => ({ category: s.category, name: s.pick }))];
+      if (list.length) await this.actor.grantSubSkills(src, list.map(x => ({ category: x.category, name: x.name })));
+    }
+    this.progress.skillsApplied = true;
+  }
+
+  /* ---------- 4h Feats & flaws ---------- */
+
   /** Free feats at creation: one, plus one per Flaw beyond the mandatory Hardcore Flaw. */
   #freeFeats() {
-    const flaws = this.state.flaws.length;
+    const flaws = this.progress.flaws.length;
     return 1 + Math.max(0, flaws - (this.method === "hardcore" ? 1 : 0));
   }
 
   async #featContext() {
     const feats = await this.#documents("feature", "feat");
     const flaws = await this.#documents("feature", "flaw");
-    const ownedNames = new Set(this.actor.items.filter(i => i.type === "feature").map(i => i.name.toLowerCase()));
+    const ownedNames = new Set(this.actor.items.filter(i => i.type === "feature" && !i.getFlag("tott", "creatorFeat")).map(i => lc(i.name)));
     const free = this.#freeFeats();
     const row = (d, kind) => {
       const check = this.actor.checkRequirements(d);
-      const chosen = this.state[kind].includes(d.uuid);
-      const owned = ownedNames.has(d.name.toLowerCase()) && !chosen;
+      const chosen = this.progress[kind].includes(d.uuid);
+      const owned = ownedNames.has(lc(d.name));
       return {
-        uuid: d.uuid, name: d.name, img: d.img, kind, chosen, owned, met: check.met, cost: d.system.xpCost || 0,
-        category: d.system.category || "", req: d.system.requirements?.text || check.results.map(r => r.label).join(", "),
+        uuid: d.uuid, name: d.name, img: d.img, kind, chosen, owned, met: check.met,
+        category: d.system.category || "", req: check.results.map(r => `${r.met ? "✔" : "✘"} ${r.label}`).join(" · ") || d.system.requirements?.text || "",
         notes: d.system.quickNotes || "", search: `${d.name} ${d.system.category ?? ""} ${d.system.quickNotes ?? ""}`.toLowerCase(),
-        disabled: owned || (!chosen && kind === "feats" && this.state.feats.length >= free) || (!check.met && !game.user.isGM)
+        // Requirements are enforced for everyone at creation; the XP cost is not paid.
+        disabled: owned || (!chosen && !check.met) || (!chosen && kind === "feats" && this.progress.feats.length >= free)
       };
     };
     return {
-      free, chosenFeats: this.state.feats.length, flawCount: this.state.flaws.length,
-      needFlaw: this.method === "hardcore" && !this.state.flaws.length,
+      free, chosenFeats: this.progress.feats.length, flawCount: this.progress.flaws.length,
+      needFlaw: this.method === "hardcore" && !this.progress.flaws.length,
       feats: feats.map(d => row(d, "feats")).sort((a, b) => (b.met - a.met) || a.name.localeCompare(b.name)),
-      flaws: flaws.map(d => row(d, "flaws"))
+      flaws: flaws.map(d => row(d, "flaws")).sort((a, b) => (b.met - a.met) || a.name.localeCompare(b.name))
     };
   }
+
+  /** Add chosen feats and flaws; remove ones the creator added earlier that are no longer chosen. */
+  async #applyFeats() {
+    const chosen = new Set([...this.progress.feats, ...this.progress.flaws]);
+    const added = this.actor.items.filter(i => i.getFlag("tott", "creatorFeat"));
+    const remove = added.filter(i => !chosen.has(i.getFlag("tott", "creatorFeat"))).map(i => i.id);
+    if (remove.length) await this.actor.deleteEmbeddedDocuments("Item", remove);
+    const have = new Set(this.actor.items.filter(i => i.getFlag("tott", "creatorFeat")).map(i => i.getFlag("tott", "creatorFeat")));
+    const create = [];
+    for (const uuid of chosen) {
+      if (have.has(uuid)) continue;
+      const doc = await fromUuid(uuid);
+      if (!doc) continue;
+      if (this.actor.items.some(i => i.type === "feature" && lc(i.name) === lc(doc.name))) continue;
+      const data = doc.toObject();
+      delete data._id;
+      foundry.utils.setProperty(data, "_stats.compendiumSource", uuid);
+      foundry.utils.setProperty(data, "flags.tott.creatorFeat", uuid);
+      create.push(data);
+    }
+    if (create.length) await this.actor.createEmbeddedDocuments("Item", create, { tottPurchased: true });
+    this.progress.featsApplied = true;
+  }
+
+  /* ---------- 4i Starting wealth ---------- */
+
+  /**
+   * Starting wealth (Chapters 6.12 and 10): months of the first Profession's wages, one per point of its Attribute
+   * Modifier (minimum one month), plus a Background's base pay × Wisdom; Coin Pincher triples it.
+   */
+  #startingWealth() {
+    const C = CONFIG.TOTT;
+    const sys = this.actor.system;
+    const lines = [];
+    let wealth = 0;
+    const prof = this.#owned("profession")[0];
+    if (prof) {
+      const attr = prof.system.attribute;
+      const months = Math.max(1, sys.attributes[attr]?.mod ?? 0);
+      const daily = prof.system.wages?.[prof.system.competency] || prof.system.wages?.base || 0;
+      const monthly = daily * C.professionEconomy.daysPerMonth;
+      wealth += monthly * months;
+      lines.push(F("TOTT.Creator.WealthProfession", { name: prof.name, daily, days: C.professionEconomy.daysPerMonth, monthly: Math.round(monthly * 100) / 100, months, attr: C.primaryAttributes[attr]?.abbr ?? attr }));
+    }
+    for (const bg of this.#owned("background")) {
+      if (bg.system.basePay > 0) {
+        wealth += bg.system.basePay * sys.attributes.wis.score;
+        lines.push(F("TOTT.Creator.WealthBackground", { name: bg.name, pay: bg.system.basePay, wis: sys.attributes.wis.score }));
+      }
+    }
+    const sexPct = this.#sexRules() && this.method !== "heroic" ? (C.sexModifiers[sys.details.sex]?.wealthPct ?? 0) : 0;
+    if (sexPct) wealth += wealth * sexPct / 100;
+    if (this.actor.items.some(i => i.type === "feature" && (i.system.identifier === "coin-pincher" || i.name === "Coin Pincher"))) {
+      wealth *= 3;
+      lines.push(L("TOTT.Creator.WealthCoinPincher"));
+    }
+    return { ip: Math.floor(wealth), lines };
+  }
+
+  /** Break an amount of Iron Pieces into the largest coins (each coin is worth 100 of the one below). */
+  static #coins(ip) {
+    const out = {};
+    let rest = Math.max(0, Math.floor(ip));
+    const list = Object.entries(CONFIG.TOTT.currencies).sort((a, b) => b[1].value - a[1].value);
+    for (const [k, c] of list) {
+      const n = Math.floor(rest / c.value);
+      if (n) { out[k] = n; rest -= n * c.value; }
+    }
+    return out;
+  }
+
+  static #coinText(ip) {
+    const C = CONFIG.TOTT;
+    return Object.entries(CharacterCreator.#coins(ip)).map(([k, n]) => `${n} ${C.currencies[k].abbr}`).join(", ") || `0 ${C.currencies.ip.abbr}`;
+  }
+
+  #purse() {
+    const C = CONFIG.TOTT;
+    return Object.entries(C.currencies).reduce((n, [k, c]) => n + (Number(this.actor.system.currency?.[k]) || 0) * c.value, 0);
+  }
+
+  async #setPurse(ip) {
+    const coins = CharacterCreator.#coins(ip);
+    const update = {};
+    for (const k of Object.keys(CONFIG.TOTT.currencies)) update[`system.currency.${k}`] = coins[k] ?? 0;
+    await this.actor.update(update);
+  }
+
+  #wealthContext() {
+    const w = this.#startingWealth();
+    const granted = this.progress.wealth;
+    return {
+      wealthIP: w.ip, wealthText: CharacterCreator.#coinText(w.ip), wealthLines: w.lines, hasProfession: !!this.#owned("profession").length,
+      granted: !!granted, grantedText: granted ? CharacterCreator.#coinText(granted.ip) : "", changed: !!granted && granted.ip !== w.ip,
+      purseText: CharacterCreator.#coinText(this.#purse())
+    };
+  }
+
+  async #grantWealth() {
+    const w = this.#startingWealth();
+    const previous = this.progress.wealth?.ip ?? 0;
+    await this.#setPurse(Math.max(0, this.#purse() - previous) + w.ip);
+    this.progress.wealth = { ip: w.ip };
+  }
+
+  /* ---------- 4j Starting equipment & purchases ---------- */
 
   /** Split "A: x, y | B: z" starting-equipment text into its options. */
   static #options(text) {
     const out = {};
     const s = String(text ?? "").trim();
     if (!s) return out;
-    const parts = s.split(/\|/);
-    for (const p of parts) {
-      const m = p.match(/^\s*([A-Z])\s*:\s*(.*)$/s);
+    for (const p of s.split(/\|/)) {
+      const m = p.match(/^\s*([A-Z])\s*[:.]\s*(.*)$/s);
       if (m) out[m[1].toLowerCase()] = m[2].trim();
       else out.a = (out.a ? `${out.a}, ` : "") + p.trim();
     }
@@ -301,7 +693,7 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
 
   /** "Hemp Rope (25 ft.)" → { name: "Hemp Rope", qty: 1 }; "Rations (3)" → qty 3. */
   static #entries(text) {
-    return String(text ?? "").replace(/\.\s*$/, "").split(/,(?![^(]*\))/).map(t => t.trim()).filter(Boolean).map(t => {
+    return String(text ?? "").replace(/\.\s*$/, "").split(/[,;](?![^(]*\))/).map(t => t.trim()).filter(Boolean).map(t => {
       const qty = Number(t.match(/\((\d+)\)\s*$/)?.[1]) || 1;
       return { text: t, name: t.replace(/\s*\([^)]*\)\s*$/, "").trim(), qty };
     });
@@ -334,91 +726,203 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
     return ends.length === 1 ? ends[0][1] : null;
   }
 
-  async #equipmentContext() {
+  async #resolve(text) {
+    return Promise.all(CharacterCreator.#entries(text).map(async e => ({ ...e, match: await this.#match(e.name) })));
+  }
+
+  /** The starting equipment packages chosen in the class and profession steps, plus the background's equipment. */
+  async #packageItems() {
     const cls = this.#owned("class")[0];
     const prof = this.#owned("profession")[0];
     const bg = this.#owned("background")[0];
     const groups = [];
-    const resolve = async (text) => Promise.all(CharacterCreator.#entries(text).map(async e => ({ ...e, match: await this.#match(e.name) })));
     if (cls?.system.startingEquipment) {
       const opts = CharacterCreator.#options(cls.system.startingEquipment);
-      groups.push({ key: "class", label: `${cls.name} (${L("TYPES.Item.class")})`, options: await Promise.all(Object.entries(opts).map(async ([k, t]) => ({ key: k, label: k.toUpperCase(), checked: this.state.equipment.class === k, items: await resolve(t) }))) });
+      const key = opts[this.progress.equipment.class] ? this.progress.equipment.class : Object.keys(opts)[0];
+      if (opts[key]) groups.push({ label: `${cls.name} (${key.toUpperCase()})`, items: await this.#resolve(opts[key]) });
     }
-    if (prof && (prof.system.toolsA || prof.system.toolsB)) {
-      const opts = Object.entries({ a: prof.system.toolsA, b: prof.system.toolsB }).filter(([, t]) => t);
-      groups.push({ key: "profession", label: `${prof.name} (${L("TYPES.Item.profession")})`, options: await Promise.all(opts.map(async ([k, t]) => ({ key: k, label: k.toUpperCase(), checked: this.state.equipment.profession === k, items: await resolve(t) }))) });
-    }
-    if (bg?.system.equipment) {
-      groups.push({ key: "background", label: `${bg.name} (${L("TYPES.Item.background")})`, options: [{ key: "a", label: "", checked: true, items: await resolve(bg.system.equipment) }] });
-    }
-    return { groups, given: !!this.state.equipmentGiven, givenList: this.state.equipmentNotes ?? [] };
-  }
-
-  /** Starting XP and wealth, with their breakdowns. */
-  #starting() {
-    const C = CONFIG.TOTT;
-    const sys = this.actor.system;
-    const lines = [];
-    // Experience (Chapter 6.1).
-    let xp;
-    if (this.method === "hardcore") {
-      const mult = AGE_MULTIPLIERS[sys.lifeStage] ?? AGE_MULTIPLIERS.adult;
-      const age = Number(sys.details.age) || 0;
-      xp = Math.round((sys.attributes.wis.score * mult + age) * 100) / 100;
-      lines.push(`${L("TOTT.Creator.StartingXP")}: (WIS ${sys.attributes.wis.score} × ${mult} ${C.lifeStageLabels[sys.lifeStage] ?? ""}) + ${L("TOTT.Character.Age")} ${age} = ${xp}`);
-    } else {
-      xp = STARTING_XP[this.method] ?? 100;
-      lines.push(`${L("TOTT.Creator.StartingXP")}: ${C.rulesets[this.method]} ${xp}`);
-    }
-    // Wealth: months of the first Profession's wages by its Attribute Modifier (minimum one month), Chapter 10.
-    const prof = this.#owned("profession")[0];
-    const E = C.professionEconomy;
-    let wealth = 0;
-    const wealthLines = [];
     if (prof) {
-      const attr = prof.system.attribute;
-      const months = Math.max(1, sys.attributes[attr]?.mod ?? 0);
-      const monthly = (prof.system.wages?.[prof.system.competency] ?? prof.system.dailyWage ?? 0) * E.daysPerMonth;
-      wealth += monthly * months;
-      wealthLines.push(`${prof.name}: ${Math.round(monthly * 100) / 100} IP/${L("TOTT.Creator.Month")} × ${months} (${C.primaryAttributes[attr]?.abbr ?? attr} ${L("TOTT.Creator.Modifier")}, min 1)`);
+      const key = this.progress.equipment.profession === "b" && prof.system.toolsB ? "b" : "a";
+      const text = key === "b" ? prof.system.toolsB : (prof.system.toolsA || prof.system.toolsB);
+      if (text) groups.push({ label: `${prof.name} (${key.toUpperCase()})`, items: await this.#resolve(text) });
     }
-    for (const bg of this.#owned("background")) {
-      if (bg.system.basePay > 0) {
-        wealth += bg.system.basePay * sys.attributes.wis.score;
-        wealthLines.push(`${bg.name}: ${bg.system.basePay} IP × WIS ${sys.attributes.wis.score}`);
-      }
-    }
-    let sexRules = true;
-    try { sexRules = game.settings.get("tott", "sexModifiers"); } catch { /* not ready */ }
-    const sexPct = sexRules && this.method !== "heroic" ? (C.sexModifiers[sys.details.sex]?.wealthPct ?? 0) : 0;
-    if (sexPct) wealth += wealth * sexPct / 100;
-    if (this.actor.items.some(i => i.type === "feature" && (i.system.identifier === "coin-pincher" || i.name === "Coin Pincher"))) {
-      wealth *= 3;
-      wealthLines.push(`Coin Pincher × 3`);
-    }
-    wealth = Math.floor(wealth);
-    return { xp, wealth, xpLines: lines, wealthLines, coins: CharacterCreator.#coins(wealth) };
+    if (bg?.system.equipment) groups.push({ label: bg.name, items: await this.#resolve(bg.system.equipment) });
+    return groups;
   }
 
-  /** Break an amount of Iron Pieces into the largest coins (each coin is worth 100 of the one below). */
-  static #coins(ip) {
-    const out = {};
-    let rest = Math.max(0, Math.floor(ip));
-    const list = Object.entries(CONFIG.TOTT.currencies).sort((a, b) => b[1].value - a[1].value);
-    for (const [k, c] of list) {
-      const n = Math.floor(rest / c.value);
-      if (n) { out[k] = n; rest -= n * c.value; }
+  /** Give the starting packages; doing it again replaces what the creator gave before. */
+  async #applyPackages() {
+    const groups = await this.#packageItems();
+    const sig = JSON.stringify(groups.map(g => [g.label, g.items.map(i => i.text)]));
+    if (this.progress.packages?.sig === sig) return;
+    const old = this.actor.items.filter(i => i.getFlag("tott", "creatorEquipment")).map(i => i.id);
+    if (old.length) await this.actor.deleteEmbeddedDocuments("Item", old);
+    const create = [];
+    const missing = [];
+    for (const g of groups) for (const e of g.items) {
+      if (!e.match) { missing.push(e.text); continue; }
+      const data = e.match.toObject();
+      delete data._id;
+      foundry.utils.setProperty(data, "_stats.compendiumSource", e.match.uuid);
+      foundry.utils.setProperty(data, "flags.tott.creatorEquipment", true);
+      if (e.qty > 1 && "quantity" in data.system) data.system.quantity = e.qty;
+      create.push(data);
+    }
+    if (create.length) await this.actor.createEmbeddedDocuments("Item", create);
+    this.progress.packages = { sig, missing, given: groups.map(g => ({ label: g.label, items: g.items.filter(i => i.match).map(i => i.text) })) };
+  }
+
+  async #shopContext() {
+    const C = CONFIG.TOTT;
+    await this.#applyPackages();
+    const f = this.progress.filters.shop;
+    const docs = [];
+    for (const t of ["weapon", "armor", "equipment"]) docs.push(...(await this.#documents(t)));
+    const purse = this.#purse();
+    let rows = docs.filter(d => (Number(d.system.value) || 0) > 0).map(d => {
+      const s = d.system;
+      const price = Number(s.value) || 0;
+      const cat = d.type === "weapon" ? C.weaponCategories?.[s.category]?.label ?? C.weaponCategories?.[s.category] ?? s.category
+        : d.type === "armor" ? C.armorCategories?.[s.category]?.label ?? C.armorCategories?.[s.category] ?? s.category
+          : C.equipmentTypes?.[s.equipmentType] ?? s.equipmentType ?? "";
+      return {
+        uuid: d.uuid, name: d.name, img: d.img, type: d.type, typeLabel: L(`TYPES.Item.${d.type}`), category: typeof cat === "string" ? cat : "",
+        price, priceText: CharacterCreator.#coinText(price), weight: s.weight ?? 0, affordable: price <= purse,
+        search: `${d.name} ${typeof cat === "string" ? cat : ""}`.toLowerCase()
+      };
+    });
+    if (f.type) rows = rows.filter(r => r.type === f.type);
+    const sort = f.sort || "name";
+    rows.sort((a, b) => sort === "price" ? (a.price - b.price || a.name.localeCompare(b.name)) : sort === "priceDesc" ? (b.price - a.price || a.name.localeCompare(b.name)) : a.name.localeCompare(b.name));
+    const bought = this.progress.purchases.filter(p => this.actor.items.has(p.itemId)).map(p => ({ ...p, priceText: CharacterCreator.#coinText(p.cost) }));
+    return {
+      packages: this.progress.packages?.given ?? [], missing: this.progress.packages?.missing ?? [],
+      purse, purseText: CharacterCreator.#coinText(purse), store: rows, bought,
+      shopTypes: { weapon: L("TYPES.Item.weapon"), armor: L("TYPES.Item.armor"), equipment: L("TYPES.Item.equipment") },
+      shopSorts: { name: L("TOTT.Creator.Sort.Name"), price: L("TOTT.Creator.Sort.PriceLow"), priceDesc: L("TOTT.Creator.Sort.PriceHigh") }
+    };
+  }
+
+  /* ---------- 4k Spells, maneuvers & abilities ---------- */
+
+  /** What the character's features let them learn now. */
+  #allowances() {
+    const data = this.actor.getRollData();
+    const faith = String(this.actor.system.details?.faith?.domains ?? "").split(/[,;]/).map(lc).filter(Boolean);
+    const out = [];
+    for (const it of this.actor.items) {
+      if (it.type !== "feature" || it.system.disabled) continue;
+      (it.system.learns ?? []).forEach((l, i) => {
+        const count = Math.max(0, Math.floor(evalCount(l.count, data)));
+        if (!count) return;
+        const tokens = String(l.filter ?? "").split(/[,;]/).map(lc).filter(Boolean);
+        const filters = tokens.flatMap(t => t === "faith" ? faith : [t]);
+        out.push({ id: `${it.id}.${i}`, kind: l.kind, count, minLevel: l.minLevel ?? 0, maxLevel: l.maxLevel ?? 10, filters, faithOnly: tokens.includes("faith"), source: it.name, note: l.note });
+      });
     }
     return out;
   }
 
-  #finishContext() {
+  static #fits(doc, a) {
+    if (doc.type !== a.kind) return false;
+    const lvl = Number(doc.system.level) || 0;
+    if (lvl < a.minLevel || lvl > a.maxLevel) return false;
+    if (!a.filters.length) return !a.faithOnly;
+    const s = doc.system;
+    const keys = doc.type === "spell" ? [s.domain, s.school, s.subschool] : doc.type === "maneuver" ? [s.school] : [s.classification];
+    const tags = keys.flatMap(k => String(k ?? "").split(/[,;]/)).map(lc).filter(Boolean);
+    const labels = tags.map(t => lc(CONFIG.TOTT.spellDomains[t] ?? CONFIG.TOTT.spellSchools[t]?.label ?? CONFIG.TOTT.maneuverSchools[t] ?? t));
+    return a.filters.some(f => tags.includes(f) || labels.includes(f));
+  }
+
+  /** Learned items are assigned to the first allowance they fit that still has room. */
+  #learnedPlan(allowances) {
+    const left = new Map(allowances.map(a => [a.id, a.count]));
+    const learned = this.actor.items.filter(i => i.getFlag("tott", "creatorPower"));
+    for (const it of learned) {
+      const a = allowances.find(x => left.get(x.id) > 0 && CharacterCreator.#fits(it, x));
+      if (a) left.set(a.id, left.get(a.id) - 1);
+    }
+    return { left, learned };
+  }
+
+  async #powersContext() {
     const C = CONFIG.TOTT;
-    const s = this.#starting();
-    const done = this.#completion();
+    const f = this.progress.filters.powers;
+    const kind = f.kind || "spell";
+    const allowances = this.#allowances();
+    const { left, learned } = this.#learnedPlan(allowances);
+    const can = (d) => game.user.isGM || allowances.some(a => left.get(a.id) > 0 && CharacterCreator.#fits(d, a));
+    const docs = await this.#documents(kind);
+    const ownedNames = new Set(this.actor.items.filter(i => i.type === kind).map(i => lc(i.name)));
+    let rows = docs.map(d => {
+      const s = d.system;
+      const tags = kind === "spell" ? [C.spellSchools[s.school]?.label, C.spellSchools[s.school]?.subschools?.[s.subschool], C.spellDomains[s.domain] ?? s.domain]
+        : kind === "maneuver" ? [C.maneuverSchools[s.school] ?? s.school] : [C.abilityClassifications[s.classification] ?? s.classification];
+      return {
+        uuid: d.uuid, name: d.name, img: d.img, level: s.level ?? 0, levelLabel: kind === "spell" ? (C.spellLevels[s.level] ?? s.level) : `${L("TOTT.Level")} ${s.level ?? 0}`,
+        summary: tags.filter(Boolean).join(" · "), notes: s.quickNotes || "", owned: ownedNames.has(lc(d.name)), canLearn: can(d),
+        school: s.school, domain: s.domain, classification: s.classification, search: `${d.name} ${tags.filter(Boolean).join(" ")}`.toLowerCase()
+      };
+    });
+    if (f.level !== "" && f.level !== null && f.level !== undefined) rows = rows.filter(r => String(r.level) === String(f.level));
+    if (kind === "spell" && f.domain) rows = rows.filter(r => String(r.domain ?? "").split(/[,;]/).map(lc).includes(f.domain));
+    if ((kind === "spell" || kind === "maneuver") && f.school) rows = rows.filter(r => r.school === f.school);
+    if (kind === "ability" && f.classification) rows = rows.filter(r => r.classification === f.classification);
+    rows.sort((a, b) => (a.level - b.level) || a.name.localeCompare(b.name));
     return {
-      ...s, coinText: Object.entries(s.coins).map(([k, n]) => `${n} ${C.currencies[k].abbr}`).join(", ") || "0",
-      granted: this.state.granted, missing: STEPS.filter(x => x.id !== "finish" && !done[x.id]).map(x => L(`TOTT.Creator.Step.${x.id}`))
+      kind, kinds: C.learnKinds, allowances: allowances.map(a => ({ ...a, left: left.get(a.id), kindLabel: C.learnKinds[a.kind],
+        levels: a.minLevel === a.maxLevel ? `${a.minLevel}` : `${a.minLevel}–${a.maxLevel}`, filterText: a.filters.join(", ") })),
+      hasAllowance: allowances.length > 0, learned: learned.map(i => ({ id: i.id, name: i.name, img: i.img, typeLabel: L(`TYPES.Item.${i.type}`) })),
+      rows, showList: allowances.length > 0 || game.user.isGM,
+      levels: kind === "spell" ? C.spellLevels : Object.fromEntries(Array.from({ length: 11 }, (_, i) => [i, `${i}`])),
+      domains: C.spellDomains, schools: kind === "spell" ? Object.fromEntries(Object.entries(C.spellSchools).map(([k, v]) => [k, v.label])) : C.maneuverSchools,
+      classifications: C.abilityClassifications
+    };
+  }
+
+  /* ---------- 4l Bonus languages ---------- */
+
+  #languagesContext() {
+    const C = CONFIG.TOTT;
+    const sys = this.actor.system;
+    const info = sys.languageInfo ?? { extraSpoken: 0, extraWritten: 0, native: [] };
+    const native = new Set(info.native ?? []);
+    const spoken = new Set(sys.languages?.spoken ?? []);
+    const written = new Set(sys.languages?.written ?? []);
+    const free = { spoken: new Set(sys.freeLanguages?.spoken ?? []), written: new Set(sys.freeLanguages?.written ?? []) };
+    const left = { spoken: Math.max(0, (info.extraSpoken ?? 0) - free.spoken.size), written: Math.max(0, (info.extraWritten ?? 0) - free.written.size) };
+    return {
+      left, any: (info.extraSpoken ?? 0) + (info.extraWritten ?? 0) > 0, extraTooltip: sys.misc?.languages?.tooltip ?? "",
+      languageRows: Object.entries(C.languages).map(([k, l]) => ({
+        key: k, label: l.label, speakers: l.speakers, native: native.has(k),
+        spoken: native.has(k) || spoken.has(k), written: native.has(k) || written.has(k),
+        freeSpoken: free.spoken.has(k), freeWritten: free.written.has(k)
+      }))
+    };
+  }
+
+  /* ---------- 4m Starting experience ---------- */
+
+  #startingXP() {
+    const C = CONFIG.TOTT;
+    const sys = this.actor.system;
+    if (this.method === "hardcore") {
+      const mult = AGE_MULTIPLIERS[sys.lifeStage] ?? AGE_MULTIPLIERS.adult;
+      const age = Number(sys.details.age) || 0;
+      const xp = Math.round((sys.attributes.wis.score * mult + age) * 100) / 100;
+      return { xp, line: F("TOTT.Creator.XPHardcoreLine", { wis: sys.attributes.wis.score, mult, stage: C.lifeStageLabels[sys.lifeStage] ?? "", age, xp }) };
+    }
+    const xp = STARTING_XP[this.method] ?? 100;
+    return { xp, line: F("TOTT.Creator.XPFixedLine", { ruleset: C.rulesets[this.method], xp }) };
+  }
+
+  #experienceContext() {
+    const done = this.#completion();
+    const s = this.#startingXP();
+    return {
+      xp: s.xp, xpLine: s.line, purseText: CharacterCreator.#coinText(this.#purse()),
+      missing: STEPS.filter(x => !["experience", "powers", "languages", "shop"].includes(x.id) && !done[x.id]).map(x => L(`TOTT.Creator.Step.${x.id}`))
     };
   }
 
@@ -427,85 +931,185 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
   /* -------------------------------------------- */
 
   async #save() {
-    if (this.actor.isOwner) await this.actor.setFlag("tott", "creator", this.state);
+    if (this.actor.isOwner) await this.actor.setFlag("tott", "creator", foundry.utils.deepClone(this.progress));
   }
 
   async #go(step) {
     if (!STEPS.some(s => s.id === step)) return;
-    this.state.step = step;
+    this.progress.step = step;
+    this._search = "";
     await this.#save();
     this.render();
   }
 
   static #onGoto(event, target) { return this.#go(target.dataset.step); }
 
+  /** Leaving a step checks and applies what it chose. */
   static async #onNext() {
-    const idx = STEPS.findIndex(s => s.id === this.state.step);
-    const step = this.state.step;
-    // Leaving a step applies what it chose.
-    if (step === "race" && !this.actor.items.some(i => i.type === "race")) return ui.notifications.warn(L("TOTT.Creator.Warn.Race"));
-    if (step === "class" && !this.actor.items.some(i => i.type === "class")) return ui.notifications.warn(L("TOTT.Creator.Warn.Class"));
-    if (step === "feats") {
-      if (this.method === "hardcore" && !this.state.flaws.length && !game.user.isGM) return ui.notifications.warn(L("TOTT.Creator.Warn.Flaw"));
-      await this.#applyFeats();
+    const idx = STEPS.findIndex(s => s.id === this.progress.step);
+    const step = this.progress.step;
+    const gm = game.user.isGM;
+    const warn = (k) => { ui.notifications.warn(L(k)); return true; };
+    switch (step) {
+      case "race": {
+        const race = this.#owned("race")[0];
+        if (!race && warn("TOTT.Creator.Warn.Race")) return;
+        if (race.system.ethnicities?.length && race.system.ethnicity < 0 && warn("TOTT.Creator.Warn.Ethnicity")) return;
+        this.progress.raceList = false;
+        break;
+      }
+      case "details":
+        if (!this.actor.system.details.sex && !gm && warn("TOTT.Creator.Warn.Sex")) return;
+        break;
+      case "attributes":
+        if (!this.actor.system.generation?.used && !gm && warn("TOTT.Creator.Warn.Attributes")) return;
+        break;
+      case "background": if (!this.#owned("background").length && !gm && warn("TOTT.Creator.Warn.Background")) return; break;
+      case "profession": if (!this.#owned("profession").length && !gm && warn("TOTT.Creator.Warn.Profession")) return; break;
+      case "class": if (!this.#owned("class").length && warn("TOTT.Creator.Warn.Class")) return; break;
+      case "skills": {
+        const open = this.#skillPlan().slots.filter(s => !s.pick).length;
+        if (open && !gm && warn("TOTT.Creator.Warn.Skills")) return;
+        await this.#applySkills();
+        break;
+      }
+      case "feats":
+        if (this.method === "hardcore" && !this.progress.flaws.length && !gm && warn("TOTT.Creator.Warn.Flaw")) return;
+        await this.#applyFeats();
+        break;
+      case "wealth": if (!this.progress.wealth) await this.#grantWealth(); break;
+      case "powers": this.progress.powersSeen = true; break;
+      case "languages": this.progress.languagesSeen = true; break;
     }
-    if (step === "equipment") await this.#applyEquipment();
     return this.#go(STEPS[Math.min(STEPS.length - 1, idx + 1)].id);
   }
 
   static #onBack() {
-    const idx = STEPS.findIndex(s => s.id === this.state.step);
+    const idx = STEPS.findIndex(s => s.id === this.progress.step);
     return this.#go(STEPS[Math.max(0, idx - 1)].id);
   }
 
-  /** Form fields: actor details are saved straight away; creator choices go to the creator state. */
+  /** Form fields: actor details are saved straight away; creator choices and filters go to the creator's progress. */
   static async #onSubmit(event, form, formData) {
-    // Unnamed controls (filters, feat checkboxes) are handled by their own listeners or actions.
+    // Unnamed controls (text filter, feat checkboxes) are handled by their own listeners or actions.
     if (event?.type === "change" && !event.target?.name) return;
     const data = foundry.utils.expandObject(formData.object);
     const update = {};
-    if (typeof data.name === "string" && data.name.trim() && data.name !== this.actor.name) update.name = data.name.trim();
-    if (data.system) Object.assign(update, foundry.utils.flattenObject({ system: data.system }));
-    if (data.ethnicity !== undefined) {
-      const race = this.#owned("race")[0];
-      if (race && Number(data.ethnicity) !== race.system.ethnicity) await race.update({ "system.ethnicity": Number(data.ethnicity) });
+    if (typeof data.name === "string" && data.name.trim() && data.name !== this.actor.name) {
+      update.name = data.name.trim();
+      update["prototypeToken.name"] = data.name.trim();
     }
-    if (data.creator?.equipment) Object.assign(this.state.equipment, data.creator.equipment);
+    if (data.system) Object.assign(update, foundry.utils.flattenObject({ system: data.system }));
+    if (data.creator?.equipment) Object.assign(this.progress.equipment, data.creator.equipment);
+    if (data.filter) for (const [k, v] of Object.entries(data.filter)) Object.assign(this.progress.filters[k] ??= {}, v);
+    if (data.skill) {
+      for (const [id, v] of Object.entries(data.skill)) this.progress.skillPicks[id] = v;
+      this.progress.skillsApplied = false;
+    }
     if (Object.keys(update).length) await this.actor.update(update);
     await this.#save();
     this.render();
   }
 
   static async #onView(event, target) {
-    const doc = await fromUuid(target.closest("[data-uuid]").dataset.uuid);
+    const uuid = target.closest("[data-uuid]")?.dataset.uuid;
+    const doc = uuid ? await fromUuid(uuid) : this.actor.items.get(target.closest("[data-item-id]")?.dataset.itemId);
     doc?.sheet.render(true);
   }
 
   /** Choose a race, background, profession or class: the owned one of that type is replaced. */
   static async #onSelect(event, target) {
     const uuid = target.closest("[data-uuid]").dataset.uuid;
-    const step = this.state.step;
-    const type = PICK_TYPES[step]?.type;
+    const type = { race: "race", background: "background", profession: "profession", class: "class" }[this.progress.step];
     if (!type) return;
     const doc = await fromUuid(uuid);
     if (!doc) return;
     const owned = this.#owned(type);
     if (owned.some(i => CharacterCreator.#sourceOf(i) === uuid || i.name === doc.name)) return;
     if (type === "class" && owned.length > 1) return ui.notifications.warn(L("TOTT.Creator.Warn.Classes"));
+    if (type === "profession" && doc.system.sex && this.actor.system.details.sex && doc.system.sex !== this.actor.system.details.sex && !game.user.isGM) {
+      return ui.notifications.warn(F("TOTT.Creator.Warn.ProfessionSex", { sex: CONFIG.TOTT.sexes[doc.system.sex] ?? doc.system.sex }));
+    }
     if (owned.length) await this.actor.deleteEmbeddedDocuments("Item", owned.map(i => i.id));
     const data = doc.toObject();
     delete data._id;
     foundry.utils.setProperty(data, "_stats.compendiumSource", uuid);
     foundry.utils.setProperty(data, "flags.tott.creatorSource", uuid);
     if (type === "class") Object.assign(data.system, { levels: 1, primary: true, hpRolls: [] });
-    if (type === "race" && (data.system.ethnicities?.length ?? 0) && data.system.ethnicity < 0) data.system.ethnicity = 0;
-    await this.actor.createEmbeddedDocuments("Item", [data]);
+    // The player picks the ethnicity next; nothing is applied until they do.
+    if (type === "race" && data.system.ethnicities?.length) data.system.ethnicity = -1;
+    await this.actor.createEmbeddedDocuments("Item", [data], { tottCreator: true });
+    if (type === "race") this.progress.raceList = false;
+    if (["class", "background", "profession"].includes(type)) this.progress.skillsApplied = false;
+    if (type === "class") this.progress.equipment.class = "a";
+    if (type === "profession") this.progress.equipment.profession = "a";
+    await this.#save();
     this.render();
   }
 
-  /* -------------------------------------------- */
-  /*  Body                                        */
-  /* -------------------------------------------- */
+  static #onChangeRace() { this.progress.raceList = !this.progress.raceList; this.render(); }
+
+  /** 4a1: pick the race's ethnicity; the previous ethnicity's granted trait is removed. */
+  static async #onEthnicity(event, target) {
+    const race = this.#owned("race")[0];
+    if (!race) return;
+    const index = Number(target.closest("[data-index]").dataset.index);
+    if (index === race.system.ethnicity) return;
+    const old = race.system.ethnicities?.[race.system.ethnicity];
+    const oldUuids = new Set((old?.grants ?? []).map(g => g.uuid).filter(Boolean));
+    if (oldUuids.size) {
+      const remove = this.actor.items.filter(i => i.getFlag("tott", "sourceId") === race.id && oldUuids.has(i.getFlag("tott", "grantUuid"))).map(i => i.id);
+      if (remove.length) await this.actor.deleteEmbeddedDocuments("Item", remove);
+    }
+    await race.update({ "system.ethnicity": index });
+    this.render();
+  }
+
+  /* ---------- Names ---------- */
+
+  async #nameTables() {
+    if (this.cache.nameTables) return this.cache.nameTables;
+    const tables = [...game.tables].map(t => ({ table: t, world: true }));
+    for (const pack of game.packs.filter(p => p.documentName === "RollTable" && (p.visible || game.user.isGM))) {
+      try { for (const t of await pack.getDocuments()) tables.push({ table: t, world: false }); } catch { /* unreadable pack */ }
+    }
+    return (this.cache.nameTables = tables);
+  }
+
+  /** Draw a name from the race's table, else the folk type's; world tables are used before compendium ones. */
+  async #drawName(keys, part, sex) {
+    const tables = await this.#nameTables();
+    const info = (t) => t.flags?.tott?.nameTable ?? null;
+    for (const key of keys) {
+      const candidates = tables.filter(({ table }) => info(table)?.key === key && info(table)?.part === part && (!info(table).sex || info(table).sex === sex))
+        .sort((a, b) => (b.world - a.world) || (!!info(b.table).sex - !!info(a.table).sex));
+      for (const { table } of candidates) {
+        const results = [...(table.results ?? [])].filter(r => !r.drawn || table.replacement !== false);
+        if (!results.length) continue;
+        const total = results.reduce((n, r) => n + (Number(r.weight) || 1), 0);
+        let roll = Math.random() * total;
+        const r = results.find(x => (roll -= (Number(x.weight) || 1)) < 0) ?? results[0];
+        const text = String(r.name || r.text || r.description || "").replace(/<[^>]+>/g, "").trim();
+        if (text) return text;
+      }
+    }
+    return "";
+  }
+
+  static async #onRandomName() {
+    const race = this.#owned("race")[0];
+    if (!race) return ui.notifications.warn(L("TOTT.Creator.Warn.Race"));
+    const keys = [`race:${race.system.identifier || slug(race.name)}`, `folk:${race.system.folk}`];
+    const sex = this.actor.system.details.sex;
+    const first = await this.#drawName(keys, "first", sex);
+    const last = await this.#drawName(keys, "last", sex);
+    if (!first && !last) return ui.notifications.warn(F("TOTT.Creator.NoNames", { race: race.name, folk: CONFIG.TOTT.folkTypes[race.system.folk] ?? race.system.folk }));
+    const name = [first, last].filter(Boolean).join(" ");
+    await this.actor.update({ name, "prototypeToken.name": name });
+    this.render();
+  }
+
+  /* ---------- Body ---------- */
 
   /** Roll (or take the middle of) the race's height and weight range for the character's sex. */
   static async #onBodyRoll(event, target) {
@@ -529,9 +1133,7 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
     this.render();
   }
 
-  /* -------------------------------------------- */
-  /*  Attributes (same methods as the generator)  */
-  /* -------------------------------------------- */
+  /* ---------- Attributes ---------- */
 
   static async #onGenerate() {
     const gen = this.actor.system.generation ?? {};
@@ -577,107 +1179,139 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
     this.render();
   }
 
-  /* -------------------------------------------- */
-  /*  Feats & Flaws                               */
-  /* -------------------------------------------- */
+  /* ---------- Feats ---------- */
 
-  static #onToggleFeat(event, target) {
+  static async #onToggleFeat(event, target) {
     const { uuid, kind } = target.closest("[data-uuid]").dataset;
-    const list = this.state[kind];
+    const list = this.progress[kind];
     const i = list.indexOf(uuid);
     if (i >= 0) list.splice(i, 1);
     else {
-      if (kind === "feats" && list.length >= this.#freeFeats()) return ui.notifications.warn(L("TOTT.Creator.Warn.FeatLimit"));
+      if (kind === "feats" && list.length >= this.#freeFeats()) { target.checked = false; return ui.notifications.warn(L("TOTT.Creator.Warn.FeatLimit")); }
+      const doc = await fromUuid(uuid);
+      if (doc && !this.actor.checkRequirements(doc).met) { target.checked = false; return ui.notifications.warn(F("TOTT.Warn.RequirementsNotMet", { name: doc.name })); }
       list.push(uuid);
     }
     // Dropping flaws can lower the free feat count.
-    while (this.state.feats.length > this.#freeFeats()) this.state.feats.pop();
-    this.#save();
+    while (this.progress.feats.length > this.#freeFeats()) this.progress.feats.pop();
+    this.progress.featsApplied = false;
+    await this.#save();
     this.render();
   }
 
-  /** Add chosen feats and flaws; remove ones the creator added earlier that are no longer chosen. */
-  async #applyFeats() {
-    const chosen = new Set([...this.state.feats, ...this.state.flaws]);
-    const added = this.actor.items.filter(i => i.getFlag("tott", "creatorFeat"));
-    const remove = added.filter(i => !chosen.has(i.getFlag("tott", "creatorFeat"))).map(i => i.id);
-    if (remove.length) await this.actor.deleteEmbeddedDocuments("Item", remove);
-    const have = new Set(this.actor.items.filter(i => i.getFlag("tott", "creatorFeat")).map(i => i.getFlag("tott", "creatorFeat")));
-    const create = [];
-    for (const uuid of chosen) {
-      if (have.has(uuid)) continue;
-      const doc = await fromUuid(uuid);
-      if (!doc) continue;
-      if (this.actor.items.some(i => i.type === "feature" && i.name === doc.name)) continue;
-      const data = doc.toObject();
-      delete data._id;
-      foundry.utils.setProperty(data, "_stats.compendiumSource", uuid);
-      foundry.utils.setProperty(data, "flags.tott.creatorFeat", uuid);
-      create.push(data);
-    }
-    if (create.length) await this.actor.createEmbeddedDocuments("Item", create, { tottPurchased: true });
-  }
+  /* ---------- Wealth & shop ---------- */
 
-  /* -------------------------------------------- */
-  /*  Equipment                                   */
-  /* -------------------------------------------- */
-
-  async #applyEquipment() {
-    const ctx = await this.#equipmentContext();
-    // Re-running replaces what the creator gave before.
-    const old = this.actor.items.filter(i => i.getFlag("tott", "creatorEquipment")).map(i => i.id);
-    if (old.length) await this.actor.deleteEmbeddedDocuments("Item", old);
-    const create = [];
-    const missing = [];
-    for (const g of ctx.groups) {
-      const opt = g.options.find(o => o.key === (g.key === "background" ? "a" : this.state.equipment[g.key])) ?? g.options[0];
-      for (const e of opt?.items ?? []) {
-        if (!e.match) { missing.push(e.text); continue; }
-        const data = e.match.toObject();
-        delete data._id;
-        foundry.utils.setProperty(data, "_stats.compendiumSource", e.match.uuid);
-        foundry.utils.setProperty(data, "flags.tott.creatorEquipment", true);
-        if (e.qty > 1 && "quantity" in data.system) data.system.quantity = e.qty;
-        create.push(data);
-      }
-    }
-    if (create.length) await this.actor.createEmbeddedDocuments("Item", create);
-    this.state.equipmentGiven = true;
-    this.state.equipmentNotes = missing;
+  static async #onGenerateWealth() {
+    await this.#grantWealth();
     await this.#save();
+    this.render();
   }
 
-  /* -------------------------------------------- */
-  /*  Finish                                      */
-  /* -------------------------------------------- */
+  static async #onBuy(event, target) {
+    const uuid = target.closest("[data-uuid]").dataset.uuid;
+    const doc = await fromUuid(uuid);
+    if (!doc) return;
+    const qty = event.shiftKey ? 5 : 1;
+    const cost = (Number(doc.system.value) || 0) * qty;
+    const purse = this.#purse();
+    if (cost > purse) return ui.notifications.warn(F("TOTT.Creator.Warn.Money", { name: doc.name, cost: CharacterCreator.#coinText(cost) }));
+    const data = doc.toObject();
+    delete data._id;
+    foundry.utils.setProperty(data, "_stats.compendiumSource", uuid);
+    if (qty > 1 && "quantity" in data.system) data.system.quantity = qty;
+    const [created] = await this.actor.createEmbeddedDocuments("Item", [data]);
+    if (!created) return;
+    await this.#setPurse(purse - cost);
+    this.progress.purchases.push({ itemId: created.id, uuid, name: doc.name, qty, cost });
+    await this.#save();
+    this.render();
+  }
+
+  static async #onRefund(event, target) {
+    const id = target.closest("[data-item-id]").dataset.itemId;
+    const p = this.progress.purchases.find(x => x.itemId === id);
+    if (!p) return;
+    if (this.actor.items.has(id)) await this.actor.deleteEmbeddedDocuments("Item", [id]);
+    await this.#setPurse(this.#purse() + p.cost);
+    this.progress.purchases = this.progress.purchases.filter(x => x.itemId !== id);
+    await this.#save();
+    this.render();
+  }
+
+  /* ---------- Powers ---------- */
+
+  static async #onLearn(event, target) {
+    const uuid = target.closest("[data-uuid]").dataset.uuid;
+    const doc = await fromUuid(uuid);
+    if (!doc) return;
+    const allowances = this.#allowances();
+    const { left } = this.#learnedPlan(allowances);
+    if (!game.user.isGM && !allowances.some(a => left.get(a.id) > 0 && CharacterCreator.#fits(doc, a))) return ui.notifications.warn(L("TOTT.Creator.Warn.NoAllowance"));
+    if (this.actor.items.some(i => i.type === doc.type && lc(i.name) === lc(doc.name))) return;
+    const data = doc.toObject();
+    delete data._id;
+    foundry.utils.setProperty(data, "_stats.compendiumSource", uuid);
+    foundry.utils.setProperty(data, "flags.tott.creatorPower", uuid);
+    await this.actor.createEmbeddedDocuments("Item", [data]);
+    this.render();
+  }
+
+  static async #onUnlearn(event, target) {
+    const id = target.closest("[data-item-id]").dataset.itemId;
+    if (this.actor.items.has(id)) await this.actor.deleteEmbeddedDocuments("Item", [id]);
+    this.render();
+  }
+
+  /* ---------- Languages ---------- */
+
+  /** Learn (or give back) a bonus language half with an extra-language slot from Intelligence / Wisdom. */
+  static async #onLanguage(event, target) {
+    const { key, mode } = target.dataset;
+    const sys = this.actor.system;
+    const known = new Set(sys.languages?.[mode] ?? []);
+    const free = new Set(sys.freeLanguages?.[mode] ?? []);
+    if (free.has(key)) { known.delete(key); free.delete(key); }
+    else {
+      const slots = mode === "written" ? (sys.languageInfo?.extraWritten ?? 0) : (sys.languageInfo?.extraSpoken ?? 0);
+      if (free.size >= slots) return ui.notifications.warn(L("TOTT.Creator.Warn.NoLanguageSlots"));
+      if (known.has(key)) return;
+      known.add(key); free.add(key);
+    }
+    await this.actor.update({ [`system.languages.${mode}`]: [...known], [`system.freeLanguages.${mode}`]: [...free] });
+    this.render();
+  }
+
+  /* ---------- Finish (4m / 4n) ---------- */
 
   static async #onFinish() {
     const C = CONFIG.TOTT;
-    const s = this.#starting();
-    if (this.state.granted && !game.user.isGM) return ui.notifications.warn(L("TOTT.Creator.Warn.Granted"));
-    if (this.state.granted) {
-      const again = await DialogV2.confirm({ window: { title: L("TOTT.Creator.Title") }, content: `<p>${L("TOTT.Creator.GrantAgain")}</p>` });
-      if (!again) return;
-    }
+    const s = this.#startingXP();
+    const missing = this.#experienceContext().missing;
+    if (missing.length && !game.user.isGM) return ui.notifications.warn(`${L("TOTT.Creator.Missing")}: ${missing.join(", ")}`);
+    const ok = await DialogV2.confirm({ window: { title: L("TOTT.Creator.Title") }, content: `<p>${F("TOTT.Creator.FinishConfirm", { xp: s.xp })}</p>` });
+    if (!ok) return;
+    if (!this.progress.wealth) await this.#grantWealth();
     const sys = this.actor.system;
-    const update = { "system.details.xp.available": (sys.details.xp.available || 0) + s.xp, "system.generation.used": true, "system.generation.unlocked": false, "system.details.finalized": true };
-    for (const [k, n] of Object.entries(s.coins)) update[`system.currency.${k}`] = (sys.currency[k] || 0) + n;
+    const update = {
+      "system.details.xp.available": (sys.details.xp.available || 0) + s.xp,
+      "system.generation.used": true, "system.generation.unlocked": false, "system.details.finalized": true
+    };
     // A new character starts at full health and resources.
     update["system.resources.hp.value"] = sys.resources.hp.max;
     for (const r of C.accessResources) if (sys.access?.[r] && r !== "favor") update[`system.resources.${r}.value`] = sys.resources[r].max ?? 0;
     await this.actor.update(update);
-    this.state.granted = true;
-    await this.#save();
+    await this.actor.setFlag("tott", "creator", { finished: true, xp: s.xp, wealth: this.progress.wealth?.ip ?? 0 });
     const items = (t) => this.actor.items.filter(i => i.type === t).map(i => i.name).join(", ") || "—";
-    const coinText = Object.entries(s.coins).map(([k, n]) => `${n} ${C.currencies[k].abbr}`).join(", ") || "0";
+    const missingGear = this.progress.packages?.missing ?? [];
     ChatMessage.implementation.create({
       speaker: ChatMessage.implementation.getSpeaker({ actor: this.actor }),
       content: `<div class="tott-card themed theme-light"><h3>${esc(this.actor.name)}: ${L("TOTT.Creator.Created")}</h3>
         <p><strong>${L("TYPES.Item.race")}:</strong> ${esc(items("race"))} · <strong>${L("TYPES.Item.class")}:</strong> ${esc(items("class"))}</p>
         <p><strong>${L("TYPES.Item.background")}:</strong> ${esc(items("background"))} · <strong>${L("TYPES.Item.profession")}:</strong> ${esc(items("profession"))}</p>
-        <p><strong>${L("TOTT.Creator.StartingXP")}:</strong> ${s.xp} · <strong>${L("TOTT.Creator.StartingWealth")}:</strong> ${coinText}</p>
-        ${this.state.equipmentNotes?.length ? `<p class="hint"><strong>${L("TOTT.Creator.NotFound")}:</strong> ${esc(this.state.equipmentNotes.join(", "))}</p>` : ""}</div>`
+        <p><strong>${L("TOTT.Creator.StartingXP")}:</strong> ${s.xp} · <strong>${L("TOTT.Creator.Purse")}:</strong> ${CharacterCreator.#coinText(this.#purse())}</p>
+        ${missingGear.length ? `<p class="hint"><strong>${L("TOTT.Creator.NotFound")}:</strong> ${esc(missingGear.join(", "))}</p>` : ""}</div>`
     });
-    this.render();
+    ui.notifications.info(F("TOTT.Creator.Done", { name: this.actor.name }));
+    return this.close();
   }
 }

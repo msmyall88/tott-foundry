@@ -6,9 +6,9 @@
       <div class="header-controls">
         {{> "systems/tott/templates/parts/edit-toggle.hbs"}}
         {{#if generation.visible}}
-        <button type="button" class="generate-btn" data-action="generateAttributes" {{#if generation.disabled}}disabled{{/if}} data-tooltip="{{#if generation.disabled}}TOTT.Creator.Used{{else}}TOTT.Creator.OpenHint{{/if}}"><i class="fa-solid fa-user-plus"></i> {{localize "TOTT.Creator.Open"}}</button>
-        {{#if isGM}}<label class="gen-reopen" data-tooltip="TOTT.Generation.ReopenHint"><input type="checkbox" name="system.generation.unlocked" {{checked generation.unlocked}}> {{localize "TOTT.Generation.Reopen"}}</label>{{/if}}
+        <button type="button" class="generate-btn" data-action="generateAttributes" data-tooltip="TOTT.Creator.OpenHint"><i class="fa-solid fa-user-plus"></i> {{localize "TOTT.Creator.Open"}}</button>
         {{/if}}
+        {{#if generation.showReopen}}<label class="gen-reopen" data-tooltip="TOTT.Generation.ReopenHint"><input type="checkbox" name="system.generation.unlocked" {{checked generation.unlocked}}> {{localize "TOTT.Generation.Reopen"}}</label>{{/if}}
         {{#if isGM}}{{#if isCharacter}}<a data-action="awardXP" data-tooltip="TOTT.XP.Award"><i class="fa-solid fa-star"></i></a>{{/if}}{{/if}}
       </div>
     </div>

@@ -35,7 +35,9 @@
     "toolsA": "Razor, shears, comb",
     "toolsB": "Lancet, tooth key, bandages",
     "toolChoice": "a",
-    "wage": "N 15.4 / B 22 / E 31.9 / M 45.1 IP/day"
+    "wage": "N 15.4 / B 22 / E 31.9 / M 45.1 IP/day",
+    "category": "personal",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

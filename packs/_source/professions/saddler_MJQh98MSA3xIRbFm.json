@@ -35,7 +35,9 @@
     "toolsA": "Saddler's awl, leather knife, needles",
     "toolsB": "Stitching pony, punch, measuring strap",
     "toolChoice": "a",
-    "wage": "N 27.36 / B 38 / E 58.9 / M 87.4 IP/day"
+    "wage": "N 27.36 / B 38 / E 58.9 / M 87.4 IP/day",
+    "category": "crafting",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

@@ -35,7 +35,9 @@
     "toolsA": "Broom, bucket, cloths",
     "toolsB": "Serving tray, sewing kit, household keys",
     "toolChoice": "a",
-    "wage": "N 9 / B 12 / E 16.2 / M 21.6 IP/day"
+    "wage": "N 9 / B 12 / E 16.2 / M 21.6 IP/day",
+    "category": "academics",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

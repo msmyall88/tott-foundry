@@ -35,7 +35,9 @@
     "toolsA": "Brewing kettle, mash tun, stirring paddle",
     "toolsB": "Fermentation cask, strainer, measuring ladle",
     "toolChoice": "a",
-    "wage": "N 21.6 / B 30 / E 46.5 / M 69 IP/day"
+    "wage": "N 21.6 / B 30 / E 46.5 / M 69 IP/day",
+    "category": "crafting",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

@@ -35,7 +35,9 @@
     "toolsA": "Drawknife, tillering stick, rasp",
     "toolsB": "Bowstring jig, carving knife, glue pot",
     "toolChoice": "a",
-    "wage": "N 31.5 / B 42 / E 69.3 / M 109.2 IP/day"
+    "wage": "N 31.5 / B 42 / E 69.3 / M 109.2 IP/day",
+    "category": "crafting",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

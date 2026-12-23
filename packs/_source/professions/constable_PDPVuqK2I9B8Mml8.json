@@ -35,7 +35,9 @@
     "toolsA": "Baton, manacles, whistle",
     "toolsB": "Lantern, rope, warrant ledger",
     "toolChoice": "a",
-    "wage": "N 27 / B 45 / E 81 / M 135 IP/day"
+    "wage": "N 27 / B 45 / E 81 / M 135 IP/day",
+    "category": "combat",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

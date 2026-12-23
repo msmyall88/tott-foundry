@@ -35,7 +35,9 @@
     "toolsA": "Fleshing knife, scraping frame, pumice",
     "toolsB": "Stretching cords, chalk, trimming knife",
     "toolChoice": "a",
-    "wage": "N 24.48 / B 34 / E 52.7 / M 78.2 IP/day"
+    "wage": "N 24.48 / B 34 / E 52.7 / M 78.2 IP/day",
+    "category": "crafting",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

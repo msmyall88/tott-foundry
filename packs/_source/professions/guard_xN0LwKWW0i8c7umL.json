@@ -35,7 +35,9 @@
     "toolsA": "Weapon, lantern, whistle",
     "toolsB": "Manacles, shield, watch ledger",
     "toolChoice": "a",
-    "wage": "N 18 / B 24 / E 34.8 / M 48 IP/day"
+    "wage": "N 18 / B 24 / E 34.8 / M 48 IP/day",
+    "category": "combat",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

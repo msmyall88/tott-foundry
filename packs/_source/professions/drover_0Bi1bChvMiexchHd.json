@@ -35,7 +35,9 @@
     "toolsA": "Lead rope, grooming brush, whistle",
     "toolsB": "Feed pouch, salve kit, halter",
     "toolChoice": "a",
-    "wage": "N 17.16 / B 22 / E 28.6 / M 37.4 IP/day"
+    "wage": "N 17.16 / B 22 / E 28.6 / M 37.4 IP/day",
+    "category": "survival",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

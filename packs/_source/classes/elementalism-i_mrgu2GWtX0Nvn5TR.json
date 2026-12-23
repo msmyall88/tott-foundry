@@ -29,7 +29,17 @@
       "type": "none",
       "cost": 0,
       "trigger": ""
-    }
+    },
+    "learns": [
+      {
+        "kind": "spell",
+        "count": "@attributes.luk.score",
+        "minLevel": 0,
+        "maxLevel": 3,
+        "filter": "fire, water, earth, ice, wind, lightning",
+        "note": "Learn a number of 0th–3rd-Level Spells from the Fire, Water, Earth, Ice, Wind, or Lightning Domains equal to Luck Score"
+      }
+    ]
   },
   "effects": [],
   "folder": "w9I9FA3CDK7hATrS",

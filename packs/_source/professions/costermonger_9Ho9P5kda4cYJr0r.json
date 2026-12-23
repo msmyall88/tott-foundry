@@ -35,7 +35,9 @@
     "toolsA": "Handcart, baskets, scale",
     "toolsB": "Awning, weights, coin purse",
     "toolChoice": "a",
-    "wage": "N 11.2 / B 16 / E 26.4 / M 43.2 IP/day"
+    "wage": "N 11.2 / B 16 / E 26.4 / M 43.2 IP/day",
+    "category": "mercantile",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

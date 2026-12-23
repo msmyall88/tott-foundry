@@ -35,7 +35,9 @@
     "toolsA": "Bell rope, church keys, cleaning tools",
     "toolsB": "Spade, lantern, burial register",
     "toolChoice": "a",
-    "wage": "N 11.2 / B 16 / E 24 / M 35.2 IP/day"
+    "wage": "N 11.2 / B 16 / E 24 / M 35.2 IP/day",
+    "category": "knowledge",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

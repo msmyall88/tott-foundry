@@ -116,7 +116,7 @@ export default class CompendiumBrowser extends HandlebarsApplicationMixin(Applic
     super(options);
     this.actor = actor;
     this.mode = mode;
-    this.state = {
+    this.query = {
       docType: preset.docType ?? "Item",
       itemType: preset.itemType ?? "",
       search: "",
@@ -154,7 +154,7 @@ export default class CompendiumBrowser extends HandlebarsApplicationMixin(Applic
 
   /** Load (and cache) the index of every compendium of the chosen document type. */
   async #loadIndex() {
-    const docType = this.state.docType;
+    const docType = this.query.docType;
     if (this.index?.docType === docType) return this.index.entries;
     const entries = [];
     for (const pack of game.packs) {
@@ -170,7 +170,7 @@ export default class CompendiumBrowser extends HandlebarsApplicationMixin(Applic
 
   async _prepareContext() {
     const C = CONFIG.TOTT;
-    const st = this.state;
+    const st = this.query;
     const entries = await this.#loadIndex();
     const catalog = fieldCatalog();
     const fieldKey = st.docType === "Item" ? (st.itemType || "_all") : st.docType;
@@ -263,14 +263,14 @@ export default class CompendiumBrowser extends HandlebarsApplicationMixin(Applic
     this.element.querySelectorAll(".result[data-uuid]").forEach(row => {
       row.setAttribute("draggable", "true");
       row.addEventListener("dragstart", ev => {
-        ev.dataTransfer.setData("text/plain", JSON.stringify({ type: this.state.docType, uuid: row.dataset.uuid }));
+        ev.dataTransfer.setData("text/plain", JSON.stringify({ type: this.query.docType, uuid: row.dataset.uuid }));
       });
     });
   }
 
   static async #onForm(event, form, formData) {
     const d = foundry.utils.expandObject(formData.object);
-    const st = this.state;
+    const st = this.query;
     const typeChanged = (d.docType && d.docType !== st.docType) || ((d.itemType ?? "") !== st.itemType);
     if (d.docType && d.docType !== st.docType) { st.docType = d.docType; st.itemType = ""; st.criteria = []; st.packs = null; }
     else if (typeChanged) { st.itemType = d.itemType ?? ""; st.criteria = []; }
@@ -293,24 +293,24 @@ export default class CompendiumBrowser extends HandlebarsApplicationMixin(Applic
   }
 
   static #onAddCriterion() {
-    const fields = fieldCatalog()[this.state.itemType || "_all"] ?? [];
-    this.state.criteria.push({ path: fields[0]?.path ?? "name", op: "contains", value: "" });
+    const fields = fieldCatalog()[this.query.itemType || "_all"] ?? [];
+    this.query.criteria.push({ path: fields[0]?.path ?? "name", op: "contains", value: "" });
     this.render();
   }
 
   static #onRemoveCriterion(event, target) {
-    this.state.criteria.splice(Number(target.dataset.index), 1);
+    this.query.criteria.splice(Number(target.dataset.index), 1);
     this.render();
   }
 
   static #onClear() {
-    Object.assign(this.state, { search: "", criteria: [], packs: null });
+    Object.assign(this.query, { search: "", criteria: [], packs: null });
     this.render();
   }
 
   static #onReload() { this.index = null; this.render(); }
 
-  static #onSort(event, target) { this.state.sort = target.dataset.sort; this.render(); }
+  static #onSort(event, target) { this.query.sort = target.dataset.sort; this.render(); }
 
   static async #onOpen(event, target) {
     const doc = await fromUuid(target.closest("[data-uuid]").dataset.uuid);

@@ -35,7 +35,9 @@
     "toolsA": "Trowel, stone chisel, mallet",
     "toolsB": "Plumb bob, mason's line, level",
     "toolChoice": "a",
-    "wage": "N 28.8 / B 40 / E 62 / M 92 IP/day"
+    "wage": "N 28.8 / B 40 / E 62 / M 92 IP/day",
+    "category": "crafting",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

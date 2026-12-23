@@ -70,7 +70,7 @@ Weapons, armor and equipment also have a **Crafting** tab: drop Materials on it 
 - **Combat**: Initiative or Enthusiasm initiative (social encounters), tie-breaking, extra turn on a natural 20, skipped turn on a natural 1, Hardcore per-round rerolls, action economy with its sources shown, dying progression and post-combat recovery.
 - **Rests**: Combat Recovery, Short, Long and Extended. Short and Long Rests ask for sleep quality, armor worn and which Hit Dice to roll (and how many), then let you choose which Hit Dice to regain. Exhaustion lowers the healing ceiling only, and kills at the real maximum HP.
 - **Advancement**: XP purchases of attributes, sub-skills, proficiencies, class levels, extra actions (1000 XP; one extra Focus Action), languages (500 XP per half, less 5 per point of rolled WIS and INT, 200 less when the other half is known; extra languages from INT/WIS are free) and feats from the Buy Feat list, with requirement checks. Every purchase is recorded and can be reversed.
-- **Character creation**: the Generate Character wizard in the sheet header goes through ruleset, race, body, attributes, background, profession, class, starting feats and starting equipment, then grants starting XP and money (a GM can reopen it). Sex-based modifiers (optional setting) apply without being shown on the sheet; life stage comes from age and race; size from the race.
+- **Character creation**: the Generate Character wizard follows the GM's ruleset through race and ethnicity, details (with a name randomizer), attributes, background, profession, class and equipment set, starting skills (duplicates become free picks), feat and flaws, starting wealth, an equipment shop, spells / maneuvers / abilities allowed by features, bonus languages and starting experience. The button hides once the character is finished (a GM can reopen it). Sex-based modifiers (optional setting) apply without being shown on the sheet; life stage comes from age and race; size from the race.
 - **Misc statistics**: breath, hunger, thirst, sleep, safe fall, hustle, vision range and radius, grip, grapple size, poison tolerance, comfortable temperature range, reading speed and fertility, each with its formula on hover and changeable by modifiers.
 - **Conditions**: Foundry's default status effects are replaced by the ToTT conditions, with their mechanics and stacks, toggled from the token or the sheet. Each condition's tooltip lists what is automated. Unconscious, Dying, Stable and Dead follow HP; Encumbered follows carry weight.
 
@@ -88,6 +88,7 @@ Weapons, armor and equipment also have a **Crafting** tab: drop Materials on it 
 | Weapons | 76 weapons and foci, by category |
 | Armor, Shields & Accessories | 26 armor sets, 11 shields (light, medium, heavy), 60 accessories |
 | Adventuring Gear | 159 items of gear, by category |
+| Name Tables | An empty first-name and last-name table for every race and folk type, used by the Character Creator's name randomizer |
 | ToTT Rules Reference | System Guide, all Conditions, and the Skill Categories with their sub-skills |
 | ToTT Macros | Rests, Combat Recovery, Award XP, Quick Roll, Social Encounter, Stabilize Target, Compendium Browser |
 

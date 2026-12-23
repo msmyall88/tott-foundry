@@ -35,7 +35,9 @@
     "toolsA": "Pack frame, shoulder straps, rope",
     "toolsB": "Handcart, cargo hooks, tarpaulin",
     "toolChoice": "a",
-    "wage": "N 11.2 / B 14 / E 17.5 / M 21 IP/day"
+    "wage": "N 11.2 / B 14 / E 17.5 / M 21 IP/day",
+    "category": "athletics",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

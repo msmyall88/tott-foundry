@@ -35,7 +35,9 @@
     "toolsA": "Plough gear, goad, harness tools",
     "toolsB": "Hoe, spade, seed sack",
     "toolChoice": "a",
-    "wage": "N 10.92 / B 14 / E 18.2 / M 23.8 IP/day"
+    "wage": "N 10.92 / B 14 / E 18.2 / M 23.8 IP/day",
+    "category": "crafting",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

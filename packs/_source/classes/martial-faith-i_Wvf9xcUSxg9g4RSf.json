@@ -29,7 +29,17 @@
       "type": "none",
       "cost": 0,
       "trigger": ""
-    }
+    },
+    "learns": [
+      {
+        "kind": "spell",
+        "count": "@faithDomains",
+        "minLevel": 1,
+        "maxLevel": 1,
+        "filter": "faith",
+        "note": "Learn one 1st-Level Spell from each deity Domain"
+      }
+    ]
   },
   "effects": [],
   "folder": "TV5EFLAgwkb7C8U9",

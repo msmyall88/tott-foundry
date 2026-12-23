@@ -35,7 +35,9 @@
     "toolsA": "Press tools, fermentation cask, hydrometer-like gauge",
     "toolsB": "Tasting cup, siphon, barrel tools",
     "toolChoice": "a",
-    "wage": "N 25.2 / B 35 / E 54.25 / M 80.5 IP/day"
+    "wage": "N 25.2 / B 35 / E 54.25 / M 80.5 IP/day",
+    "category": "crafting",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

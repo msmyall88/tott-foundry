@@ -113,7 +113,9 @@
           <table class="dr-table dr-view">
             <thead><tr><th></th><th>{{localize "TOTT.Defense.State"}}</th><th data-tooltip="{{system.breakdown.dp}}">DP</th></tr></thead>
             <tbody>
-              {{#each system.defenses.drAll}}<tr class="dr-{{value}}"><td>{{label}}</td><td class="state-{{value}}">{{state}}</td><td class="num">{{dp}}</td></tr>{{/each}}
+              {{#if system.defenses.drGeneralDP}}<tr class="dr-0 dr-general"><td>{{localize "TOTT.Defense.AllTypes"}}</td><td>{{localize "TOTT.Defense.Normal"}}</td><td class="num">{{system.defenses.drGeneralDP}}</td></tr>{{/if}}
+              {{#each system.defenses.drShown}}<tr class="dr-{{value}}"><td>{{label}}</td><td class="state-{{value}}">{{state}}</td><td class="num">{{dp}}</td></tr>
+              {{else}}{{#unless system.defenses.drGeneralDP}}<tr><td colspan="3" class="empty">{{localize "TOTT.Defense.NoDamageDefenses"}}</td></tr>{{/unless}}{{/each}}
             </tbody>
           </table>
           {{/if}}

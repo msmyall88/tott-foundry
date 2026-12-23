@@ -12,7 +12,7 @@ export default class RollDialog extends HandlebarsApplicationMixin(ApplicationV2
   constructor(config = {}, options = {}) {
     super(options);
     this.config = config;
-    this.state = {
+    this.rollState = {
       advantage: Number(config.advantage ?? 0),
       bonus: 0, penalty: 0, extraDice: "",
       upgrades: Number(config.upgrades ?? 0),
@@ -60,7 +60,7 @@ export default class RollDialog extends HandlebarsApplicationMixin(ApplicationV2
 
   async _prepareContext(options) {
     const C = CONFIG.TOTT;
-    const s = this.state;
+    const s = this.rollState;
     return {
       config: this.config,
       state: s,
@@ -76,7 +76,7 @@ export default class RollDialog extends HandlebarsApplicationMixin(ApplicationV2
 
   #preview() {
     try {
-      return buildFormula(this.config, this.state);
+      return buildFormula(this.config, this.rollState);
     } catch (err) {
       return String(err.message ?? err);
     }
@@ -87,7 +87,7 @@ export default class RollDialog extends HandlebarsApplicationMixin(ApplicationV2
     const form = this.element;
     if (!form) return;
     const fd = new foundry.applications.ux.FormDataExtended(form).object;
-    const s = this.state;
+    const s = this.rollState;
     for (const k of ["bonus", "penalty", "upgrades"]) s[k] = Number(fd[k] ?? s[k]) || 0;
     for (const k of ["extraDice", "reroll", "protection", "doubt", "take", "critSuccess", "targetType", "targetValue", "rollMode"]) if (k in fd) s[k] = fd[k] ?? "";
     s.explode = !!fd.explode;
@@ -114,7 +114,7 @@ export default class RollDialog extends HandlebarsApplicationMixin(ApplicationV2
 
   static #onSetAdvantage(event, target) {
     this.#readForm();
-    this.state.advantage = Number(target.dataset.value);
+    this.rollState.advantage = Number(target.dataset.value);
     this.render();
   }
 
@@ -125,7 +125,7 @@ export default class RollDialog extends HandlebarsApplicationMixin(ApplicationV2
   static async #onSubmit(event, form, formData) {
     this.#readForm();
     this._submitted = true;
-    this._resolve?.(foundry.utils.deepClone(this.state));
+    this._resolve?.(foundry.utils.deepClone(this.rollState));
   }
 
   async _onClose(options) {

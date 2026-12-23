@@ -35,7 +35,9 @@
     "toolsA": "Disguise kit, coded notes, concealment tools",
     "toolsB": "Lockpicks, wax impressions, hidden purse",
     "toolChoice": "a",
-    "wage": "N 40.5 / B 90 / E 198 / M 405 IP/day"
+    "wage": "N 40.5 / B 90 / E 198 / M 405 IP/day",
+    "category": "covert",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

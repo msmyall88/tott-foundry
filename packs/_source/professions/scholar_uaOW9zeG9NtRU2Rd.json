@@ -35,7 +35,9 @@
     "toolsA": "Quills, ink, parchment",
     "toolsB": "Wax tablets, reference texts, ruler",
     "toolChoice": "a",
-    "wage": "N 27 / B 45 / E 83.25 / M 144 IP/day"
+    "wage": "N 27 / B 45 / E 83.25 / M 144 IP/day",
+    "category": "academics",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

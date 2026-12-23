@@ -35,7 +35,9 @@
     "toolsA": "Scale, weights, ledger",
     "toolsB": "Strongbox, seals, measuring rod",
     "toolChoice": "a",
-    "wage": "N 45.5 / B 70 / E 126 / M 224 IP/day"
+    "wage": "N 45.5 / B 70 / E 126 / M 224 IP/day",
+    "category": "mercantile",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

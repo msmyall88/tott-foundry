@@ -1,0 +1,20 @@
+{
+  "_id": "kjKWREhbiGjlvhkT",
+  "_key": "!folders!kjKWREhbiGjlvhkT",
+  "name": "Folk Types",
+  "type": "RollTable",
+  "folder": null,
+  "sorting": "a",
+  "sort": 200,
+  "color": "#3a2a1a",
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "tott",
+    "systemVersion": "0.3.1",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "tottbuilder00000"
+  }
+}

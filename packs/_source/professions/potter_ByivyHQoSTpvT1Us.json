@@ -35,7 +35,9 @@
     "toolsA": "Potter's wheel, clay knife, wire cutter",
     "toolsB": "Kiln tools, glaze pots, shaping paddles",
     "toolChoice": "a",
-    "wage": "N 18.2 / B 26 / E 37.7 / M 53.3 IP/day"
+    "wage": "N 18.2 / B 26 / E 37.7 / M 53.3 IP/day",
+    "category": "crafting",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

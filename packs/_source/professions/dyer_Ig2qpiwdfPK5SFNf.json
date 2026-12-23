@@ -35,7 +35,9 @@
     "toolsA": "Dye vats, stirring rods, gloves",
     "toolsB": "Mordant jars, drying line, measuring cups",
     "toolChoice": "a",
-    "wage": "N 20.16 / B 28 / E 43.4 / M 64.4 IP/day"
+    "wage": "N 20.16 / B 28 / E 43.4 / M 64.4 IP/day",
+    "category": "crafting",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

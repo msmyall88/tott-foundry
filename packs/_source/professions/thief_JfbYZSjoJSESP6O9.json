@@ -35,7 +35,9 @@
     "toolsA": "Lockpicks, hooded lantern, rope",
     "toolsB": "Pry bar, wax impressions, disguise kit",
     "toolChoice": "a",
-    "wage": "N 16.8 / B 28 / E 50.4 / M 84 IP/day"
+    "wage": "N 16.8 / B 28 / E 50.4 / M 84 IP/day",
+    "category": "covert",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

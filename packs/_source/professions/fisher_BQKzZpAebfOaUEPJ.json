@@ -35,7 +35,9 @@
     "toolsA": "Line, hooks, bait box, creel",
     "toolsB": "Fishing net, fish knife, float line",
     "toolChoice": "a",
-    "wage": "N 14.04 / B 18 / E 23.4 / M 30.6 IP/day"
+    "wage": "N 14.04 / B 18 / E 23.4 / M 30.6 IP/day",
+    "category": "gathering",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

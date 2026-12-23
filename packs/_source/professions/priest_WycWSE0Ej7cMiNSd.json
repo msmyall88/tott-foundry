@@ -35,7 +35,9 @@
     "toolsA": "Holy symbol, prayer book, incense",
     "toolsB": "Ritual bowl, candles, vestments",
     "toolChoice": "a",
-    "wage": "N 26.04 / B 42 / E 71.4 / M 117.6 IP/day"
+    "wage": "N 26.04 / B 42 / E 71.4 / M 117.6 IP/day",
+    "category": "magical",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

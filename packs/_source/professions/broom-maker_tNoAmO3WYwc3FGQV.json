@@ -35,7 +35,9 @@
     "toolsA": "Binding knife, hand drill, cord",
     "toolsB": "Straw comb, trimming shears, handles",
     "toolChoice": "a",
-    "wage": "N 11.2 / B 16 / E 23.2 / M 32.8 IP/day"
+    "wage": "N 11.2 / B 16 / E 23.2 / M 32.8 IP/day",
+    "category": "crafting",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

@@ -35,7 +35,9 @@
     "toolsA": "Oars, boat hook, mooring rope",
     "toolsB": "Fare box, lantern, sounding line",
     "toolChoice": "a",
-    "wage": "N 14 / B 20 / E 31 / M 48 IP/day"
+    "wage": "N 14 / B 20 / E 31 / M 48 IP/day",
+    "category": "survival",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

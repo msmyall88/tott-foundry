@@ -29,7 +29,17 @@
       "type": "none",
       "cost": 0,
       "trigger": ""
-    }
+    },
+    "learns": [
+      {
+        "kind": "maneuver",
+        "count": "floor(@attributes.dis.score / 2)",
+        "minLevel": 0,
+        "maxLevel": 10,
+        "filter": "",
+        "note": "Learn additional Maneuvers equal to half Discipline Score"
+      }
+    ]
   },
   "effects": [],
   "folder": "qvbK9nGYwwiFhYOP",

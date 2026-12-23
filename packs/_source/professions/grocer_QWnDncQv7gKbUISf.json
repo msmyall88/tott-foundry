@@ -35,7 +35,9 @@
     "toolsA": "Scale, weights, scoops",
     "toolsB": "Ledger, sacks, storage jars",
     "toolChoice": "a",
-    "wage": "N 22.4 / B 32 / E 52.8 / M 86.4 IP/day"
+    "wage": "N 22.4 / B 32 / E 52.8 / M 86.4 IP/day",
+    "category": "mercantile",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

@@ -35,7 +35,9 @@
     "toolsA": "Pack, scale, weights",
     "toolsB": "Ledger, sample goods, coin purse",
     "toolChoice": "a",
-    "wage": "N 16.8 / B 24 / E 39.6 / M 64.8 IP/day"
+    "wage": "N 16.8 / B 24 / E 39.6 / M 64.8 IP/day",
+    "category": "mercantile",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

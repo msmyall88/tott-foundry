@@ -35,7 +35,9 @@
     "toolsA": "Arcane focus, chalk, reagent pouch",
     "toolsB": "Runic tools, candles, warding kit",
     "toolChoice": "a",
-    "wage": "N 54 / B 120 / E 240 / M 480 IP/day"
+    "wage": "N 54 / B 120 / E 240 / M 480 IP/day",
+    "category": "knowledge",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

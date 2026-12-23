@@ -35,7 +35,9 @@
     "toolsA": "Map case, charcoal, signal whistle",
     "toolsB": "Camouflage cloak, rope, field knife",
     "toolChoice": "a",
-    "wage": "N 22.4 / B 32 / E 48 / M 70.4 IP/day"
+    "wage": "N 22.4 / B 32 / E 48 / M 70.4 IP/day",
+    "category": "covert",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

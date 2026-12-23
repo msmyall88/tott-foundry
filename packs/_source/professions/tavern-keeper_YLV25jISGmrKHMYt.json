@@ -35,7 +35,9 @@
     "toolsA": "Kettle or pot, knife, ladle",
     "toolsB": "Jars or casks, strainer, measuring cup",
     "toolChoice": "a",
-    "wage": "N 27.3 / B 35 / E 50.75 / M 70 IP/day"
+    "wage": "N 27.3 / B 35 / E 50.75 / M 70 IP/day",
+    "category": "academics",
+    "sex": ""
   },
   "effects": [],
   "folder": null,

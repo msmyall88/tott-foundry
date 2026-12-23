@@ -1,66 +1,92 @@
 <div class="creator-layout">
   <nav class="creator-steps">
+    <p class="creator-ruleset" data-tooltip="{{rulesTooltip}}"><i class="fa-solid fa-scale-balanced"></i> {{localize "TOTT.Creator.Ruleset"}}: <strong>{{methodLabel}}</strong></p>
     {{#each steps}}
     <a class="creator-step {{#if active}}active{{/if}} {{#if done}}done{{/if}}" data-action="goto" data-step="{{id}}">
       <span class="num">{{#if done}}<i class="fa-solid fa-check"></i>{{else}}{{index}}{{/if}}</span><i class="{{icon}}"></i> {{label}}
     </a>
     {{/each}}
-    <p class="hint creator-ruleset"><i class="fa-solid fa-scale-balanced"></i> {{methodLabel}}</p>
   </nav>
 
   <section class="creator-main">
     <header class="creator-head">
       <h2>{{stepLabel}}</h2>
       <p class="hint">{{stepHint}}</p>
+      {{#if reopened}}<p class="warning"><i class="fa-solid fa-rotate"></i> {{localize "TOTT.Creator.Reopened"}}</p>{{/if}}
     </header>
 
     <div class="creator-body">
-    {{!-- ============ RULESET & IDENTITY ============ --}}
-    {{#if is_ruleset}}
-      <div class="form-grid">
-        <div class="form-group"><label>{{localize "TOTT.Sheet.Name"}}</label><input type="text" name="name" value="{{name}}"></div>
-        <div class="form-group"><label>{{localize "TOTT.Character.Sex"}}</label>
-          <select name="system.details.sex"><option value=""></option>{{selectOptions sexes selected=sex}}</select></div>
-      </div>
-      <table class="creator-rules">
-        {{#each rules}}<tr><th>{{label}}</th><td>{{text}}</td></tr>{{/each}}
-      </table>
-    {{/if}}
-
-    {{!-- ============ RACE ============ --}}
+    {{!-- ============ 4a RACE & ETHNICITY ============ --}}
     {{#if is_race}}
       {{#if owned}}
       <div class="creator-current">
         <img src="{{owned.img}}" alt=""><strong>{{owned.name}}</strong>
-        {{#if ethnicities.length}}
-        <label>{{localize "TOTT.Race.Ethnicity"}}
-          <select name="ethnicity" data-dtype="Number">{{#each ethnicities}}<option value="{{index}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select>
-        </label>
-        {{/if}}
+        <a class="change-link" data-action="changeRace">{{#if showList}}{{localize "TOTT.Creator.HideRaces"}}{{else}}{{localize "TOTT.Creator.ChangeRace"}}{{/if}}</a>
+      </div>
+      {{#if ethnicities.length}}
+      <h3>{{localize "TOTT.Creator.ChooseEthnicity"}}</h3>
+      {{#if needEthnicity}}<p class="warning">{{localize "TOTT.Creator.Warn.Ethnicity"}}</p>{{/if}}
+      <div class="ethnicity-grid">
+        {{#each ethnicities}}
+        <div class="ethnicity-card {{#if selected}}selected{{/if}}" data-index="{{index}}" data-action="ethnicity">
+          <strong>{{name}}</strong>
+          {{#if bonuses}}<span class="bonuses">{{bonuses}}</span>{{/if}}
+          {{#if grants}}<span class="grants"><i class="fa-solid fa-gift"></i> {{grants}}</span>{{/if}}
+          {{#if trait}}<span class="trait">{{trait}}</span>{{/if}}
+          {{#if selected}}<span class="chosen"><i class="fa-solid fa-check"></i> {{localize "TOTT.Creator.Chosen"}}</span>{{/if}}
+        </div>
+        {{/each}}
       </div>
       {{/if}}
-      <input type="search" class="creator-filter" placeholder="{{localize 'TOTT.Creator.Filter'}}">
+      {{/if}}
+      {{#if showList}}
+      <div class="creator-filters">
+        <label>{{localize "TOTT.Creator.SortBy"}} <select name="filter.race.sort">{{selectOptions sorts selected=filters.race.sort}}</select></label>
+        <label>{{localize "TOTT.Character.Folk"}} <select name="filter.race.folk"><option value="">{{localize "TOTT.Creator.All"}}</option>{{selectOptions folkChoices selected=filters.race.folk}}</select></label>
+        <label>{{localize "TOTT.Creator.Resists"}} <select name="filter.race.resist"><option value="">{{localize "TOTT.Creator.Any"}}</option>{{selectOptions resistChoices selected=filters.race.resist}}</select></label>
+        <input type="search" class="creator-filter" placeholder="{{localize 'TOTT.Creator.Filter'}}">
+      </div>
       <ol class="pick-list">
         {{#each list}}
         <li class="pick-row {{#if picked}}picked{{/if}}" data-uuid="{{uuid}}" data-search="{{search}}">
           <img src="{{img}}" alt="" data-action="view" data-tooltip="TOTT.Creator.View">
-          <div class="pick-text"><strong>{{name}}</strong><span class="summary">{{summary}}</span>{{#if notes}}<span class="notes">{{notes}}</span>{{/if}}</div>
+          <div class="pick-text">
+            <strong>{{name}}</strong><span class="summary">{{folkLabel}}{{#if size}} · {{size}}{{/if}}{{#if lifespan}} · {{lifespan}} yr{{/if}}</span>
+            <span class="attr-dice">{{#each attrs}}<span class="{{#if sorted}}sorted{{/if}}" data-tooltip="avg {{avg}} · max {{max}}"><b>{{abbr}}</b> {{formula}}</span>{{/each}}</span>
+            {{#if defenses.length}}<span class="defenses">{{#each defenses}}<span class="def {{cls}}">{{label}}</span>{{/each}}</span>{{/if}}
+            {{#if notes}}<span class="notes">{{notes}}</span>{{/if}}
+          </div>
           {{#if picked}}<span class="chosen"><i class="fa-solid fa-check"></i> {{localize "TOTT.Creator.Chosen"}}</span>
           {{else}}<button type="button" data-action="select">{{localize "TOTT.Creator.Choose"}}</button>{{/if}}
         </li>
-        {{/each}}
+        {{else}}<li class="empty">{{localize "TOTT.Creator.NoMatches"}}</li>{{/each}}
       </ol>
+      {{/if}}
     {{/if}}
 
-    {{!-- ============ BODY ============ --}}
-    {{#if is_body}}
+    {{!-- ============ 4b DETAILS ============ --}}
+    {{#if is_details}}
       {{#unless race}}<p class="warning">{{localize "TOTT.Creator.Warn.Race"}}</p>{{/unless}}
+      <div class="form-group wide name-group"><label>{{localize "TOTT.Sheet.Name"}}</label>
+        <input type="text" name="name" value="{{name}}">
+        <button type="button" data-action="randomName" data-tooltip="TOTT.Creator.RandomNameHint"><i class="fa-solid fa-dice"></i> {{localize "TOTT.Creator.RandomName"}}</button></div>
       <div class="form-grid">
+        <div class="form-group"><label>{{localize "TOTT.Character.Sex"}}</label><select name="system.details.sex"><option value=""></option>{{selectOptions sexes selected=details.sex}}</select></div>
+        <div class="form-group"><label>{{localize "TOTT.Character.Sexuality"}}</label><select name="system.details.sexuality"><option value=""></option>{{selectOptions sexualities selected=details.sexuality}}</select></div>
         <div class="form-group"><label>{{localize "TOTT.Character.Age"}}</label><input type="number" name="system.details.age" value="{{details.age}}" min="0">
           {{#if lifeStage}}<em class="life-stage">{{lifeStage}}</em>{{/if}}</div>
+        <div class="form-group"><label>{{localize "TOTT.Character.Alignment"}}</label><select name="system.details.alignment"><option value=""></option>{{selectOptions alignments selected=details.alignment}}</select></div>
         <div class="form-group"><label>{{localize "TOTT.Character.Height"}}</label>
           <div class="form-fields"><input type="number" name="system.details.height.ft" value="{{details.height.ft}}" min="0"> ft <input type="number" name="system.details.height.in" value="{{details.height.in}}" min="0" max="11.99" step="0.5"> in</div></div>
         <div class="form-group"><label>{{localize "TOTT.Character.Weight"}}</label><div class="form-fields"><input type="number" name="system.details.weight" value="{{details.weight}}" min="0"> lb</div></div>
+        <div class="form-group"><label>{{localize "TOTT.Character.Homeland"}}</label><input type="text" name="system.details.homeland" value="{{details.homeland}}"></div>
+        <div class="form-group"><label>{{localize "TOTT.Character.BirthPlace"}}</label><input type="text" name="system.details.birthPlace" value="{{details.birthPlace}}"></div>
+        <div class="form-group wide birth-group"><label>{{localize "TOTT.Character.Birthday"}}</label>
+          <div class="form-fields">
+            <label class="mini">{{localize "TOTT.Character.BirthMonth"}}</label><input type="number" name="system.details.birth.month" value="{{details.birth.month}}" min="1">
+            <label class="mini">{{localize "TOTT.Character.BirthDay"}}</label><input type="number" name="system.details.birth.day" value="{{details.birth.day}}" min="1">
+            <label class="mini">{{localize "TOTT.Character.BirthYear"}}</label><input type="number" name="system.details.birth.year" value="{{details.birth.year}}">
+          </div></div>
         <div class="form-group"><label>{{localize "TOTT.Character.Size"}}</label><span class="value">{{size}}</span></div>
       </div>
       {{#if hasRanges}}
@@ -75,7 +101,7 @@
       {{/if}}
     {{/if}}
 
-    {{!-- ============ ATTRIBUTES ============ --}}
+    {{!-- ============ 4c ATTRIBUTES ============ --}}
     {{#if is_attributes}}
       {{#unless hasRace}}<p class="warning">{{localize "TOTT.Generation.NoRace"}}</p>{{/unless}}
       <p class="hint">{{hint}}</p>
@@ -105,23 +131,80 @@
       </div>
     {{/if}}
 
-    {{!-- ============ BACKGROUND / PROFESSION / CLASS ============ --}}
-    {{#if list}}{{#unless is_race}}
-      {{#if ownedNames}}<p class="creator-current"><strong>{{localize "TOTT.Creator.Current"}}:</strong> {{ownedNames}}</p>{{/if}}
-      <input type="search" class="creator-filter" placeholder="{{localize 'TOTT.Creator.Filter'}}">
+    {{!-- ============ 4d BACKGROUND ============ --}}
+    {{#if is_background}}
+      <div class="creator-filters">
+        <label>{{localize "TOTT.Creator.BackgroundType"}} <select name="filter.background.category"><option value="">{{localize "TOTT.Creator.All"}}</option>{{selectOptions categories selected=filters.background.category}}</select></label>
+        <input type="search" class="creator-filter" placeholder="{{localize 'TOTT.Creator.Filter'}}">
+      </div>
+      {{#each groups}}
+      <div class="pick-group"><h3>{{label}}</h3>
+        <ol class="pick-list">{{#each rows}}{{> pickRow}}{{/each}}</ol></div>
+      {{else}}<p class="empty">{{localize "TOTT.Creator.NoMatches"}}</p>{{/each}}
+    {{/if}}
+
+    {{!-- ============ 4e PROFESSION ============ --}}
+    {{#if is_profession}}
+      {{#if sets.length}}{{> setChoice}}{{/if}}
+      <div class="creator-filters">
+        <label>{{localize "TOTT.Creator.ProfessionType"}} <select name="filter.profession.category"><option value="">{{localize "TOTT.Creator.All"}}</option>{{selectOptions types selected=filters.profession.category}}</select></label>
+        <label>{{localize "TOTT.Profession.Attribute"}} <select name="filter.profession.attribute"><option value="">{{localize "TOTT.Creator.All"}}</option>{{selectOptions attributes selected=filters.profession.attribute}}</select></label>
+        <label>{{localize "TOTT.Creator.Wage"}} <input type="number" class="short" name="filter.profession.wageMin" value="{{filters.profession.wageMin}}" min="0" placeholder="{{localize 'TOTT.Creator.Min'}}"> – <input type="number" class="short" name="filter.profession.wageMax" value="{{filters.profession.wageMax}}" min="0" placeholder="{{localize 'TOTT.Creator.Max'}}"> IP</label>
+        <label>{{localize "TOTT.Creator.Restriction"}} <select name="filter.profession.sex"><option value="">{{localize "TOTT.Creator.All"}}</option>{{selectOptions sexFilters selected=filters.profession.sex}}</select></label>
+        <input type="search" class="creator-filter" placeholder="{{localize 'TOTT.Creator.Filter'}}">
+      </div>
+      {{#each groups}}
+      <div class="pick-group"><h3>{{label}}</h3>
+        <ol class="pick-list">{{#each rows}}{{> pickRow wage=true}}{{/each}}</ol></div>
+      {{else}}<p class="empty">{{localize "TOTT.Creator.NoMatches"}}</p>{{/each}}
+    {{/if}}
+
+    {{!-- ============ 4f CLASS ============ --}}
+    {{#if is_class}}
+      {{#if sets.length}}{{> setChoice}}{{/if}}
+      <div class="creator-filters">
+        <label>{{localize "TOTT.Creator.SortBy"}} <select name="filter.class.sort">{{selectOptions sorts selected=filters.class.sort}}</select></label>
+        <label>{{localize "TOTT.Class.Type"}} <select name="filter.class.type"><option value="">{{localize "TOTT.Creator.All"}}</option>{{selectOptions types selected=filters.class.type}}</select></label>
+        <label>{{localize "TOTT.Creator.Resource"}} <select name="filter.class.resource"><option value="">{{localize "TOTT.Creator.Any"}}</option>{{selectOptions resourceChoices selected=filters.class.resource}}</select></label>
+        <label>{{localize "TOTT.Class.HitDie"}} <select name="filter.class.hitDie"><option value="">{{localize "TOTT.Creator.Any"}}</option>{{selectOptions dice selected=filters.class.hitDie}}</select></label>
+        <input type="search" class="creator-filter" placeholder="{{localize 'TOTT.Creator.Filter'}}">
+      </div>
       <ol class="pick-list">
         {{#each list}}
         <li class="pick-row {{#if picked}}picked{{/if}}" data-uuid="{{uuid}}" data-search="{{search}}">
           <img src="{{img}}" alt="" data-action="view" data-tooltip="TOTT.Creator.View">
-          <div class="pick-text"><strong>{{name}}</strong><span class="summary">{{summary}}</span>{{#if notes}}<span class="notes">{{notes}}</span>{{/if}}</div>
+          <div class="pick-text"><strong>{{name}}</strong>
+            <span class="summary">{{typeLabel}} · {{hitDie}} {{localize "TOTT.Creator.HitDie"}}{{#if resourceText}} · {{resourceText}}{{/if}}</span>
+            {{#if features}}<span class="summary"><i class="fa-solid fa-star"></i> {{features}}</span>{{/if}}
+            {{#if notes}}<span class="notes">{{notes}}</span>{{/if}}</div>
           {{#if picked}}<span class="chosen"><i class="fa-solid fa-check"></i> {{localize "TOTT.Creator.Chosen"}}</span>
           {{else}}<button type="button" data-action="select">{{localize "TOTT.Creator.Choose"}}</button>{{/if}}
         </li>
-        {{/each}}
+        {{else}}<li class="empty">{{localize "TOTT.Creator.NoMatches"}}</li>{{/each}}
       </ol>
-    {{/unless}}{{/if}}
+    {{/if}}
 
-    {{!-- ============ FEATS & FLAWS ============ --}}
+    {{!-- ============ 4g SKILLS ============ --}}
+    {{#if is_skills}}
+      {{#unless skillSources.length}}<p class="hint">{{localize "TOTT.Creator.NoSkillSources"}}</p>{{/unless}}
+      {{#each skillSources}}
+      <fieldset class="skill-source">
+        <legend>{{name}} <small>({{typeLabel}})</small></legend>
+        {{#if grants.length}}<p class="granted-skills">{{#each grants}}<span class="tag">{{this}}</span>{{/each}}</p>{{/if}}
+        {{#each slots}}
+        <div class="form-group skill-slot {{kind}}">
+          <label>{{label}}</label>
+          <select name="skill.{{id}}"><option value="">{{localize "TOTT.Creator.ChooseSkill"}}</option>{{#each options}}<option value="{{this}}" {{#if (tottEq this ../pick)}}selected{{/if}}>{{this}}</option>{{/each}}</select>
+        </div>
+        {{/each}}
+        {{#unless grants.length}}{{#unless slots.length}}<p class="hint">—</p>{{/unless}}{{/unless}}
+      </fieldset>
+      {{/each}}
+      {{#if openSlots}}<p class="warning">{{localize "TOTT.Creator.SkillsOpen"}}: {{openSlots}}</p>{{/if}}
+      {{#if applied}}<p class="hint"><i class="fa-solid fa-check"></i> {{localize "TOTT.Creator.SkillsApplied"}}</p>{{/if}}
+    {{/if}}
+
+    {{!-- ============ 4h FEATS & FLAWS ============ --}}
     {{#if is_feats}}
       <p class="creator-counter"><strong>{{localize "TOTT.Creator.FreeFeats"}}:</strong> {{chosenFeats}} / {{free}}
         · <strong>{{localize "TOTT.Creator.Flaws"}}:</strong> {{flawCount}}{{#if needFlaw}} <span class="warning">{{localize "TOTT.Creator.Warn.Flaw"}}</span>{{/if}}</p>
@@ -132,7 +215,7 @@
           <ol class="pick-list compact">
             {{#each feats}}
             <li class="pick-row {{#if chosen}}picked{{/if}} {{#unless met}}unmet{{/unless}}" data-uuid="{{uuid}}" data-kind="{{kind}}" data-search="{{search}}" data-tooltip="{{notes}}">
-              <input type="checkbox" data-action="toggleFeat" {{checked chosen}} {{#if disabled}}{{#unless chosen}}disabled{{/unless}}{{/if}}>
+              <input type="checkbox" data-action="toggleFeat" {{checked chosen}} {{#if disabled}}disabled{{/if}}>
               <div class="pick-text"><strong>{{name}}</strong>{{#if owned}} <em>({{localize "TOTT.Creator.Owned"}})</em>{{/if}}<span class="summary">{{category}}{{#if req}} · {{req}}{{/if}}</span></div>
               <a data-action="view"><i class="fa-solid fa-book-open"></i></a>
             </li>
@@ -143,9 +226,9 @@
           <h3>{{localize "TOTT.Creator.Flaws"}}</h3>
           <ol class="pick-list compact">
             {{#each flaws}}
-            <li class="pick-row {{#if chosen}}picked{{/if}}" data-uuid="{{uuid}}" data-kind="{{kind}}" data-search="{{search}}" data-tooltip="{{notes}}">
-              <input type="checkbox" data-action="toggleFeat" {{checked chosen}} {{#if owned}}disabled{{/if}}>
-              <div class="pick-text"><strong>{{name}}</strong>{{#if owned}} <em>({{localize "TOTT.Creator.Owned"}})</em>{{/if}}<span class="summary">{{category}}</span></div>
+            <li class="pick-row {{#if chosen}}picked{{/if}} {{#unless met}}unmet{{/unless}}" data-uuid="{{uuid}}" data-kind="{{kind}}" data-search="{{search}}" data-tooltip="{{notes}}">
+              <input type="checkbox" data-action="toggleFeat" {{checked chosen}} {{#if disabled}}disabled{{/if}}>
+              <div class="pick-text"><strong>{{name}}</strong>{{#if owned}} <em>({{localize "TOTT.Creator.Owned"}})</em>{{/if}}<span class="summary">{{category}}{{#if req}} · {{req}}{{/if}}</span></div>
               <a data-action="view"><i class="fa-solid fa-book-open"></i></a>
             </li>
             {{/each}}
@@ -154,44 +237,151 @@
       </div>
     {{/if}}
 
-    {{!-- ============ EQUIPMENT ============ --}}
-    {{#if is_equipment}}
-      {{#unless groups.length}}<p class="hint">{{localize "TOTT.Creator.NoEquipment"}}</p>{{/unless}}
-      {{#each groups}}
-      <fieldset class="creator-equipment">
-        <legend>{{label}}</legend>
-        {{#each options}}
-        <div class="equip-option">
-          {{#if label}}<label class="option-label"><input type="radio" name="creator.equipment.{{../key}}" value="{{key}}" {{checked checked}}> {{localize "TOTT.Creator.Option"}} {{label}}</label>{{/if}}
-          <ul class="equip-items">
-            {{#each items}}<li class="{{#if match}}found{{else}}missing{{/if}}" data-tooltip="{{#if match}}{{match.name}}{{else}}{{localize 'TOTT.Creator.NotFoundHint'}}{{/if}}">{{#if match}}<i class="fa-solid fa-check"></i>{{else}}<i class="fa-solid fa-xmark"></i>{{/if}} {{text}}</li>{{/each}}
-          </ul>
-        </div>
-        {{/each}}
-      </fieldset>
-      {{/each}}
-      {{#if given}}<p class="hint"><i class="fa-solid fa-check"></i> {{localize "TOTT.Creator.EquipmentGiven"}}{{#if givenList.length}} {{localize "TOTT.Creator.NotFound"}}: {{#each givenList}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}{{/if}}</p>{{/if}}
+    {{!-- ============ 4i STARTING WEALTH ============ --}}
+    {{#if is_wealth}}
+      {{#unless hasProfession}}<p class="warning">{{localize "TOTT.Creator.NoProfession"}}</p>{{/unless}}
+      <table class="creator-rules">
+        <tr><th>{{localize "TOTT.Creator.StartingWealth"}}</th><td><strong>{{wealthText}}</strong> ({{wealthIP}} IP)<br>{{#each wealthLines}}<span class="hint">{{this}}</span><br>{{/each}}</td></tr>
+        <tr><th>{{localize "TOTT.Creator.Purse"}}</th><td>{{purseText}}</td></tr>
+      </table>
+      <div class="button-row">
+        <button type="button" data-action="generateWealth"><i class="fa-solid fa-coins"></i> {{#if granted}}{{localize "TOTT.Creator.RegenerateWealth"}}{{else}}{{localize "TOTT.Creator.GenerateWealth"}}{{/if}}</button>
+      </div>
+      {{#if granted}}<p class="hint"><i class="fa-solid fa-check"></i> {{localize "TOTT.Creator.WealthGranted"}}: {{grantedText}}{{#if changed}} · <span class="warning">{{localize "TOTT.Creator.WealthChanged"}}</span>{{/if}}</p>{{/if}}
     {{/if}}
 
-    {{!-- ============ FINISH ============ --}}
-    {{#if is_finish}}
+    {{!-- ============ 4j EQUIPMENT ============ --}}
+    {{#if is_shop}}
+      <div class="creator-columns shop-top">
+        <div>
+          <h3>{{localize "TOTT.Creator.StartingEquipment"}}</h3>
+          {{#each packages}}<p><strong>{{label}}:</strong> {{#each items}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>
+          {{else}}<p class="hint">{{localize "TOTT.Creator.NoEquipment"}}</p>{{/each}}
+          {{#if missing.length}}<p class="hint"><i class="fa-solid fa-triangle-exclamation"></i> {{localize "TOTT.Creator.NotFound"}}: {{#each missing}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>{{/if}}
+        </div>
+        <div>
+          <h3>{{localize "TOTT.Creator.Purse"}}: {{purseText}}</h3>
+          <ol class="pick-list compact">
+            {{#each bought}}
+            <li class="pick-row" data-item-id="{{itemId}}"><div class="pick-text"><strong>{{name}}{{#if (gt qty 1)}} ×{{qty}}{{/if}}</strong><span class="summary">{{priceText}}</span></div>
+              <button type="button" data-action="refund" data-tooltip="TOTT.Creator.RefundHint"><i class="fa-solid fa-rotate-left"></i> {{localize "TOTT.Creator.Refund"}}</button></li>
+            {{else}}<li class="empty">{{localize "TOTT.Creator.NothingBought"}}</li>{{/each}}
+          </ol>
+        </div>
+      </div>
+      <h3>{{localize "TOTT.Creator.Store"}}</h3>
+      <div class="creator-filters">
+        <label>{{localize "TOTT.Creator.ItemType"}} <select name="filter.shop.type"><option value="">{{localize "TOTT.Creator.All"}}</option>{{selectOptions shopTypes selected=filters.shop.type}}</select></label>
+        <label>{{localize "TOTT.Creator.SortBy"}} <select name="filter.shop.sort">{{selectOptions shopSorts selected=filters.shop.sort}}</select></label>
+        <input type="search" class="creator-filter" placeholder="{{localize 'TOTT.Creator.Filter'}}">
+      </div>
+      <ol class="pick-list compact store-list">
+        {{#each store}}
+        <li class="pick-row {{#unless affordable}}unmet{{/unless}}" data-uuid="{{uuid}}" data-search="{{search}}">
+          <img src="{{img}}" alt="" data-action="view">
+          <div class="pick-text"><strong>{{name}}</strong><span class="summary">{{typeLabel}}{{#if category}} · {{category}}{{/if}}{{#if weight}} · {{weight}} lb{{/if}}</span></div>
+          <span class="price">{{priceText}}</span>
+          <button type="button" data-action="buy" {{#unless affordable}}disabled{{/unless}} data-tooltip="TOTT.Creator.BuyHint">{{localize "TOTT.Creator.Buy"}}</button>
+        </li>
+        {{/each}}
+      </ol>
+    {{/if}}
+
+    {{!-- ============ 4k SPELLS, MANEUVERS & ABILITIES ============ --}}
+    {{#if is_powers}}
+      {{#if hasAllowance}}
+      <table class="creator-rules allowances">
+        {{#each allowances}}<tr><th>{{source}}</th><td>{{kindLabel}}: <strong>{{left}} / {{count}}</strong> {{localize "TOTT.Creator.Left"}} · {{localize "TOTT.Level"}} {{levels}}{{#if filterText}} · {{filterText}}{{/if}}{{#if note}}<br><span class="hint">{{note}}</span>{{/if}}</td></tr>{{/each}}
+      </table>
+      {{else}}<p class="hint">{{localize "TOTT.Creator.NoPowers"}}</p>{{#if isGM}}<p class="hint">{{localize "TOTT.Creator.NoPowersGM"}}</p>{{/if}}{{/if}}
+      {{#if learned.length}}<p class="learned">{{localize "TOTT.Creator.Learned"}}: {{#each learned}}<span class="tag" data-item-id="{{id}}">{{name}} <a data-action="unlearn"><i class="fa-solid fa-xmark"></i></a></span>{{/each}}</p>{{/if}}
+      {{#if showList}}
+      <div class="creator-filters">
+        <label>{{localize "TOTT.Creator.Kind"}} <select name="filter.powers.kind">{{selectOptions kinds selected=kind}}</select></label>
+        <label>{{localize "TOTT.Level"}} <select name="filter.powers.level"><option value="">{{localize "TOTT.Creator.Any"}}</option>{{selectOptions levels selected=filters.powers.level}}</select></label>
+        {{#if (tottEq kind "spell")}}<label>{{localize "TOTT.Spell.Domain"}} <select name="filter.powers.domain"><option value="">{{localize "TOTT.Creator.Any"}}</option>{{selectOptions domains selected=filters.powers.domain}}</select></label>{{/if}}
+        {{#if (tottOr (tottEq kind "spell") (tottEq kind "maneuver"))}}<label>{{localize "TOTT.Creator.School"}} <select name="filter.powers.school"><option value="">{{localize "TOTT.Creator.Any"}}</option>{{selectOptions schools selected=filters.powers.school}}</select></label>{{/if}}
+        {{#if (tottEq kind "ability")}}<label>{{localize "TOTT.Creator.AbilityType"}} <select name="filter.powers.classification"><option value="">{{localize "TOTT.Creator.Any"}}</option>{{selectOptions classifications selected=filters.powers.classification}}</select></label>{{/if}}
+        <input type="search" class="creator-filter" placeholder="{{localize 'TOTT.Creator.Filter'}}">
+      </div>
+      <ol class="pick-list compact">
+        {{#each rows}}
+        <li class="pick-row {{#unless canLearn}}unmet{{/unless}} {{#if owned}}picked{{/if}}" data-uuid="{{uuid}}" data-search="{{search}}" data-tooltip="{{notes}}">
+          <img src="{{img}}" alt="" data-action="view">
+          <div class="pick-text"><strong>{{name}}</strong><span class="summary">{{levelLabel}}{{#if summary}} · {{summary}}{{/if}}</span></div>
+          {{#if owned}}<span class="chosen"><i class="fa-solid fa-check"></i></span>
+          {{else}}<button type="button" data-action="learn" {{#unless canLearn}}disabled{{/unless}}>{{localize "TOTT.Creator.Learn"}}</button>{{/if}}
+        </li>
+        {{else}}<li class="empty">{{localize "TOTT.Creator.NoneInCompendium"}}</li>{{/each}}
+      </ol>
+      {{/if}}
+    {{/if}}
+
+    {{!-- ============ 4l BONUS LANGUAGES ============ --}}
+    {{#if is_languages}}
+      {{#if any}}
+      <p class="creator-counter" data-tooltip="{{extraTooltip}}"><strong>{{localize "TOTT.Creator.LanguagesLeft"}}:</strong> {{localize "TOTT.Language.Spoken"}} {{left.spoken}} · {{localize "TOTT.Language.Written"}} {{left.written}}</p>
+      <input type="search" class="creator-filter" placeholder="{{localize 'TOTT.Creator.Filter'}}">
+      <table class="language-table">
+        <thead><tr><th>{{localize "TOTT.Language.Language"}}</th><th>{{localize "TOTT.Language.Speakers"}}</th><th>{{localize "TOTT.Language.Spoken"}}</th><th>{{localize "TOTT.Language.Written"}}</th></tr></thead>
+        <tbody>
+          {{#each languageRows}}
+          <tr class="pick-row {{#if native}}native{{/if}}" data-search="{{label}}">
+            <td>{{label}}{{#if native}} <i class="fa-solid fa-house-chimney" data-tooltip="TOTT.Language.Native"></i>{{/if}}</td>
+            <td class="speakers">{{speakers}}</td>
+            <td>{{#if freeSpoken}}<a data-action="language" data-key="{{key}}" data-mode="spoken" data-tooltip="TOTT.Language.Remove"><i class="fa-solid fa-check"></i> <i class="fa-solid fa-xmark"></i></a>
+              {{else if spoken}}<i class="fa-solid fa-check"></i>{{else if ../left.spoken}}<a class="buy" data-action="language" data-key="{{key}}" data-mode="spoken">{{localize "TOTT.Language.Free"}}</a>{{/if}}</td>
+            <td>{{#if freeWritten}}<a data-action="language" data-key="{{key}}" data-mode="written" data-tooltip="TOTT.Language.Remove"><i class="fa-solid fa-check"></i> <i class="fa-solid fa-xmark"></i></a>
+              {{else if written}}<i class="fa-solid fa-check"></i>{{else if ../left.written}}<a class="buy" data-action="language" data-key="{{key}}" data-mode="written">{{localize "TOTT.Language.Free"}}</a>{{/if}}</td>
+          </tr>
+          {{/each}}
+        </tbody>
+      </table>
+      {{else}}<p class="hint">{{localize "TOTT.Creator.NoBonusLanguages"}}</p>{{/if}}
+    {{/if}}
+
+    {{!-- ============ 4m STARTING EXPERIENCE ============ --}}
+    {{#if is_experience}}
       {{#if missing.length}}<p class="warning">{{localize "TOTT.Creator.Missing"}}: {{#each missing}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>{{/if}}
       <table class="creator-rules">
-        <tr><th>{{localize "TOTT.Creator.StartingXP"}}</th><td><strong>{{xp}}</strong><br>{{#each xpLines}}<span class="hint">{{this}}</span><br>{{/each}}</td></tr>
-        <tr><th>{{localize "TOTT.Creator.StartingWealth"}}</th><td><strong>{{coinText}}</strong> ({{wealth}} IP)<br>{{#each wealthLines}}<span class="hint">{{this}}</span><br>{{else}}<span class="hint">{{localize "TOTT.Creator.NoProfession"}}</span>{{/each}}</td></tr>
+        <tr><th>{{localize "TOTT.Creator.StartingXP"}}</th><td><strong>{{xp}}</strong><br><span class="hint">{{xpLine}}</span></td></tr>
+        <tr><th>{{localize "TOTT.Creator.Purse"}}</th><td>{{purseText}}</td></tr>
       </table>
       <p class="hint">{{localize "TOTT.Creator.FinishHint"}}</p>
-      {{#if granted}}<p class="hint"><i class="fa-solid fa-check"></i> {{localize "TOTT.Creator.Granted"}}</p>{{/if}}
     {{/if}}
     </div>
 
     <footer class="creator-footer form-footer">
       <button type="button" data-action="back" {{#if isFirst}}disabled{{/if}}><i class="fa-solid fa-arrow-left"></i> {{localize "TOTT.Creator.Back"}}</button>
       {{#if isLast}}
-      <button type="button" data-action="finish" {{#if granted}}{{#unless isGM}}disabled{{/unless}}{{/if}}><i class="fa-solid fa-flag-checkered"></i> {{localize "TOTT.Creator.Finish"}}</button>
+      <button type="button" data-action="finish"><i class="fa-solid fa-flag-checkered"></i> {{localize "TOTT.Creator.Finish"}}</button>
       {{else}}
       <button type="button" data-action="next">{{localize "TOTT.Creator.Next"}} <i class="fa-solid fa-arrow-right"></i></button>
       {{/if}}
     </footer>
   </section>
 </div>
+
+{{#*inline "pickRow"}}
+<li class="pick-row {{#if picked}}picked{{/if}} {{#if restricted}}unmet{{/if}}" data-uuid="{{uuid}}" data-search="{{search}}">
+  <img src="{{img}}" alt="" data-action="view" data-tooltip="TOTT.Creator.View">
+  <div class="pick-text"><strong>{{name}}</strong>{{#if sexLabel}} <span class="tag sex-tag">{{sexLabel}}</span>{{/if}}<span class="summary">{{summary}}</span>{{#if notes}}<span class="notes">{{notes}}</span>{{/if}}</div>
+  {{#if wage}}<span class="price">{{wageText}}</span>{{/if}}
+  {{#if picked}}<span class="chosen"><i class="fa-solid fa-check"></i> {{localize "TOTT.Creator.Chosen"}}</span>
+  {{else}}<button type="button" data-action="select" {{#if disabled}}disabled{{/if}}>{{localize "TOTT.Creator.Choose"}}</button>{{/if}}
+</li>
+{{/inline}}
+
+{{#*inline "setChoice"}}
+<fieldset class="creator-equipment">
+  <legend>{{localize "TOTT.Creator.EquipmentSet"}}</legend>
+  {{#each sets}}
+  <div class="equip-option">
+    <label class="option-label"><input type="radio" name="creator.equipment.{{../setGroup}}" value="{{key}}" {{checked checked}}> {{localize "TOTT.Creator.Option"}} {{label}}</label>
+    <ul class="equip-items">
+      {{#each items}}<li class="{{#if match}}found{{else}}missing{{/if}}" data-tooltip="{{#if match}}{{match.name}}{{else}}{{localize 'TOTT.Creator.NotFoundHint'}}{{/if}}">{{#if match}}<i class="fa-solid fa-check"></i>{{else}}<i class="fa-solid fa-xmark"></i>{{/if}} {{text}}</li>{{/each}}
+    </ul>
+  </div>
+  {{/each}}
+</fieldset>
+{{/inline}}

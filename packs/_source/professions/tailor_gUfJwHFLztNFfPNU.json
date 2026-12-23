@@ -35,7 +35,9 @@
     "toolsA": "Cloth shears, needles, measuring cord",
     "toolsB": "Tailor's chalk, pins, thimble",
     "toolChoice": "a",
-    "wage": "N 20.16 / B 28 / E 43.4 / M 64.4 IP/day"
+    "wage": "N 20.16 / B 28 / E 43.4 / M 64.4 IP/day",
+    "category": "crafting",
+    "sex": ""
   },
   "effects": [],
   "folder": null,
