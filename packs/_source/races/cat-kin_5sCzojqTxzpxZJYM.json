@@ -420,6 +420,9 @@
         "optional": false,
         "replaces": ""
       }
+    ],
+    "banners": [
+      "systems/tott/assets/races/cat-kin.webp"
     ]
   },
   "effects": [],

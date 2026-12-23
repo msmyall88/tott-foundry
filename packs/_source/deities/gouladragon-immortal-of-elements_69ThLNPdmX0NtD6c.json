@@ -14,7 +14,13 @@
     "domains": "Earth, Electricity, Fire, Ice, Water, Wind",
     "headquarters": "",
     "leader": "Gouladragon, Immortal of Elements",
-    "member": false
+    "member": false,
+    "pantheon": "Scale Pantheon",
+    "chosenSkills": "Knowledge — Ancient History, Eschatology; Magical — Omen Reading; Personal — Eidetic Memory, Meditation",
+    "chosenWeapons": "Kaskara; Long Spear",
+    "holySymbol": "A hexagram centered upon a dragon's eye, with its sections colored brown, yellow, red, dark blue, light blue, and white.",
+    "holySymbolImg": "",
+    "dogma": "<p>The elements obey only strength vast enough to house them all. Followers honor fire, wind, ice, earth, and lightning as primal powers to be mastered through draconic will.</p>"
   },
   "effects": [],
   "folder": "sPLb4N22vZfRfwEY",

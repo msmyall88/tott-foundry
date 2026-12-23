@@ -14,7 +14,13 @@
     "domains": "Chaos, Community, Nature, Water, Weather, Wind",
     "headquarters": "",
     "leader": "Vathprank, Idol of Monsoon",
-    "member": false
+    "member": false,
+    "pantheon": "Fae Idols",
+    "chosenSkills": "Personal — Boating; Social — Arbitration, Leadership; Survival — Wave Reading, Weather Sense",
+    "chosenWeapons": "Eku; Trident",
+    "holySymbol": "A twisted, gnarled branch.",
+    "holySymbolImg": "",
+    "dogma": "<p>Storms reveal whether a community is real. Followers must reconcile, prepare, shelter one another, and dance with chaos before weather decides who was alone.</p>"
   },
   "effects": [],
   "folder": "SjBPXHfRqT4MrI7Q",

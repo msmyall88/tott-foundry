@@ -14,7 +14,13 @@
     "domains": "Creation, Death, Fate, Life, Miracle, Rebirth",
     "headquarters": "",
     "leader": "Ovottlog, Immortal of Beginnings",
-    "member": false
+    "member": false,
+    "pantheon": "Scale Pantheon",
+    "chosenSkills": "Assist — Treat Disease, Treat Poison; Combat — Siege Engineering; Crafting — Poisonmaking; Knowledge — Toxicology",
+    "chosenWeapons": "Ida; Javelin",
+    "holySymbol": "An egg resting within a nest.",
+    "holySymbolImg": "",
+    "dogma": "<p>Every ending curls around an egg. Followers honor life, death, rebirth, fate, and beginnings, seeing creation as a cycle that never asks mortal permission.</p>"
   },
   "effects": [],
   "folder": "sPLb4N22vZfRfwEY",

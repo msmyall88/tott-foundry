@@ -207,6 +207,8 @@ export class RaceData extends ItemData {
       ...common(),
       folk: str(""),
       playable: bool(true),
+      /** Ethnicity line-up art shown above the ethnicities in the Character Creator (one or more image paths). */
+      banners: strArr(),
       culture: html(),
       psychology: html(),
       attributes: obj(attrs),
@@ -664,6 +666,13 @@ export class FactionData extends ItemData {
       leader: str(""),
       deity: str(""),
       domains: str(""),
+      /** Deities (religious factions): pantheon, chosen skills and weapons, holy symbol (text and image) and dogma. */
+      pantheon: str(""),
+      chosenSkills: str(""),
+      chosenWeapons: str(""),
+      holySymbol: str(""),
+      holySymbolImg: str(""),
+      dogma: html(),
       member: bool(true),
       rank: int(0, { min: 0 }),
       ranks: arr(obj({ name: str(""), requirement: str(""), points: num(0), benefits: str("") })),

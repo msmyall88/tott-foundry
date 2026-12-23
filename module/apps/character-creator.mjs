@@ -10,7 +10,7 @@ const slug = (t) => lc(t).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 /**
  * The creation steps, in the order the group plays them (Chapter 6, with the ruleset fixed by the GM's setting):
- * race & ethnicity → details → attributes → background → profession → class → skills → feats & flaws →
+ * folk type, race & ethnicity → details → attributes → background → religion & deity → profession → class → skills → feats & flaws →
  * starting wealth → equipment purchases → spells / maneuvers / abilities → bonus languages → starting experience.
  */
 const STEPS = [
@@ -18,6 +18,7 @@ const STEPS = [
   { id: "details", icon: "fa-solid fa-id-card" },
   { id: "attributes", icon: "fa-solid fa-dice" },
   { id: "background", icon: "fa-solid fa-scroll" },
+  { id: "religion", icon: "fa-solid fa-hands-praying" },
   { id: "profession", icon: "fa-solid fa-hammer" },
   { id: "class", icon: "fa-solid fa-shield-halved" },
   { id: "skills", icon: "fa-solid fa-list-check" },
@@ -37,10 +38,11 @@ const STARTING_XP = { casual: 100, standard: 100, heroic: 200 };
 const SKILL_SOURCES = ["class", "background", "profession"];
 
 const defaults = () => ({
-  step: "race", raceList: false,
+  step: "race", raceView: "", folk: "",
   filters: {
-    race: { sort: "name", folk: "", resist: "" },
+    race: { sort: "name", resist: "" },
     background: { category: "" },
+    religion: { sort: "pantheon", pantheon: "", domain: "" },
     profession: { category: "", attribute: "", wageMin: "", wageMax: "", sex: "" },
     class: { type: "", resource: "", hitDie: "", sort: "name" },
     shop: { type: "", sort: "name" },
@@ -110,8 +112,10 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
       back: CharacterCreator.#onBack,
       select: CharacterCreator.#onSelect,
       view: CharacterCreator.#onView,
-      changeRace: CharacterCreator.#onChangeRace,
+      raceView: CharacterCreator.#onRaceView,
+      folk: CharacterCreator.#onFolk,
       ethnicity: CharacterCreator.#onEthnicity,
+      deity: CharacterCreator.#onDeity,
       randomName: CharacterCreator.#onRandomName,
       bodyRoll: CharacterCreator.#onBodyRoll,
       generate: CharacterCreator.#onGenerate,
@@ -212,6 +216,7 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
       case "details": Object.assign(ctx, this.#detailsContext()); break;
       case "attributes": Object.assign(ctx, this.#attributeContext()); break;
       case "background": Object.assign(ctx, await this.#backgroundContext()); break;
+      case "religion": Object.assign(ctx, await this.#religionContext()); break;
       case "profession": Object.assign(ctx, await this.#professionContext()); break;
       case "class": Object.assign(ctx, await this.#classContext()); break;
       case "skills": Object.assign(ctx, this.#skillsContext()); break;
@@ -235,6 +240,7 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
       details: !!this.actor.name && !!sys.details.sex && !!sys.details.age,
       attributes: !!sys.generation?.used,
       background: has("background"),
+      religion: !!sys.details.faith?.name || !!this.progress.religionSeen,
       profession: has("profession"),
       class: has("class"),
       skills: !!this.progress.skillsApplied,
@@ -257,14 +263,61 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
     ].join("<br>");
   }
 
-  /* ---------- 4a Race & ethnicity ---------- */
+  /* ---------- 4a Folk type → race → ethnicity ---------- */
+
+  /** Which race screen is showing: the folk types, the races of one folk type, or the chosen race's ethnicities. */
+  #raceView(owned) {
+    const view = this.progress.raceView;
+    if (view === "folk" || (view === "races" && this.progress.folk)) return view;
+    return owned ? "ethnicity" : (this.progress.folk ? "races" : "folk");
+  }
+
+  /** The folk racial of a folk type: its folk feature (name and text), else the text on one of its races. */
+  static #folkRacial(key, features, races) {
+    const C = CONFIG.TOTT;
+    const label = C.folkTypes[key] ?? key;
+    const feature = features.find(f => f.system.identifier?.endsWith(`-${key}-folk`) || f.name.endsWith(`(${label})`));
+    if (feature) return { name: feature.name.replace(` (${label})`, ""), text: feature.system.description || feature.system.quickNotes || "", uuid: feature.uuid };
+    const html = races.map(r => r.system.folkRacial).find(Boolean) ?? "";
+    return html ? { name: "", text: html, uuid: "" } : null;
+  }
 
   async #raceContext() {
     const C = CONFIG.TOTT;
     const f = this.progress.filters.race;
     const owned = this.#owned("race")[0] ?? null;
+    const view = this.#raceView(owned);
     const races = (await this.#documents("race")).filter(r => r.system.playable !== false || game.user.isGM);
-    let rows = races.map(r => {
+    const ctx = { owned, raceView: view, [`raceView_${view}`]: true };
+
+    if (view === "folk") {
+      const features = await this.#documents("feature", "folk");
+      ctx.folks = Object.entries(C.folkTypes).map(([key, label]) => {
+        const members = races.filter(r => r.system.folk === key);
+        return {
+          key, label, img: `systems/tott/assets/folk/${key}.webp`, races: members.map(r => r.name).sort().join(", "),
+          available: members.length > 0, racial: members.length ? CharacterCreator.#folkRacial(key, features, members) : null,
+          picked: owned?.system.folk === key
+        };
+      }).sort((a, b) => (b.available - a.available) || a.label.localeCompare(b.label));
+      return ctx;
+    }
+
+    const folk = view === "races" ? this.progress.folk : (owned?.system.folk ?? "");
+    ctx.folk = { key: folk, label: C.folkTypes[folk] ?? folk, img: `systems/tott/assets/folk/${folk}.webp` };
+
+    if (view === "ethnicity") {
+      ctx.banners = (owned.system.banners ?? []).filter(Boolean);
+      ctx.ethnicities = (owned.system.ethnicities ?? []).map((e, i) => ({
+        index: i, name: e.name, trait: e.trait, selected: owned.system.ethnicity === i,
+        bonuses: Object.entries(e.bonuses ?? {}).filter(([, v]) => v).map(([k, v]) => `${(C.primaryAttributes[k] ?? C.compoundAttributes[k])?.abbr ?? k} ${v > 0 ? "+" : ""}${v}`).join(", "),
+        grants: (e.grants ?? []).map(g => g.name).filter(Boolean).join(", ")
+      }));
+      ctx.needEthnicity = !!ctx.ethnicities.length && owned.system.ethnicity < 0;
+      return ctx;
+    }
+
+    let rows = races.filter(r => r.system.folk === folk).map(r => {
       const s = r.system;
       const attrs = Object.entries(C.primaryAttributes).map(([k, a]) => {
         const formula = s.attributes?.[k]?.formula ?? "";
@@ -274,17 +327,16 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
         label: `${C.damageTypes[t]?.label ?? t} ${C.drStates[String(v)] ?? v}` }));
       const dp = Object.entries(s.dpTypes ?? {}).filter(([, v]) => v).map(([t, v]) => ({ cls: "good", label: `DP ${C.damageTypes[t]?.label ?? t} ${v}` }));
       return {
-        uuid: r.uuid, name: r.name, img: r.img, folk: s.folk, folkLabel: C.folkTypes[s.folk] ?? s.folk, size: C.sizes[s.size]?.label ?? "",
+        uuid: r.uuid, name: r.name, img: r.img, folk: s.folk, size: C.sizes[s.size]?.label ?? "",
         lifespan: s.lifespan, attrs, defenses: [...resist, ...dp], resistScore: resist.reduce((n, x) => n + x.value, 0) + dp.length,
         drTypes: s.drTypes ?? {}, picked: owned && (CharacterCreator.#sourceOf(owned) === r.uuid || owned.name === r.name),
-        notes: s.quickNotes || "", search: `${r.name} ${C.folkTypes[s.folk] ?? s.folk}`.toLowerCase()
+        ethnicityCount: (s.ethnicities ?? []).length,
+        notes: s.quickNotes || "", search: r.name.toLowerCase()
       };
     });
-    if (f.folk) rows = rows.filter(r => r.folk === f.folk);
     if (f.resist) rows = rows.filter(r => (r.drTypes[f.resist] ?? 0) > 0);
-    const sort = f.sort || "name";
+    const sort = f.sort === "folk" ? "name" : (f.sort || "name");
     rows.sort((a, b) => {
-      if (sort === "folk") return a.folkLabel.localeCompare(b.folkLabel) || a.name.localeCompare(b.name);
       if (sort === "resist") return b.resistScore - a.resistScore || a.name.localeCompare(b.name);
       if (sort.startsWith("attr:")) {
         const k = sort.slice(5);
@@ -294,19 +346,13 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
       return a.name.localeCompare(b.name);
     });
     for (const r of rows) if (sort.startsWith("attr:")) for (const t of r.attrs) t.sorted = t.key === sort.slice(5);
-    const sorts = { name: L("TOTT.Creator.Sort.Name"), folk: L("TOTT.Creator.Sort.Folk"), resist: L("TOTT.Creator.Sort.Resist"),
+    const features = await this.#documents("feature", "folk");
+    ctx.folk.racial = CharacterCreator.#folkRacial(folk, features, races.filter(r => r.system.folk === folk));
+    ctx.list = rows;
+    ctx.sorts = { name: L("TOTT.Creator.Sort.Name"), resist: L("TOTT.Creator.Sort.Resist"),
       ...Object.fromEntries(Object.entries(C.primaryAttributes).map(([k, a]) => [`attr:${k}`, F("TOTT.Creator.Sort.Attr", { attr: a.label })])) };
-    const ethnicities = owned ? (owned.system.ethnicities ?? []).map((e, i) => ({
-      index: i, name: e.name, trait: e.trait, selected: owned.system.ethnicity === i,
-      bonuses: Object.entries(e.bonuses ?? {}).filter(([, v]) => v).map(([k, v]) => `${(C.primaryAttributes[k] ?? C.compoundAttributes[k])?.abbr ?? k} ${v > 0 ? "+" : ""}${v}`).join(", "),
-      grants: (e.grants ?? []).map(g => g.name).filter(Boolean).join(", ")
-    })) : [];
-    return {
-      owned, ethnicities, needEthnicity: !!ethnicities.length && owned.system.ethnicity < 0,
-      showList: !owned || this.progress.raceList, list: rows, sorts,
-      folkChoices: Object.fromEntries([...new Set(races.map(r => r.system.folk))].map(k => [k, C.folkTypes[k] ?? k])),
-      resistChoices: Object.fromEntries(Object.entries(C.damageTypes).map(([k, d]) => [k, d.label]))
-    };
+    ctx.resistChoices = Object.fromEntries(Object.entries(C.damageTypes).map(([k, d]) => [k, d.label]));
+    return ctx;
   }
 
   /* ---------- 4b Details ---------- */
@@ -383,6 +429,34 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
     const categories = Object.fromEntries([...new Set(rows.map(r => r.category).filter(Boolean))].sort().map(c => [c, c]));
     if (f.category) rows = rows.filter(r => r.category === f.category);
     return { owned: this.#owned("background"), groups: CharacterCreator.#group(rows, "category"), categories };
+  }
+
+  /* ---------- Religion & deity ---------- */
+
+  async #religionContext() {
+    const f = this.progress.filters.religion;
+    const faith = this.actor.system.details.faith ?? {};
+    const docs = (await this.#documents("faction")).filter(d => d.system.factionType === "religious");
+    const split = (t) => String(t ?? "").split(/[,;]/).map(x => x.trim().replace(/\.$/, "")).filter(Boolean);
+    let rows = docs.map(d => {
+      const s = d.system;
+      return {
+        uuid: d.uuid, name: d.name, img: d.img, symbolImg: s.holySymbolImg || "", pantheon: s.pantheon || "",
+        domains: split(s.domains).join(", "), domainList: split(s.domains), chosenSkills: s.chosenSkills || "", chosenWeapons: (s.chosenWeapons || "").split(/;\s*/).join(", "),
+        holySymbol: s.holySymbol || "", dogma: s.dogma || "", notes: s.quickNotes || "",
+        picked: !!faith.name && (faith.uuid === d.uuid || faith.name === d.name),
+        search: `${d.name} ${s.pantheon ?? ""} ${s.domains ?? ""} ${s.chosenWeapons ?? ""} ${s.chosenSkills ?? ""}`.toLowerCase()
+      };
+    });
+    const pantheons = Object.fromEntries([...new Set(rows.map(r => r.pantheon).filter(Boolean))].sort().map(p => [p, p]));
+    const domains = Object.fromEntries([...new Set(rows.flatMap(r => r.domainList))].sort().map(p => [p, p]));
+    if (f.pantheon) rows = rows.filter(r => r.pantheon === f.pantheon);
+    if (f.domain) rows = rows.filter(r => r.domainList.includes(f.domain));
+    const groups = f.sort === "name" ? [{ label: "", rows: rows.sort((a, b) => a.name.localeCompare(b.name)) }] : CharacterCreator.#group(rows, "pantheon");
+    return {
+      groups, pantheons, domains, faith, noFaith: !faith.name && !!this.progress.religionSeen,
+      religionSorts: { pantheon: L("TOTT.Creator.Sort.Pantheon"), name: L("TOTT.Creator.Sort.Name") }
+    };
   }
 
   /* ---------- 4e Profession ---------- */
@@ -922,7 +996,7 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
     const s = this.#startingXP();
     return {
       xp: s.xp, xpLine: s.line, purseText: CharacterCreator.#coinText(this.#purse()),
-      missing: STEPS.filter(x => !["experience", "powers", "languages", "shop"].includes(x.id) && !done[x.id]).map(x => L(`TOTT.Creator.Step.${x.id}`))
+      missing: STEPS.filter(x => !["experience", "religion", "powers", "languages", "shop"].includes(x.id) && !done[x.id]).map(x => L(`TOTT.Creator.Step.${x.id}`))
     };
   }
 
@@ -954,8 +1028,13 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
       case "race": {
         const race = this.#owned("race")[0];
         if (!race && warn("TOTT.Creator.Warn.Race")) return;
-        if (race.system.ethnicities?.length && race.system.ethnicity < 0 && warn("TOTT.Creator.Warn.Ethnicity")) return;
-        this.progress.raceList = false;
+        if (race.system.ethnicities?.length && race.system.ethnicity < 0) {
+          // Take the player to the ethnicities if they are still on the folk or race screen.
+          if (this.progress.raceView) { this.progress.raceView = ""; this.render(); }
+          warn("TOTT.Creator.Warn.Ethnicity");
+          return;
+        }
+        this.progress.raceView = "";
         break;
       }
       case "details":
@@ -965,6 +1044,7 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
         if (!this.actor.system.generation?.used && !gm && warn("TOTT.Creator.Warn.Attributes")) return;
         break;
       case "background": if (!this.#owned("background").length && !gm && warn("TOTT.Creator.Warn.Background")) return; break;
+      case "religion": this.progress.religionSeen = true; break;
       case "profession": if (!this.#owned("profession").length && !gm && warn("TOTT.Creator.Warn.Profession")) return; break;
       case "class": if (!this.#owned("class").length && warn("TOTT.Creator.Warn.Class")) return; break;
       case "skills": {
@@ -1039,7 +1119,7 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
     // The player picks the ethnicity next; nothing is applied until they do.
     if (type === "race" && data.system.ethnicities?.length) data.system.ethnicity = -1;
     await this.actor.createEmbeddedDocuments("Item", [data], { tottCreator: true });
-    if (type === "race") this.progress.raceList = false;
+    if (type === "race") { this.progress.raceView = ""; this.progress.folk = doc.system.folk ?? ""; }
     if (["class", "background", "profession"].includes(type)) this.progress.skillsApplied = false;
     if (type === "class") this.progress.equipment.class = "a";
     if (type === "profession") this.progress.equipment.profession = "a";
@@ -1047,7 +1127,43 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
     this.render();
   }
 
-  static #onChangeRace() { this.progress.raceList = !this.progress.raceList; this.render(); }
+  /** Race screens: "folk" (all folk types), "races" (the races of the current folk type) or "" (the chosen race). */
+  static async #onRaceView(event, target) {
+    const view = target.dataset.view ?? "";
+    this.progress.raceView = view;
+    if (view === "races" && !this.progress.folk) this.progress.folk = this.#owned("race")[0]?.system.folk ?? "";
+    if (view === "races" && !this.progress.folk) this.progress.raceView = "folk";
+    this._search = "";
+    await this.#save();
+    this.render();
+  }
+
+  /** Pick a folk type and go on to its races. Folk types without races are "Coming Soon". */
+  static async #onFolk(event, target) {
+    const card = target.closest("[data-folk]");
+    if (!card || card.classList.contains("unavailable")) return;
+    this.progress.folk = card.dataset.folk;
+    this.progress.raceView = "races";
+    this._search = "";
+    await this.#save();
+    this.render();
+  }
+
+  /** Religion & Deity: follow a deity (stored as the character's Faith), or none. */
+  static async #onDeity(event, target) {
+    const uuid = target.closest("[data-uuid]")?.dataset.uuid;
+    this.progress.religionSeen = true;
+    if (!uuid) {
+      await this.actor.update({ "system.details.faith": { uuid: "", name: "", img: "", domains: "", pantheon: "" } });
+    } else {
+      const doc = await fromUuid(uuid);
+      if (!doc) return;
+      await this.actor.update({ "system.details.faith": { uuid: doc.uuid, name: doc.name, img: doc.system.holySymbolImg || doc.img,
+        domains: doc.system.domains ?? "", pantheon: doc.system.pantheon ?? "" } });
+    }
+    await this.#save();
+    this.render();
+  }
 
   /** 4a1: pick the race's ethnicity; the previous ethnicity's granted trait is removed. */
   static async #onEthnicity(event, target) {

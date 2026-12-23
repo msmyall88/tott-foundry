@@ -157,10 +157,10 @@
       "DropFaith": "Drop a deity here (Deities compendium)",
       "ClearFaith": "Remove faith",
       "FaithOnlyDeity": "Only a deity (faction) can be dropped on Faith.",
-      "BirthMonth": "Month",
+      "BirthMonth": "Season",
       "BirthDay": "Day",
       "BirthYear": "Year",
-      "BirthHint": "Birth month, day and year. These will be matched with the in-game calendar to work out the character's age.",
+      "BirthHint": "Birth season (Early, Mid or Late Spring, Summer, Monsoon, Autumn, Fall or Winter), day (1–30) and year. These will be matched with the in-game calendar to work out the character's age.",
       "Folk": "Folk Type"
     },
     "Chat": {
@@ -600,7 +600,9 @@
       "Min": "Min",
       "WeightLb": "Weight (lb)",
       "Temperature": "Comfortable Temperature",
-      "TemperatureHint": "Minimum and maximum comfortable temperature in °F. Empty uses 59°F to 89°F."
+      "TemperatureHint": "Minimum and maximum comfortable temperature in °F. Empty uses 59°F to 89°F.",
+      "Banners": "Ethnicity Banners",
+      "BannersHint": "Art showing what the race's ethnicities look like. It is shown above the ethnicities in the Character Creator."
     },
     "Relationships": {
       "Attitude": "Attitude",
@@ -1124,7 +1126,7 @@
       "Title": "Generate Character",
       "Open": "Generate Character",
       "Hint": {
-        "race": "Choose your race from the compendiums. Sort by the highest rolls of an attribute, by resistances or by folk type. Then choose one of its ethnicities.",
+        "race": "Choose a folk type, then one of its races (sort by the highest rolls of an attribute or by resistances), then one of the race's ethnicities.",
         "details": "Name, sex, sexuality, age, height, weight, alignment, homeland, birthplace and birth date. Randomize draws a first and last name from your race's (or folk type's) name tables.",
         "attributes": "Generate your Primary and Compound attributes with your ruleset's method and your race's dice.",
         "background": "Choose one background, grouped by type.",
@@ -1136,11 +1138,12 @@
         "shop": "You receive your starting equipment. Buy anything else with your starting money; Return refunds a purchase.",
         "powers": "Learn the spells, maneuvers or abilities your features allow now. Filter by kind, level, domain, school or type.",
         "languages": "Choose the extra languages your Intelligence and Wisdom grant, free.",
-        "experience": "Your starting experience for the ruleset. Finish grants it and closes the creator."
+        "experience": "Your starting experience for the ruleset. Finish grants it and closes the creator.",
+        "religion": "Choose the deity your character follows, or none. Sort or filter by pantheon and domain. The deity becomes your Faith on the Character tab."
       },
       "Used": "This character has been generated. A GM can reopen the creator.",
       "Step": {
-        "race": "Race & Ethnicity",
+        "race": "Folk, Race & Ethnicity",
         "details": "Details",
         "attributes": "Attributes",
         "background": "Background",
@@ -1152,7 +1155,8 @@
         "shop": "Equipment",
         "powers": "Spells & Maneuvers",
         "languages": "Bonus Languages",
-        "experience": "Starting Experience"
+        "experience": "Starting Experience",
+        "religion": "Religion & Deity"
       },
       "Rules": {
         "Attributes": "Attributes",
@@ -1288,9 +1292,20 @@
         "HitDie": "Largest Hit-Die",
         "Type": "Type",
         "PriceLow": "Price: low to high",
-        "PriceHigh": "Price: high to low"
+        "PriceHigh": "Price: high to low",
+        "Pantheon": "Pantheon"
       },
-      "YourSheet": "your sheet"
+      "YourSheet": "your sheet",
+      "ChooseFolk": "Choose a folk type",
+      "AllFolkTypes": "All folk types",
+      "FolkRacial": "Folk Racial",
+      "ComingSoon": "Coming Soon",
+      "Ethnicities": "ethnicities",
+      "NoEthnicities": "This race has no ethnicities to choose from.",
+      "NoDeity": "No deity",
+      "NoDeityYet": "No deity chosen yet",
+      "Follow": "Follow",
+      "SymbolComing": "Holy symbol art to come"
     },
     "Favorite": {
       "Add": "Add to Favorite Actions",
@@ -1303,6 +1318,16 @@
       "Bought": "Bought {name} for {cost} XP.",
       "None": "No feats match. Untick \"Only feats I qualify for\" to see them all.",
       "Hint": "Feats come from the Feats compendium (and any other feat with an XP cost). Requirements marked ✘ are not met. Shift+Click Buy skips the confirmation."
+    },
+    "Deity": {
+      "Pantheon": "Pantheon",
+      "Domain": "Domain",
+      "Domains": "Domains",
+      "ChosenSkills": "Chosen Skills",
+      "ChosenWeapons": "Chosen Weapons",
+      "HolySymbol": "Holy Symbol",
+      "HolySymbolImg": "Holy Symbol Image",
+      "Dogma": "Dogma"
     }
   }
 }

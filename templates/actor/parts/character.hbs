@@ -47,8 +47,8 @@
         <div class="form-group"><label>{{localize "TOTT.Character.BirthPlace"}}</label><input type="text" name="system.details.birthPlace" value="{{source.details.birthPlace}}"></div>
         <div class="form-group wide birth-group" data-tooltip="TOTT.Character.BirthHint"><label>{{localize "TOTT.Character.Birthday"}}</label>
           <div class="form-fields">
-            <label class="mini">{{localize "TOTT.Character.BirthMonth"}}</label><input type="number" name="system.details.birth.month" value="{{source.details.birth.month}}" min="1">
-            <label class="mini">{{localize "TOTT.Character.BirthDay"}}</label><input type="number" name="system.details.birth.day" value="{{source.details.birth.day}}" min="1">
+            <label class="mini">{{localize "TOTT.Character.BirthMonth"}}</label><select name="system.details.birth.month" data-dtype="Number"><option value=""></option>{{selectOptions config.birthMonths selected=source.details.birth.month}}</select>
+            <label class="mini">{{localize "TOTT.Character.BirthDay"}}</label><input type="number" name="system.details.birth.day" value="{{source.details.birth.day}}" min="1" max="30" step="1">
             <label class="mini">{{localize "TOTT.Character.BirthYear"}}</label><input type="number" name="system.details.birth.year" value="{{source.details.birth.year}}">
           </div></div>
       </div>

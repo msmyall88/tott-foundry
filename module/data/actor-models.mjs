@@ -187,6 +187,11 @@ export class CharacterData extends CreatureData {
         else if (nums.length === 2) { birth.month = nums[0]; birth.day = nums[1]; }
         d.birth = birth;
       }
+      // Birth months are the 18 season thirds (1–18) and days run 1–30.
+      if (d.birth) {
+        if (d.birth.month !== null && d.birth.month !== undefined && (d.birth.month < 1 || d.birth.month > 18)) d.birth.month = null;
+        if (d.birth.day !== null && d.birth.day !== undefined) d.birth.day = d.birth.day < 1 ? null : Math.min(30, d.birth.day);
+      }
     }
     for (const r of source.relationships ?? []) {
       if (r && r.standing === undefined && typeof r.attitude === "number") r.standing = Math.clamp(Math.round(r.attitude), -3, 3);
@@ -205,9 +210,9 @@ export class CharacterData extends CreatureData {
         weight: num(0, { min: 0 }), alignment: str(""), deity: str(""),
         birthPlace: str(""), homeland: str(""), title: str(""), birthday: str(""), lifeStage: str(""),
         /** Birth date, to be matched against the in-game calendar for the character's age. */
-        birth: obj({ month: nullNum({ integer: true, min: 1 }), day: nullNum({ integer: true, min: 1 }), year: nullNum({ integer: true }) }),
-        /** Faith: the deity dropped on the Origins panel. */
-        faith: obj({ uuid: str(""), name: str(""), img: str(""), domains: str("") }),
+        birth: obj({ month: nullNum({ integer: true, min: 1, max: 18 }), day: nullNum({ integer: true, min: 1, max: 30 }), year: nullNum({ integer: true }) }),
+        /** Faith: the deity dropped on the Origins panel or chosen in the Character Creator. */
+        faith: obj({ uuid: str(""), name: str(""), img: str(""), domains: str(""), pantheon: str("") }),
         biography: html(), appearance: html(), personality: html(), notes: html(),
         finalized: bool(false)
       }),

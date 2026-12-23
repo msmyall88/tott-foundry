@@ -589,6 +589,9 @@
         "optional": false,
         "replaces": ""
       }
+    ],
+    "banners": [
+      "systems/tott/assets/races/human.webp"
     ]
   },
   "effects": [],

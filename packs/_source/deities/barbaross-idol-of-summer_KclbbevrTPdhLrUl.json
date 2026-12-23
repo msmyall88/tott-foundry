@@ -14,7 +14,13 @@
     "domains": "Abundance, Celebration, Heat, Indulgence, Leisure, Summer",
     "headquarters": "",
     "leader": "Barbaross, Idol of Summer",
-    "member": false
+    "member": false,
+    "pantheon": "Fae Idols",
+    "chosenSkills": "Knowledge — Eschatology; Personal — Breath Control, Clear Mind; Survival — Ice Walking, Rationing",
+    "chosenWeapons": "Club; Sickle",
+    "holySymbol": "A palm frond.",
+    "holySymbolImg": "",
+    "dogma": "<p>Pleasure ripens beneath heat, but every indulgence casts a shadow. Followers celebrate abundance, leisure, summer, and sensual joy while accepting that burning brightly spends something precious.</p>"
   },
   "effects": [],
   "folder": "SjBPXHfRqT4MrI7Q",

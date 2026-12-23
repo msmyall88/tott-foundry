@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.3.2
+
+### Character Creator
+- **Folk, Race & Ethnicity** is now three screens. First, every folk type with its symbol, its races in italics and its Folk Racial; folk types with no races yet are greyed out as *Coming Soon*. Then the races of the chosen folk type (sort and resistance filter as before). Then the ethnicities, with the race's banner above them showing what each ethnicity looks like.
+- New **Religion & Deity** step after Background. Deities are grouped by pantheon (or sorted by name), filter by pantheon and domain, and show their pantheon, domains, chosen skills, chosen weapons, holy symbol and dogma. A space for each deity's holy symbol art is ready. *No deity* is allowed. The choice becomes the character's Faith.
+- **Birth season** replaces the birth month number: Early, Mid or Late Spring, Summer, Monsoon, Autumn, Fall or Winter. **Birth day** is limited to 1–30. The same applies on the Character tab.
+
+### Player character sheet
+- Being over **Equip Weight** now only affects skill checks that use the Strength, Dexterity or Constitution modifier. Attack rolls, saving throws and attribute checks are no longer affected.
+- New **armor proficiency** weight reductions at full rank: Clothing −65%, Cloth Armor −55%, Light −45%, Medium −40%, Heavy −30%, Light Shields −35%, Medium Shields −25%, Heavy Shields −15%. They are spread evenly over the ten ranks and always rounded down.
+
+### Content
+- Races have an **Ethnicity Banners** list. The nine races have their banners from the Players Guide; Dog-Kin has two.
+- Deities (religious factions) have **Pantheon**, **Chosen Skills**, **Chosen Weapons**, **Holy Symbol**, **Holy Symbol Image** and **Dogma** fields, filled in for all 22 deities.
+
 ## 0.3.1
 
 ### Fixes

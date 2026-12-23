@@ -581,7 +581,7 @@ export class TotTActorSheet extends TotTSheetMixin(HandlebarsApplicationMixin(Ac
     // A deity dropped on Faith (Character tab) becomes the character's faith.
     if (actor.type === "character" && event?.target?.closest?.('[data-drop="faith"]')) {
       if (item.type !== "faction") return ui.notifications.warn(L("TOTT.Character.FaithOnlyDeity"));
-      return actor.update({ "system.details.faith": { uuid: item.uuid, name: item.name, img: item.img, domains: item.system.domains ?? "" } });
+      return actor.update({ "system.details.faith": { uuid: item.uuid, name: item.name, img: item.system.holySymbolImg || item.img, domains: item.system.domains ?? "", pantheon: item.system.pantheon ?? "" } });
     }
     // Factions dropped on a character become relationships (Roleplay tab).
     if (item.type === "faction" && actor.type === "character") return this.#addRelationship(item, "faction");
@@ -717,7 +717,7 @@ export class TotTActorSheet extends TotTSheetMixin(HandlebarsApplicationMixin(Ac
   static #onItemChat(event, target) { return this.#item(target)?.toChat(); }
   static #onItemDamage(event, target) { return this.#item(target)?.rollDamage({ event, critical: target.dataset.critical === "true" }); }
   static #onItemAttack(event, target) { return this.#item(target)?.rollAttack({ event }); }
-  static #onClearFaith() { return this.actor.update({ "system.details.faith": { uuid: "", name: "", img: "", domains: "" } }); }
+  static #onClearFaith() { return this.actor.update({ "system.details.faith": { uuid: "", name: "", img: "", domains: "", pantheon: "" } }); }
 
   /** Star an action so it shows in the Overview's Favorite Actions. */
   static #onItemFavorite(event, target) {

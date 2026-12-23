@@ -14,7 +14,13 @@
     "domains": "Darkness, Memory, Obscurity, Truth, Wisdom",
     "headquarters": "",
     "leader": "Scribe & The Black Elf",
-    "member": false
+    "member": false,
+    "pantheon": "Human & Elven Pantheon",
+    "chosenSkills": "Academics — Archivist, Cryptography; Covert — Cyphering; Knowledge — History; Sensory — Investigation",
+    "chosenWeapons": "Sword Breaker; Handbow",
+    "holySymbol": "A quill laid over a padlock.",
+    "holySymbolImg": "",
+    "dogma": "<p>Truth is worth the darkness required to find it. Followers must preserve memory, pursue wisdom, protect dangerous knowledge from fools, and understand that secrecy may shelter truth as often as it conceals lies.</p>"
   },
   "effects": [],
   "folder": "1Ar6FTJQvMzRstPO",

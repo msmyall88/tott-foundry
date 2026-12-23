@@ -14,7 +14,13 @@
     "domains": "Fall, Mourning, Paranoia, Protection, Spirits, Survival",
     "headquarters": "",
     "leader": "Lordulpine, Idol of Fall",
-    "member": false
+    "member": false,
+    "pantheon": "Fae Idols",
+    "chosenSkills": "Personal — Boating; Social — Arbitration, Leadership; Survival — Wave Reading, Weather Sense",
+    "chosenWeapons": "Eku; Trident",
+    "holySymbol": "A branch covered in shriveled leaves.",
+    "holySymbolImg": "",
+    "dogma": "<p>Warnings are gifts from the dead and the frightened. Followers protect the haunted, heed omens, honor mourning, and survive by suspicion when trust would be fatal.</p>"
   },
   "effects": [],
   "folder": "SjBPXHfRqT4MrI7Q",

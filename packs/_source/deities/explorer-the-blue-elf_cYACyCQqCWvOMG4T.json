@@ -14,7 +14,13 @@
     "domains": "Adventure, Oceans, Travel, Wanderer, Water",
     "headquarters": "",
     "leader": "Explorer & The Blue Elf",
-    "member": false
+    "member": false,
+    "pantheon": "Human & Elven Pantheon",
+    "chosenSkills": "Academics — Statistics; Mercantile — Appraise; Personal — Gambling; Social — Bluffing; Survival — Fire Making",
+    "chosenWeapons": "Cutlass; Harpoon",
+    "holySymbol": "A telescope crossed over an anchor.",
+    "holySymbolImg": "",
+    "dogma": "<p>The world is meant to be crossed, mapped, sailed, tasted, and feared. Followers must respect rivers, oceans, roads, and strange peoples, seeking discovery without forgetting that every horizon demands humility before it grants wonder.</p>"
   },
   "effects": [],
   "folder": "1Ar6FTJQvMzRstPO",

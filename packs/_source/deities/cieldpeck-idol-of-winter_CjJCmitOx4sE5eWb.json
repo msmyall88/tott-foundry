@@ -14,7 +14,13 @@
     "domains": "Cold, Mortality, Purity, Resilience, Stealth, Winter",
     "headquarters": "",
     "leader": "Cieldpeck, Idol of Winter",
-    "member": false
+    "member": false,
+    "pantheon": "Fae Idols",
+    "chosenSkills": "Assist — Childcare; Crafting — Agriculture, Floristry; Gathering — Flower Picking, Fruit Picking",
+    "chosenWeapons": "Shortbow; Short Spear",
+    "holySymbol": "A dead branch.",
+    "holySymbolImg": "",
+    "dogma": "<p>Winter purifies by refusing comfort. Followers must endure cold, silence, mortality, and restraint, speaking only what is necessary and letting hardship strip away excess.</p>"
   },
   "effects": [],
   "folder": "SjBPXHfRqT4MrI7Q",

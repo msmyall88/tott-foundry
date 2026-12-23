@@ -14,7 +14,13 @@
     "domains": "Adventure, Exile, Reunion, Sky, Travel, Wanderer",
     "headquarters": "",
     "leader": "Zyzquistal, Immortal of Realms",
-    "member": false
+    "member": false,
+    "pantheon": "Scale Pantheon",
+    "chosenSkills": "Personal — Airmanship; Social — Rapport; Survival — Astrogration, Navigation, Trekking",
+    "chosenWeapons": "Ranseur; Net",
+    "holySymbol": "A coiled, feather-winged serpent.",
+    "holySymbolImg": "",
+    "dogma": "<p>The world belongs to those who cross its realms without losing themselves. Followers honor travel, sky, ocean, forest, and stealth, moving between domains as serpents move between roots.</p>"
   },
   "effects": [],
   "folder": "sPLb4N22vZfRfwEY",

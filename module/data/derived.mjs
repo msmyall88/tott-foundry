@@ -404,7 +404,7 @@ export function computeCreatureData(sys) {
   w.tierTooltip = w.equipTier ? [`<strong>${w.tierLabel}</strong>`,
     `Over Equip Weight by ${w.equipOver} lb: one step for every ${step} lb (your STR Score), up to 4 steps.`,
     `Movement −${25 * w.equipTier}%.`,
-    w.equipTier >= 4 ? "Attack rolls and checks using STR, DEX or CON automatically fail." : `Attack rolls and checks using STR, DEX or CON roll with ${["", "Disadvantage", "Double Disadvantage", "Triple Disadvantage"][w.equipTier]}. Other checks are not affected.`,
+    w.equipTier >= 4 ? "Skill checks using the STR, DEX or CON modifier automatically fail." : `Skill checks using the STR, DEX or CON modifier roll with ${["", "Disadvantage", "Double Disadvantage", "Triple Disadvantage"][w.equipTier]}. Attack rolls, saving throws and other checks are not affected.`,
     w.equipTier < 4 ? `Next step at ${Math.round((w.equipMax + step * w.equipTier) * 10) / 10} lb.` : null].filter(Boolean).join("<br>") : "";
 
   /* ---------- Movement ---------- */

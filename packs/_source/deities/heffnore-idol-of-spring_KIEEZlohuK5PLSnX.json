@@ -14,7 +14,13 @@
     "domains": "Beauty, Fertility, Growth, Innocence, Spring, Youth",
     "headquarters": "",
     "leader": "Heffnore, Idol of Spring",
-    "member": false
+    "member": false,
+    "pantheon": "Fae Idols",
+    "chosenSkills": "Assist — Dietician; Crafting — Baking, Cooking; Mercantile — Grocer, Trading",
+    "chosenWeapons": "Hatchet; Sling",
+    "holySymbol": "A flowering branch.",
+    "holySymbolImg": "",
+    "dogma": "<p>Innocence is meant to bloom, not remain untouched forever. Followers honor beauty, fertility, growth, youth, and spring's eager desire, treating renewal as both blessing and temptation.</p>"
   },
   "effects": [],
   "folder": "SjBPXHfRqT4MrI7Q",

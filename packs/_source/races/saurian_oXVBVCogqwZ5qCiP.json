@@ -357,6 +357,9 @@
         "optional": false,
         "replaces": ""
       }
+    ],
+    "banners": [
+      "systems/tott/assets/races/saurian.webp"
     ]
   },
   "effects": [],

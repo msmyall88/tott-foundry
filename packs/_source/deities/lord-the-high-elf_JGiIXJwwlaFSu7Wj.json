@@ -14,7 +14,13 @@
     "domains": "Faith, Leadership, Magic, Order, Pride",
     "headquarters": "",
     "leader": "Lord & The High Elf",
-    "member": false
+    "member": false,
+    "pantheon": "Human & Elven Pantheon",
+    "chosenSkills": "Assist — Childcare, Midwifing; Knowledge — Genealogy; Personal — Intimacy; Social — Rapport",
+    "chosenWeapons": "Sceptre; Scripture",
+    "holySymbol": "A crown with a sunbeam veil attached.",
+    "holySymbolImg": "",
+    "dogma": "<p>Power must be claimed, ordered, sanctified, and displayed. Followers believe leadership, faith, and magic are signs of rightful elevation, and that the weak-willed should be guided by those bold enough to rule.</p>"
   },
   "effects": [],
   "folder": "1Ar6FTJQvMzRstPO",

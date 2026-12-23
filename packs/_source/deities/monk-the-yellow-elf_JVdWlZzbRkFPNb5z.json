@@ -14,7 +14,13 @@
     "domains": "Balance, Electricity, Humility, Magnetism, Serenity",
     "headquarters": "",
     "leader": "Monk & The Yellow Elf",
-    "member": false
+    "member": false,
+    "pantheon": "Human & Elven Pantheon",
+    "chosenSkills": "Academics — Archivist, Cryptography; Covert — Cyphering; Knowledge — History; Sensory — Investigation",
+    "chosenWeapons": "Sword Breaker; Handbow",
+    "holySymbol": "A man inside of a wheel.",
+    "holySymbolImg": "",
+    "dogma": "<p>All turmoil begins within and all harmony begins by mastering it. Followers seek balance, humility, serenity, and connection, learning that opposites may be drawn together without needing to destroy one another.</p>"
   },
   "effects": [],
   "folder": "1Ar6FTJQvMzRstPO",

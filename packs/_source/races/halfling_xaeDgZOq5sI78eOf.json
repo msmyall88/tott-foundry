@@ -360,6 +360,9 @@
         "optional": false,
         "replaces": ""
       }
+    ],
+    "banners": [
+      "systems/tott/assets/races/halfling.webp"
     ]
   },
   "effects": [],

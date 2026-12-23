@@ -44,8 +44,9 @@ export function collectModifiers(actor, targets = [], source = null) {
   if (targets.some(t => t.startsWith("attack")) && C.conditionMechanics.attackDisadvantage.some(s => statuses.has(s))) {
     out.push({ label: game.i18n.localize("TOTT.Roll.ConditionDisadvantage"), type: "advantage", value: "-1", optional: false, enabled: true });
   }
-  // Over Equip Weight: attacks, and checks that use Strength, Dexterity or Constitution ("physical"), roll at disadvantage.
-  if (actor.system.weights?.equipTier > 0 && (targets.includes("attack") || targets.includes("physical"))) {
+  // Over Equip Weight: only skill checks that use the Strength, Dexterity or Constitution modifier ("physical") roll at
+  // disadvantage. Attack rolls, saving throws and plain attribute checks are not affected.
+  if (actor.system.weights?.equipTier > 0 && targets.includes("skill") && targets.includes("physical")) {
     out.push({ label: game.i18n.localize("TOTT.Roll.EquipWeight"), type: "advantage", value: String(-actor.system.weights.equipTier), optional: false, enabled: true });
   }
   const CM = C.conditionMechanics;

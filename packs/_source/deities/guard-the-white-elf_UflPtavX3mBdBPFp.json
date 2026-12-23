@@ -14,7 +14,13 @@
     "domains": "Light, Loyalty, Peace, Protection, Safety",
     "headquarters": "",
     "leader": "Guard & The White Elf",
-    "member": false
+    "member": false,
+    "pantheon": "Human & Elven Pantheon",
+    "chosenSkills": "Assist — Combat Medicine, Diagnosis, First Aid; Crafting — Herbalism; Knowledge — Botany",
+    "chosenWeapons": "Monk's Spade; Sickle",
+    "holySymbol": "A lantern holding a beaming ball of light.",
+    "holySymbolImg": "",
+    "dogma": "<p>Peace is not passive; it is watched over, lit, and defended. Followers must protect homes, roads, children, and sleeping communities, casting light into places where danger hides and never abandoning those placed under their care.</p>"
   },
   "effects": [],
   "folder": "1Ar6FTJQvMzRstPO",

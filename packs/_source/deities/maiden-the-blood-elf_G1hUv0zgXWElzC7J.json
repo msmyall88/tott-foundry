@@ -14,7 +14,13 @@
     "domains": "Blood, Family, Kindness, Lineage, Love",
     "headquarters": "",
     "leader": "Maiden & The Blood Elf",
-    "member": false
+    "member": false,
+    "pantheon": "Human & Elven Pantheon",
+    "chosenSkills": "Academics — Mathematics, Philosophy; Combat — Martial Arts; Personal — Clear Mind, Meditation",
+    "chosenWeapons": "Quarterstaff; Cestus",
+    "holySymbol": "Two interlocked rings with a drop of blood between them.",
+    "holySymbolImg": "",
+    "dogma": "<p>Love, lineage, and blood are the oldest contracts. Followers must honor family, romance, fertility, kinship, and tenderness, but are warned that passion binds as fiercely as chains.</p>"
   },
   "effects": [],
   "folder": "1Ar6FTJQvMzRstPO",

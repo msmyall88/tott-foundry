@@ -14,7 +14,13 @@
     "domains": "Chaos, Famine, Poison, Sickness, Venom, War",
     "headquarters": "",
     "leader": "Slithsorn, Immortal of Calamities",
-    "member": false
+    "member": false,
+    "pantheon": "Scale Pantheon",
+    "chosenSkills": "Personal — Airmanship; Social — Rapport; Survival — Astrogration, Navigation, Trekking",
+    "chosenWeapons": "Ranseur; Net",
+    "holySymbol": "A spiral formed from a snake.",
+    "holySymbolImg": "",
+    "dogma": "<p>Disaster is the judge of all false strength. Followers honor poison, disease, war, domination, and calamity, believing that what cannot survive catastrophe never deserved permanence.</p>"
   },
   "effects": [],
   "folder": "sPLb4N22vZfRfwEY",

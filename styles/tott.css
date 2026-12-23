@@ -659,3 +659,47 @@
 .tott-character-creator .language-table { width: 100%; }
 .tott-character-creator .language-table tr.pick-row[hidden] { display: none; }
 .tott-character-creator .language-table .buy { border: 1px solid var(--tott-border); border-radius: 8px; padding: 0 6px; font-size: 11px; }
+.tott .birth-group select { width: auto; min-width: 120px; }
+
+/* ---------- Character Creator: folk types, race banners, deities (0.3.2) ---------- */
+.tott-character-creator .creator-crumbs { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 6px; }
+.tott-character-creator .creator-crumbs .crumb { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; color: var(--tott-heading); }
+.tott-character-creator .creator-crumbs .crumb img { width: 24px; height: 24px; border: none; object-fit: contain; }
+.tott-character-creator .folk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.tott-character-creator .folk-card { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px; text-align: center;
+  border: 1px solid var(--tott-border); border-radius: 6px; background: rgba(255, 255, 255, 0.35); }
+.tott-character-creator .folk-card.available { cursor: pointer; }
+.tott-character-creator .folk-card.available:hover { border-color: var(--tott-accent); box-shadow: 0 0 4px rgba(122, 31, 31, 0.45); }
+.tott-character-creator .folk-card.selected { border-color: var(--tott-gold); background: rgba(176, 138, 46, 0.18); }
+.tott-character-creator .folk-card.unavailable { filter: grayscale(1); opacity: 0.5; cursor: default; }
+.tott-character-creator .folk-symbol { width: 72px; height: 72px; object-fit: contain; border: none; }
+.tott-character-creator .folk-name { color: var(--tott-heading); font-size: 13px; }
+.tott-character-creator .folk-races { font-size: 11px; color: var(--tott-ink-light); }
+.tott-character-creator .folk-card .folk-racial { font-size: 10.5px; text-align: left; border-top: 1px dotted var(--tott-border); padding-top: 3px; }
+.tott-character-creator .folk-racial p { margin: 2px 0; }
+.tott-character-creator .folk-racial > strong { display: block; color: var(--tott-heading); }
+.tott-character-creator .coming-soon { font-style: italic; font-weight: 700; font-size: 11px; }
+.tott-character-creator .folk-banner { display: flex; gap: 8px; align-items: flex-start; padding: 6px; margin-bottom: 6px; border: 1px solid var(--tott-border); border-radius: 6px; background: rgba(255, 255, 255, 0.35); }
+.tott-character-creator .folk-banner .folk-symbol { width: 56px; height: 56px; flex: 0 0 56px; }
+.tott-character-creator .folk-banner .folk-racial { font-size: 12px; }
+.tott-character-creator .race-banner { display: block; width: 100%; height: auto; border: 1px solid var(--tott-border); border-radius: 6px; margin: 0 0 6px; }
+.tott-character-creator .faith-current { padding: 4px 6px; border: 1px solid var(--tott-border); border-radius: 6px; background: rgba(255, 255, 255, 0.35); }
+.tott-character-creator .faith-current .summary { color: var(--tott-ink-light); font-style: italic; }
+.tott-character-creator .faith-current .no-deity { margin-left: auto; flex: 0 0 auto; width: auto; }
+.tott-character-creator .deity-list { list-style: none; margin: 0; padding: 0; }
+.tott-character-creator .deity-card { align-items: flex-start; }
+.tott-character-creator .deity-card .pick-text > strong { cursor: pointer; font-size: 13px; }
+.tott-character-creator .holy-symbol { flex: 0 0 84px; width: 84px; height: 84px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border: 1px solid var(--tott-border); border-radius: 50%; background: rgba(255, 255, 255, 0.5); overflow: hidden; }
+.tott-character-creator .holy-symbol img { width: 100%; height: 100%; object-fit: contain; border: none; flex: none; cursor: default; }
+.tott-character-creator .holy-symbol.placeholder { color: var(--tott-gold); font-size: 9px; text-align: center; line-height: 1.1; padding: 6px; }
+.tott-character-creator .holy-symbol.placeholder i { font-size: 26px; margin-bottom: 2px; }
+.tott-character-creator .deity-facts { display: grid; grid-template-columns: max-content 1fr; gap: 1px 8px; margin: 3px 0; font-size: 11.5px; }
+.tott-character-creator .deity-facts dt { font-weight: 700; color: var(--tott-ink-light); }
+.tott-character-creator .deity-facts dd { margin: 0; }
+.tott-character-creator .dogma { font-size: 11.5px; font-style: italic; }
+.tott-character-creator .dogma p { margin: 1px 0; display: inline; }
+.tott-character-creator .dogma > strong { font-style: normal; margin-right: 4px; color: var(--tott-ink-light); }
+.tott .banner-row file-picker { flex: 1; }
+.tott .race-banner-preview { width: 100%; height: auto; border: 1px solid var(--tott-border); border-radius: 4px; margin: 2px 0 6px; }
+.tott-character-creator .creator-crumbs .change-link { margin-left: 0; }

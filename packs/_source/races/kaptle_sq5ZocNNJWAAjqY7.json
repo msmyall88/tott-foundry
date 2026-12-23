@@ -459,6 +459,9 @@
         "optional": false,
         "replaces": ""
       }
+    ],
+    "banners": [
+      "systems/tott/assets/races/kaptle.webp"
     ]
   },
   "effects": [],

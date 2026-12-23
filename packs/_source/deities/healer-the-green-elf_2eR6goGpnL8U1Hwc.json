@@ -14,7 +14,13 @@
     "domains": "Compassion, Generosity, Healing, Health, Plant",
     "headquarters": "",
     "leader": "Healer & The Green Elf",
-    "member": false
+    "member": false,
+    "pantheon": "Human & Elven Pantheon",
+    "chosenSkills": "Combat — Mounted Archery; Knowledge — Zoology; Survival — Animal Handling, Hiking, Tracking",
+    "chosenWeapons": "Longbow; Javelin",
+    "holySymbol": "A mortar with a pestle laid across its opening.",
+    "holySymbolImg": "",
+    "dogma": "<p>Every wound is a question nature has already answered somewhere. Followers must ease suffering, preserve health, study both medicine and poison, and give compassion even when cure is impossible.</p>"
   },
   "effects": [],
   "folder": "1Ar6FTJQvMzRstPO",

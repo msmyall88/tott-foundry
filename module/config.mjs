@@ -106,18 +106,14 @@ TOTT.weaponKeywords = {
 };
 
 TOTT.armorCategories = { clothing: "Clothing", cloth: "Cloth Armor", light: "Light Armor", medium: "Medium Armor", heavy: "Heavy Armor", shieldLight: "Light Shield", shieldMedium: "Medium Shield", shieldHeavy: "Heavy Shield", accessory: "Accessory" };
-/** Armor proficiency equip-weight reduction per level (Chapter 14.6), index = proficiency level.
- *  The book gives no separate shield table: Light / Medium / Heavy shields use the Light / Medium / Heavy armor rates. */
-TOTT.armorProficiencyReduction = {
-  clothing: [0, 7.5, 15, 22.5, 30, 37.5, 45, 52.5, 60, 67.5, 80],
-  cloth: [0, 6, 12, 18, 24, 30, 36, 42, 48, 54, 70],
-  light: [0, 4.5, 9, 13.5, 18, 22.5, 27, 31.5, 36, 40.5, 60],
-  medium: [0, 3, 6, 9, 12, 15, 18, 21, 24, 27, 50],
-  heavy: [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 30]
-};
-TOTT.armorProficiencyReduction.shieldLight = TOTT.armorProficiencyReduction.light;
-TOTT.armorProficiencyReduction.shieldMedium = TOTT.armorProficiencyReduction.medium;
-TOTT.armorProficiencyReduction.shieldHeavy = TOTT.armorProficiencyReduction.heavy;
+/**
+ * Armor proficiency weight reduction (%) by rank 0–10 (group rule): the full-rank value is spread evenly over the
+ * ten ranks and always rounded down: Clothing 65, Cloth 55, Light 45, Medium 40, Heavy 30,
+ * Light Shields 35, Medium Shields 25, Heavy Shields 15.
+ */
+TOTT.armorProficiencyMax = { clothing: 65, cloth: 55, light: 45, medium: 40, heavy: 30, shieldLight: 35, shieldMedium: 25, shieldHeavy: 15 };
+TOTT.armorProficiencyReduction = Object.fromEntries(Object.entries(TOTT.armorProficiencyMax)
+  .map(([k, max]) => [k, Array.from({ length: 11 }, (_, rank) => Math.floor((max * rank) / 10))]));
 TOTT.armorProficiencies = { clothing: "Clothing", cloth: "Cloth Armor", light: "Light Armor", medium: "Medium Armor", heavy: "Heavy Armor", shieldLight: "Light Shields", shieldMedium: "Medium Shields", shieldHeavy: "Heavy Shields" };
 TOTT.equipSlots = {
   none: "—", set: "Full Set", helmet: "Helmet", headband: "Headband", eyes: "Eyes", ear: "Earring", neck: "Neck", cloak: "Cloak", pauldrons: "Pauldrons",
@@ -517,6 +513,10 @@ for (const [kind, list] of [["School", Object.fromEntries(Object.entries(TOTT.sp
 }
 
 TOTT.sexes = { male: "Male", female: "Female", other: "Other" };
+/** Birth months: Early, Mid and Late of each season, in calendar order (stored as 1–18). Days run 1–30. */
+TOTT.seasons = ["Spring", "Summer", "Monsoon", "Autumn", "Fall", "Winter"];
+TOTT.birthMonths = Object.fromEntries(TOTT.seasons.flatMap((season, i) => ["Early", "Mid", "Late"].map((part, j) => [i * 3 + j + 1, `${part} ${season}`])));
+TOTT.daysPerMonth = 30;
 TOTT.sexualities = { heterosexual: "Heterosexual", homosexual: "Homosexual", bisexual: "Bisexual", asexual: "Asexual", pansexual: "Pansexual", demisexual: "Demisexual" };
 TOTT.alignments = { lg: "Lawful Good", ng: "Neutral Good", cg: "Chaotic Good", ln: "Lawful Neutral", tn: "True Neutral", cn: "Chaotic Neutral", le: "Lawful Evil", ne: "Neutral Evil", ce: "Chaotic Evil" };
 /** Standing (Chapter 15.9): a personal relationship, -3 (Hostile) to +3 (Allied). */

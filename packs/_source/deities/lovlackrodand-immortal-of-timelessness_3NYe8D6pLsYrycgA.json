@@ -14,7 +14,13 @@
     "domains": "Ancient, Eternity, Immortality, Indifference, Memory, Time",
     "headquarters": "",
     "leader": "Lovlackrodand, Immortal of Timelessness",
-    "member": false
+    "member": false,
+    "pantheon": "Scale Pantheon",
+    "chosenSkills": "Crafting — Alchemy, Pottery; Knowledge — Eschatology; Magical — Ritual, Vision Quest",
+    "chosenWeapons": "Ida; Javelin",
+    "holySymbol": "A cracked turtle shell.",
+    "holySymbolImg": "",
+    "dogma": "<p>Endurance is older than urgency. Followers honor timelessness, protection, silence, weather, and survival, outlasting danger rather than wasting strength against every passing threat.</p>"
   },
   "effects": [],
   "folder": "sPLb4N22vZfRfwEY",

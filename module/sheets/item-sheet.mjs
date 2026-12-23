@@ -97,6 +97,7 @@ export default class TotTItemSheet extends TotTSheetMixin(HandlebarsApplicationM
         progression: item.type === "class" ? await enrich(sys.progression) : "",
         benefits: item.type === "faction" ? await enrich(sys.benefits) : "",
         obligations: item.type === "faction" ? await enrich(sys.obligations) : "",
+        dogma: item.type === "faction" ? await enrich(sys.dogma) : "",
         properties: item.type === "material" ? await enrich(sys.properties) : "",
         upcastText: item.type === "spell" ? await enrich(sys.upcasting?.text) : ""
       },

@@ -328,6 +328,9 @@
         "optional": false,
         "replaces": ""
       }
+    ],
+    "banners": [
+      "systems/tott/assets/races/orc.webp"
     ]
   },
   "effects": [],

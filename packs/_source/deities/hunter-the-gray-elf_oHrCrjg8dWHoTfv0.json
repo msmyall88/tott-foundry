@@ -14,7 +14,13 @@
     "domains": "Animal, Cold, Ice, Strength, Survival",
     "headquarters": "",
     "leader": "Hunter & The Gray Elf",
-    "member": false
+    "member": false,
+    "pantheon": "Human & Elven Pantheon",
+    "chosenSkills": "Academics — Government; Knowledge — Theology; Magical — Consecration; Social — Leadership, Public Speaking",
+    "chosenWeapons": "Sceptre; Scripture",
+    "holySymbol": "Six arrows arranged into the shape of a star.",
+    "holySymbolImg": "",
+    "dogma": "<p>Survival is neither gentle nor cruel; it is necessary. Followers must hunt cleanly, endure cold, waste nothing, and accept that strength sometimes means becoming distant enough to do what life demands.</p>"
   },
   "effects": [],
   "folder": "1Ar6FTJQvMzRstPO",

@@ -651,6 +651,10 @@
         "optional": false,
         "replaces": ""
       }
+    ],
+    "banners": [
+      "systems/tott/assets/races/dog-kin.webp",
+      "systems/tott/assets/races/dog-kin-2.webp"
     ]
   },
   "effects": [],

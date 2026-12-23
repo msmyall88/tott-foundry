@@ -135,7 +135,7 @@ export default class TotTActor extends Actor {
   async rollAttribute(key, options = {}) {
     const label = CONFIG.TOTT.primaryAttributes[key]?.label ?? CONFIG.TOTT.compoundAttributes[key]?.label ?? key;
     return performRoll({
-      actor: this, parts: ["1d20", `@${key}`], rollType: "check", modifierTargets: ["check", `check.${key}`, ...(["str", "dex", "con"].includes(key) ? ["physical"] : [])],
+      actor: this, parts: ["1d20", `@${key}`], rollType: "check", modifierTargets: ["check", `check.${key}`],
       title: game.i18n.format("TOTT.Roll.AttributeCheck", { attr: label }), labels: [label],
       critSuccess: this.system.critRatio?.success, critFailure: this.system.critRatio?.failure,
       target: options.dc ? { type: "dc", value: options.dc } : undefined, ...options
@@ -241,7 +241,7 @@ export default class TotTActor extends Actor {
    *   Known sub-skill: 1d20 with Advantage + Skill Die + the chosen related Attribute Modifier
    *     (when the sub-skill lists several Attributes, the player is asked which one is used).
    *   Untrained sub-skill: 1d20 only.
-   * Only checks using Strength, Dexterity or Constitution suffer the over-Equip-Weight disadvantage.
+   * Only skill checks using the Strength, Dexterity or Constitution modifier suffer the over-Equip-Weight disadvantage.
    * Shift+Click opens the roll window (bonus dice, bonuses, advantage, disadvantage…).
    */
   async rollSkill(category, { subSkill = null, attribute = null, dc = null, event, ...options } = {}) {

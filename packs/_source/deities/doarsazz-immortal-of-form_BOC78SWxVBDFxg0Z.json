@@ -14,7 +14,13 @@
     "domains": "Animal, Body, Flesh, Healing, Survival, Wisdom",
     "headquarters": "",
     "leader": "Doarsazz, Immortal of Form",
-    "member": false
+    "member": false,
+    "pantheon": "Scale Pantheon",
+    "chosenSkills": "Academics — Physics; Crafting — Metallurgy; Knowledge — Geology, Meteorology; Survival — Weather Sense",
+    "chosenWeapons": "Macuahuitl; Khopesh",
+    "holySymbol": "A lizard's foot.",
+    "holySymbolImg": "",
+    "dogma": "<p>The body is the first fortress and the last scripture. Followers must preserve form, heal damage, survive death's attempts, and learn wisdom from flesh that refuses to fail.</p>"
   },
   "effects": [],
   "folder": "sPLb4N22vZfRfwEY",

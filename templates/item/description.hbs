@@ -17,6 +17,11 @@
   </div>
   {{/if}}
 
+  {{#if (tottEq source.factionType "religious")}}
+  <h3>{{localize "TOTT.Deity.Dogma"}}</h3>
+  <prose-mirror name="system.dogma" value="{{source.dogma}}" toggled>{{{enriched.dogma}}}</prose-mirror>
+  {{/if}}
+
   <h3>{{localize "TOTT.Item.Description"}}</h3>
   <prose-mirror name="system.description" value="{{source.description}}" toggled>{{{enriched.description}}}</prose-mirror>
 

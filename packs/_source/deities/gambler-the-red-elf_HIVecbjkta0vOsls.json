@@ -14,7 +14,13 @@
     "domains": "Chance, Fire, Heat, Temptation, Treasure",
     "headquarters": "",
     "leader": "Gambler & The Red Elf",
-    "member": false
+    "member": false,
+    "pantheon": "Human & Elven Pantheon",
+    "chosenSkills": "Combat — Guard, Parry; Sensory — Observation; Social — Leadership; Survival — Lantern Signals",
+    "chosenWeapons": "Long Spear; Lantern Shield",
+    "holySymbol": "Two playing cards and two dice placed side by side.",
+    "holySymbolImg": "",
+    "dogma": "<p>Fortune favors those willing to place their hand near flame. Followers are taught to take risks, challenge odds, and pursue treasure, but must accept loss as sacred proof that chance is not a servant.</p>"
   },
   "effects": [],
   "folder": "1Ar6FTJQvMzRstPO",

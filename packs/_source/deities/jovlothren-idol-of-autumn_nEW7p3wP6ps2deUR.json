@@ -14,7 +14,13 @@
     "domains": "Autumn, Health, Hearth, Labor, Prosperity, Trade",
     "headquarters": "",
     "leader": "Jovlothren, Idol of Autumn",
-    "member": false
+    "member": false,
+    "pantheon": "Fae Idols",
+    "chosenSkills": "Assist — Spirit Healing; Magical — Seance; Sensory — Awareness; Survival — Camping, Shelter Building",
+    "chosenWeapons": "Buckler; Dirk",
+    "holySymbol": "A fruiting branch.",
+    "holySymbolImg": "",
+    "dogma": "<p>Prosperity is harvested through labor and shared at the hearth. Followers honor health, trade, honest work, fair markets, and the practical joy of having enough.</p>"
   },
   "effects": [],
   "folder": "SjBPXHfRqT4MrI7Q",

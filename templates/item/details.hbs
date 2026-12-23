@@ -14,6 +14,14 @@
   <div class="form-group" data-tooltip="TOTT.Race.TemperatureHint"><label>{{localize "TOTT.Race.Temperature"}}</label>
     <div class="form-fields"><input type="number" name="system.temperature.min" value="{{source.temperature.min}}" placeholder="59"> – <input type="number" name="system.temperature.max" value="{{source.temperature.max}}" placeholder="89"> °F</div></div>
 </div>
+<fieldset><legend data-tooltip="TOTT.Race.BannersHint">{{localize "TOTT.Race.Banners"}} <a data-action="arrayAdd" data-path="system.banners" data-default='""'><i class="fa-solid fa-plus"></i></a></legend>
+  {{#each source.banners}}<div class="form-fields banner-row">
+    <file-picker name="system.banners.{{@index}}" type="image" value="{{this}}"></file-picker>
+    <a data-action="arrayRemove" data-path="system.banners" data-index="{{@index}}"><i class="fa-solid fa-trash"></i></a>
+  </div>
+  {{#if this}}<img class="race-banner-preview" src="{{this}}" alt="">{{/if}}
+  {{else}}<p class="hint">{{localize "TOTT.Race.BannersHint"}}</p>{{/each}}
+</fieldset>
 <fieldset><legend>{{localize "TOTT.Race.HeightWeight"}}</legend>
   <table class="hw-table">
     <thead><tr><th></th><th colspan="2">{{localize "TOTT.Race.HeightIn"}}</th><th></th><th colspan="2">{{localize "TOTT.Race.WeightLb"}}</th></tr>
@@ -473,6 +481,14 @@
   <div class="form-group"><label>{{localize "TOTT.Faction.HQ"}}</label><input type="text" name="system.headquarters" value="{{source.headquarters}}"></div>
   <div class="form-group"><label>{{localize "TOTT.Faction.Leader"}}</label><input type="text" name="system.leader" value="{{source.leader}}"></div>
   <div class="form-group"><label>{{localize "TOTT.Character.Deity"}}</label><input type="text" name="system.deity" value="{{source.deity}}"></div>
+  {{#if (tottEq source.factionType "religious")}}
+  <div class="form-group"><label>{{localize "TOTT.Deity.Pantheon"}}</label><input type="text" name="system.pantheon" value="{{source.pantheon}}"></div>
+  <div class="form-group"><label>{{localize "TOTT.Deity.Domains"}}</label><input type="text" name="system.domains" value="{{source.domains}}"></div>
+  <div class="form-group wide"><label>{{localize "TOTT.Deity.ChosenSkills"}}</label><input type="text" name="system.chosenSkills" value="{{source.chosenSkills}}"></div>
+  <div class="form-group wide"><label>{{localize "TOTT.Deity.ChosenWeapons"}}</label><input type="text" name="system.chosenWeapons" value="{{source.chosenWeapons}}"></div>
+  <div class="form-group wide"><label>{{localize "TOTT.Deity.HolySymbol"}}</label><input type="text" name="system.holySymbol" value="{{source.holySymbol}}"></div>
+  <div class="form-group wide"><label>{{localize "TOTT.Deity.HolySymbolImg"}}</label><file-picker name="system.holySymbolImg" type="image" value="{{source.holySymbolImg}}"></file-picker></div>
+  {{/if}}
   <div class="form-group"><label>{{localize "TOTT.Faction.Member"}}</label><input type="checkbox" name="system.member" {{checked source.member}}></div>
   <div class="form-group"><label>{{localize "TOTT.Faction.Rank"}}</label><input type="number" name="system.rank" value="{{source.rank}}" min="0"> <span>{{system.rankName}}</span></div>
   <div class="form-group"><label>{{localize "TOTT.Faction.Points"}}</label><input type="number" name="system.points" value="{{source.points}}"></div>
