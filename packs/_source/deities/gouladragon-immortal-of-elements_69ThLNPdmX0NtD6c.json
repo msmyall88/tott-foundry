@@ -3,7 +3,7 @@
   "_key": "!items!69ThLNPdmX0NtD6c",
   "name": "Gouladragon, Immortal of Elements",
   "type": "faction",
-  "img": "icons/svg/temple.svg",
+  "img": "systems/tott/assets/deities/gouladragon-immortal-of-elements.webp",
   "system": {
     "source": "ToTT Players Guide",
     "identifier": "gouladragon-immortal-of-elements",
@@ -19,7 +19,7 @@
     "chosenSkills": "Knowledge — Ancient History, Eschatology; Magical — Omen Reading; Personal — Eidetic Memory, Meditation",
     "chosenWeapons": "Kaskara; Long Spear",
     "holySymbol": "A hexagram centered upon a dragon's eye, with its sections colored brown, yellow, red, dark blue, light blue, and white.",
-    "holySymbolImg": "",
+    "holySymbolImg": "systems/tott/assets/deities/gouladragon-immortal-of-elements.webp",
     "dogma": "<p>The elements obey only strength vast enough to house them all. Followers honor fire, wind, ice, earth, and lightning as primal powers to be mastered through draconic will.</p>"
   },
   "effects": [],

@@ -749,10 +749,28 @@ export default class TotTItem extends Item {
     if (effectText) ChatMessage.implementation.create({ speaker: ChatMessage.implementation.getSpeaker({ actor }), content: `<div class="tott-card themed theme-light"><p><strong>${this.name}</strong>: ${effectText}</p></div>` });
     // Weapon maneuvers attack with the first equipped weapon.
     if (s.usesWeapon && s.resolution === "attack") {
-      const weapon = actor.items.find(i => i.type === "weapon" && i.system.location === "equipped" && (!s.weaponRequirement.length || s.weaponRequirement.includes(i.system.category)));
+      const weapon = actor.items.find(i => i.type === "weapon" && i.system.location === "equipped" && TotTItem.weaponMeets(i, s));
       if (weapon) return weapon.rollAttack({ event, payCosts: false, extraDamage });
     }
     return this.resolve({ event, extraDamage });
+  }
+
+  /**
+   * Whether a weapon meets a maneuver's weapon requirement: one of its categories (if any), held the required way
+   * (one-handed also allows half-handed weapons, as does two-handed), and one of its keywords (if any).
+   */
+  static weaponMeets(weapon, maneuver) {
+    const w = weapon.system;
+    if (maneuver.weaponRequirement?.length && !maneuver.weaponRequirement.includes(w.category)) return false;
+    const hands = maneuver.handsRequirement;
+    if (hands && !(w.hands === hands || (w.hands === "half" && (hands === "one" || hands === "two")))) return false;
+    if (maneuver.keywordRequirement?.length) {
+      // "Reach" also matches "Reach Far", and "Range" matches "Range Medium".
+      const have = (w.keywords ?? []).map(k => String(k).split(/\s*\(/)[0].trim().toLowerCase());
+      const fits = (req) => { const r = String(req).toLowerCase(); return have.some(k => k === r || k.startsWith(`${r} `)); };
+      if (!maneuver.keywordRequirement.some(fits)) return false;
+    }
+    return true;
   }
 
   /* -------------------------------------------- */

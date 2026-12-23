@@ -3,7 +3,7 @@
   "_key": "!items!nEW7p3wP6ps2deUR",
   "name": "Jovlothren, Idol of Autumn",
   "type": "faction",
-  "img": "icons/svg/temple.svg",
+  "img": "systems/tott/assets/deities/jovlothren-idol-of-autumn.webp",
   "system": {
     "source": "ToTT Players Guide",
     "identifier": "jovlothren-idol-of-autumn",
@@ -19,7 +19,7 @@
     "chosenSkills": "Assist — Spirit Healing; Magical — Seance; Sensory — Awareness; Survival — Camping, Shelter Building",
     "chosenWeapons": "Buckler; Dirk",
     "holySymbol": "A fruiting branch.",
-    "holySymbolImg": "",
+    "holySymbolImg": "systems/tott/assets/deities/jovlothren-idol-of-autumn.webp",
     "dogma": "<p>Prosperity is harvested through labor and shared at the hearth. Followers honor health, trade, honest work, fair markets, and the practical joy of having enough.</p>"
   },
   "effects": [],

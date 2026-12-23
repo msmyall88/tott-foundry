@@ -3,7 +3,7 @@
   "_key": "!items!VPuCYFy5CwbX5a0w",
   "name": "Slithsorn, Immortal of Calamities",
   "type": "faction",
-  "img": "icons/svg/temple.svg",
+  "img": "systems/tott/assets/deities/slithsorn-immortal-of-calamities.webp",
   "system": {
     "source": "ToTT Players Guide",
     "identifier": "slithsorn-immortal-of-calamities",
@@ -19,7 +19,7 @@
     "chosenSkills": "Personal — Airmanship; Social — Rapport; Survival — Astrogration, Navigation, Trekking",
     "chosenWeapons": "Ranseur; Net",
     "holySymbol": "A spiral formed from a snake.",
-    "holySymbolImg": "",
+    "holySymbolImg": "systems/tott/assets/deities/slithsorn-immortal-of-calamities.webp",
     "dogma": "<p>Disaster is the judge of all false strength. Followers honor poison, disease, war, domination, and calamity, believing that what cannot survive catastrophe never deserved permanence.</p>"
   },
   "effects": [],

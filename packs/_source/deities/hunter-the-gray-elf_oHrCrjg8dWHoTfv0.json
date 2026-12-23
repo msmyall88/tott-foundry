@@ -3,7 +3,7 @@
   "_key": "!items!oHrCrjg8dWHoTfv0",
   "name": "Hunter & The Gray Elf",
   "type": "faction",
-  "img": "icons/svg/temple.svg",
+  "img": "systems/tott/assets/deities/hunter-the-gray-elf.webp",
   "system": {
     "source": "ToTT Players Guide",
     "identifier": "hunter-the-gray-elf",
@@ -19,7 +19,7 @@
     "chosenSkills": "Academics — Government; Knowledge — Theology; Magical — Consecration; Social — Leadership, Public Speaking",
     "chosenWeapons": "Sceptre; Scripture",
     "holySymbol": "Six arrows arranged into the shape of a star.",
-    "holySymbolImg": "",
+    "holySymbolImg": "systems/tott/assets/deities/hunter-the-gray-elf.webp",
     "dogma": "<p>Survival is neither gentle nor cruel; it is necessary. Followers must hunt cleanly, endure cold, waste nothing, and accept that strength sometimes means becoming distant enough to do what life demands.</p>"
   },
   "effects": [],

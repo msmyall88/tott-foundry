@@ -1,5 +1,6 @@
 import { getRuleset } from "../data/derived.mjs";
 import { applyTotTTheme } from "../helpers/theme.mjs";
+import { skillInfo } from "../data/skill-info.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
 const L = (k) => game.i18n.localize(k);
@@ -45,8 +46,9 @@ const defaults = () => ({
     religion: { sort: "pantheon", pantheon: "", domain: "" },
     profession: { category: "", attribute: "", wageMin: "", wageMax: "", sex: "" },
     class: { type: "", resource: "", hitDie: "", sort: "name" },
-    shop: { type: "", sort: "name" },
-    powers: { kind: "spell", domain: "", school: "", level: "", classification: "" }
+    feats: { type: "", req: "", flawType: "" },
+    shop: { type: "", sort: "name", category: "", slot: "" },
+    powers: { kind: "spell", domain: "", school: "", level: "", classification: "", spellType: "", keyword: "", weapon: "", hands: "", sort: "level" }
   },
   equipment: { class: "a", profession: "a" },
   skillPicks: {},
@@ -77,6 +79,20 @@ function evalCount(formula, data) {
   const expr = replaced.replace(/\b(floor|ceil|round|min|max|abs)\(/g, "Math.$1(");
   if (!/^[\d\s+\-*/().,]*(Math\.(floor|ceil|round|min|max|abs)[\d\s+\-*/().,]*)*$/.test(expr)) return 0;
   try { return Number(Function(`"use strict"; return (${expr});`)()) || 0; } catch { return 0; }
+}
+
+/** HTML to plain text for tooltips (content links keep their label). */
+function plainText(html, max = 700) {
+  const text = String(html ?? "").replace(/@\w+\[[^\]]*\]\{([^}]*)\}/g, "$1").replace(/@\w+\[([^\]]*)\]/g, "$1")
+    .replace(/<\/(p|li|h\d|tr)>/gi, "\n").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&")
+    .replace(/[ \t]+/g, " ").replace(/\s*\n\s*/g, "\n").trim();
+  return text.length > max ? `${text.slice(0, max - 1)}…` : text;
+}
+
+/** The first paragraph of an HTML text. */
+function firstParagraph(html) {
+  const m = /<p>(.*?)<\/p>/s.exec(String(html ?? ""));
+  return m ? m[1] : "";
 }
 
 /**
@@ -282,6 +298,19 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
     return html ? { name: "", text: html, uuid: "" } : null;
   }
 
+  /** A race's Race Feat: its granted racial feature (name and text), else the race's own racial text. */
+  static #raceFeat(race, featureDocs) {
+    const s = race.system;
+    for (const g of s.grants ?? []) {
+      const doc = featureDocs.get(g.uuid);
+      if (doc && doc.system.featureType !== "folk" && (doc.system.featureType === "racial" || !doc.system.featureType)) {
+        return { name: doc.name.replace(/\s*\([^)]*\)$/, ""), text: doc.system.description || doc.system.quickNotes || s.raceRacial || "" };
+      }
+    }
+    const g = (s.grants ?? []).find(x => x.name && !/\(.+ Folk\)$/.test(x.name));
+    return s.raceRacial || g ? { name: g?.name ?? "", text: s.raceRacial || "" } : null;
+  }
+
   async #raceContext() {
     const C = CONFIG.TOTT;
     const f = this.progress.filters.race;
@@ -292,6 +321,7 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
 
     if (view === "folk") {
       const features = await this.#documents("feature", "folk");
+      ctx.allRaces = races.length;
       ctx.folks = Object.entries(C.folkTypes).map(([key, label]) => {
         const members = races.filter(r => r.system.folk === key);
         return {
@@ -304,7 +334,8 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
     }
 
     const folk = view === "races" ? this.progress.folk : (owned?.system.folk ?? "");
-    ctx.folk = { key: folk, label: C.folkTypes[folk] ?? folk, img: `systems/tott/assets/folk/${folk}.webp` };
+    const all = folk === "all";
+    ctx.folk = all ? { key: "all", label: L("TOTT.Creator.AllRaces"), all: true } : { key: folk, label: C.folkTypes[folk] ?? folk, img: `systems/tott/assets/folk/${folk}.webp` };
 
     if (view === "ethnicity") {
       ctx.banners = (owned.system.banners ?? []).filter(Boolean);
@@ -317,7 +348,8 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
       return ctx;
     }
 
-    let rows = races.filter(r => r.system.folk === folk).map(r => {
+    const featureDocs = new Map((await this.#documents("feature")).map(d => [d.uuid, d]));
+    let rows = races.filter(r => all || r.system.folk === folk).map(r => {
       const s = r.system;
       const attrs = Object.entries(C.primaryAttributes).map(([k, a]) => {
         const formula = s.attributes?.[k]?.formula ?? "";
@@ -330,13 +362,15 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
         uuid: r.uuid, name: r.name, img: r.img, folk: s.folk, size: C.sizes[s.size]?.label ?? "",
         lifespan: s.lifespan, attrs, defenses: [...resist, ...dp], resistScore: resist.reduce((n, x) => n + x.value, 0) + dp.length,
         drTypes: s.drTypes ?? {}, picked: owned && (CharacterCreator.#sourceOf(owned) === r.uuid || owned.name === r.name),
-        ethnicityCount: (s.ethnicities ?? []).length,
-        notes: s.quickNotes || "", search: r.name.toLowerCase()
+        ethnicityCount: (s.ethnicities ?? []).length, folkLabel: C.folkTypes[s.folk] ?? s.folk,
+        racial: CharacterCreator.#raceFeat(r, featureDocs),
+        notes: s.quickNotes || "", search: `${r.name} ${C.folkTypes[s.folk] ?? s.folk}`.toLowerCase()
       };
     });
     if (f.resist) rows = rows.filter(r => (r.drTypes[f.resist] ?? 0) > 0);
-    const sort = f.sort === "folk" ? "name" : (f.sort || "name");
+    const sort = f.sort === "folk" && !all ? "name" : (f.sort || "name");
     rows.sort((a, b) => {
+      if (sort === "folk") return a.folkLabel.localeCompare(b.folkLabel) || a.name.localeCompare(b.name);
       if (sort === "resist") return b.resistScore - a.resistScore || a.name.localeCompare(b.name);
       if (sort.startsWith("attr:")) {
         const k = sort.slice(5);
@@ -347,9 +381,11 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
     });
     for (const r of rows) if (sort.startsWith("attr:")) for (const t of r.attrs) t.sorted = t.key === sort.slice(5);
     const features = await this.#documents("feature", "folk");
-    ctx.folk.racial = CharacterCreator.#folkRacial(folk, features, races.filter(r => r.system.folk === folk));
+    if (!all) ctx.folk.racial = CharacterCreator.#folkRacial(folk, features, races.filter(r => r.system.folk === folk));
     ctx.list = rows;
-    ctx.sorts = { name: L("TOTT.Creator.Sort.Name"), resist: L("TOTT.Creator.Sort.Resist"),
+    ctx.folkSelect = { all: L("TOTT.Creator.AllRaces"), ...Object.fromEntries([...new Set(races.map(r => r.system.folk))].filter(Boolean)
+      .map(k => [k, C.folkTypes[k] ?? k]).sort((a, b) => a[1].localeCompare(b[1]))) };
+    ctx.sorts = { name: L("TOTT.Creator.Sort.Name"), ...(all ? { folk: L("TOTT.Creator.Sort.Folk") } : {}), resist: L("TOTT.Creator.Sort.Resist"),
       ...Object.fromEntries(Object.entries(C.primaryAttributes).map(([k, a]) => [`attr:${k}`, F("TOTT.Creator.Sort.Attr", { attr: a.label })])) };
     ctx.resistChoices = Object.fromEntries(Object.entries(C.damageTypes).map(([k, d]) => [k, d.label]));
     return ctx;
@@ -514,14 +550,27 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
     const C = CONFIG.TOTT;
     const f = this.progress.filters.class;
     const docs = await this.#documents("class");
+    const featureDocs = new Map((await this.#documents("feature")).map(d => [d.uuid, d]));
     let rows = docs.map(d => {
       const s = d.system;
+      // Features by level, each with its text for the tooltip.
+      const byLevel = new Map();
+      for (const g of s.grants ?? []) {
+        if (!g.name) continue;
+        const lvl = Number(g.level ?? 1) || 1;
+        const doc = featureDocs.get(g.uuid);
+        const tip = plainText(doc?.system.description || doc?.system.quickNotes || "") || g.name;
+        if (!byLevel.has(lvl)) byLevel.set(lvl, []);
+        byLevel.get(lvl).push({ name: g.name, uuid: g.uuid ?? "", tip });
+      }
+      const levels = [...byLevel.entries()].sort((a, b) => a[0] - b[0]).map(([level, list]) => ({ level, list }));
       const resources = C.accessResources.filter(r => s.resources?.[r]?.access);
       const faces = Number(String(s.hitDie).replace(/\D/g, "")) || 0;
       return {
         uuid: d.uuid, name: d.name, img: d.img, type: s.classType || "", typeLabel: C.classTypes[s.classType] ?? (s.classType || ""),
         hitDie: s.hitDie, faces, resources, resourceText: resources.map(r => C.resources[r]?.label ?? r).join(", "),
-        features: (s.grants ?? []).filter(g => (g.level ?? 1) <= 1).map(g => g.name).filter(Boolean).join(", "),
+        starting: levels.filter(l => l.level <= 1).flatMap(l => l.list), levels, description: s.description || "",
+        intro: firstParagraph(s.description),
         picked: this.#isPicked(d, "class"), notes: s.quickNotes || "", search: `${d.name} ${s.classType ?? ""}`.toLowerCase()
       };
     });
@@ -586,15 +635,31 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
     return { sources, grants, slots };
   }
 
+  /** Tooltip for a sub-skill: its hint and attributes, then its category's description. */
+  static skillTip(category, name) {
+    const C = CONFIG.TOTT;
+    const entry = (C.subSkills[category] ?? []).find(([n]) => n === name);
+    const attrs = (entry?.[1] ?? []).map(a => C.primaryAttributes[a]?.label ?? a).join(", ");
+    const info = skillInfo(name);
+    const cat = C.skillCategoryText?.[category] ?? "";
+    const firstSentence = cat.split(/(?<=\.)\s/)[0] ?? "";
+    return [`${name}${info?.desc ? ` — ${info.desc}` : ""}`, info?.uses ? `${L("TOTT.Skill.Uses")}: ${info.uses}` : "",
+      attrs ? `${L("TOTT.Creator.Attributes")}: ${attrs}` : "", firstSentence ? `${C.skillCategories[category]}: ${firstSentence}` : ""].filter(Boolean).join("\n");
+  }
+
   #skillsContext() {
     const C = CONFIG.TOTT;
     const plan = this.#skillPlan();
     return {
+      categoryInfo: [...new Set([...plan.grants, ...plan.slots].map(x => x.category))].map(k => ({ label: C.skillCategories[k], text: C.skillCategoryText?.[k] ?? "" })),
       skillSources: plan.sources.map(src => ({
         name: src.name, typeLabel: L(`TYPES.Item.${src.type}`),
-        grants: plan.grants.filter(g => g.source === src).map(g => `${g.name} (${C.skillCategories[g.category]})`),
+        grants: plan.grants.filter(g => g.source === src).map(g => ({ label: `${g.name} (${C.skillCategories[g.category]})`, tip: CharacterCreator.skillTip(g.category, g.name) })),
         slots: plan.slots.filter(s => s.source === src).map(s => ({
-          id: s.id, kind: s.kind, category: C.skillCategories[s.category], pick: s.pick, options: s.options,
+          id: s.id, kind: s.kind, category: C.skillCategories[s.category], pick: s.pick,
+          options: s.options.map(n => ({ name: n, tip: CharacterCreator.skillTip(s.category, n) })),
+          pickTip: s.pick ? CharacterCreator.skillTip(s.category, s.pick) : "",
+          dupTip: s.kind === "duplicate" ? CharacterCreator.skillTip(s.category, s.dupOf) : "",
           label: s.kind === "duplicate" ? F("TOTT.Creator.Duplicate", { skill: s.dupOf, from: s.from, category: C.skillCategories[s.category] }) : F("TOTT.Creator.ChoiceSlot", { category: C.skillCategories[s.category] })
         }))
       })),
@@ -621,9 +686,38 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
     return 1 + Math.max(0, flaws - (this.method === "hardcore" ? 1 : 0));
   }
 
+  /** A feat's requirement tags for the requirement filter: none, firstLevel, level, attr:str, comp:app, other. */
+  static #requirementTags(d) {
+    const list = d.system.requirements?.list ?? [];
+    if (!list.length) return d.system.requirements?.text ? ["other"] : ["none"];
+    return [...new Set(list.map(r => (r.type === "attr" || r.type === "comp") ? `${r.type}:${r.key}` : (r.type === "firstLevel" || r.type === "level") ? r.type : "other"))];
+  }
+
   async #featContext() {
-    const feats = await this.#documents("feature", "feat");
-    const flaws = await this.#documents("feature", "flaw");
+    const C = CONFIG.TOTT;
+    const f = this.progress.filters.feats ??= { type: "", req: "", flawType: "" };
+    const allFeats = await this.#documents("feature", "feat");
+    const allFlaws = await this.#documents("feature", "flaw");
+    const typesOf = (d) => String(d.system.category ?? "").split(/\s*,\s*/).filter(Boolean);
+    // Filter choices from what the compendiums hold.
+    const featTypes = Object.fromEntries([...new Set(allFeats.flatMap(typesOf))].sort().map(t => [t, t]));
+    const reqSeen = new Set(allFeats.flatMap(d => CharacterCreator.#requirementTags(d)));
+    const reqLabel = (t) => {
+      if (t === "none") return L("TOTT.Creator.Req.None");
+      if (t === "firstLevel") return L("TOTT.Creator.Req.FirstLevel");
+      if (t === "level") return L("TOTT.Creator.Req.Level");
+      if (t === "other") return L("TOTT.Creator.Req.Other");
+      const [kind, key] = t.split(":");
+      return F("TOTT.Creator.Req.Attribute", { attr: (kind === "attr" ? C.primaryAttributes[key] : C.compoundAttributes[key])?.label ?? key });
+    };
+    const order = ["none", "firstLevel", "level", ...Object.keys(C.primaryAttributes).map(k => `attr:${k}`), ...Object.keys(C.compoundAttributes).map(k => `comp:${k}`), "other"];
+    const reqChoices = Object.fromEntries([["met", L("TOTT.Creator.Req.Met")], ...order.filter(t => reqSeen.has(t)).map(t => [t, reqLabel(t)])]);
+    const flawTypes = Object.fromEntries([...new Set(allFlaws.map(d => d.system.category).filter(Boolean))].sort().map(t => [t, t]));
+    let feats = allFeats;
+    if (f.type) feats = feats.filter(d => typesOf(d).includes(f.type));
+    if (f.req && f.req !== "met") feats = feats.filter(d => CharacterCreator.#requirementTags(d).includes(f.req));
+    let flaws = allFlaws;
+    if (f.flawType) flaws = flaws.filter(d => d.system.category === f.flawType);
     const ownedNames = new Set(this.actor.items.filter(i => i.type === "feature" && !i.getFlag("tott", "creatorFeat")).map(i => lc(i.name)));
     const free = this.#freeFeats();
     const row = (d, kind) => {
@@ -640,8 +734,8 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
     };
     return {
       free, chosenFeats: this.progress.feats.length, flawCount: this.progress.flaws.length,
-      needFlaw: this.method === "hardcore" && !this.progress.flaws.length,
-      feats: feats.map(d => row(d, "feats")).sort((a, b) => (b.met - a.met) || a.name.localeCompare(b.name)),
+      needFlaw: this.method === "hardcore" && !this.progress.flaws.length, featTypes, reqChoices, flawTypes,
+      feats: feats.map(d => row(d, "feats")).filter(r => f.req !== "met" || r.met || r.chosen).sort((a, b) => (b.met - a.met) || a.name.localeCompare(b.name)),
       flaws: flaws.map(d => row(d, "flaws")).sort((a, b) => (b.met - a.met) || a.name.localeCompare(b.name))
     };
   }
@@ -856,24 +950,41 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
     let rows = docs.filter(d => (Number(d.system.value) || 0) > 0).map(d => {
       const s = d.system;
       const price = Number(s.value) || 0;
+      const catKey = d.type === "equipment" ? (s.equipmentType ?? "") : (s.category ?? "");
       const cat = d.type === "weapon" ? C.weaponCategories?.[s.category]?.label ?? C.weaponCategories?.[s.category] ?? s.category
         : d.type === "armor" ? C.armorCategories?.[s.category]?.label ?? C.armorCategories?.[s.category] ?? s.category
           : C.equipmentTypes?.[s.equipmentType] ?? s.equipmentType ?? "";
       return {
         uuid: d.uuid, name: d.name, img: d.img, type: d.type, typeLabel: L(`TYPES.Item.${d.type}`), category: typeof cat === "string" ? cat : "",
+        catKey, slot: d.type === "armor" ? (s.slot ?? "") : "", slotLabel: d.type === "armor" && s.slot && s.slot !== "none" ? (C.equipSlots[s.slot] ?? s.slot) : "",
+        hands: d.type === "weapon" ? (C.weaponHands[s.hands] ?? "") : "",
         price, priceText: CharacterCreator.#coinText(price), weight: s.weight ?? 0, affordable: price <= purse,
         search: `${d.name} ${typeof cat === "string" ? cat : ""}`.toLowerCase()
       };
     });
     if (f.type) rows = rows.filter(r => r.type === f.type);
+    // Sub-type choices for the chosen item type: weapon category; armor type and slot; equipment type.
+    const present = (key) => [...new Set(rows.map(r => r[key]).filter(k => k && k !== "none"))];
+    const labelFor = (k) => f.type === "weapon" ? (C.weaponCategories[k] ?? k) : f.type === "armor" ? (C.armorCategories[k] ?? k) : (C.equipmentTypes[k] ?? k);
+    const categoryChoices = f.type ? Object.fromEntries(present("catKey").map(k => [k, labelFor(k)]).sort((a, b) => a[1].localeCompare(b[1]))) : {};
+    const slotChoices = f.type === "armor" ? Object.fromEntries(present("slot").map(k => [k, C.equipSlots[k] ?? k]).sort((a, b) => a[1].localeCompare(b[1]))) : {};
+    if (f.type && f.category) rows = rows.filter(r => r.catKey === f.category);
+    if (f.type === "armor" && f.slot) rows = rows.filter(r => r.slot === f.slot);
     const sort = f.sort || "name";
-    rows.sort((a, b) => sort === "price" ? (a.price - b.price || a.name.localeCompare(b.name)) : sort === "priceDesc" ? (b.price - a.price || a.name.localeCompare(b.name)) : a.name.localeCompare(b.name));
+    const byName = (a, b) => a.name.localeCompare(b.name);
+    rows.sort((a, b) => sort === "price" ? (a.price - b.price || byName(a, b)) : sort === "priceDesc" ? (b.price - a.price || byName(a, b))
+      : sort === "category" ? (a.typeLabel.localeCompare(b.typeLabel) || a.category.localeCompare(b.category) || byName(a, b))
+        : sort === "slot" ? ((a.slotLabel || "~").localeCompare(b.slotLabel || "~") || byName(a, b)) : byName(a, b));
     const bought = this.progress.purchases.filter(p => this.actor.items.has(p.itemId)).map(p => ({ ...p, priceText: CharacterCreator.#coinText(p.cost) }));
     return {
       packages: this.progress.packages?.given ?? [], missing: this.progress.packages?.missing ?? [],
       purse, purseText: CharacterCreator.#coinText(purse), store: rows, bought,
       shopTypes: { weapon: L("TYPES.Item.weapon"), armor: L("TYPES.Item.armor"), equipment: L("TYPES.Item.equipment") },
-      shopSorts: { name: L("TOTT.Creator.Sort.Name"), price: L("TOTT.Creator.Sort.PriceLow"), priceDesc: L("TOTT.Creator.Sort.PriceHigh") }
+      categoryChoices, slotChoices, hasCategories: !!Object.keys(categoryChoices).length,
+      categoryLabel: L(f.type === "weapon" ? "TOTT.Creator.WeaponCategory" : f.type === "armor" ? "TOTT.Creator.ArmorType" : "TOTT.Creator.EquipmentType"),
+      shopSorts: { name: L("TOTT.Creator.Sort.Name"), price: L("TOTT.Creator.Sort.PriceLow"), priceDesc: L("TOTT.Creator.Sort.PriceHigh"),
+        category: L(f.type === "weapon" ? "TOTT.Creator.WeaponCategory" : f.type === "armor" ? "TOTT.Creator.ArmorType" : f.type === "equipment" ? "TOTT.Creator.EquipmentType" : "TOTT.Creator.Sort.Type"),
+        ...(f.type === "armor" ? { slot: L("TOTT.Creator.Slot") } : {}) }
     };
   }
 
@@ -931,19 +1042,37 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
     const ownedNames = new Set(this.actor.items.filter(i => i.type === kind).map(i => lc(i.name)));
     let rows = docs.map(d => {
       const s = d.system;
-      const tags = kind === "spell" ? [C.spellSchools[s.school]?.label, C.spellSchools[s.school]?.subschools?.[s.subschool], C.spellDomains[s.domain] ?? s.domain]
-        : kind === "maneuver" ? [C.maneuverSchools[s.school] ?? s.school] : [C.abilityClassifications[s.classification] ?? s.classification];
+      const weaponText = kind === "maneuver" ? [C.weaponHands[s.handsRequirement], (s.weaponRequirement ?? []).map(k => C.weaponCategories[k] ?? k).join(" / ")].filter(Boolean).join(" ") : "";
+      const tags = kind === "spell" ? [C.spellTypes[s.spellType] ?? s.spellType, C.spellSchools[s.school]?.label, C.spellSchools[s.school]?.subschools?.[s.subschool], C.spellDomains[s.domain] ?? s.domain]
+        : kind === "maneuver" ? [C.maneuverSchools[s.school] ?? s.school, weaponText, (s.keywordRequirement ?? []).join(", ")] : [C.abilityClassifications[s.classification] ?? s.classification];
       return {
         uuid: d.uuid, name: d.name, img: d.img, level: s.level ?? 0, levelLabel: kind === "spell" ? (C.spellLevels[s.level] ?? s.level) : `${L("TOTT.Level")} ${s.level ?? 0}`,
         summary: tags.filter(Boolean).join(" · "), notes: s.quickNotes || "", owned: ownedNames.has(lc(d.name)), canLearn: can(d),
-        school: s.school, domain: s.domain, classification: s.classification, search: `${d.name} ${tags.filter(Boolean).join(" ")}`.toLowerCase()
+        school: s.school, domain: s.domain, classification: s.classification, spellType: s.spellType,
+        weapons: s.weaponRequirement ?? [], hands: s.handsRequirement ?? "", keywords: s.keywordRequirement ?? [],
+        schoolLabel: kind === "spell" ? (C.spellSchools[s.school]?.label ?? "") : (C.maneuverSchools[s.school] ?? s.school ?? ""),
+        weaponLabel: (s.weaponRequirement ?? []).map(k => C.weaponCategories[k] ?? k).sort().join(" / "), keywordLabel: [...(s.keywordRequirement ?? [])].sort().join(", "),
+        search: `${d.name} ${tags.filter(Boolean).join(" ")}`.toLowerCase()
       };
     });
     if (f.level !== "" && f.level !== null && f.level !== undefined) rows = rows.filter(r => String(r.level) === String(f.level));
     if (kind === "spell" && f.domain) rows = rows.filter(r => String(r.domain ?? "").split(/[,;]/).map(lc).includes(f.domain));
     if ((kind === "spell" || kind === "maneuver") && f.school) rows = rows.filter(r => r.school === f.school);
     if (kind === "ability" && f.classification) rows = rows.filter(r => r.classification === f.classification);
-    rows.sort((a, b) => (a.level - b.level) || a.name.localeCompare(b.name));
+    if (kind === "spell" && f.spellType) rows = rows.filter(r => r.spellType === f.spellType);
+    if (kind === "maneuver") {
+      // Maneuvers that require the chosen keyword, weapon category or grip.
+      if (f.keyword) rows = rows.filter(r => r.keywords.includes(f.keyword));
+      if (f.weapon) rows = rows.filter(r => r.weapons.includes(f.weapon));
+      if (f.hands) rows = rows.filter(r => r.hands === f.hands);
+    }
+    const sort = f.sort || "level";
+    const byLevel = (a, b) => (a.level - b.level) || a.name.localeCompare(b.name);
+    const last = (x) => x || "\uffff";
+    rows.sort((a, b) => sort === "name" ? a.name.localeCompare(b.name)
+      : sort === "school" ? (last(a.schoolLabel).localeCompare(last(b.schoolLabel)) || byLevel(a, b))
+        : sort === "weapon" ? (last(a.weaponLabel).localeCompare(last(b.weaponLabel)) || byLevel(a, b))
+          : sort === "keyword" ? (last(a.keywordLabel).localeCompare(last(b.keywordLabel)) || byLevel(a, b)) : byLevel(a, b));
     return {
       kind, kinds: C.learnKinds, allowances: allowances.map(a => ({ ...a, left: left.get(a.id), kindLabel: C.learnKinds[a.kind],
         levels: a.minLevel === a.maxLevel ? `${a.minLevel}` : `${a.minLevel}–${a.maxLevel}`, filterText: a.filters.join(", ") })),
@@ -951,7 +1080,10 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
       rows, showList: allowances.length > 0 || game.user.isGM,
       levels: kind === "spell" ? C.spellLevels : Object.fromEntries(Array.from({ length: 11 }, (_, i) => [i, `${i}`])),
       domains: C.spellDomains, schools: kind === "spell" ? Object.fromEntries(Object.entries(C.spellSchools).map(([k, v]) => [k, v.label])) : C.maneuverSchools,
-      classifications: C.abilityClassifications
+      classifications: C.abilityClassifications, spellTypes: C.spellTypes,
+      keywords: Object.fromEntries(Object.keys(C.weaponKeywords).sort().map(k => [k, k])), weaponCategories: C.weaponCategories, hands: C.weaponHands,
+      powerSorts: { level: L("TOTT.Creator.Sort.Level"), name: L("TOTT.Creator.Sort.Name"), ...(kind !== "ability" ? { school: L("TOTT.Creator.School") } : {}),
+        ...(kind === "maneuver" ? { weapon: L("TOTT.Creator.WeaponCategory"), keyword: L("TOTT.Creator.Keyword") } : {}) }
     };
   }
 
@@ -1081,7 +1213,13 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
     }
     if (data.system) Object.assign(update, foundry.utils.flattenObject({ system: data.system }));
     if (data.creator?.equipment) Object.assign(this.progress.equipment, data.creator.equipment);
-    if (data.filter) for (const [k, v] of Object.entries(data.filter)) Object.assign(this.progress.filters[k] ??= {}, v);
+    if (typeof data.creator?.folk === "string" && data.creator.folk) { this.progress.folk = data.creator.folk; this.progress.raceView = "races"; this._search = ""; }
+    if (data.filter) {
+      const before = { shop: this.progress.filters.shop?.type, kind: this.progress.filters.powers?.kind };
+      for (const [k, v] of Object.entries(data.filter)) Object.assign(this.progress.filters[k] ??= {}, v);
+      if (data.filter.shop?.type !== undefined && data.filter.shop.type !== before.shop) Object.assign(this.progress.filters.shop, { category: "", slot: "", ...(this.progress.filters.shop.sort === "slot" ? { sort: "name" } : {}) });
+      if (data.filter.powers?.kind !== undefined && data.filter.powers.kind !== before.kind) Object.assign(this.progress.filters.powers, { school: "", sort: "level" });
+    }
     if (data.skill) {
       for (const [id, v] of Object.entries(data.skill)) this.progress.skillPicks[id] = v;
       this.progress.skillsApplied = false;
@@ -1131,6 +1269,7 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
   static async #onRaceView(event, target) {
     const view = target.dataset.view ?? "";
     this.progress.raceView = view;
+    if (target.dataset.folk) this.progress.folk = target.dataset.folk;
     if (view === "races" && !this.progress.folk) this.progress.folk = this.#owned("race")[0]?.system.folk ?? "";
     if (view === "races" && !this.progress.folk) this.progress.raceView = "folk";
     this._search = "";
@@ -1192,13 +1331,19 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
     return (this.cache.nameTables = tables);
   }
 
-  /** Draw a name from the race's table, else the folk type's; world tables are used before compendium ones. */
+  /**
+   * Draw a name from the race's table, else the folk type's; world tables are used before compendium ones.
+   * First names come from the male or female table for the character's sex (either one, at random, for any other sex).
+   */
   async #drawName(keys, part, sex) {
     const tables = await this.#nameTables();
     const info = (t) => t.flags?.tott?.nameTable ?? null;
+    const binary = sex === "male" || sex === "female";
+    const order = new Map();
     for (const key of keys) {
-      const candidates = tables.filter(({ table }) => info(table)?.key === key && info(table)?.part === part && (!info(table).sex || info(table).sex === sex))
-        .sort((a, b) => (b.world - a.world) || (!!info(b.table).sex - !!info(a.table).sex));
+      const candidates = tables.filter(({ table }) => info(table)?.key === key && info(table)?.part === part && (!info(table).sex || !binary || info(table).sex === sex))
+        .map(c => (order.set(c, Math.random()), c))
+        .sort((a, b) => (b.world - a.world) || (!!info(b.table).sex - !!info(a.table).sex) || (order.get(a) - order.get(b)));
       for (const { table } of candidates) {
         const results = [...(table.results ?? [])].filter(r => !r.drawn || table.replacement !== false);
         if (!results.length) continue;

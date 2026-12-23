@@ -3,7 +3,7 @@
   "_key": "!items!BOC78SWxVBDFxg0Z",
   "name": "Doarsazz, Immortal of Form",
   "type": "faction",
-  "img": "icons/svg/temple.svg",
+  "img": "systems/tott/assets/deities/doarsazz-immortal-of-form.webp",
   "system": {
     "source": "ToTT Players Guide",
     "identifier": "doarsazz-immortal-of-form",
@@ -19,7 +19,7 @@
     "chosenSkills": "Academics — Physics; Crafting — Metallurgy; Knowledge — Geology, Meteorology; Survival — Weather Sense",
     "chosenWeapons": "Macuahuitl; Khopesh",
     "holySymbol": "A lizard's foot.",
-    "holySymbolImg": "",
+    "holySymbolImg": "systems/tott/assets/deities/doarsazz-immortal-of-form.webp",
     "dogma": "<p>The body is the first fortress and the last scripture. Followers must preserve form, heal damage, survive death's attempts, and learn wisdom from flesh that refuses to fail.</p>"
   },
   "effects": [],

@@ -3,7 +3,7 @@
   "_key": "!items!RnhFPBoECiMPGIVj",
   "name": "Ovottlog, Immortal of Beginnings",
   "type": "faction",
-  "img": "icons/svg/temple.svg",
+  "img": "systems/tott/assets/deities/ovottlog-immortal-of-beginnings.webp",
   "system": {
     "source": "ToTT Players Guide",
     "identifier": "ovottlog-immortal-of-beginnings",
@@ -19,7 +19,7 @@
     "chosenSkills": "Assist — Treat Disease, Treat Poison; Combat — Siege Engineering; Crafting — Poisonmaking; Knowledge — Toxicology",
     "chosenWeapons": "Ida; Javelin",
     "holySymbol": "An egg resting within a nest.",
-    "holySymbolImg": "",
+    "holySymbolImg": "systems/tott/assets/deities/ovottlog-immortal-of-beginnings.webp",
     "dogma": "<p>Every ending curls around an egg. Followers honor life, death, rebirth, fate, and beginnings, seeing creation as a cycle that never asks mortal permission.</p>"
   },
   "effects": [],

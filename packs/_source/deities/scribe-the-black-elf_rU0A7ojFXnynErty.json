@@ -3,7 +3,7 @@
   "_key": "!items!rU0A7ojFXnynErty",
   "name": "Scribe & The Black Elf",
   "type": "faction",
-  "img": "icons/svg/temple.svg",
+  "img": "systems/tott/assets/deities/scribe-the-black-elf.webp",
   "system": {
     "source": "ToTT Players Guide",
     "identifier": "scribe-the-black-elf",
@@ -19,7 +19,7 @@
     "chosenSkills": "Academics — Archivist, Cryptography; Covert — Cyphering; Knowledge — History; Sensory — Investigation",
     "chosenWeapons": "Sword Breaker; Handbow",
     "holySymbol": "A quill laid over a padlock.",
-    "holySymbolImg": "",
+    "holySymbolImg": "systems/tott/assets/deities/scribe-the-black-elf.webp",
     "dogma": "<p>Truth is worth the darkness required to find it. Followers must preserve memory, pursue wisdom, protect dangerous knowledge from fools, and understand that secrecy may shelter truth as often as it conceals lies.</p>"
   },
   "effects": [],

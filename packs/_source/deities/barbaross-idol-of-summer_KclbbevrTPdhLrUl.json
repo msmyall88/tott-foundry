@@ -3,7 +3,7 @@
   "_key": "!items!KclbbevrTPdhLrUl",
   "name": "Barbaross, Idol of Summer",
   "type": "faction",
-  "img": "icons/svg/temple.svg",
+  "img": "systems/tott/assets/deities/barbaross-idol-of-summer.webp",
   "system": {
     "source": "ToTT Players Guide",
     "identifier": "barbaross-idol-of-summer",
@@ -19,7 +19,7 @@
     "chosenSkills": "Knowledge — Eschatology; Personal — Breath Control, Clear Mind; Survival — Ice Walking, Rationing",
     "chosenWeapons": "Club; Sickle",
     "holySymbol": "A palm frond.",
-    "holySymbolImg": "",
+    "holySymbolImg": "systems/tott/assets/deities/barbaross-idol-of-summer.webp",
     "dogma": "<p>Pleasure ripens beneath heat, but every indulgence casts a shadow. Followers celebrate abundance, leisure, summer, and sensual joy while accepting that burning brightly spends something precious.</p>"
   },
   "effects": [],

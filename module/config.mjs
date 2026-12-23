@@ -1,4 +1,5 @@
 import { SUBSKILLS } from "./skill-list.mjs";
+import { SKILL_CATEGORY_TEXT } from "./data/skill-info.mjs";
 import { CONDITION_TEXT } from "./data/condition-text.mjs";
 
 /**
@@ -62,6 +63,8 @@ TOTT.skillCategories = {
   personal: "Personal", sensory: "Sensory", social: "Social", survival: "Survival"
 };
 TOTT.subSkills = SUBSKILLS;
+/** Each Skill Category's description (Players Guide 8.6), for tooltips. Sub-skill descriptions are in data/skill-info.mjs. */
+TOTT.skillCategoryText = SKILL_CATEGORY_TEXT;
 
 /** The ten-step Skill / Proficiency die progression (Chapter 8.1 & 14.5). Index = number of Sub-Skills / Proficiency level. */
 TOTT.skillDice = ["0", "1", "1d2", "1d3", "1d4", "1d6", "1d8", "1d10", "1d12", "2d6", "2d8"];

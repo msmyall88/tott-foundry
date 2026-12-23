@@ -3,7 +3,7 @@
   "_key": "!items!J2On6JX4ki3bNk2S",
   "name": "Zyzquistal, Immortal of Realms",
   "type": "faction",
-  "img": "icons/svg/temple.svg",
+  "img": "systems/tott/assets/deities/zyzquistal-immortal-of-realms.webp",
   "system": {
     "source": "ToTT Players Guide",
     "identifier": "zyzquistal-immortal-of-realms",
@@ -19,7 +19,7 @@
     "chosenSkills": "Personal — Airmanship; Social — Rapport; Survival — Astrogration, Navigation, Trekking",
     "chosenWeapons": "Ranseur; Net",
     "holySymbol": "A coiled, feather-winged serpent.",
-    "holySymbolImg": "",
+    "holySymbolImg": "systems/tott/assets/deities/zyzquistal-immortal-of-realms.webp",
     "dogma": "<p>The world belongs to those who cross its realms without losing themselves. Followers honor travel, sky, ocean, forest, and stealth, moving between domains as serpents move between roots.</p>"
   },
   "effects": [],

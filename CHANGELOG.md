@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.3.3
+
+### Character Creator
+- **Races:** each race now shows its Race Feat. An **All Races** choice (on the folk type screen and in the race list's Folk Type menu) lists every race, with a Folk Type sort.
+- **Religion & Deity:** all 22 deities have their holy symbol art (also used as the deity's icon).
+- **Class:** each class shows its description, its level-1 features and a "Class description and features by level" panel. Hover any feature to read what it does.
+- **Starting Skills:** hover a sub-skill (granted or in the pick lists) to see what it is used for, its attributes and its category. An "About these skill categories" panel has the Players Guide's category descriptions.
+- **Feat & Flaws:** filter feats by type (Ability, Attribute, Combat, General, Magical, Roleplay, Skill) and by requirement (No Requirements, 1st Level Only, Level, each attribute and compound attribute, Other, or only those you meet). Filter flaws by type (Addiction, Developmental Disorder, Disability, Health Disorder, Mania, Mental Disorder, Philia, Phobia, Prejudice, Vow).
+- **Spells & Maneuvers:** spells filter by spell type (Arcane, Divine, Eldritch, Runic, Spell-Like, Universal). Maneuvers filter by required weapon category, grip and keyword, and sort by level, name, school, weapon category or keyword.
+- **Equipment:** weapons filter and sort by weapon category; armor by armor, shield or accessory type and by slot; equipment by type (consumable, tool, container, object).
+- **Names:** every race and folk type now has separate male and female first-name tables.
+
+### Items
+- Maneuvers have two new requirement fields: **Required Grip** (one-, half- or two-handed) and **Required Weapon Keywords**. A weapon maneuver now attacks with the first equipped weapon that meets its category, grip and keyword requirements.
+
 ## 0.3.2
 
 ### Character Creator

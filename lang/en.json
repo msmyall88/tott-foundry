@@ -468,7 +468,10 @@
       "ExtraEffects": "Additional Effects",
       "ExtraEffectsHint": "Effects beyond the normal and stamina versions; each can be chosen when the maneuver is used.",
       "Normal": "Normal",
-      "Stamina": "Stamina"
+      "Stamina": "Stamina",
+      "HandsReq": "Required Grip",
+      "AnyGrip": "Any grip",
+      "KeywordReq": "Required Weapon Keywords"
     },
     "Modifier": {
       "Enabled": "Enabled",
@@ -1293,7 +1296,8 @@
         "Type": "Type",
         "PriceLow": "Price: low to high",
         "PriceHigh": "Price: high to low",
-        "Pantheon": "Pantheon"
+        "Pantheon": "Pantheon",
+        "Level": "Level"
       },
       "YourSheet": "your sheet",
       "ChooseFolk": "Choose a folk type",
@@ -1305,7 +1309,32 @@
       "NoDeity": "No deity",
       "NoDeityYet": "No deity chosen yet",
       "Follow": "Follow",
-      "SymbolComing": "Holy symbol art to come"
+      "SymbolComing": "Holy symbol art to come",
+      "AllRaces": "All Races",
+      "AllRacesHint": "Every race, from every folk type ({count})",
+      "RaceFeat": "Race Feat",
+      "StartingFeatures": "Features at level 1 (hover for details)",
+      "ClassDetails": "Class description and features by level",
+      "Features": "Features",
+      "Attributes": "Attributes",
+      "SkillCategoryInfo": "About these skill categories",
+      "FeatType": "Feat type",
+      "Requirement": "Requirement",
+      "FlawType": "Flaw type",
+      "Req": {
+        "None": "No Requirements",
+        "FirstLevel": "1st Level Only",
+        "Level": "Level Requirement",
+        "Other": "Other Requirement",
+        "Attribute": "{attr} Requirement",
+        "Met": "Requirements I meet"
+      },
+      "WeaponCategory": "Weapon category",
+      "ArmorType": "Armor / shield / accessory type",
+      "EquipmentType": "Equipment type",
+      "Slot": "Slot",
+      "SpellType": "Spell type",
+      "Keyword": "Required keyword"
     },
     "Favorite": {
       "Add": "Add to Favorite Actions",

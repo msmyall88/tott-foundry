@@ -580,7 +580,10 @@ export class ManeuverData extends ItemData {
       level: int(0, { min: 0 }),
       staminaCost: num(1, { min: 0 }),
       enhancedCost: num(0, { min: 0 }),
+      /** Required weapon: any of these categories, held this way ("" any, one, half, two), with any of these keywords. */
       weaponRequirement: strArr(),
+      handsRequirement: str(""),
+      keywordRequirement: strArr(),
       usesWeapon: bool(true),
       baseEffect: html(),
       staminaEffect: html(),

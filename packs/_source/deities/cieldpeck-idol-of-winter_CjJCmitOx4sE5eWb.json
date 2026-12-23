@@ -3,7 +3,7 @@
   "_key": "!items!CjJCmitOx4sE5eWb",
   "name": "Cieldpeck, Idol of Winter",
   "type": "faction",
-  "img": "icons/svg/temple.svg",
+  "img": "systems/tott/assets/deities/cieldpeck-idol-of-winter.webp",
   "system": {
     "source": "ToTT Players Guide",
     "identifier": "cieldpeck-idol-of-winter",
@@ -19,7 +19,7 @@
     "chosenSkills": "Assist — Childcare; Crafting — Agriculture, Floristry; Gathering — Flower Picking, Fruit Picking",
     "chosenWeapons": "Shortbow; Short Spear",
     "holySymbol": "A dead branch.",
-    "holySymbolImg": "",
+    "holySymbolImg": "systems/tott/assets/deities/cieldpeck-idol-of-winter.webp",
     "dogma": "<p>Winter purifies by refusing comfort. Followers must endure cold, silence, mortality, and restraint, speaking only what is necessary and letting hardship strip away excess.</p>"
   },
   "effects": [],

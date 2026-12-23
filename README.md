@@ -84,11 +84,11 @@ Weapons, armor and equipment also have a **Crafting** tab: drop Materials on it 
 | Feats | 130 feats with XP cost, requirements enforced at purchase, and modifiers where the effect is a plain bonus |
 | Blessings & Curses | 35 blessings and 35 curses with domains and positive / negative effects |
 | Character Flaws | 77 flaws by category |
-| Deities & Pantheons | 22 deities of the Human & Elven Pantheon, Fae Idols and Scale Pantheon, with domains, chosen skills and weapons, holy symbol and dogma |
+| Deities & Pantheons | 22 deities of the Human & Elven Pantheon, Fae Idols and Scale Pantheon, with domains, chosen skills and weapons, holy symbol (with art) and dogma |
 | Weapons | 76 weapons and foci, by category |
 | Armor, Shields & Accessories | 26 armor sets, 11 shields (light, medium, heavy), 60 accessories |
 | Adventuring Gear | 159 items of gear, by category |
-| Name Tables | An empty first-name and last-name table for every race and folk type, used by the Character Creator's name randomizer |
+| Name Tables | Empty male first-name, female first-name and last-name tables for every race and folk type, used by the Character Creator's name randomizer |
 | ToTT Rules Reference | System Guide, all Conditions, and the Skill Categories with their sub-skills |
 | ToTT Macros | Rests, Combat Recovery, Award XP, Quick Roll, Social Encounter, Stabilize Target, Compendium Browser |
 

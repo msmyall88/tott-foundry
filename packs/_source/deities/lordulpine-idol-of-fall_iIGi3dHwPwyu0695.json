@@ -3,7 +3,7 @@
   "_key": "!items!iIGi3dHwPwyu0695",
   "name": "Lordulpine, Idol of Fall",
   "type": "faction",
-  "img": "icons/svg/temple.svg",
+  "img": "systems/tott/assets/deities/lordulpine-idol-of-fall.webp",
   "system": {
     "source": "ToTT Players Guide",
     "identifier": "lordulpine-idol-of-fall",
@@ -19,7 +19,7 @@
     "chosenSkills": "Personal — Boating; Social — Arbitration, Leadership; Survival — Wave Reading, Weather Sense",
     "chosenWeapons": "Eku; Trident",
     "holySymbol": "A branch covered in shriveled leaves.",
-    "holySymbolImg": "",
+    "holySymbolImg": "systems/tott/assets/deities/lordulpine-idol-of-fall.webp",
     "dogma": "<p>Warnings are gifts from the dead and the frightened. Followers protect the haunted, heed omens, honor mourning, and survive by suspicion when trust would be fatal.</p>"
   },
   "effects": [],

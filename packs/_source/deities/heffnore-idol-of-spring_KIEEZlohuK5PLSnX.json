@@ -3,7 +3,7 @@
   "_key": "!items!KIEEZlohuK5PLSnX",
   "name": "Heffnore, Idol of Spring",
   "type": "faction",
-  "img": "icons/svg/temple.svg",
+  "img": "systems/tott/assets/deities/heffnore-idol-of-spring.webp",
   "system": {
     "source": "ToTT Players Guide",
     "identifier": "heffnore-idol-of-spring",
@@ -19,7 +19,7 @@
     "chosenSkills": "Assist — Dietician; Crafting — Baking, Cooking; Mercantile — Grocer, Trading",
     "chosenWeapons": "Hatchet; Sling",
     "holySymbol": "A flowering branch.",
-    "holySymbolImg": "",
+    "holySymbolImg": "systems/tott/assets/deities/heffnore-idol-of-spring.webp",
     "dogma": "<p>Innocence is meant to bloom, not remain untouched forever. Followers honor beauty, fertility, growth, youth, and spring's eager desire, treating renewal as both blessing and temptation.</p>"
   },
   "effects": [],

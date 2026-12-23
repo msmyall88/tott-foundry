@@ -3,7 +3,7 @@
   "_key": "!items!G1hUv0zgXWElzC7J",
   "name": "Maiden & The Blood Elf",
   "type": "faction",
-  "img": "icons/svg/temple.svg",
+  "img": "systems/tott/assets/deities/maiden-the-blood-elf.webp",
   "system": {
     "source": "ToTT Players Guide",
     "identifier": "maiden-the-blood-elf",
@@ -19,7 +19,7 @@
     "chosenSkills": "Academics — Mathematics, Philosophy; Combat — Martial Arts; Personal — Clear Mind, Meditation",
     "chosenWeapons": "Quarterstaff; Cestus",
     "holySymbol": "Two interlocked rings with a drop of blood between them.",
-    "holySymbolImg": "",
+    "holySymbolImg": "systems/tott/assets/deities/maiden-the-blood-elf.webp",
     "dogma": "<p>Love, lineage, and blood are the oldest contracts. Followers must honor family, romance, fertility, kinship, and tenderness, but are warned that passion binds as fiercely as chains.</p>"
   },
   "effects": [],

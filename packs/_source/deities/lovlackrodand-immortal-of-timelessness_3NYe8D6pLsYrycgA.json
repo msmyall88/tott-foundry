@@ -3,7 +3,7 @@
   "_key": "!items!3NYe8D6pLsYrycgA",
   "name": "Lovlackrodand, Immortal of Timelessness",
   "type": "faction",
-  "img": "icons/svg/temple.svg",
+  "img": "systems/tott/assets/deities/lovlackrodand-immortal-of-timelessness.webp",
   "system": {
     "source": "ToTT Players Guide",
     "identifier": "lovlackrodand-immortal-of-timelessness",
@@ -19,7 +19,7 @@
     "chosenSkills": "Crafting — Alchemy, Pottery; Knowledge — Eschatology; Magical — Ritual, Vision Quest",
     "chosenWeapons": "Ida; Javelin",
     "holySymbol": "A cracked turtle shell.",
-    "holySymbolImg": "",
+    "holySymbolImg": "systems/tott/assets/deities/lovlackrodand-immortal-of-timelessness.webp",
     "dogma": "<p>Endurance is older than urgency. Followers honor timelessness, protection, silence, weather, and survival, outlasting danger rather than wasting strength against every passing threat.</p>"
   },
   "effects": [],

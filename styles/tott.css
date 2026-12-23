@@ -703,3 +703,30 @@
 .tott .banner-row file-picker { flex: 1; }
 .tott .race-banner-preview { width: 100%; height: auto; border: 1px solid var(--tott-border); border-radius: 4px; margin: 2px 0 6px; }
 .tott-character-creator .creator-crumbs .change-link { margin-left: 0; }
+
+/* ---------- Character Creator 0.3.3 ---------- */
+.tott-character-creator .folk-card.all-races { justify-content: center; border-style: dashed; }
+.tott-character-creator .folk-symbol-icon { font-size: 52px; color: var(--tott-heading); margin: 10px 0; }
+.tott-character-creator .creator-crumbs .crumb i { font-size: 18px; }
+.tott-character-creator .race-feat { font-size: 11.5px; margin: 2px 0; padding: 3px 6px; border-left: 3px solid var(--tott-gold); background: rgba(176, 138, 46, 0.08); }
+.tott-character-creator .race-feat > strong { display: block; color: var(--tott-heading); }
+.tott-character-creator .race-feat p { margin: 1px 0; }
+.tott-character-creator .class-intro { display: block; font-size: 11.5px; margin: 2px 0; }
+.tott-character-creator .feature-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; margin: 2px 0; }
+.tott-character-creator .feature-tags > i { color: var(--tott-gold); margin-right: 2px; }
+.tott-character-creator .feature-tag { cursor: help; border-bottom: 1px dotted var(--tott-ink-light); }
+.tott-character-creator .class-details summary { cursor: pointer; font-size: 11.5px; color: var(--tott-accent); font-weight: 700; }
+.tott-character-creator .class-details[open] { padding: 4px 6px; border: 1px solid var(--tott-border); border-radius: 4px; background: rgba(255, 255, 255, 0.35); margin: 3px 0; }
+.tott-character-creator .class-description { font-size: 11.5px; }
+.tott-character-creator .class-description h3 { font-size: 12px; margin: 4px 0 2px; }
+.tott-character-creator .class-description :is(p, ul) { margin: 2px 0; }
+.tott-character-creator .class-features { font-size: 11px; margin-top: 4px; }
+.tott-character-creator .class-features td:first-child { width: 40px; text-align: center; font-weight: 700; }
+.tott-character-creator .class-features .tag { display: inline-block; margin: 1px 2px; }
+.tott-character-creator .skill-tag { cursor: help; }
+.tott-character-creator .skill-pick-hint { flex: 1 0 100%; white-space: pre-line; margin: 2px 0 0; font-size: 11px; }
+.tott-character-creator .skill-slot { flex-wrap: wrap; }
+.tott-character-creator .skill-categories summary { cursor: pointer; font-weight: 700; color: var(--tott-accent); }
+.tott-character-creator .skill-categories dl { font-size: 11.5px; margin: 4px 0; }
+.tott-character-creator .skill-categories dt { font-weight: 700; color: var(--tott-heading); }
+.tott-character-creator .skill-categories dd { margin: 0 0 4px 8px; }

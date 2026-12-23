@@ -3,7 +3,7 @@
   "_key": "!items!UflPtavX3mBdBPFp",
   "name": "Guard & The White Elf",
   "type": "faction",
-  "img": "icons/svg/temple.svg",
+  "img": "systems/tott/assets/deities/guard-the-white-elf.webp",
   "system": {
     "source": "ToTT Players Guide",
     "identifier": "guard-the-white-elf",
@@ -19,7 +19,7 @@
     "chosenSkills": "Assist — Combat Medicine, Diagnosis, First Aid; Crafting — Herbalism; Knowledge — Botany",
     "chosenWeapons": "Monk's Spade; Sickle",
     "holySymbol": "A lantern holding a beaming ball of light.",
-    "holySymbolImg": "",
+    "holySymbolImg": "systems/tott/assets/deities/guard-the-white-elf.webp",
     "dogma": "<p>Peace is not passive; it is watched over, lit, and defended. Followers must protect homes, roads, children, and sleeping communities, casting light into places where danger hides and never abandoning those placed under their care.</p>"
   },
   "effects": [],

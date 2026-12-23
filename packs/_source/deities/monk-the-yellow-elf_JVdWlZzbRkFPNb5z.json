@@ -3,7 +3,7 @@
   "_key": "!items!JVdWlZzbRkFPNb5z",
   "name": "Monk & The Yellow Elf",
   "type": "faction",
-  "img": "icons/svg/temple.svg",
+  "img": "systems/tott/assets/deities/monk-the-yellow-elf.webp",
   "system": {
     "source": "ToTT Players Guide",
     "identifier": "monk-the-yellow-elf",
@@ -19,7 +19,7 @@
     "chosenSkills": "Academics — Archivist, Cryptography; Covert — Cyphering; Knowledge — History; Sensory — Investigation",
     "chosenWeapons": "Sword Breaker; Handbow",
     "holySymbol": "A man inside of a wheel.",
-    "holySymbolImg": "",
+    "holySymbolImg": "systems/tott/assets/deities/monk-the-yellow-elf.webp",
     "dogma": "<p>All turmoil begins within and all harmony begins by mastering it. Followers seek balance, humility, serenity, and connection, learning that opposites may be drawn together without needing to destroy one another.</p>"
   },
   "effects": [],

@@ -3,7 +3,7 @@
   "_key": "!items!cYACyCQqCWvOMG4T",
   "name": "Explorer & The Blue Elf",
   "type": "faction",
-  "img": "icons/svg/temple.svg",
+  "img": "systems/tott/assets/deities/explorer-the-blue-elf.webp",
   "system": {
     "source": "ToTT Players Guide",
     "identifier": "explorer-the-blue-elf",
@@ -19,7 +19,7 @@
     "chosenSkills": "Academics — Statistics; Mercantile — Appraise; Personal — Gambling; Social — Bluffing; Survival — Fire Making",
     "chosenWeapons": "Cutlass; Harpoon",
     "holySymbol": "A telescope crossed over an anchor.",
-    "holySymbolImg": "",
+    "holySymbolImg": "systems/tott/assets/deities/explorer-the-blue-elf.webp",
     "dogma": "<p>The world is meant to be crossed, mapped, sailed, tasted, and feared. Followers must respect rivers, oceans, roads, and strange peoples, seeking discovery without forgetting that every horizon demands humility before it grants wonder.</p>"
   },
   "effects": [],

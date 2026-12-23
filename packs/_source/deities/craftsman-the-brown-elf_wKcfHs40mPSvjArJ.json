@@ -3,7 +3,7 @@
   "_key": "!items!wKcfHs40mPSvjArJ",
   "name": "Craftsman & The Brown Elf",
   "type": "faction",
-  "img": "icons/svg/temple.svg",
+  "img": "systems/tott/assets/deities/craftsman-the-brown-elf.webp",
   "system": {
     "source": "ToTT Players Guide",
     "identifier": "craftsman-the-brown-elf",
@@ -19,7 +19,7 @@
     "chosenSkills": "Personal — Sailing; Sensory — Awareness; Survival — Map Reading, Navigation, Trekking",
     "chosenWeapons": "Cutlass; Harpoon",
     "holySymbol": "A hammer laid over a chisel.",
-    "holySymbolImg": "",
+    "holySymbolImg": "systems/tott/assets/deities/craftsman-the-brown-elf.webp",
     "dogma": "<p>Creation is worship when it is useful, enduring, and made with honest labor. Followers must shape raw earth, clay, metal, and material into things that serve life, memory, and civilization; wasteful hands and careless craft are insults to the world's substance.</p>"
   },
   "effects": [],

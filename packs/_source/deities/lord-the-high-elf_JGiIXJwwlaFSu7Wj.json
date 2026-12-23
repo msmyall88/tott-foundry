@@ -3,7 +3,7 @@
   "_key": "!items!JGiIXJwwlaFSu7Wj",
   "name": "Lord & The High Elf",
   "type": "faction",
-  "img": "icons/svg/temple.svg",
+  "img": "systems/tott/assets/deities/lord-the-high-elf.webp",
   "system": {
     "source": "ToTT Players Guide",
     "identifier": "lord-the-high-elf",
@@ -19,7 +19,7 @@
     "chosenSkills": "Assist — Childcare, Midwifing; Knowledge — Genealogy; Personal — Intimacy; Social — Rapport",
     "chosenWeapons": "Sceptre; Scripture",
     "holySymbol": "A crown with a sunbeam veil attached.",
-    "holySymbolImg": "",
+    "holySymbolImg": "systems/tott/assets/deities/lord-the-high-elf.webp",
     "dogma": "<p>Power must be claimed, ordered, sanctified, and displayed. Followers believe leadership, faith, and magic are signs of rightful elevation, and that the weak-willed should be guided by those bold enough to rule.</p>"
   },
   "effects": [],
