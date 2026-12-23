@@ -67,13 +67,18 @@
       "SkillsHint": "Buy sub-skills from the Skills tab (+ button).",
       "Actions": "Additional Actions",
       "ActionsBought": "Current maximum (bought with XP)",
-      "ActionsHint": "Buy an extra Attack, Bonus, Reaction or Move action for 1000 XP each.",
+      "ActionsHint": "Buy an extra Attack, Bonus, Reaction or Move action for 1000 XP each, and one extra Focus Action for 1000 XP.",
       "Buy": "Buy",
       "BuyFeat": "Buy a Feat",
       "Feats": "Feats",
-      "FeatsHint": "Search the Features compendium for feats you can buy. Requirements are checked; the feat's own XP cost is paid.",
+      "FeatsHint": "Your feats. Buy Feat lists every feat with an XP cost from the compendiums; you must meet its requirements and pay its XP cost.",
       "GMOnly": "Game Master only",
-      "Purchased": "Purchased"
+      "Purchased": "Purchased",
+      "FeatBought": "Bought with XP",
+      "FeatCost": "Feat XP cost",
+      "NoFeats": "No feats yet.",
+      "Max": "max",
+      "ActionLimitReached": "Already bought the most allowed"
     },
     "Armor": {
       "Category": "Category",
@@ -144,10 +149,18 @@
       "BirthPlace": "Birth Place",
       "DropBackground": "Drop a Background here",
       "DropProfession": "Drop a Profession here",
-      "Epithet": "Epithet / Honorific",
+      "Epithet": "Honorific",
       "LifespanLabel": "Maximum lifespan",
       "Sexuality": "Sexuality",
-      "SexHint": "Sex changes several statistics (lifespan, HP, stamina, mana, carry weight and more) when the Sex Modifiers setting is on."
+      "SexHint": "Sex changes several statistics (lifespan, HP, stamina, mana, carry weight and more) when the Sex Modifiers setting is on.",
+      "Faith": "Faith",
+      "DropFaith": "Drop a deity here (Deities compendium)",
+      "ClearFaith": "Remove faith",
+      "FaithOnlyDeity": "Only a deity (faction) can be dropped on Faith.",
+      "BirthMonth": "Month",
+      "BirthDay": "Day",
+      "BirthYear": "Year",
+      "BirthHint": "Birth month, day and year. These will be matched with the in-game calendar to work out the character's age."
     },
     "Chat": {
       "AlreadyApplied": "Already Applied",
@@ -183,7 +196,8 @@
       "TargetCheck": "Attack vs Targets",
       "Targets": "Targets",
       "Undo": "Undo all damage applied from this card",
-      "Undone": "Damage from this card has been undone."
+      "Undone": "Damage from this card has been undone.",
+      "RollAttack": "Roll Attack"
     },
     "Check": {
       "Skill": "Skill"
@@ -234,7 +248,8 @@
       "SocialOff": "Combat encounter — click to switch to a social encounter",
       "SocialOn": "Social encounter (Entrancement initiative) — click to switch to combat",
       "Weapons": "Weapons",
-      "AttackHint": "Click a weapon's image to attack. With a target selected you are asked which AC you are aiming for; without one the roll uses the normal formula."
+      "AttackHint": "Click a weapon's image to attack. With a target selected you are asked which AC you are aiming for; without one the roll uses the normal formula.",
+      "Halved": "halved"
     },
     "Conditions": "Conditions",
     "Currency": {
@@ -270,7 +285,14 @@
       "MACHint": "Magic Armor Class: a d100 percentage magical effects must exceed.",
       "NoConditionDefenses": "No condition resistances",
       "State": "Defense",
-      "StateHint": "Immunity: no effect · Resistance: half / advantage · Weakness: double / disadvantage · Vulnerability: triple / automatic failure. Unlock the sheet to edit."
+      "StateHint": "Immunity: no effect · Resistance: half / advantage · Weakness: double / disadvantage · Vulnerability: triple / automatic failure. Unlock the sheet to edit.",
+      "AddAdjustment": "Add a defense bonus or penalty",
+      "AdjustHint": "Add bonuses or penalties to your defenses (e.g. a spell, feat or injury).",
+      "Magic": "Magic Resistances",
+      "AddMagic": "Add a school or domain resistance",
+      "School": "School",
+      "Domain": "Domain",
+      "NoMagic": "No magic resistances. Schools and domains appear here when a feature, item or the edit list gives a resistance, weakness or Damage Protection."
     },
     "Dying": {
       "Dead": "{name} has died.",
@@ -279,7 +301,7 @@
       "Title": "Dying"
     },
     "Effect": {
-      "Hint": "Effects from equipped items and features apply automatically. Unequipped items' effects are suppressed.",
+      "Hint": "Effects from equipped items and features apply automatically. Unequipped items' effects are suppressed. Conditions list what the system applies for them.",
       "ItemHint": "Effects marked Transfer apply to the owning actor while this item is equipped (physical items) or enabled (features).",
       "New": "New",
       "Suppressed": "Suppressed",
@@ -289,7 +311,8 @@
       "inactive": "Inactive Effects",
       "passive": "Passive Effects",
       "temporary": "Temporary Effects",
-      "KeyHint": "Start typing (e.g. str) to search attribute keys"
+      "KeyHint": "Start typing (e.g. str) to search attribute keys",
+      "conditions": "Conditions"
     },
     "Equipment": {
       "Capacity": "Capacity",
@@ -346,7 +369,7 @@
       "hardcore": "Hardcore: roll once; click a value to reroll it (three rerolls).",
       "Once": "You have already generated attributes for this character. Ask your GM to reopen generation.",
       "Reopen": "Reopen",
-      "ReopenHint": "Allow the owner to generate attributes again",
+      "ReopenHint": "Let the owner use Generate Character again, including rolling attributes",
       "RerollOnes": "{sex}: 1s are rerolled for {attrs}.",
       "Used": "Attributes have been generated. The GM can reopen this."
     },
@@ -492,8 +515,8 @@
       "Dodged": "Dodged (DAC)"
     },
     "Overview": {
-      "Actions": "Actions",
-      "NoActions": "No Actions"
+      "Actions": "Favorite Actions",
+      "NoActions": "Click the star on any action (weapons, spells, maneuvers, abilities, features or items) on the other tabs to add it here."
     },
     "Powers": {
       "Abilities": "Abilities",
@@ -557,7 +580,9 @@
       "LanguagesHint": "Native languages for this race. Hover a language to see who speaks it.",
       "Max": "Max",
       "Min": "Min",
-      "WeightLb": "Weight (lb)"
+      "WeightLb": "Weight (lb)",
+      "Temperature": "Comfortable Temperature",
+      "TemperatureHint": "Minimum and maximum comfortable temperature in °F. Empty uses 59°F to 89°F."
     },
     "Relationships": {
       "Attitude": "Attitude",
@@ -610,18 +635,65 @@
       "Extended": "Extended",
       "ExtendedHint": "Seven days of rest: full recovery and pending XP becomes available.",
       "Long": "Long",
-      "LongHint": "Regain 33% HP, Hit-Dice, all Stamina, Spellpower and Favor; remove Fatigue.",
+      "LongHint": "8 hours, at least 6 asleep: regain 33% of (Max HP + CON Score), spend up to half your Hit-Dice, regain 1 + ½ CON Modifier Hit-Dice, Mana, Stamina, Favor to its minimum and Spellpower; remove Fatigue and some Exhaustion.",
       "Meditate": "Meditated 1 hour (restore Ki)",
       "NoHitDie": "Do not spend a Hit-Die",
       "Recover": "Recover",
       "Short": "Short",
-      "ShortHint": "Regain 10% HP, all Stamina, Mana and Influence. You may spend one Hit-Die.",
+      "ShortHint": "1 hour of light activity: regain 10% Max HP, spend up to one Hit-Die (CON Modifier added once), all Stamina, Mana, Favor toward half your Discipline, and some Fatigue and Exhaustion.",
       "SpendHitDice": "Hit-Dice to spend (max {max})",
       "SpendHitDie": "Spend Hit Die",
       "Title": "Recovery",
-      "HalfRecovery": "Recovery is halved ({conditions}).",
-      "NoRecovery": "You cannot rest while {conditions}.",
-      "Recovery": "Recovery"
+      "HalfRecovery": "Long Rest recovery is halved while {conditions}.",
+      "NoRecovery": "No Short Rest recovery while {conditions}.",
+      "Recovery": "Recovery",
+      "RestQuality": "Rest",
+      "SleepQuality": "Sleep quality",
+      "Quality": {
+        "eight": "Full 8 hours of sleep (+25%)",
+        "six": "Normal (6 hours asleep)",
+        "full": "Full rest",
+        "half": "Half benefits (poor rest)",
+        "failed": "Failed rest (no benefits)"
+      },
+      "ArmorWorn": "Slept in armor",
+      "Armor": {
+        "none": "None, clothing or light armor",
+        "medium": "Medium armor (half benefits)",
+        "heavy": "Heavy armor (no benefits)"
+      },
+      "SpendHitDiceUpTo": "Hit-Dice to spend (up to {max})",
+      "NoHitDiceLeft": "No Hit-Dice left to spend.",
+      "RestoreAttributes": "Temporary Attribute Damage",
+      "RestoreAttributesHint": "Each Hit-Die spent restores 1 point of temporary Attribute Damage of your choice.",
+      "TooManyDice": "You may spend at most {max} Hit-Dice in this rest.",
+      "TooManyPoints": "Choose no more Attribute points than Hit-Dice spent.",
+      "RegainTitle": "Regain Hit-Dice",
+      "RegainHint": "Choose which {n} expended Hit-Dice to regain.",
+      "TooManyRegain": "Choose at most {n} Hit-Dice.",
+      "Expended": "expended",
+      "Unexpended": "unexpended Hit-Dice",
+      "HowMany": "Hit-Dice to spend",
+      "Note": {
+        "eight": "A full 8 hours of sleep: +25% healing and recovery.",
+        "half": "Half benefits: every amount is halved.",
+        "failed": "Failed rest: no recovery.",
+        "medium": "Slept in medium armor: half benefits.",
+        "heavy": "Slept in heavy armor: no recovery."
+      },
+      "Line": {
+        "HP10": "10% of Maximum HP",
+        "HP33": "33% of (Maximum HP + CON Score)",
+        "Attributes": "Attribute Damage restored",
+        "StaminaFull": "Stamina restored",
+        "StaminaHalf": "Half of the missing Stamina restored",
+        "Ki": "Ki restored (meditation)",
+        "TempHP": "Temporary Hit-Points end",
+        "FatigueGone": "All Fatigue removed",
+        "FatigueHalf": "Half of the Fatigue removed",
+        "Regained": "Regained",
+        "PermLoss": "{condition}: Maximum HP −{n} permanently"
+      }
     },
     "Roleplay": {
       "Appearance": "Appearance",
@@ -660,7 +732,7 @@
       "RollUnderHint": "Roll Under: natural d20 must be below the score.",
       "SavingThrow": "{attr} Saving Throw",
       "SkillCheck": "{skill} Check",
-      "SpendHitDie": "Spend and roll one Hit-Die (+CON) to heal.",
+      "SpendHitDie": "Spend Hit-Dice of this size: choose how many, heal the total + CON Modifier",
       "SuccessRoll": "Success Roll",
       "Take": "Take",
       "TakeHint": "Take this number instead of rolling (cannot critical).",
@@ -674,7 +746,8 @@
       "Attribute": "Attribute",
       "DC": "DC",
       "DCHint": "Static formula, e.g. 8 + @int + @level",
-      "OnSuccess": "On Success"
+      "OnSuccess": "On Success",
+      "Roll": "Saving Throw"
     },
     "Sense": {
       "Darkvision": "Darkvision",
@@ -704,7 +777,7 @@
       "Custom": "Custom",
       "Default": "Default",
       "Die": "Die",
-      "Hint": "Each sub-skill raises the category's Skill Die. Click a category for a skill check, a sub-skill to roll with advantage. Categories with no sub-skills roll a flat d20.",
+      "Hint": "Click a category for 1d20 + its Skill Die. Click a sub-skill for 1d20 with Advantage + Skill Die + its Attribute Modifier (you choose when it has several). Shift+Click opens the roll window for bonus dice, bonuses, advantage or disadvantage. Only checks using STR, DEX or CON suffer the over-Equip-Weight penalty.",
       "RankTooltip": "Skill Die (rank = number of sub-skills + bonus ranks)",
       "Untrained": "Untrained",
       "AddSubSkill": "Add a sub-skill",
@@ -830,7 +903,8 @@
       "RequirementsNotMet": "Requirements for {name} are not met.",
       "RequirementsNotMetList": "Requirements for {name} are not met: {list}",
       "RequirementsOverride": "Requirements for {name} are not met ({list}). Added anyway because you are the GM.",
-      "UpdateFailed": "Could not save {field}: {error}"
+      "UpdateFailed": "Could not save {field}: {error}",
+      "ActionLimit": "You can buy at most {n} extra {action}."
     },
     "Weapon": {
       "Ammo": "Ammo",
@@ -860,7 +934,11 @@
       "Equip": "Equip",
       "EquipOver": "Equip Over",
       "Overloaded": "Overloaded",
-      "Title": "Weight & Encumbrance"
+      "Title": "Weight & Encumbrance",
+      "push": "Push",
+      "drag": "Drag",
+      "lift": "Lift",
+      "EquipOverHint": "Hover for the penalties"
     },
     "XP": {
       "Amount": "Amount",
@@ -931,12 +1009,16 @@
       "Stamina": "STA",
       "Type": "Type",
       "Uses": "Uses",
-      "Weight": "Weight"
+      "Weight": "Weight",
+      "Slot": "Slot"
     },
     "Condition": {
       "ActionFailed": "Action fails",
       "ActionProceeds": "Action proceeds",
-      "Immune": "{name} is immune to {condition}."
+      "Immune": "{name} is immune to {condition}.",
+      "Automated": "Automated",
+      "Narrative": "No automatic mechanics: apply its effects by hand",
+      "Remove": "Remove condition"
     },
     "Craft": {
       "Base": "Base",
@@ -979,7 +1061,11 @@
       "Speakers": "Speakers",
       "Spoken": "Speak",
       "Title": "Languages",
-      "Written": "Read & Write"
+      "Written": "Read & Write",
+      "Free": "Free",
+      "FreeConfirm": "Learn it free with an extra-language slot ({left} left)?",
+      "FreeLeft": "Free languages left (speak / read & write)",
+      "Pricing": "Each language half costs {base} XP (500 − 5 × rolled WIS {wis} and INT {int}); knowing the other half makes it {half} XP. Extra languages from INT and WIS are free."
     },
     "Material": {
       "Category": "Category",
@@ -1014,6 +1100,98 @@
       "MaterialDifficulty": "Material difficulty",
       "Required": "Successes needed: {dc}",
       "Threshold": "Each die succeeds on {threshold}+"
+    },
+    "Creator": {
+      "Title": "Generate Character",
+      "Open": "Generate Character",
+      "Hint": {
+        "ruleset": "The world's ruleset decides how attributes are generated, how much experience you start with and whether a Character Flaw is required.",
+        "race": "Choose a race from the compendiums, then its ethnicity. The race sets your size, lifespan, senses and racial features.",
+        "body": "Enter age, height and weight within your race's ranges, or roll them. Age sets your life stage.",
+        "attributes": "Generate your Primary and Compound Attributes with the ruleset's method. Players may roll once.",
+        "background": "Choose one Background. Its sub-skills and features are added; you pick any sub-skills of choice.",
+        "profession": "Choose one Profession. It gives sub-skills, tools and your starting wealth.",
+        "class": "Choose your first class. Its 1st level is free and grants its 1st-level features and Hit-Die.",
+        "feats": "Choose your free starting feat. Each Character Flaw you take (beyond the first in Hardcore) adds another free feat. Feats whose requirements you do not meet are greyed out.",
+        "equipment": "Choose the starting equipment packages from your class and profession. Items found in the compendiums are added to your inventory.",
+        "finish": "Starting experience and wealth are added when you press Finish. Spend experience later on the Advancement tab."
+      },
+      "Used": "This character has been generated. A GM can reopen the creator.",
+      "Step": {
+        "ruleset": "Ruleset & Identity",
+        "race": "Race & Ethnicity",
+        "body": "Age & Body",
+        "attributes": "Attributes",
+        "background": "Background",
+        "profession": "Profession",
+        "class": "Class",
+        "feats": "Feats & Flaws",
+        "equipment": "Equipment",
+        "finish": "Experience & Wealth"
+      },
+      "Rules": {
+        "Attributes": "Attributes",
+        "Experience": "Starting experience",
+        "Flaws": "Character Flaws",
+        "Feat": "Starting feat",
+        "Wealth": "Starting wealth",
+        "XPFixed": "{xp} experience.",
+        "XPHardcore": "(Wisdom Score × Age Group Multiplier) + Age.",
+        "FlawsOptional": "Optional. A Flaw may grant an additional feat.",
+        "FlawsHardcore": "At least one Flaw is required. Further Flaws may grant additional feats.",
+        "FeatText": "One free feat at 1st level, which must meet its requirements (1st Level Only feats can be chosen now).",
+        "WealthText": "Months of your Profession's wages equal to its attribute's modifier (minimum one month)."
+      },
+      "Back": "Back",
+      "Next": "Next",
+      "Finish": "Finish",
+      "Choose": "Choose",
+      "Chosen": "Chosen",
+      "View": "Open the item",
+      "Filter": "Filter…",
+      "Current": "Current",
+      "Owned": "already owned",
+      "RollBody": "Roll height & weight",
+      "MiddleBody": "Use the middle of the range",
+      "FreeFeats": "Free feats",
+      "Feats": "Feats",
+      "Flaws": "Character Flaws",
+      "Option": "Option",
+      "NoEquipment": "Choose a class and profession first: their starting equipment is listed here.",
+      "NotFound": "Not in the compendiums (add by hand)",
+      "NotFoundHint": "No compendium item has this name: add it by hand.",
+      "EquipmentGiven": "Starting equipment added.",
+      "StartingXP": "Starting experience",
+      "StartingWealth": "Starting wealth",
+      "Month": "month",
+      "Modifier": "Modifier",
+      "NoProfession": "Choose a profession for starting wealth.",
+      "Missing": "Not finished yet",
+      "FinishHint": "Finish adds the starting experience and coins, restores hit-points and resources, and locks the creator for players.",
+      "Granted": "Starting experience and wealth have been added.",
+      "GrantAgain": "Starting experience and wealth were already added. Add them again?",
+      "Created": "Character created",
+      "Warn": {
+        "Race": "Choose a race first.",
+        "Class": "Choose a class first.",
+        "Classes": "This character has several classes: remove them on the sheet first.",
+        "Flaw": "Hardcore characters need at least one Character Flaw.",
+        "FeatLimit": "No free feats left: take a Character Flaw for another, or buy feats with experience later.",
+        "Granted": "Starting experience and wealth were already added."
+      },
+      "OpenHint": "Create this character step by step: ruleset, race, body, attributes, background, profession, class, feats and flaws, equipment, then starting experience and wealth."
+    },
+    "Favorite": {
+      "Add": "Add to Favorite Actions",
+      "Remove": "Remove from Favorite Actions"
+    },
+    "FeatShop": {
+      "Title": "Buy a Feat",
+      "OnlyMeets": "Only feats I qualify for",
+      "Buy": "Buy",
+      "Bought": "Bought {name} for {cost} XP.",
+      "None": "No feats match. Untick \"Only feats I qualify for\" to see them all.",
+      "Hint": "Feats come from the Feats compendium (and any other feat with an XP cost). Requirements marked ✘ are not met. Shift+Click Buy skips the confirmation."
     }
   }
 }

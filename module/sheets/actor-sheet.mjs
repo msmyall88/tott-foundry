@@ -34,6 +34,9 @@ export class TotTActorSheet extends TotTSheetMixin(HandlebarsApplicationMixin(Ac
       itemQuantity: TotTActorSheet.#onItemQuantity,
       itemPrepare: TotTActorSheet.#onItemPrepare,
       itemDamage: TotTActorSheet.#onItemDamage,
+      itemAttack: TotTActorSheet.#onItemAttack,
+      itemFavorite: TotTActorSheet.#onItemFavorite,
+      clearFaith: TotTActorSheet.#onClearFaith,
       itemUses: TotTActorSheet.#onItemUses,
       toggleCondition: TotTActorSheet.#onToggleCondition,
       conditionStack: TotTActorSheet.#onConditionStack,
@@ -105,7 +108,8 @@ export class TotTActorSheet extends TotTSheetMixin(HandlebarsApplicationMixin(Ac
     const gen = sys.generation ?? { used: false, unlocked: false };
     context.generation = {
       visible: isChar && (game.user.isGM || actor.isOwner),
-      disabled: !game.user.isGM && gen.used && !gen.unlocked,
+      // Players may come back to the creator until they press Finish; a GM can reopen it.
+      disabled: !game.user.isGM && !!sys.details?.finalized && !gen.unlocked,
       used: gen.used, unlocked: gen.unlocked
     };
 
@@ -122,11 +126,17 @@ export class TotTActorSheet extends TotTSheetMixin(HandlebarsApplicationMixin(Ac
     context.actionsBar = context.actions.filter(a => a.max > 0 || a.value > 0);
 
     /* Conditions */
-    context.conditions = Object.entries(C.conditions).map(([id, c]) => ({
-      id, ...c, active: actor.statuses.has(id), stacks: c.stacks ? actor.getConditionStacks?.(id) ?? 0 : 0,
-      tooltip: `<strong>${c.name}</strong><br>${c.desc ?? ""}`, defense: sys.defenses.conditionFinal?.[id] ?? 0
-    }));
+    context.conditions = Object.entries(C.conditions).map(([id, c]) => {
+      const auto = C.conditionAutomation(id);
+      return {
+        id, ...c, active: actor.statuses.has(id), stacks: c.stacks ? actor.getConditionStacks?.(id) ?? 0 : 0, automated: auto,
+        tooltip: `<strong>${c.name}</strong><br>${c.desc ?? ""}${auto.length ? `<hr><strong>${L("TOTT.Condition.Automated")}:</strong> ${auto.join("; ")}` : ""}`,
+        defense: sys.defenses.conditionFinal?.[id] ?? 0
+      };
+    });
     context.activeConditions = context.conditions.filter(c => c.active);
+    context.schoolChoices = Object.fromEntries(Object.entries(C.spellSchools).map(([k, v]) => [k, v.label]));
+    context.heavyLoads = Object.entries(C.heavyLoads).map(([k, cfg]) => ({ key: k, label: L(`TOTT.Weight.${k}`), value: sys.weights?.[`${k}Max`] ?? 0, tooltip: sys.breakdown?.[`${k}Max`] ?? cfg.note }));
 
     /* Skills */
     context.skills = Object.entries(C.skillCategories).map(([k, label]) => ({
@@ -235,6 +245,7 @@ export class TotTActorSheet extends TotTSheetMixin(HandlebarsApplicationMixin(Ac
     const r = sys.resources;
     const out = [{
       key: "hp", label: C.resources.hp.label, abbr: "HP", img: C.art.resources.hp, value: r.hp.value, max: r.hp.max, temp: r.hp.temp, pct: r.hp.pct, state: r.hp.state, cls: "hp",
+      realMax: r.hp.exhaustion ? r.hp.realMax : null, exhaustPct: r.hp.exhaustPct ?? 0,
       tooltip: sys.breakdown?.hp ?? `Max = CON ${sys.attributes.con.score} + class rolls + purchased + bonus${r.exhaustion.value ? ` − Exhaustion ${r.exhaustion.value}` : ""}`
     }];
     for (const k of C.accessResources) {
@@ -289,6 +300,7 @@ export class TotTActorSheet extends TotTSheetMixin(HandlebarsApplicationMixin(Ac
       nameStyle: isPhysical && s.craftColor && s.craftLevel !== "common" ? `color: ${s.craftColor}` : "",
       craftLabel: isPhysical ? s.craftLabel : "",
       rowClass: classes.join(" "), physical: isPhysical,
+      favorite: !!i.getFlag("tott", "favorite"), canFavorite: TotTActorSheet.FAVORITE_TYPES.includes(i.type),
       cells: this.#cells(i),
       subtitle: this.#itemSubtitle(i)
     };
@@ -332,6 +344,7 @@ export class TotTActorSheet extends TotTSheetMixin(HandlebarsApplicationMixin(Ac
       ];
       case "armor": return [
         { value: C.armorCategories[s.category] ?? "" },
+        { value: s.slot === "set" || !s.slot ? "-" : (C.equipSlots[s.slot] ?? s.slot), cls: "slot" },
         { value: s.final?.ac ?? s.ac ?? 0, cls: "num" },
         { value: s.final?.dp ?? 0, cls: "num" },
         { value: s.final?.hpMax ? `${s.hpValue}/${s.final.hpMax}` : "—", cls: "num" }
@@ -345,6 +358,9 @@ export class TotTActorSheet extends TotTSheetMixin(HandlebarsApplicationMixin(Ac
     return [];
   }
 
+  /** Item types that are actions and can be starred as favorites. */
+  static FAVORITE_TYPES = ["weapon", "spell", "maneuver", "ability", "feature", "equipment"];
+
   /** Header labels for each list's extra columns. */
   static COLUMNS = {
     feature: ["TOTT.Column.Type", "TOTT.Column.Activation"],
@@ -352,7 +368,7 @@ export class TotTActorSheet extends TotTSheetMixin(HandlebarsApplicationMixin(Ac
     maneuver: ["TOTT.Column.Level", "TOTT.Column.School", "TOTT.Column.Stamina", "TOTT.Column.Activation"],
     spell: ["TOTT.Column.Level", "TOTT.Column.School", "TOTT.Column.Components", "TOTT.Column.Activation", "TOTT.Column.Range"],
     weapon: ["TOTT.Column.Damage", "TOTT.Column.Crit", "TOTT.Column.Hands", "TOTT.Column.HP"],
-    armor: ["TOTT.Column.Category", "TOTT.Column.AC", "TOTT.Column.DP", "TOTT.Column.HP"],
+    armor: ["TOTT.Column.Category", "TOTT.Column.Slot", "TOTT.Column.AC", "TOTT.Column.DP", "TOTT.Column.HP"],
     equipment: ["TOTT.Column.Type", "TOTT.Column.Qty", "TOTT.Column.Weight"],
     material: ["TOTT.Column.Category", "TOTT.Column.Qty", "TOTT.Column.Weight"]
   };
@@ -409,8 +425,8 @@ export class TotTActorSheet extends TotTSheetMixin(HandlebarsApplicationMixin(Ac
       return list.length ? this.#table("spell", label, list, { create: false, eldritch: k === "eldritch" }) : null;
     }).filter(Boolean);
     context.spellCount = spells.length;
-    context.usable = [...context.equippedWeapons, ...maneuvers, ...abilities.filter(a => a.system.classification !== "passive"),
-      ...features.filter(f => f.system.activationMode !== "passive"), ...spells.filter(s => s.system.spellType !== "eldritch" || s.system.prepared)];
+    // Favorite Actions: everything starred on the other tabs, in tab order.
+    context.usable = [...weapons, ...equipment, ...maneuvers, ...abilities, ...features, ...spells].filter(r => r.favorite);
   }
 
   #itemSubtitle(i) {
@@ -434,9 +450,17 @@ export class TotTActorSheet extends TotTSheetMixin(HandlebarsApplicationMixin(Ac
   }
 
   #prepareEffects() {
-    const cats = { temporary: [], passive: [], inactive: [] };
+    const C = CONFIG.TOTT;
+    const cats = { conditions: [], temporary: [], passive: [], inactive: [] };
     for (const e of this.actor.allApplicableEffects()) {
-      if (e.statuses?.size && [...e.statuses].some(s => CONFIG.TOTT.conditions[s]) && e.parent === this.actor && !e.changes?.length) continue;
+      const cond = [...(e.statuses ?? [])].find(s => C.conditions[s]);
+      if (cond && e.parent === this.actor && !e.changes?.length) {
+        // Conditions: their mechanics are applied by the system, listed here.
+        const stacks = C.conditions[cond].stacks ? this.actor.getConditionStacks(cond) : 0;
+        cats.conditions.push({ id: e.id, uuid: e.uuid, name: stacks ? `${e.name} (${stacks})` : e.name, img: e.img, disabled: e.disabled, condition: cond,
+          source: C.conditionAutomation(cond).join("; ") || L("TOTT.Condition.Narrative"), parentId: "" });
+        continue;
+      }
       const d = { id: e.id, uuid: e.uuid, name: e.name, img: e.img, disabled: e.disabled, suppressed: e.isSuppressed, source: e.parent === this.actor ? "" : e.parent?.name, parentId: e.parent === this.actor ? "" : e.parent?.id };
       if (e.disabled || e.isSuppressed) cats.inactive.push(d);
       else if (e.isTemporary) cats.temporary.push(d);
@@ -455,7 +479,15 @@ export class TotTActorSheet extends TotTSheetMixin(HandlebarsApplicationMixin(Ac
       tiers: r.tiers.map((t, i) => ({ value: t, owned: i < (sys.invest[k] || 0) }))
     }));
     context.classAdvance = context.classes.map(c => ({ ...c, cost: actor.advancementCost("classLevel", c.id), canLevel: c.system.levels < c.system.maxLevel }));
-    context.actionAdvance = C.actionPurchase.types.map(k => ({ key: k, label: C.actionTypes[k].label, purchased: sys.actions[k].purchased || 0, max: sys.actionMax?.[k] ?? 0, cost: C.actionPurchase.cost }));
+    context.actionAdvance = C.actionPurchase.types.map(k => {
+      const purchased = sys.actions[k].purchased || 0;
+      const limit = C.actionPurchase.limits?.[k];
+      return { key: k, label: C.actionTypes[k].label, purchased, max: sys.actionMax?.[k] ?? 0, cost: C.actionPurchase.cost, limit, atLimit: limit !== undefined && purchased >= limit };
+    });
+    // Feats: owned feats, marked with their XP cost when bought on the Advancement tab.
+    const boughtFeats = new Map((sys.history ?? []).filter(h => h.data?.kind === "feat" && !h.reversed && h.data.itemId).map(h => [h.data.itemId, h.cost]));
+    context.ownedFeats = actor.items.filter(i => i.type === "feature" && i.system.featureType === "feat").sort((a, b) => a.name.localeCompare(b.name))
+      .map(i => ({ ...this.#row(i), bought: boughtFeats.has(i.id), boughtCost: boughtFeats.get(i.id) ?? 0, xpCost: i.system.xpCost || 0 }));
     context.history = (sys.history ?? []).map((h, i) => ({ ...h, index: i })).reverse();
     context.mountsLinked = (await Promise.all((sys.mounts ?? []).map(u => fromUuid(u)))).filter(Boolean).map(a => ({ uuid: a.uuid, name: a.name, img: a.img, hp: a.system.resources?.hp }));
     context.propertiesLinked = (await Promise.all((sys.properties ?? []).map(u => fromUuid(u)))).filter(Boolean).map(a => ({ uuid: a.uuid, name: a.name, img: a.img, type: C.structureTypes[a.system.structureType] }));
@@ -464,23 +496,35 @@ export class TotTActorSheet extends TotTSheetMixin(HandlebarsApplicationMixin(Ac
     context.sexes = C.sexes;
     context.sexualities = C.sexualities;
     context.alignments = C.alignments;
+    context.faith = sys.details.faith ?? {};
     context.lifeStageLabel = sys.lifeStageLabel ?? "";
     context.lifeStageDead = sys.lifeStage === "dead";
     context.sexRulesOn = game.settings.get("tott", "sexModifiers");
 
-    /* Languages: native (race / background) are free; others cost 100 XP each to speak and to read/write. */
+    /* Languages: native (race / background) are known; each other half costs XP (see TotTActor#languageCost). */
     const native = new Set(sys.languageInfo?.native ?? []);
     const spoken = new Set(sys.languages?.spoken ?? []);
     const written = new Set(sys.languages?.written ?? []);
-    context.languages = Object.entries(C.languages).map(([k, l]) => ({
-      key: k, label: l.label, speakers: l.speakers, native: native.has(k),
-      spoken: native.has(k) || spoken.has(k), written: native.has(k) || written.has(k),
-      boughtSpoken: spoken.has(k), boughtWritten: written.has(k)
-    }));
+    const priceLabel = (p) => p.free ? L("TOTT.Language.Free") : `${p.cost} XP`;
+    context.languages = Object.entries(C.languages).map(([k, l]) => {
+      const ps = actor.languageCost(k, "spoken");
+      const pw = actor.languageCost(k, "written");
+      return {
+        key: k, label: l.label, speakers: l.speakers, native: native.has(k),
+        spoken: native.has(k) || spoken.has(k), written: native.has(k) || written.has(k),
+        boughtSpoken: spoken.has(k), boughtWritten: written.has(k),
+        priceSpoken: priceLabel(ps), priceWritten: priceLabel(pw), freeSpoken: ps.free, freeWritten: pw.free
+      };
+    });
     context.knownLanguages = context.languages.filter(l => l.spoken || l.written);
-    context.languageCost = C.languageCost;
     context.langFree = game.user.isGM && this.isEditMode;
     context.languageInfo = sys.languageInfo ?? { extraSpoken: 0, extraWritten: 0 };
+    const lp = actor.languageCost("", "spoken");
+    const rolled = (k) => sys.attributes[k]?.original ?? sys.attributes[k]?.base ?? 0;
+    context.languagePricing = game.i18n.format("TOTT.Language.Pricing", { base: lp.base, wis: rolled("wis"), int: rolled("int"), half: Math.max(0, lp.base - C.languageCost.otherHalf) });
+    context.freeLanguageSlots = {
+      spoken: actor.languageCost("", "spoken").slotsLeft, written: actor.languageCost("", "written").slotsLeft
+    };
 
     /* Fame and relationships (Chapter 15.9) */
     context.fame = Object.entries(C.fame).map(([k, f]) => ({ key: k, ...f, value: context.source.reputation?.[k] ?? 0 }));
@@ -531,6 +575,11 @@ export class TotTActorSheet extends TotTSheetMixin(HandlebarsApplicationMixin(Ac
     if (!this.actor.isOwner) return null;
     if (this.actor.uuid === item.parent?.uuid) return super._onDropItem?.(event, item) ?? null;
     const actor = this.actor;
+    // A deity dropped on Faith (Character tab) becomes the character's faith.
+    if (actor.type === "character" && event?.target?.closest?.('[data-drop="faith"]')) {
+      if (item.type !== "faction") return ui.notifications.warn(L("TOTT.Character.FaithOnlyDeity"));
+      return actor.update({ "system.details.faith": { uuid: item.uuid, name: item.name, img: item.img, domains: item.system.domains ?? "" } });
+    }
     // Factions dropped on a character become relationships (Roleplay tab).
     if (item.type === "faction" && actor.type === "character") return this.#addRelationship(item, "faction");
     const allowed = this.constructor.ALLOWED_ITEMS;
@@ -632,7 +681,7 @@ export class TotTActorSheet extends TotTSheetMixin(HandlebarsApplicationMixin(Ac
       case "under": return a.rollUnder(key, { event });
       case "skill": return a.rollSkill(key, { event });
       case "subskill": return a.rollSkill(key, { subSkill: sub, event });
-      case "hitDie": return a.rollHitDie(Number(key) || null);
+      case "hitDie": return a.spendHitDice(Number(key) || null);
       case "initiative": return a.rollInitiative({ createCombatants: true, rerollInitiative: true });
       case "success": return a.successDialog();
       case "influence": {
@@ -664,6 +713,15 @@ export class TotTActorSheet extends TotTSheetMixin(HandlebarsApplicationMixin(Ac
   static #onItemEdit(event, target) { return this.#item(target)?.sheet.render(true); }
   static #onItemChat(event, target) { return this.#item(target)?.toChat(); }
   static #onItemDamage(event, target) { return this.#item(target)?.rollDamage({ event, critical: target.dataset.critical === "true" }); }
+  static #onItemAttack(event, target) { return this.#item(target)?.rollAttack({ event }); }
+  static #onClearFaith() { return this.actor.update({ "system.details.faith": { uuid: "", name: "", img: "", domains: "" } }); }
+
+  /** Star an action so it shows in the Overview's Favorite Actions. */
+  static #onItemFavorite(event, target) {
+    const item = this.#item(target);
+    if (!item) return;
+    return item.setFlag("tott", "favorite", !item.getFlag("tott", "favorite"));
+  }
   static #onItemDelete(event, target) { return this.#deleteItem(this.#item(target)); }
   static #onItemPrepare(event, target) { return this.#item(target)?.togglePrepared(); }
 
@@ -751,20 +809,20 @@ export class TotTActorSheet extends TotTSheetMixin(HandlebarsApplicationMixin(Ac
       return actor.update({ [`system.languages.${mode}`]: [...list] });
     }
     const label = `${C.languages[key]?.label} (${L(mode === "written" ? "TOTT.Language.Written" : "TOTT.Language.Spoken")})`;
+    const price = actor.languageCost(key, mode);
     const ok = event.shiftKey || await DialogV2.confirm({
       window: { title: L("TOTT.Language.Buy") },
-      content: `<p><strong>${label}</strong></p><p>${game.i18n.format("TOTT.Advancement.Confirm", { cost: C.languageCost, available: actor.system.details.xp.available })}</p>`
+      content: `<p><strong>${label}</strong></p><p>${price.free ? game.i18n.format("TOTT.Language.FreeConfirm", { left: price.slotsLeft })
+        : game.i18n.format("TOTT.Advancement.Confirm", { cost: price.cost, available: actor.system.details.xp.available })}</p>`
     });
-    if (ok) return actor.purchaseAdvancement("language", key, { name: mode });
+    if (ok) return actor.purchaseAdvancement("language", key, { name: mode, free: price.free });
   }
 
   /** Open the compendium browser in purchase mode, preset to feats. */
   static async #onPurchaseFeat() {
-    const { default: CompendiumBrowser } = await import("../apps/compendium-browser.mjs");
-    return CompendiumBrowser.open({ actor: this.actor, mode: "purchase", preset: {
-      docType: "Item", itemType: "feature",
-      criteria: [{ path: "system.featureType", op: "eq", value: "feat" }, { path: "system.xpCost", op: "gt", value: "0" }]
-    } });
+    const { default: FeatShop } = await import("../apps/feat-shop.mjs");
+    const app = foundry.applications.instances.get(`tott-feat-shop-${this.actor.id}`) ?? new FeatShop({ actor: this.actor });
+    return app.render({ force: true });
   }
 
   static async #onOpenBrowser(event, target) {
@@ -812,9 +870,10 @@ export class TotTActorSheet extends TotTSheetMixin(HandlebarsApplicationMixin(Ac
 
   static async #onGenerateAttributes() {
     const gen = this.actor.system.generation;
-    if (!game.user.isGM && gen?.used && !gen?.unlocked) return ui.notifications.warn(L("TOTT.Generation.Once"));
-    const { default: AttributeGenerator } = await import("../apps/attribute-generator.mjs");
-    return new AttributeGenerator({ actor: this.actor }).render({ force: true });
+    if (!game.user.isGM && this.actor.system.details.finalized && !gen?.unlocked) return ui.notifications.warn(L("TOTT.Creator.Used"));
+    const { default: CharacterCreator } = await import("../apps/character-creator.mjs");
+    const app = foundry.applications.instances.get(`tott-creator-${this.actor.id}`) ?? new CharacterCreator({ actor: this.actor });
+    return app.render({ force: true });
   }
 
   /** Increment/decrement a numeric path. */

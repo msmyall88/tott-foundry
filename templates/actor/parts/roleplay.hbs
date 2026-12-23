@@ -11,23 +11,6 @@
       <prose-mirror name="system.details.personality" value="{{source.details.personality}}" toggled>{{{enriched.personality}}}</prose-mirror>
     </div>
 
-    <div class="panel languages wide">
-      <h3>{{localize "TOTT.Language.Title"}}</h3>
-      <p class="hint">{{localize "TOTT.Language.Hint"}} <span class="tag" data-tooltip="{{system.misc.languages.tooltip}}">{{localize "TOTT.Language.Extra"}}: {{languageInfo.extraSpoken}} / {{languageInfo.extraWritten}}</span></p>
-      <table class="language-table">
-        <thead><tr><th>{{localize "TOTT.Language.Language"}}</th><th>{{localize "TOTT.Language.Speakers"}}</th><th>{{localize "TOTT.Language.Spoken"}}</th><th>{{localize "TOTT.Language.Written"}}</th></tr></thead>
-        <tbody>
-          {{#each languages}}
-          <tr class="{{#if native}}native{{/if}} {{#unless (tottOr spoken written)}}unknown{{/unless}}">
-            <td data-tooltip="{{speakers}}">{{label}}{{#if native}} <i class="fa-solid fa-house-chimney" data-tooltip="TOTT.Language.Native"></i>{{/if}}</td>
-            <td class="speakers">{{speakers}}</td>
-            <td>{{#if spoken}}<i class="fa-solid fa-check"></i>{{#if @root.langFree}}{{#if boughtSpoken}} <a data-action="purchaseLanguage" data-key="{{key}}" data-mode="spoken" data-tooltip="TOTT.Language.Remove"><i class="fa-solid fa-xmark"></i></a>{{/if}}{{/if}}{{else if @root.editable}}<a class="buy" data-action="purchaseLanguage" data-key="{{key}}" data-mode="spoken" data-tooltip="{{@root.languageCost}} XP">{{#if @root.langFree}}+{{else}}{{@root.languageCost}} XP{{/if}}</a>{{/if}}</td>
-            <td>{{#if written}}<i class="fa-solid fa-check"></i>{{#if @root.langFree}}{{#if boughtWritten}} <a data-action="purchaseLanguage" data-key="{{key}}" data-mode="written" data-tooltip="TOTT.Language.Remove"><i class="fa-solid fa-xmark"></i></a>{{/if}}{{/if}}{{else if @root.editable}}<a class="buy" data-action="purchaseLanguage" data-key="{{key}}" data-mode="written" data-tooltip="{{@root.languageCost}} XP">{{#if @root.langFree}}+{{else}}{{@root.languageCost}} XP{{/if}}</a>{{/if}}</td>
-          </tr>
-          {{/each}}
-        </tbody>
-      </table>
-    </div>
 
     <div class="panel fame">
       <h3>{{localize "TOTT.Reputation.Title"}}</h3>
@@ -40,9 +23,9 @@
     <div class="panel needs">
       <h3>{{localize "TOTT.Needs.Title"}}</h3>
       <table>
-        <tr><td data-tooltip="{{system.misc.hunger.tooltip}}">{{localize "TOTT.Needs.Food"}}</td><td><input type="number" name="system.needs.food.value" value="{{source.needs.food.value}}"> / <input type="number" name="system.needs.food.max" value="{{source.needs.food.max}}"></td><td>{{localize "TOTT.Needs.DaysWithout"}} <input type="number" name="system.needs.daysWithoutFood" value="{{source.needs.daysWithoutFood}}"></td></tr>
-        <tr><td data-tooltip="{{system.misc.thirst.tooltip}}">{{localize "TOTT.Needs.Water"}}</td><td><input type="number" name="system.needs.water.value" value="{{source.needs.water.value}}"> / <input type="number" name="system.needs.water.max" value="{{source.needs.water.max}}"></td><td>{{localize "TOTT.Needs.DaysWithout"}} <input type="number" name="system.needs.daysWithoutWater" value="{{source.needs.daysWithoutWater}}"></td></tr>
-        <tr><td>{{localize "TOTT.Needs.Sleep"}}</td><td><input type="number" name="system.needs.sleep.value" value="{{source.needs.sleep.value}}"> / <input type="number" name="system.needs.sleep.max" value="{{source.needs.sleep.max}}"></td><td>{{localize "TOTT.Needs.DaysWithout"}} <input type="number" name="system.needs.daysWithoutSleep" value="{{source.needs.daysWithoutSleep}}"></td></tr>
+        <tr><td data-tooltip="{{system.misc.hunger.tooltip}}">{{localize "TOTT.Needs.Food"}}</td><td><input type="number" name="system.needs.food.value" value="{{source.needs.food.value}}"> / <span class="need-max" data-tooltip="{{system.misc.hunger.tooltip}}">{{system.needs.food.max}}</span></td><td>{{localize "TOTT.Needs.DaysWithout"}} <input type="number" name="system.needs.daysWithoutFood" value="{{source.needs.daysWithoutFood}}"></td></tr>
+        <tr><td data-tooltip="{{system.misc.thirst.tooltip}}">{{localize "TOTT.Needs.Water"}}</td><td><input type="number" name="system.needs.water.value" value="{{source.needs.water.value}}"> / <span class="need-max" data-tooltip="{{system.misc.thirst.tooltip}}">{{system.needs.water.max}}</span></td><td>{{localize "TOTT.Needs.DaysWithout"}} <input type="number" name="system.needs.daysWithoutWater" value="{{source.needs.daysWithoutWater}}"></td></tr>
+        <tr><td data-tooltip="{{system.misc.sleep.tooltip}}">{{localize "TOTT.Needs.Sleep"}}</td><td><input type="number" name="system.needs.sleep.value" value="{{source.needs.sleep.value}}" step="0.25" min="0"> / <span class="need-max" data-tooltip="{{system.misc.sleep.tooltip}}">{{system.needs.sleep.max}} h</span></td><td>{{localize "TOTT.Needs.DaysWithout"}} <input type="number" name="system.needs.daysWithoutSleep" value="{{source.needs.daysWithoutSleep}}"></td></tr>
       </table>
     </div>
 

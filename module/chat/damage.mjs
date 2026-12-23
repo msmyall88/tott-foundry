@@ -43,6 +43,16 @@ export function calculateDamage(actor, parts, opts = {}) {
   const result = { hp: 0, fatigue: 0, exhaustion: 0, healing: 0, temp: 0, lines: [] };
   let anyHpDamage = false;
   let immuneAll = true;
+  // Damage from a spell: its school and domain add their magic resistance step and Damage Protection.
+  const magic = { dr: 0, dp: 0, notes: [] };
+  for (const [kind, key] of [["school", opts.school], ["domain", opts.domain]]) {
+    const k = String(key ?? "").trim().toLowerCase();
+    const e = k ? def.magicFinal?.[kind]?.[k] : null;
+    if (!e) continue;
+    magic.dr += e.dr || 0;
+    magic.dp += e.dp || 0;
+    magic.notes.push(`${kind === "school" ? (C.spellSchools[k]?.label ?? k) : (C.spellDomains?.[k] ?? k)}: ${[e.dr ? C.drStates[String(e.dr)] : null, e.dp ? `DP ${e.dp}` : null].filter(Boolean).join(", ")}`);
+  }
 
   for (const part of parts) {
     const type = part.type || "untyped";
@@ -57,14 +67,14 @@ export function calculateDamage(actor, parts, opts = {}) {
     let amount = part.total;
     if (!opts.raw) {
       // Damage Protection: each individual die ≤ DP contributes 0.
-      const dp = Number(def.dpFinal?.[type] ?? def.dp?.value ?? 0);
+      const dp = Number(def.dpFinal?.[type] ?? def.dp?.value ?? 0) + magic.dp;
       if (dp > 0) {
         const reduction = (part.dice ?? []).reduce((t, d) => t + ((d.active && d.result <= dp) ? d.counted : 0), 0);
         line.dp = reduction;
         amount = Math.max(0, amount - reduction);
       }
       // Damage Resistance thresholds.
-      let dr = Number(def.drFinal?.[type] ?? 0);
+      let dr = Math.clamp(Number(def.drFinal?.[type] ?? 0) + magic.dr, -2, 2);
       if (opts.penetration && dr > 0) dr = dr / 2;
       line.dr = dr;
       line.drState = C.drStates[String(Math.trunc(Math.max(-2, Math.min(2, dr))))] ?? "Normal";
@@ -85,6 +95,7 @@ export function calculateDamage(actor, parts, opts = {}) {
   // Condition effects (Chapter 21.1).
   const CM = C.conditionMechanics;
   const notes = result.notes = [];
+  if (!opts.raw && magic.notes.length) notes.push(...magic.notes);
   if (result.healing && CM.halfHealing.some(c => statuses.has(c))) {
     result.healing = Math.floor(result.healing / 2);
     notes.push(`${CM.halfHealing.filter(c => statuses.has(c)).map(c => C.conditions[c].name).join(", ")}: half healing`);

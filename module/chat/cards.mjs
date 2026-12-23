@@ -229,6 +229,8 @@ async function applyFromCard(message, mode, to) {
     raw: mode === "raw",
     penetration: !!dmg.penetration,
     nonLethal: !!dmg.nonLethal,
+    school: dmg.school ?? "",
+    domain: dmg.domain ?? "",
     hit: true
   };
   if (mode === "heal") dmg.parts = dmg.parts.map(p => ({ ...p, type: "healing" }));

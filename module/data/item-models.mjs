@@ -212,6 +212,8 @@ export class RaceData extends ItemData {
       attributes: obj(attrs),
       compounds: obj(comps),
       lifespan: num(80),
+      /** Comfortable temperature range in °F; empty uses the 59–89°F default. */
+      temperature: obj({ min: nullNum(), max: nullNum() }),
       stages: obj(stages),
       size: str("medium"),
       heightWeight: str(""),

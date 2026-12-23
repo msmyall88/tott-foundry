@@ -21,7 +21,7 @@ import { TotTCharacterSheet, TotTNPCSheet, TotTMountSheet } from "./module/sheet
 import TotTStructureSheet from "./module/sheets/structure-sheet.mjs";
 import TotTItemSheet from "./module/sheets/item-sheet.mjs";
 import RollDialog from "./module/apps/roll-dialog.mjs";
-import AttributeGenerator from "./module/apps/attribute-generator.mjs";
+import CharacterCreator from "./module/apps/character-creator.mjs";
 import CompendiumBrowser from "./module/apps/compendium-browser.mjs";
 import { onRenderEffectConfig } from "./module/helpers/effect-keys.mjs";
 import { CONDITION_TEXT } from "./module/data/condition-text.mjs";
@@ -36,7 +36,7 @@ Hooks.once("init", () => {
 
   game.tott = {
     config: TOTT,
-    TotTRoll, TotTDie, RollDialog, AttributeGenerator, CompendiumBrowser,
+    TotTRoll, TotTDie, RollDialog, CharacterCreator, CompendiumBrowser,
     openBrowser: (options) => CompendiumBrowser.open(options),
     compileFormula, performRoll, quickRoll, postRollCard, postInfoCard,
     rollItemMacro
@@ -82,7 +82,8 @@ Hooks.once("init", () => {
 
   // Conditions: Foundry's default status effects are replaced entirely by the ToTT condition catalogue (Chapter 21.1).
   CONFIG.statusEffects = Object.entries(TOTT.conditions).map(([id, c]) => ({
-    id, name: c.name, img: c.img, description: `<p><strong>${c.desc ?? ""}</strong></p>${CONDITION_TEXT[id]?.html ?? ""}`
+    id, name: c.name, img: c.img,
+    description: `<p><strong>${c.desc ?? ""}</strong></p>${TOTT.conditionAutomation(id).length ? `<p><em>Automated: ${TOTT.conditionAutomation(id).join("; ")}.</em></p>` : ""}${CONDITION_TEXT[id]?.html ?? ""}`
   }));
   CONFIG.specialStatusEffects.DEFEATED = "dead";
   CONFIG.specialStatusEffects.BLIND = "blinded";
@@ -184,7 +185,7 @@ function preloadTemplates() {
     "actor/parts/roleplay", "actor/parts/advancement", "actor/parts/effects", "actor/parts/npc", "actor/parts/mount", "actor/structure",
     "item/header", "item/description", "item/details", "item/modifiers", "item/effects",
     "item/parts/physical", "item/parts/damage", "item/parts/activation", "item/parts/resolution",
-    "item/crafting", "item/parts/extra-actions", "item/parts/subskills", "item/parts/skill-choices", "apps/roll-dialog", "apps/attribute-generator", "apps/compendium-browser", "chat/roll-card", "actor/parts/erp", "parts/edit-toggle"
+    "item/crafting", "item/parts/extra-actions", "item/parts/subskills", "item/parts/skill-choices", "apps/roll-dialog", "apps/character-creator", "apps/feat-shop", "apps/compendium-browser", "chat/roll-card", "actor/parts/erp", "parts/edit-toggle"
   ];
   return foundry.applications.handlebars.loadTemplates(parts.map(p => `${base}/${p}.hbs`));
 }

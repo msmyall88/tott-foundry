@@ -18,7 +18,7 @@ export function registerSettings() {
   reg("enforceCosts", { name: "Enforce Resource Costs", hint: "Prevent activation of powers when the actor lacks the required resource or actions (GM may always override).", type: Boolean, default: true });
   reg("confirmDamage", { name: "Damage Confirmation Popup", hint: "Show the recipient-specific calculation before applying damage.", type: String, default: "never", choices: { never: "Never", significant: "When it would cause Dying or Death", always: "Always" } });
   reg("hideAC", { name: "Hide Armor Class Results", hint: "Players see only Hit / Glancing Blow / Miss — never the target's AC.", type: Boolean, default: true });
-  reg("skipDialogDefault", { name: "Skip Roll Dialog by Default", hint: "When enabled, a normal click quick-rolls and Shift+Click opens the roll configuration window.", type: Boolean, default: false, scope: "client" });
+  reg("skipDialogDefault", { name: "Quick Rolls (Shift+Click for the Roll Window)", hint: "On (default): a click rolls straight away and Shift+Click opens the roll window to add bonus dice, bonuses, advantage or disadvantage. Off: a click opens the roll window and Shift+Click rolls straight away. Ctrl+Click always opens the advanced window.", type: Boolean, default: true, scope: "client" });
   reg("classLevelCost", {
     name: "Class Level Cost Rule",
     hint: "The Players Guide gives two readings. Character Level: next level costs (Character Level + 1) × 100 XP. Flat: 100 XP per level.",

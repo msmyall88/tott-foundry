@@ -44,8 +44,19 @@ export function collectModifiers(actor, targets = [], source = null) {
   if (targets.some(t => t.startsWith("attack")) && C.conditionMechanics.attackDisadvantage.some(s => statuses.has(s))) {
     out.push({ label: game.i18n.localize("TOTT.Roll.ConditionDisadvantage"), type: "advantage", value: "-1", optional: false, enabled: true });
   }
-  if (actor.system.weights?.equipTier > 0 && (targets.includes("attack") || targets.includes("skill") || targets.includes("check"))) {
+  // Over Equip Weight: attacks, and checks that use Strength, Dexterity or Constitution ("physical"), roll at disadvantage.
+  if (actor.system.weights?.equipTier > 0 && (targets.includes("attack") || targets.includes("physical"))) {
     out.push({ label: game.i18n.localize("TOTT.Roll.EquipWeight"), type: "advantage", value: String(-actor.system.weights.equipTier), optional: false, enabled: true });
+  }
+  const CM = C.conditionMechanics;
+  for (const [cond, keys] of Object.entries(CM.checkDisadvantage ?? {})) {
+    if (statuses.has(cond) && keys.some(k => tset.has(`save.${k}`) || tset.has(`check.${k}`))) out.push({ label: C.conditions[cond]?.name ?? cond, type: "advantage", value: "-1", optional: false, enabled: true });
+  }
+  if (targets.includes("save")) for (const [cond, why] of Object.entries(CM.optionalSaveDisadvantage ?? {})) {
+    if (statuses.has(cond)) out.push({ label: `${C.conditions[cond]?.name ?? cond}: ${why}`, type: "advantage", value: "-1", optional: true, enabled: false });
+  }
+  if (targets.includes("skill.sensory")) for (const [cond, n] of Object.entries(CM.sensoryDisadvantage ?? {})) {
+    if (statuses.has(cond)) out.push({ label: C.conditions[cond]?.name ?? cond, type: "advantage", value: String(-n), optional: false, enabled: true });
   }
   return out;
 }

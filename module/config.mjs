@@ -182,10 +182,10 @@ TOTT.drStates = { "2": "Immunity", "1": "Resistance", "0": "Normal", "-1": "Weak
 TOTT.drMultipliers = { "2": 0, "1": 0.5, "0": 1, "-1": 2, "-2": 3 };
 
 TOTT.sizes = {
-  micro: { label: "Micro", score: 0.05 }, mini: { label: "Mini", score: 0.35 }, tiny: { label: "Tiny", score: 3.15 }, puny: { label: "Puny", score: 4.55 },
-  small: { label: "Small", score: 5.95 }, short: { label: "Short", score: 8.75 }, medium: { label: "Medium", score: 11.5 }, tall: { label: "Tall", score: 14.35 },
-  large: { label: "Large", score: 19.95 }, giant: { label: "Giant", score: 28.35 }, huge: { label: "Huge", score: 39.55 }, gigantic: { label: "Gigantic", score: 53.55 },
-  massive: { label: "Massive", score: 70.35 }, colossal: { label: "Colossal", score: 89.95 }, titanic: { label: "Titanic", score: 112.35 }, beyond: { label: "Beyond Measure", score: 137.55 }
+  micro: { label: "Micro", score: 0.05, maxHeight: 6 }, mini: { label: "Mini", score: 0.35, maxHeight: 12 }, tiny: { label: "Tiny", score: 3.15, maxHeight: 24 }, puny: { label: "Puny", score: 4.55, maxHeight: 36 },
+  small: { label: "Small", score: 5.95, maxHeight: 48 }, short: { label: "Short", score: 8.75, maxHeight: 60 }, medium: { label: "Medium", score: 11.5, maxHeight: 72 }, tall: { label: "Tall", score: 14.35, maxHeight: 84 },
+  large: { label: "Large", score: 19.95, maxHeight: 120 }, giant: { label: "Giant", score: 28.35, maxHeight: 180 }, huge: { label: "Huge", score: 39.55, maxHeight: 300 }, gigantic: { label: "Gigantic", score: 53.55, maxHeight: 480 },
+  massive: { label: "Massive", score: 70.35, maxHeight: 720 }, colossal: { label: "Colossal", score: 89.95, maxHeight: 1200 }, titanic: { label: "Titanic", score: 112.35, maxHeight: 2400 }, beyond: { label: "Beyond Measure", score: 137.55, maxHeight: Infinity }
 };
 TOTT.tokenSizes = { micro: 0.25, mini: 0.25, tiny: 0.5, puny: 0.5, small: 1, short: 1, medium: 1, tall: 1, large: 2, giant: 3, huge: 4, gigantic: 5, massive: 6, colossal: 8, titanic: 10, beyond: 12 };
 
@@ -292,7 +292,12 @@ TOTT.statTargets = {
   lifespan: "Maximum Lifespan", gac: "General AC", fac: "Flat AC", dac: "Dodge AC", mac: "Magic AC", cp: "Critical Protection", dp: "Damage Protection",
   "move.all": "All Movement Speeds", equipMax: "Equip Weight", carryMax: "Carry Weight", liftMax: "Lift Weight", dragMax: "Drag Weight", pushMax: "Push Weight",
   hunger: "Hunger Rating", thirst: "Thirst Rating", breath: "Breath (Rounds)", critSuccess: "Critical Success Range", critFailure: "Fumble Range",
-  languagesSpoken: "Extra Spoken Languages", languagesWritten: "Extra Written Languages", initiative: "Initiative Score"
+  languagesSpoken: "Extra Spoken Languages", languagesWritten: "Extra Written Languages", initiative: "Initiative Score",
+  grip: "Grip / Deadhang (Rounds)", grappleHeight: "Grapple Height (inches)", sizeSteps: "Size Categories (+1 larger / -1 smaller)",
+  "fertility.same": "Fertility, Same Folk (%)", "fertility.other": "Fertility, Other Folk (%)", "fertility.creature": "Fertility, Other Creature (%)",
+  sleepUninterrupted: "Uninterrupted Sleep Needed (minutes)", sleepTotal: "Total Sleep Needed (minutes)", poisonTolerance: "Poison Tolerance (Stacks)",
+  visionArc: "Vision Radius (degrees)", tempMin: "Minimum Comfortable Temperature (°F)", tempMax: "Maximum Comfortable Temperature (°F)", pagesPerMin: "Pages Read per Minute",
+  shortRestHitDice: "Hit-Dice Spent per Short Rest"
 };
 for (const [k, v] of Object.entries(TOTT.primaryAttributes)) TOTT.statTargets[`attr.${k}`] = `${v.label} Score`;
 for (const [k, v] of Object.entries(TOTT.compoundAttributes)) TOTT.statTargets[`comp.${k}`] = `${v.label} Score`;
@@ -307,16 +312,32 @@ for (const [k, v] of Object.entries(TOTT.statTargets)) TOTT.modifierTargets[`sta
  * formula = null means the rules give no formula yet (shown as TBD).
  */
 TOTT.miscStats = {
-  breath: { label: "Breath Held", units: "rounds", formula: "6 + CON Modifier + positive END Modifier", source: "Chapter 21 (Suffocation)" },
+  breath: { label: "Breath Held", units: "rnds", formula: "6 + CON Modifier + positive END Modifier", source: "Chapter 21 (Suffocation)" },
   hunger: { label: "Hunger Rating", units: "", formula: "6 + CON Modifier", source: "Chapter 15.6" },
-  thirst: { label: "Thirst Rating", units: "", formula: "3 + CON Modifier", source: "Chapter 15.6" },
+  thirst: { label: "Thirst Rating", units: "", formula: "3 + CON Modifier (minimum 1)", source: "Chapter 15.6" },
+  sleep: { label: "Sleep Rating", units: "", formula: "Uninterrupted: 6 hours − END Score × 3 minutes · Total: 8 hours − END Score × 4 minutes", source: "Chapter 15.6 (Sleep)" },
   safeFall: { label: "Safe Fall", units: "ft", formula: "2 × Height", source: "Chapter 21.2" },
   hustle: { label: "Hustle", units: "ft", formula: "DEX Score rounded down to 5 ft", source: "Chapter 15.1" },
-  vision: { label: "Clear Vision", units: "ft", formula: "Vision Rating × PER Score", source: "Chapter 15.3" },
-  languages: { label: "Extra Languages", units: "", formula: "Speak: INT Mod − 1 · Read/Write: WIS Mod − 1 (min 0)", source: "Chapter 15.11" },
-  push: { label: "Max Push", units: "lb", formula: null, source: "No formula in the rules yet" },
-  drag: { label: "Max Drag", units: "lb", formula: null, source: "No formula in the rules yet" },
-  lift: { label: "Max Lift", units: "lb", formula: null, source: "No formula in the rules yet" }
+  vision: { label: "Vision Range", units: "ft", formula: "Vision Rating × PER Score", source: "Chapter 15.3" },
+  visionArc: { label: "Vision Radius", units: "°", formula: "180° + PER Score (maximum 360°)", source: "Chapter 15.3" },
+  grip: { label: "Grip / Deadhang", units: "rnds", formula: "(STR Score + END Score × 1.5) ÷ 6", source: "Chapter 21" },
+  grapple: { label: "Grapple Size", units: "", formula: "Height × (1 + 10% per STR point above or below 10) + STR Score in inches; grapple creatures up to that size", source: "Chapter 21 (Grappling)" },
+  poison: { label: "Poison Tolerance", units: "stacks", formula: "Largest Poison Stack whose total damage (1 + 2 + … + stacks) you can take from full health without falling below 0 HP", source: "Chapter 21.1 (Poisoned)" },
+  temperature: { label: "Temp Range", units: "°F", formula: "Racial range (59°F to 89°F when the race gives none); END Modifier lowers the minimum and raises the maximum", source: "Chapter 15.6 (Environment)" },
+  pages: { label: "Pages / Min", units: "", formula: "(PER Score + WIS Modifier + INT Modifier) × 0.1", source: "Chapter 21" },
+  fertility: { label: "Fertility", units: "", formula: "Same Folk: CON Score + MET Modifier · Other Folk: half, rounded up · Other Creature: CON Modifier + MET Modifier (minimum 1)", source: "Chapter 21.3" },
+  languages: { label: "Extra Languages", units: "", formula: "Speak: INT Mod − 1 · Read/Write: WIS Mod − 1 (min 0)", source: "Chapter 15.11" }
+};
+
+/**
+ * Push, drag and lift weights (Chapter 14). The rules name these weights but give no formula:
+ * drag uses the 1½ × Carry Weight hauling limit from Chapter 15, push and lift are placeholders
+ * the GM can change here or with "stat.pushMax" / "stat.liftMax" modifiers.
+ */
+TOTT.heavyLoads = {
+  push: { label: "Push", target: "pushMax", carryMult: 2, note: "Placeholder: 2 × Carry Weight" },
+  drag: { label: "Drag", target: "dragMax", carryMult: 1.5, note: "1½ × Carry Weight (dragging at half speed, Chapter 15)" },
+  lift: { label: "Lift", target: "liftMax", carryMult: 1.25, note: "Placeholder: 1¼ × Carry Weight" }
 };
 
 
@@ -331,7 +352,7 @@ const COND_ORDER = ["dead", "dying", "stable", "unconscious", "anchored", "aslee
   "offBalance", "overheated", "panicked", "paralyzed", "petrified", "pinned", "poisoned", "possessed", "pregnant1", "pregnant2", "pregnant3", "prone",
   "raging", "restrained", "seizure", "shaken", "sickened", "slowed", "staggered", "stance", "starving", "stunned", "suffocation", "terrified",
   "vitrified", "webbed", "wounded", "zombified"];
-const STACKING = new Set(["bleeding", "burned", "electrified", "hindered", "irradiated", "poisoned"]);
+const STACKING = new Set(["bleeding", "burned", "electrified", "frostbite", "hindered", "irradiated", "poisoned"]);
 TOTT.conditions = {};
 for (const id of COND_ORDER) {
   const t = CONDITION_TEXT[id];
@@ -363,7 +384,68 @@ TOTT.conditionMechanics = {
   actionFailChance: { nauseous: 50 },
   sensoryDisadvantage: { asleep: 3, blinded: 1 },
   dr: { lignified: { fire: -1 }, petrified: { force: -1 }, vitrified: { force: -1, sonic: -1 }, pregnant2: { fatigue: -1, exhaustion: -1 }, pregnant3: { fatigue: -2, exhaustion: -2 } },
-  extraFatigue: { pregnant1: 1 }
+  extraFatigue: { pregnant1: 1 },
+  /** No Perception Modifier in Armor Class. */
+  noPerAC: ["blinded"],
+  /** Cannot Hustle (or Sprint). */
+  noHustle: ["hypothermic"],
+  /** Disadvantage on these Compound Attributes' saving throws and checks. */
+  checkDisadvantage: { pregnant3: ["agi", "ini", "end"] },
+  /** Optional disadvantage on saving throws (ticked in the roll window when it applies). */
+  optionalSaveDisadvantage: { terrified: "against the source of terror" },
+  /** Start-of-turn damage: { condition: { formula, type } }. */
+  turnStart: { seizure: { formula: "1d6", type: "fatigue" } },
+  /** At the end of a Long Rest the creature loses this much Maximum HP per stack. */
+  longRestPermanentHP: ["irradiated"],
+  /** Applied together: a Seizure also knocks the creature Prone. */
+  alsoApplies: { seizure: ["prone"], lignified: [], petrified: [] }
+};
+
+/**
+ * Plain-language list of what the system automates for each condition, built from conditionMechanics
+ * (shown in condition tooltips and in the Effects tab).
+ */
+TOTT.conditionAutomation = function(id) {
+  const M = TOTT.conditionMechanics;
+  const A = (k) => TOTT.compoundAttributes[k]?.label ?? k;
+  const out = [];
+  const has = (list) => Array.isArray(list) ? list.includes(id) : !!list?.[id];
+  if (has(M.noMove)) out.push("Movement 0");
+  if (has(M.halfMove)) out.push("Movement halved");
+  if (has(M.fixedMove)) out.push(`Movement at most ${M.fixedMove[id]} ft`);
+  if (has(M.moveReduction)) out.push(`Movement −${M.moveReduction[id]} ft${TOTT.conditions[id]?.stacks ? " per stack" : ""}`);
+  if (has(M.noActions)) out.push("No actions or reactions");
+  if (has(M.halfActions)) out.push("Actions halved");
+  if (has(M.onlyMove)) out.push("Move actions only");
+  if (has(M.noAttackBonusReaction)) out.push("No attack, bonus or reaction actions");
+  if (has(M.noReactions)) out.push("No reactions");
+  if (has(M.noFree)) out.push("No free actions");
+  if (has(M.attackDisadvantage)) out.push("Disadvantage on attack rolls");
+  if (has(M.attackedWithAdvantage)) out.push("Attacks against it have advantage");
+  if (has(M.damageTakenAdvantage)) out.push(M.damageTakenAdvantage[id] > 0 ? "Damage against it rolls with advantage" : "Damage against it rolls with disadvantage");
+  if (has(M.flatAC)) out.push("Attacks target its Flat AC");
+  if (has(M.noPerAC)) out.push("No Perception Modifier in AC");
+  if (has(M.autoFailSave)) out.push(`Automatically fails ${M.autoFailSave[id].map(A).join(", ")} saves`);
+  if (has(M.checkDisadvantage)) out.push(`Disadvantage on ${M.checkDisadvantage[id].map(A).join(", ")} saves and checks`);
+  if (has(M.optionalSaveDisadvantage)) out.push(`Optional disadvantage on saves ${M.optionalSaveDisadvantage[id]} (roll window)`);
+  if (has(M.halfHealing)) out.push("Half healing");
+  if (has(M.halfInitiative)) out.push("Initiative halved");
+  if (has(M.noShortRest)) out.push("No Short Rest recovery, half Long Rest recovery");
+  if (has(M.verbalFail)) out.push("Cannot cast verbal spells");
+  if (has(M.actionFailChance)) out.push(`${M.actionFailChance[id]}% chance an action fails`);
+  if (has(M.sensoryDisadvantage)) out.push(`Disadvantage on Sensory checks${M.sensoryDisadvantage[id] > 1 ? ` (×${M.sensoryDisadvantage[id]})` : ""}`);
+  if (has(M.noHustle)) out.push("Cannot Hustle or Sprint");
+  if (has(M.dr)) out.push(Object.entries(M.dr[id]).map(([t, v]) => `${TOTT.damageTypes[t]?.label ?? t} ${TOTT.drStates[String(v)] ?? v}`).join(", "));
+  if (has(M.extraFatigue)) out.push(`+${M.extraFatigue[id]} Fatigue and Exhaustion damage taken`);
+  if (has(M.turnStart)) out.push(`${M.turnStart[id].formula} ${TOTT.damageTypes[M.turnStart[id].type]?.label ?? M.turnStart[id].type} damage at the start of each turn`);
+  if (has(M.longRestPermanentHP)) out.push("Healing removes stacks first; each Long Rest costs Maximum HP equal to the stacks");
+  if (has(M.alsoApplies) && M.alsoApplies[id].length) out.push(`Also ${M.alsoApplies[id].map(c => TOTT.conditions[c]?.name ?? c).join(", ")}`);
+  if (id === "bleeding") out.push("Loses HP equal to the stacks each action");
+  if (id === "burned") out.push("Damage taken increased by the stacks");
+  if (id === "overheated") out.push("1 Fatigue damage per action");
+  if (id === "encumbered") out.push("Movement halved");
+  if (id === "dead" || id === "dying" || id === "unconscious" || id === "stable") out.push("Set from Hit-Points automatically");
+  return out;
 };
 
 /** Languages (Chapter 15.11) with their associated speakers. */
@@ -382,12 +464,31 @@ TOTT.languages = {
   zodeseus: { label: "Zodeseus", speakers: "Demon Language" }, zurd: { label: "Zurd", speakers: "Bug Folk" }
 };
 /** XP to learn to speak, or to read & write, one language (group rule: 200 XP for both). */
-TOTT.languageCost = 100;
+/** Language costs (group rule): 500 XP to speak or to read/write a language; knowing the other half makes it 200 cheaper;
+ *  every point of rolled (base) Wisdom and Intelligence lowers the base by 5. Extra languages from INT / WIS are free. */
+TOTT.languageCost = { base: 500, otherHalf: 200, perPoint: 5 };
 
 /** Folk types (Chapter 7.2) and creature types. Folk first, then creature types, each alphabetical. */
 TOTT.folkTypes = { bug: "Bug Folk", critter: "Critter Folk", elf: "Elf Folk", fae: "Fae Folk", giant: "Giant Folk", goblin: "Goblin Folk", green: "Green Folk", holy: "Holy Folk", human: "Human Folk", ivory: "Ivory Folk", made: "Made Folk", monster: "Monster Folk", paw: "Paw Folk", scale: "Scale Folk", sea: "Sea Folk", sky: "Sky Folk", slick: "Slick Folk", strange: "Strange Folk", undead: "Undead Folk", unholy: "Unholy Folk" };
 /** The books give no creature-type list; this is an editable default list. */
 TOTT.creatureTypes = { aberration: "Aberration", animal: "Animal", beast: "Beast", celestial: "Celestial", construct: "Construct", dragon: "Dragon", elemental: "Elemental", fey: "Fey", fiend: "Fiend", giantType: "Giant", humanoid: "Humanoid", monstrosity: "Monstrosity", ooze: "Ooze", plant: "Plant", spirit: "Spirit", undeadType: "Undead", vermin: "Vermin" };
+
+/** Divine Domains (from the deities of the Players Guide); used for magic resistances. */
+TOTT.spellDomains = {
+  abundance: "Abundance", adventure: "Adventure", ancient: "Ancient", animal: "Animal", autumn: "Autumn", balance: "Balance", beauty: "Beauty", blood: "Blood",
+  body: "Body", celebration: "Celebration", chance: "Chance", chaos: "Chaos", clay: "Clay", cold: "Cold", community: "Community", compassion: "Compassion",
+  creation: "Creation", darkness: "Darkness", death: "Death", earth: "Earth", electricity: "Electricity", eternity: "Eternity", exile: "Exile", faith: "Faith",
+  fall: "Fall", family: "Family", famine: "Famine", fate: "Fate", fertility: "Fertility", fire: "Fire", flesh: "Flesh", generosity: "Generosity", growth:
+  "Growth", healing: "Healing", health: "Health", hearth: "Hearth", heat: "Heat", humility: "Humility", ice: "Ice", immortality: "Immortality", indifference:
+  "Indifference", indulgence: "Indulgence", innocence: "Innocence", kindness: "Kindness", labor: "Labor", leadership: "Leadership", leisure: "Leisure", life:
+  "Life", light: "Light", lineage: "Lineage", love: "Love", loyalty: "Loyalty", magic: "Magic", magnetism: "Magnetism", memory: "Memory", metal: "Metal", miracle:
+  "Miracle", mortality: "Mortality", mourning: "Mourning", nature: "Nature", obscurity: "Obscurity", oceans: "Oceans", order: "Order", paranoia: "Paranoia",
+  peace: "Peace", plant: "Plant", poison: "Poison", pride: "Pride", prosperity: "Prosperity", protection: "Protection", purity: "Purity", rebirth: "Rebirth",
+  resilience: "Resilience", reunion: "Reunion", safety: "Safety", serenity: "Serenity", sickness: "Sickness", sky: "Sky", spirits: "Spirits", spring: "Spring",
+  stealth: "Stealth", strength: "Strength", summer: "Summer", survival: "Survival", temptation: "Temptation", time: "Time", trade: "Trade", travel: "Travel",
+  treasure: "Treasure", truth: "Truth", venom: "Venom", wanderer: "Wanderer", war: "War", water: "Water", weather: "Weather", wind: "Wind", winter: "Winter",
+  wisdom: "Wisdom", youth: "Youth"
+};
 
 /** Spell schools and their subschools (Chapter 17.1). */
 TOTT.spellSchools = {
@@ -404,6 +505,16 @@ TOTT.spellSchools = {
   restoration: { label: "Restoration", subschools: { healing: "Healing", mending: "Mending", purification: "Purification" } },
   transmutation: { label: "Transmutation", subschools: { fluctuation: "Fluctuation", metamorphosis: "Metamorphosis", transmogrification: "Transmogrification" } }
 };
+
+/** Magic resistance stat targets: "stat.drSchool.evocation" (+1 resist / −1 weakness), "stat.dpSchool.evocation" (Damage Protection), same for domains. */
+for (const [kind, list] of [["School", Object.fromEntries(Object.entries(TOTT.spellSchools).map(([k, v]) => [k, v.label]))], ["Domain", TOTT.spellDomains]]) {
+  for (const [k, label] of Object.entries(list)) {
+    TOTT.statTargets[`dr${kind}.${k}`] = `${label} ${kind} Resistance Step (+1 resist / -1 weakness)`;
+    TOTT.statTargets[`dp${kind}.${k}`] = `${label} ${kind} Damage Protection`;
+    TOTT.modifierTargets[`stat.dr${kind}.${k}`] = `Stat: ${TOTT.statTargets[`dr${kind}.${k}`]}`;
+    TOTT.modifierTargets[`stat.dp${kind}.${k}`] = `Stat: ${TOTT.statTargets[`dp${kind}.${k}`]}`;
+  }
+}
 
 TOTT.sexes = { male: "Male", female: "Female", other: "Other" };
 TOTT.sexualities = { heterosexual: "Heterosexual", homosexual: "Homosexual", bisexual: "Bisexual", asexual: "Asexual", pansexual: "Pansexual", demisexual: "Demisexual" };
@@ -513,8 +624,8 @@ TOTT.professionCompetency = {
 };
 TOTT.professionEconomy = { hoursPerDay: 11, daysPerMonth: 26, learnCost: 1000 };
 
-/** Advancement purchases added by the group: +1 Attack, Bonus, Reaction or Move action for 1000 XP. */
-TOTT.actionPurchase = { cost: 1000, types: ["attack", "bonus", "reaction", "move"] };
+/** Advancement purchases added by the group: +1 Attack, Bonus, Reaction or Move action for 1000 XP; one extra Focus Action for 1000 XP. */
+TOTT.actionPurchase = { cost: 1000, types: ["attack", "bonus", "reaction", "move", "focus"], limits: { focus: 1 } };
 
 /** Success roll kinds offered by the Success Roll dialog (Chapter 2.1). */
 TOTT.successKinds = { normal: "Normal Success Roll", crafting: "Crafting Success Roll" };

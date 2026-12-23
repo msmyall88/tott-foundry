@@ -56,10 +56,14 @@ export class TotTCombat extends Combat {
       await roll.evaluate();
       const d20 = roll.dice.find(d => d.faces === 20);
       const natural = d20?.results.find(r => r.active)?.result ?? null;
-      updates.push({ _id: id, initiative: Math.round(roll.total * 100) / 100, "flags.tott.natural": natural, "flags.tott.skipTurn": false });
+      let total = roll.total;
+      const halvedBy = CONFIG.TOTT.conditionMechanics.halfInitiative.filter(c => combatant.actor?.statuses?.has(c));
+      if (halvedBy.length) total = total / 2;
+      updates.push({ _id: id, initiative: Math.round(total * 100) / 100, "flags.tott.natural": natural, "flags.tott.skipTurn": false });
       naturals.push({ combatant, natural });
       const speaker = ChatMessage.implementation.getSpeaker({ actor: combatant.actor, token: combatant.token, alias: combatant.name });
       let flavor = game.i18n.format("COMBAT.RollsInitiative", { name: combatant.name });
+      if (halvedBy.length) flavor += ` — ${halvedBy.map(c => CONFIG.TOTT.conditions[c].name).join(", ")}: ${game.i18n.localize("TOTT.Combat.Halved")} (${Math.round(total * 100) / 100})`;
       if (natural === 20 && this.rules.nat20ExtraTurn) flavor += ` — ${game.i18n.localize("TOTT.Combat.ExtraTurn")}`;
       if (natural === 1 && this.rules.nat1LoseTurn) flavor += ` — ${game.i18n.localize("TOTT.Combat.LoseTurn")}`;
       const chatData = foundry.utils.mergeObject({ speaker, flavor, flags: { "core.initiativeRoll": true } }, messageOptions);
@@ -128,6 +132,7 @@ export class TotTCombat extends Combat {
     const isExtra = !!combatant.getFlag("tott", "extraTurn");
     if (game.settings.get("tott", "autoActions")) await actor.refreshActions({ movement: !isExtra });
     if (game.settings.get("tott", "autoDying") && !isExtra) await actor.progressDying();
+    if (!isExtra && actor.isOwner) await actor.conditionTurnStart?.();
   }
 
   /** @override — first round: free actions and per-encounter state start fresh. */

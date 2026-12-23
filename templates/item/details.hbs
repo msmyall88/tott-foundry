@@ -11,6 +11,8 @@
   <div class="form-group"><label>{{localize "TOTT.Character.Size"}}</label><select name="system.size">{{selectOptions sizes selected=source.size}}</select></div>
   <div class="form-group"><label>{{localize "TOTT.Race.Lifespan"}}</label><input type="number" name="system.lifespan" value="{{source.lifespan}}" min="0"></div>
   <div class="form-group"><label>{{localize "TOTT.Race.Playable"}}</label><input type="checkbox" name="system.playable" {{checked source.playable}}></div>
+  <div class="form-group" data-tooltip="TOTT.Race.TemperatureHint"><label>{{localize "TOTT.Race.Temperature"}}</label>
+    <div class="form-fields"><input type="number" name="system.temperature.min" value="{{source.temperature.min}}" placeholder="59"> – <input type="number" name="system.temperature.max" value="{{source.temperature.max}}" placeholder="89"> °F</div></div>
 </div>
 <fieldset><legend>{{localize "TOTT.Race.HeightWeight"}}</legend>
   <table class="hw-table">

@@ -1,0 +1,197 @@
+<div class="creator-layout">
+  <nav class="creator-steps">
+    {{#each steps}}
+    <a class="creator-step {{#if active}}active{{/if}} {{#if done}}done{{/if}}" data-action="goto" data-step="{{id}}">
+      <span class="num">{{#if done}}<i class="fa-solid fa-check"></i>{{else}}{{index}}{{/if}}</span><i class="{{icon}}"></i> {{label}}
+    </a>
+    {{/each}}
+    <p class="hint creator-ruleset"><i class="fa-solid fa-scale-balanced"></i> {{methodLabel}}</p>
+  </nav>
+
+  <section class="creator-main">
+    <header class="creator-head">
+      <h2>{{stepLabel}}</h2>
+      <p class="hint">{{stepHint}}</p>
+    </header>
+
+    <div class="creator-body">
+    {{!-- ============ RULESET & IDENTITY ============ --}}
+    {{#if is_ruleset}}
+      <div class="form-grid">
+        <div class="form-group"><label>{{localize "TOTT.Sheet.Name"}}</label><input type="text" name="name" value="{{name}}"></div>
+        <div class="form-group"><label>{{localize "TOTT.Character.Sex"}}</label>
+          <select name="system.details.sex"><option value=""></option>{{selectOptions sexes selected=sex}}</select></div>
+      </div>
+      <table class="creator-rules">
+        {{#each rules}}<tr><th>{{label}}</th><td>{{text}}</td></tr>{{/each}}
+      </table>
+    {{/if}}
+
+    {{!-- ============ RACE ============ --}}
+    {{#if is_race}}
+      {{#if owned}}
+      <div class="creator-current">
+        <img src="{{owned.img}}" alt=""><strong>{{owned.name}}</strong>
+        {{#if ethnicities.length}}
+        <label>{{localize "TOTT.Race.Ethnicity"}}
+          <select name="ethnicity" data-dtype="Number">{{#each ethnicities}}<option value="{{index}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select>
+        </label>
+        {{/if}}
+      </div>
+      {{/if}}
+      <input type="search" class="creator-filter" placeholder="{{localize 'TOTT.Creator.Filter'}}">
+      <ol class="pick-list">
+        {{#each list}}
+        <li class="pick-row {{#if picked}}picked{{/if}}" data-uuid="{{uuid}}" data-search="{{search}}">
+          <img src="{{img}}" alt="" data-action="view" data-tooltip="TOTT.Creator.View">
+          <div class="pick-text"><strong>{{name}}</strong><span class="summary">{{summary}}</span>{{#if notes}}<span class="notes">{{notes}}</span>{{/if}}</div>
+          {{#if picked}}<span class="chosen"><i class="fa-solid fa-check"></i> {{localize "TOTT.Creator.Chosen"}}</span>
+          {{else}}<button type="button" data-action="select">{{localize "TOTT.Creator.Choose"}}</button>{{/if}}
+        </li>
+        {{/each}}
+      </ol>
+    {{/if}}
+
+    {{!-- ============ BODY ============ --}}
+    {{#if is_body}}
+      {{#unless race}}<p class="warning">{{localize "TOTT.Creator.Warn.Race"}}</p>{{/unless}}
+      <div class="form-grid">
+        <div class="form-group"><label>{{localize "TOTT.Character.Age"}}</label><input type="number" name="system.details.age" value="{{details.age}}" min="0">
+          {{#if lifeStage}}<em class="life-stage">{{lifeStage}}</em>{{/if}}</div>
+        <div class="form-group"><label>{{localize "TOTT.Character.Height"}}</label>
+          <div class="form-fields"><input type="number" name="system.details.height.ft" value="{{details.height.ft}}" min="0"> ft <input type="number" name="system.details.height.in" value="{{details.height.in}}" min="0" max="11.99" step="0.5"> in</div></div>
+        <div class="form-group"><label>{{localize "TOTT.Character.Weight"}}</label><div class="form-fields"><input type="number" name="system.details.weight" value="{{details.weight}}" min="0"> lb</div></div>
+        <div class="form-group"><label>{{localize "TOTT.Character.Size"}}</label><span class="value">{{size}}</span></div>
+      </div>
+      {{#if hasRanges}}
+      <p class="hint">{{race.name}}: {{heightRange}} · {{weightRange}}</p>
+      <div class="button-row">
+        <button type="button" data-action="bodyRoll" data-mode="roll"><i class="fa-solid fa-dice"></i> {{localize "TOTT.Creator.RollBody"}}</button>
+        <button type="button" data-action="bodyRoll" data-mode="middle"><i class="fa-solid fa-arrows-left-right-to-line"></i> {{localize "TOTT.Creator.MiddleBody"}}</button>
+      </div>
+      {{/if}}
+      {{#if stages.length}}
+      <table class="creator-stages"><tr>{{#each stages}}<th>{{label}}</th>{{/each}}</tr><tr>{{#each stages}}<td>{{value}}</td>{{/each}}</tr></table>
+      {{/if}}
+    {{/if}}
+
+    {{!-- ============ ATTRIBUTES ============ --}}
+    {{#if is_attributes}}
+      {{#unless hasRace}}<p class="warning">{{localize "TOTT.Generation.NoRace"}}</p>{{/unless}}
+      <p class="hint">{{hint}}</p>
+      {{#if locked}}<p class="hint"><i class="fa-solid fa-lock"></i> {{localize "TOTT.Generation.Once"}}</p>{{/if}}
+      <table class="generator-table">
+        <thead><tr><th></th>{{#each keys}}<th data-tooltip="{{formula}}">{{label}}</th>{{/each}}</tr></thead>
+        <tbody>
+          {{#if generated}}<tr class="current"><td>{{localize "TOTT.Creator.Current"}}</td>{{#each current}}<td>{{value}}</td>{{/each}}</tr>{{/if}}
+          {{#each sets}}
+          <tr class="{{#if chosen}}chosen{{/if}}">
+            <td>{{#if ../canChoose}}<a data-action="choose" data-index="{{index}}"><i class="fa-regular {{#if chosen}}fa-circle-dot{{else}}fa-circle{{/if}}"></i></a>{{else}}#{{tottAdd index 1}}{{/if}}</td>
+            {{#each values}}
+            <td class="{{#if picked}}picked{{/if}}">
+              {{#if ../../canPick}}<a data-action="pick" data-key="{{key}}" data-index="{{../index}}">{{value}}</a>
+              {{else if ../../canReroll}}<a data-action="reroll" data-group="{{group}}" data-key="{{key}}" data-tooltip="TOTT.Generation.Reroll">{{value}}</a>
+              {{else}}{{value}}{{/if}}
+            </td>
+            {{/each}}
+          </tr>
+          {{/each}}
+        </tbody>
+      </table>
+      {{#if canReroll}}<p class="hint">{{localize "TOTT.Generation.RerollsLeft"}}: {{rerolls}}</p>{{/if}}
+      <div class="button-row">
+        <button type="button" data-action="generate" {{#unless hasRace}}disabled{{/unless}} {{#unless canGenerate}}disabled{{/unless}}><i class="fa-solid fa-dice"></i> {{localize "TOTT.Generation.Roll"}}</button>
+        <button type="button" data-action="applyAttributes" {{#unless sets.length}}disabled{{/unless}}><i class="fa-solid fa-check"></i> {{localize "TOTT.Generation.Apply"}}</button>
+      </div>
+    {{/if}}
+
+    {{!-- ============ BACKGROUND / PROFESSION / CLASS ============ --}}
+    {{#if list}}{{#unless is_race}}
+      {{#if ownedNames}}<p class="creator-current"><strong>{{localize "TOTT.Creator.Current"}}:</strong> {{ownedNames}}</p>{{/if}}
+      <input type="search" class="creator-filter" placeholder="{{localize 'TOTT.Creator.Filter'}}">
+      <ol class="pick-list">
+        {{#each list}}
+        <li class="pick-row {{#if picked}}picked{{/if}}" data-uuid="{{uuid}}" data-search="{{search}}">
+          <img src="{{img}}" alt="" data-action="view" data-tooltip="TOTT.Creator.View">
+          <div class="pick-text"><strong>{{name}}</strong><span class="summary">{{summary}}</span>{{#if notes}}<span class="notes">{{notes}}</span>{{/if}}</div>
+          {{#if picked}}<span class="chosen"><i class="fa-solid fa-check"></i> {{localize "TOTT.Creator.Chosen"}}</span>
+          {{else}}<button type="button" data-action="select">{{localize "TOTT.Creator.Choose"}}</button>{{/if}}
+        </li>
+        {{/each}}
+      </ol>
+    {{/unless}}{{/if}}
+
+    {{!-- ============ FEATS & FLAWS ============ --}}
+    {{#if is_feats}}
+      <p class="creator-counter"><strong>{{localize "TOTT.Creator.FreeFeats"}}:</strong> {{chosenFeats}} / {{free}}
+        · <strong>{{localize "TOTT.Creator.Flaws"}}:</strong> {{flawCount}}{{#if needFlaw}} <span class="warning">{{localize "TOTT.Creator.Warn.Flaw"}}</span>{{/if}}</p>
+      <input type="search" class="creator-filter" placeholder="{{localize 'TOTT.Creator.Filter'}}">
+      <div class="creator-columns">
+        <div>
+          <h3>{{localize "TOTT.Creator.Feats"}}</h3>
+          <ol class="pick-list compact">
+            {{#each feats}}
+            <li class="pick-row {{#if chosen}}picked{{/if}} {{#unless met}}unmet{{/unless}}" data-uuid="{{uuid}}" data-kind="{{kind}}" data-search="{{search}}" data-tooltip="{{notes}}">
+              <input type="checkbox" data-action="toggleFeat" {{checked chosen}} {{#if disabled}}{{#unless chosen}}disabled{{/unless}}{{/if}}>
+              <div class="pick-text"><strong>{{name}}</strong>{{#if owned}} <em>({{localize "TOTT.Creator.Owned"}})</em>{{/if}}<span class="summary">{{category}}{{#if req}} · {{req}}{{/if}}</span></div>
+              <a data-action="view"><i class="fa-solid fa-book-open"></i></a>
+            </li>
+            {{/each}}
+          </ol>
+        </div>
+        <div>
+          <h3>{{localize "TOTT.Creator.Flaws"}}</h3>
+          <ol class="pick-list compact">
+            {{#each flaws}}
+            <li class="pick-row {{#if chosen}}picked{{/if}}" data-uuid="{{uuid}}" data-kind="{{kind}}" data-search="{{search}}" data-tooltip="{{notes}}">
+              <input type="checkbox" data-action="toggleFeat" {{checked chosen}} {{#if owned}}disabled{{/if}}>
+              <div class="pick-text"><strong>{{name}}</strong>{{#if owned}} <em>({{localize "TOTT.Creator.Owned"}})</em>{{/if}}<span class="summary">{{category}}</span></div>
+              <a data-action="view"><i class="fa-solid fa-book-open"></i></a>
+            </li>
+            {{/each}}
+          </ol>
+        </div>
+      </div>
+    {{/if}}
+
+    {{!-- ============ EQUIPMENT ============ --}}
+    {{#if is_equipment}}
+      {{#unless groups.length}}<p class="hint">{{localize "TOTT.Creator.NoEquipment"}}</p>{{/unless}}
+      {{#each groups}}
+      <fieldset class="creator-equipment">
+        <legend>{{label}}</legend>
+        {{#each options}}
+        <div class="equip-option">
+          {{#if label}}<label class="option-label"><input type="radio" name="creator.equipment.{{../key}}" value="{{key}}" {{checked checked}}> {{localize "TOTT.Creator.Option"}} {{label}}</label>{{/if}}
+          <ul class="equip-items">
+            {{#each items}}<li class="{{#if match}}found{{else}}missing{{/if}}" data-tooltip="{{#if match}}{{match.name}}{{else}}{{localize 'TOTT.Creator.NotFoundHint'}}{{/if}}">{{#if match}}<i class="fa-solid fa-check"></i>{{else}}<i class="fa-solid fa-xmark"></i>{{/if}} {{text}}</li>{{/each}}
+          </ul>
+        </div>
+        {{/each}}
+      </fieldset>
+      {{/each}}
+      {{#if given}}<p class="hint"><i class="fa-solid fa-check"></i> {{localize "TOTT.Creator.EquipmentGiven"}}{{#if givenList.length}} {{localize "TOTT.Creator.NotFound"}}: {{#each givenList}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}{{/if}}</p>{{/if}}
+    {{/if}}
+
+    {{!-- ============ FINISH ============ --}}
+    {{#if is_finish}}
+      {{#if missing.length}}<p class="warning">{{localize "TOTT.Creator.Missing"}}: {{#each missing}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>{{/if}}
+      <table class="creator-rules">
+        <tr><th>{{localize "TOTT.Creator.StartingXP"}}</th><td><strong>{{xp}}</strong><br>{{#each xpLines}}<span class="hint">{{this}}</span><br>{{/each}}</td></tr>
+        <tr><th>{{localize "TOTT.Creator.StartingWealth"}}</th><td><strong>{{coinText}}</strong> ({{wealth}} IP)<br>{{#each wealthLines}}<span class="hint">{{this}}</span><br>{{else}}<span class="hint">{{localize "TOTT.Creator.NoProfession"}}</span>{{/each}}</td></tr>
+      </table>
+      <p class="hint">{{localize "TOTT.Creator.FinishHint"}}</p>
+      {{#if granted}}<p class="hint"><i class="fa-solid fa-check"></i> {{localize "TOTT.Creator.Granted"}}</p>{{/if}}
+    {{/if}}
+    </div>
+
+    <footer class="creator-footer form-footer">
+      <button type="button" data-action="back" {{#if isFirst}}disabled{{/if}}><i class="fa-solid fa-arrow-left"></i> {{localize "TOTT.Creator.Back"}}</button>
+      {{#if isLast}}
+      <button type="button" data-action="finish" {{#if granted}}{{#unless isGM}}disabled{{/unless}}{{/if}}><i class="fa-solid fa-flag-checkered"></i> {{localize "TOTT.Creator.Finish"}}</button>
+      {{else}}
+      <button type="button" data-action="next">{{localize "TOTT.Creator.Next"}} <i class="fa-solid fa-arrow-right"></i></button>
+      {{/if}}
+    </footer>
+  </section>
+</div>

@@ -601,7 +601,8 @@ export default class TotTItem extends Item {
       actor, item: this, rolls, rollType: healing ? "healing" : "damage",
       title: `${this.name}: ${game.i18n.localize(healing ? "TOTT.Chat.Healing" : critical ? "TOTT.Chat.CriticalDamage" : "TOTT.Chat.Damage")}${channel ? ` (${game.i18n.localize("TOTT.Spell.Channel")})` : ""}`,
       card: { tags: [glancing ? game.i18n.localize("TOTT.Outcome.Glancing") : null, keywords.includes("Penetration") ? "Penetration" : null, ammo?.name].filter(Boolean), notes },
-      flags: { damage: { parts, critical, glancing, penetration: keywords.includes("Penetration"), nonLethal: keywords.includes("Non-Lethal") || keywords.includes("NonLethal"), healing } }
+      flags: { damage: { parts, critical, glancing, penetration: keywords.includes("Penetration"), nonLethal: keywords.includes("Non-Lethal") || keywords.includes("NonLethal"), healing,
+        school: this.type === "spell" ? (this.system.school ?? "") : "", domain: this.type === "spell" ? (this.system.domain ?? "") : "" } }
     });
   }
 

@@ -62,16 +62,17 @@ Weapons, armor and equipment also have a **Crafting** tab: drop Materials on it 
 
 ### Automation
 - **Dice engine**: ToTT notation on top of Foundry dice, such as `1d20a2`, `1d8u1`, `3d6p1`, `1d20tk10` and `1d20+5 vs dc15`. See *Dice Notation* in the guide.
-- **Roll dialog**: optional modifiers, advantage, upgrades, bonuses and penalties, target and roll mode, with a live formula preview. Sub-skills with several related attributes ask which one to use.
+- **Rolls**: click rolls at once; Shift+Click opens the roll window (bonus dice and values, optional modifiers, advantage and disadvantage, upgrades, target, roll mode, live formula preview). Attribute, compound attribute, skill category and sub-skill names are all clickable; sub-skills with several related attributes ask which one to use. Being over Equip Weight only penalises STR, DEX and CON checks and attacks.
 - **Attacks**: work with or without targets. With a target, the card shows Dodge, Hit, Glancing Blow, Miss or Critical, using Critical Protection and GAC/FAC/DAC. Weapon keywords feed into the roll, ammunition is chosen from the inventory and consumed, and a fumble degrades the weapon.
 - **Damage**: each recipient applies its own DP and immunity, resistance, weakness or vulnerability per damage type, plus Penetration, Non-Lethal, temporary HP and dying thresholds. The GM can undo. Players' damage on tokens they don't own is relayed to the GM.
 - **Saves, checks, skills and success rolls**: a 20 is a fumble and a 1 a critical success only on roll-under checks. The Success Roll window handles normal and crafting success rolls with any number of dice.
 - **Spellcasting**: arcane spends mana with Mana Burn, divine spends favor, eldritch requires preparation. Upcasting asks for the level and uses each spell's upcast step; channelled spells have damage and healing per channel.
 - **Combat**: Initiative or Enthusiasm initiative (social encounters), tie-breaking, extra turn on a natural 20, skipped turn on a natural 1, Hardcore per-round rerolls, action economy with its sources shown, dying progression and post-combat recovery.
-- **Rests**: Combat Recovery, Short, Long and Extended, with chat summaries.
-- **Advancement**: XP purchases of attributes, sub-skills, proficiencies, class levels, extra actions (1000 XP), languages (100 XP to speak, 100 XP to read and write) and feats, through the compendium browser with requirement checks. Every purchase is recorded and can be reversed.
-- **Character creation**: one-time attribute generator in the sheet header (a GM can reopen it), sex-based modifiers (optional setting), life stage from age and race, and class, background and profession sub-skills transferred automatically.
-- **Conditions**: Foundry's default status effects are replaced by the ToTT conditions, with their mechanics and stacks. Unconscious, Dying, Stable and Dead follow HP; Encumbered follows carry weight.
+- **Rests**: Combat Recovery, Short, Long and Extended. Short and Long Rests ask for sleep quality, armor worn and which Hit Dice to roll (and how many), then let you choose which Hit Dice to regain. Exhaustion lowers the healing ceiling only, and kills at the real maximum HP.
+- **Advancement**: XP purchases of attributes, sub-skills, proficiencies, class levels, extra actions (1000 XP; one extra Focus Action), languages (500 XP per half, less 5 per point of rolled WIS and INT, 200 less when the other half is known; extra languages from INT/WIS are free) and feats from the Buy Feat list, with requirement checks. Every purchase is recorded and can be reversed.
+- **Character creation**: the Generate Character wizard in the sheet header goes through ruleset, race, body, attributes, background, profession, class, starting feats and starting equipment, then grants starting XP and money (a GM can reopen it). Sex-based modifiers (optional setting) apply without being shown on the sheet; life stage comes from age and race; size from the race.
+- **Misc statistics**: breath, hunger, thirst, sleep, safe fall, hustle, vision range and radius, grip, grapple size, poison tolerance, comfortable temperature range, reading speed and fertility, each with its formula on hover and changeable by modifiers.
+- **Conditions**: Foundry's default status effects are replaced by the ToTT conditions, with their mechanics and stacks, toggled from the token or the sheet. Each condition's tooltip lists what is automated. Unconscious, Dying, Stable and Dead follow HP; Encumbered follows carry weight.
 
 ### Compendiums
 | Pack | Contents |
@@ -99,6 +100,10 @@ The **Compendium Browser** (button in the Items and Compendium sidebars) searche
 These are places where the rules were ambiguous or needed a mechanical interpretation:
 
 - **Class level cost** has two readings in the book. A setting picks one: *(Character Level + 1) × 100 XP* or a flat 100 XP per level.
+- **Push, drag and lift** have no formula in the book. Drag is 1.5 × carry weight (from the hauling rule); push (2 × carry) and lift (1.25 × carry) are placeholders, set in `CONFIG.TOTT.heavyLoads`.
+- **Starting money** in the Character Creator is one month of the profession's base wage (daily wage × 26) for each point of its attribute modifier (at least one month), plus the background's base pay × Wisdom score.
+- **Grapple size** follows the group formula literally: height × (1 + 10% per point of STR above or below 10) + STR score in inches, compared with the size table's heights.
+- **Language costs** use the rolled (original) Wisdom and Intelligence, so later attribute purchases do not make languages cheaper.
 - **Weapon and armor proficiency** ranks cost `100 × (next rank)` XP. This is an assumption.
 - **Item damage**: armor loses AC, DP, CP, MAC and DR in proportion to lost HP. Weapons lose 1 damage per 2 HP missing unless they are *Reliable*.
 - **Class feature ranks** follow the base class paths (1st → 5th → 10th, 2nd → 4th → 8th, 3rd → 6th → 9th). Where the book's numeral disagrees with that path (e.g. "Bloodied Fury II" at 9th level), the path rank is used. Crusader's *Divine Weapon II* replaces *Consecrated Arms I*.

@@ -30,10 +30,19 @@
       </table>
     </div>
 
-    <div class="panel">
+    <div class="panel feats-panel">
       <h3>{{localize "TOTT.Advancement.Feats"}}</h3>
       <p class="hint">{{localize "TOTT.Advancement.FeatsHint"}}</p>
-      <button type="button" data-action="purchaseFeat"><i class="fa-solid fa-magnifying-glass"></i> {{localize "TOTT.Advancement.BuyFeat"}}</button>
+      <ol class="item-list owned-feats">
+        {{#each ownedFeats}}
+        <li class="item-row" data-item-id="{{id}}" data-document-class="Item">
+          <img class="item-img" src="{{img}}" alt="" data-action="itemEdit">
+          <div class="item-name" data-action="itemEdit" data-tooltip="{{tooltip}}"><span class="name">{{name}}</span>{{#if note}}<span class="note">{{note}}</span>{{/if}}</div>
+          <span class="feat-cost" data-tooltip="{{#if bought}}TOTT.Advancement.FeatBought{{else}}TOTT.Advancement.FeatCost{{/if}}">{{#if bought}}<i class="fa-solid fa-coins"></i> {{boughtCost}} XP{{else if xpCost}}{{xpCost}} XP{{/if}}</span>
+        </li>
+        {{else}}<li class="empty">{{localize "TOTT.Advancement.NoFeats"}}</li>{{/each}}
+      </ol>
+      <button type="button" data-action="purchaseFeat"><i class="fa-solid fa-star"></i> {{localize "TOTT.Advancement.BuyFeat"}}</button>
     </div>
 
     <div class="panel">
@@ -42,7 +51,7 @@
       <table class="adv-table">
         {{#each actionAdvance}}
         <tr><td>{{label}}</td><td data-tooltip="TOTT.Advancement.ActionsBought">{{max}}{{#if purchased}} <small>(+{{purchased}})</small>{{/if}}</td>
-          <td><button type="button" class="mini-btn" data-action="purchase" data-kind="action" data-key="{{key}}">+1 ({{cost}} XP)</button></td></tr>
+          <td><button type="button" class="mini-btn" data-action="purchase" data-kind="action" data-key="{{key}}" {{#if atLimit}}disabled data-tooltip="TOTT.Advancement.ActionLimitReached"{{/if}}>+1 ({{cost}} XP)</button>{{#if limit}} <small class="hint">{{localize "TOTT.Advancement.Max"}} {{limit}}</small>{{/if}}</td></tr>
         {{/each}}
       </table>
     </div>
@@ -58,16 +67,26 @@
       </table>
     </div>
 
-    <div class="panel">
+    <div class="panel wide">
       <h3>{{localize "TOTT.Advancement.Proficiencies"}}</h3>
-      <table class="adv-table">
-        {{#each weaponProfs}}
-        <tr><td>{{label}}</td><td>{{die}}</td><td><button type="button" class="mini-btn" data-action="purchase" data-kind="weaponProf" data-key="{{key}}" {{#if (gte rank 10)}}disabled{{/if}}>+1 ({{cost}} XP)</button></td></tr>
-        {{/each}}
-        {{#each armorProfs}}
-        <tr><td>{{label}}</td><td>{{#if reduction}}−{{reduction}}%{{else}}—{{/if}}</td><td><button type="button" class="mini-btn" data-action="purchase" data-kind="armorProf" data-key="{{key}}" {{#if (gte rank 10)}}disabled{{/if}}>+1 ({{cost}} XP)</button></td></tr>
-        {{/each}}
-      </table>
+      <div class="prof-columns">
+        <table class="adv-table">
+          <thead><tr><th>{{localize "TOTT.Proficiency.Armor"}}</th><th data-tooltip="TOTT.Proficiency.ReductionHint">{{localize "TOTT.Proficiency.WeightReduction"}}</th><th></th></tr></thead>
+          <tbody>
+          {{#each armorProfs}}
+          <tr><td>{{label}}</td><td>{{#if reduction}}−{{reduction}}%{{else}}—{{/if}}</td><td><button type="button" class="mini-btn" data-action="purchase" data-kind="armorProf" data-key="{{key}}" {{#if (gte rank 10)}}disabled{{/if}}>+1 ({{cost}} XP)</button></td></tr>
+          {{/each}}
+          </tbody>
+        </table>
+        <table class="adv-table">
+          <thead><tr><th>{{localize "TOTT.Proficiency.Weapons"}}</th><th>{{localize "TOTT.Skill.Die"}}</th><th></th></tr></thead>
+          <tbody>
+          {{#each weaponProfs}}
+          <tr><td>{{label}}</td><td>{{die}}</td><td><button type="button" class="mini-btn" data-action="purchase" data-kind="weaponProf" data-key="{{key}}" {{#if (gte rank 10)}}disabled{{/if}}>+1 ({{cost}} XP)</button></td></tr>
+          {{/each}}
+          </tbody>
+        </table>
+      </div>
       <p class="hint">{{localize "TOTT.Advancement.SkillsHint"}}</p>
     </div>
   </div>

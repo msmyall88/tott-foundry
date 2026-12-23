@@ -32,7 +32,7 @@ function compoundSchema() {
 function resourceSchema() {
   const accessRes = () => obj({ value: num(0), bonus: num(0), override: nullNum(), access: bool(false) });
   return obj({
-    hp: obj({ value: num(10), temp: num(0, { min: 0 }), bonus: num(0), rolled: num(0), override: nullNum(), dyingRounds: int(0, { min: 0 }) }),
+    hp: obj({ value: num(10), temp: num(0, { min: 0 }), bonus: num(0), rolled: num(0), override: nullNum(), dyingRounds: int(0, { min: 0 }), permLoss: num(0, { min: 0 }) }),
     fatigue: obj({ value: num(0, { min: 0 }) }),
     exhaustion: obj({ value: num(0, { min: 0 }) }),
     hitDice: obj({ spent: anyObj(), extra: strArr(), override: nullNum() }),
@@ -57,7 +57,9 @@ function defenseSchema() {
     /** Condition defense step per condition (same scale as damage). Immunity blocks the condition. */
     conditionDefenses: obj(condDef),
     conditionImmunities: strArr(),
-    cover: num(0, { min: 0, max: 100 })
+    cover: num(0, { min: 0, max: 100 }),
+    /** Magic resistances: a spell school or divine domain with a defense step and Damage Protection. */
+    magic: arr(obj({ kind: str("school"), key: str(""), dr: int(0, { min: -2, max: 2 }), dp: num(0, { min: 0 }) }))
   });
 }
 
@@ -108,6 +110,8 @@ export function creatureSchema() {
     actions: actionSchema(),
     /** Manual action adjustments with a reason (bonuses and penalties). */
     actionAdjustments: arr(obj({ label: str(""), action: str("attack"), value: int(0) })),
+    /** Bonuses & Penalties to defenses (GAC, FAC, DAC, MAC, CP, DP), listed by source like the action adjustments. */
+    defenseAdjustments: arr(obj({ label: str(""), defense: str("gac"), value: num(0) })),
     critical: obj({ success: int(0), failure: int(0) }),
     currency: keyedNumbers(Object.keys(CONFIG.TOTT.currencies)),
     languages: obj({ spoken: strArr(), written: strArr(), other: str("") }),
@@ -169,6 +173,20 @@ export class CharacterData extends CreatureData {
         const v = d.sex.toLowerCase();
         d.sex = v.startsWith("m") ? "male" : v.startsWith("f") ? "female" : "other";
       }
+      // Deity text → Faith (a dropped deity replaces it).
+      if (d.deity && !d.faith?.name) d.faith = { uuid: "", name: d.deity, img: "", domains: "" };
+      // Birthday text → birth month / day / year ("3/14/1022", "14 March 1022", "March 14, 1022").
+      if (d.birthday && !d.birth) {
+        const months = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+        const text = String(d.birthday).toLowerCase();
+        const nums = (text.match(/-?\d+/g) ?? []).map(Number);
+        const named = months.findIndex(m => text.includes(m));
+        const birth = { month: null, day: null, year: null };
+        if (named >= 0) { birth.month = named + 1; birth.day = nums[0] ?? null; birth.year = nums[1] ?? null; }
+        else if (nums.length >= 3) { birth.month = nums[0]; birth.day = nums[1]; birth.year = nums[2]; }
+        else if (nums.length === 2) { birth.month = nums[0]; birth.day = nums[1]; }
+        d.birth = birth;
+      }
     }
     for (const r of source.relationships ?? []) {
       if (r && r.standing === undefined && typeof r.attitude === "number") r.standing = Math.clamp(Math.round(r.attitude), -3, 3);
@@ -186,11 +204,17 @@ export class CharacterData extends CreatureData {
         height: obj({ ft: int(0, { min: 0 }), in: num(0, { min: 0, max: 11.99 }) }),
         weight: num(0, { min: 0 }), alignment: str(""), deity: str(""),
         birthPlace: str(""), homeland: str(""), title: str(""), birthday: str(""), lifeStage: str(""),
+        /** Birth date, to be matched against the in-game calendar for the character's age. */
+        birth: obj({ month: nullNum({ integer: true, min: 1 }), day: nullNum({ integer: true, min: 1 }), year: nullNum({ integer: true }) }),
+        /** Faith: the deity dropped on the Origins panel. */
+        faith: obj({ uuid: str(""), name: str(""), img: str(""), domains: str("") }),
         biography: html(), appearance: html(), personality: html(), notes: html(),
         finalized: bool(false)
       }),
       /** Attribute generation: the owner may generate once; a GM can reopen it. */
       generation: obj({ used: bool(false), unlocked: bool(false) }),
+      /** Free languages taken through extra-language slots (Intelligence / Wisdom). */
+      freeLanguages: obj({ spoken: strArr(), written: strArr() }),
       needs: obj({
         food: obj({ value: num(0), max: num(2) }),
         water: obj({ value: num(0), max: num(2) }),

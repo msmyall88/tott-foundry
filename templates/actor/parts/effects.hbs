@@ -1,17 +1,21 @@
 <section class="tab effects {{tab.cssClass}}" data-group="primary" data-tab="effects">
   {{#each effects as |list cat|}}
   <div class="panel">
-    <h3>{{localize (concat "TOTT.Effect." cat)}} {{#if @root.editable}}<a data-action="effectCreate" data-category="{{cat}}"><i class="fa-solid fa-plus"></i></a>{{/if}}</h3>
+    <h3>{{localize (concat "TOTT.Effect." cat)}} {{#if @root.editable}}{{#unless (tottEq cat "conditions")}}<a data-action="effectCreate" data-category="{{cat}}"><i class="fa-solid fa-plus"></i></a>{{/unless}}{{/if}}</h3>
     <ol class="effect-list">
       {{#each list}}
       <li class="effect-row" data-effect-id="{{id}}" data-parent-id="{{parentId}}">
         <img src="{{img}}">
         <span class="name">{{name}}</span>
-        {{#if source}}<span class="source">{{source}}</span>{{/if}}
+        {{#if source}}<span class="source{{#if condition}} automated{{/if}}">{{source}}</span>{{/if}}
         {{#if suppressed}}<span class="tag">{{localize "TOTT.Effect.Suppressed"}}</span>{{/if}}
+        {{#if condition}}
+        <a data-action="toggleCondition" data-condition="{{condition}}" data-tooltip="TOTT.Condition.Remove"><i class="fa-solid fa-xmark"></i></a>
+        {{else}}
         <a data-action="effectToggle" data-tooltip="TOTT.Effect.Toggle"><i class="fa-solid {{#if disabled}}fa-toggle-off{{else}}fa-toggle-on{{/if}}"></i></a>
         <a data-action="effectEdit"><i class="fa-solid fa-pen"></i></a>
         <a data-action="effectDelete"><i class="fa-solid fa-trash"></i></a>
+        {{/if}}
       </li>
       {{else}}<li class="empty">—</li>{{/each}}
     </ol>

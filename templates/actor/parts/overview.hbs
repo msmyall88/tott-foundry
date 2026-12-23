@@ -19,7 +19,7 @@
     </div>
 
     <div class="panel quick-actions">
-      <h3>{{localize "TOTT.Overview.Actions"}}</h3>
+      <h3><i class="fa-solid fa-star"></i> {{localize "TOTT.Overview.Actions"}}</h3>
       <ol class="item-list">
         {{#each usable}}{{> "systems/tott/templates/actor/parts/item-row.hbs"}}{{else}}<li class="empty">{{localize "TOTT.Overview.NoActions"}}</li>{{/each}}
       </ol>

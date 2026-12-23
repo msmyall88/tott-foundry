@@ -6,7 +6,7 @@
       <div class="header-controls">
         {{> "systems/tott/templates/parts/edit-toggle.hbs"}}
         {{#if generation.visible}}
-        <button type="button" class="generate-btn" data-action="generateAttributes" {{#if generation.disabled}}disabled{{/if}} data-tooltip="{{#if generation.disabled}}TOTT.Generation.Used{{else}}TOTT.Generation.Hint{{/if}}"><i class="fa-solid fa-dice"></i> {{localize "TOTT.Generation.Open"}}</button>
+        <button type="button" class="generate-btn" data-action="generateAttributes" {{#if generation.disabled}}disabled{{/if}} data-tooltip="{{#if generation.disabled}}TOTT.Creator.Used{{else}}TOTT.Creator.OpenHint{{/if}}"><i class="fa-solid fa-user-plus"></i> {{localize "TOTT.Creator.Open"}}</button>
         {{#if isGM}}<label class="gen-reopen" data-tooltip="TOTT.Generation.ReopenHint"><input type="checkbox" name="system.generation.unlocked" {{checked generation.unlocked}}> {{localize "TOTT.Generation.Reopen"}}</label>{{/if}}
         {{/if}}
         {{#if isGM}}{{#if isCharacter}}<a data-action="awardXP" data-tooltip="TOTT.XP.Award"><i class="fa-solid fa-star"></i></a>{{/if}}{{/if}}
@@ -24,10 +24,10 @@
       {{#each resources}}
       <div class="resource-bar {{cls}}" data-tooltip="{{tooltip}}">
         <label>{{#if img}}<img class="res-icon" src="{{img}}" alt="">{{/if}}{{abbr}}{{#if die}} <a class="die rollable" data-action="roll" data-roll-type="influence">{{die}}</a>{{/if}}</label>
-        <div class="bar"><span class="fill" style="width: {{pct}}%"></span>
+        <div class="bar"><span class="fill" style="width: {{pct}}%"></span>{{#if exhaustPct}}<span class="exhausted" style="width: {{exhaustPct}}%"></span>{{/if}}
           <div class="values">
             <input type="number" name="system.resources.{{key}}.value" value="{{value}}" data-dtype="Number">
-            {{#if max}}<span class="sep">/</span><span class="max">{{max}}</span>{{/if}}
+            {{#if max}}<span class="sep">/</span><span class="max">{{max}}</span>{{/if}}{{#if realMax}}<span class="real-max">({{realMax}})</span>{{/if}}
             {{#if (tottEq key "favor")}}<span class="sep">min</span><span class="max">{{min}}</span>{{/if}}
           </div>
         </div>

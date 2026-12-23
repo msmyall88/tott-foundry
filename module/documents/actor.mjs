@@ -55,7 +55,7 @@ export default class TotTActor extends Actor {
     await super._onUpdate(changed, options, userId);
     if (userId !== game.user.id || options.tottDamage) return;
     const r = changed.system?.resources;
-    if (r && ("hp" in r || "fatigue" in r)) this.updateHealthStatuses();
+    if (r && ("hp" in r || "fatigue" in r || "exhaustion" in r)) this.updateHealthStatuses();
     if (changed.system?.currency || changed.system?.attributes || changed.system?.compounds) this.syncEncumbrance();
   }
 
@@ -82,7 +82,23 @@ export default class TotTActor extends Actor {
       ui.notifications.info(game.i18n.format("TOTT.Condition.Immune", { name: this.name, condition: CONFIG.TOTT.conditions[statusId]?.name ?? statusId }));
       return false;
     }
-    return super.toggleStatusEffect(statusId, options);
+    const result = await super.toggleStatusEffect(statusId, options);
+    // Some conditions bring others with them (a Seizure knocks the creature Prone).
+    if (adding && result !== false) {
+      for (const other of CONFIG.TOTT.conditionMechanics.alsoApplies?.[statusId] ?? []) {
+        if (!this.statuses.has(other)) await super.toggleStatusEffect(other, { active: true });
+      }
+    }
+    return result;
+  }
+
+  /** Start-of-turn condition damage (e.g. Seizure: 1d6 Fatigue). */
+  async conditionTurnStart() {
+    for (const [cond, cfg] of Object.entries(CONFIG.TOTT.conditionMechanics.turnStart ?? {})) {
+      if (!this.statuses.has(cond)) continue;
+      const roll = await new TotTRoll(cfg.formula).evaluate();
+      await this.applyDamage(roll.total, cfg.type, { ignoreDefenses: true, source: CONFIG.TOTT.conditions[cond]?.name ?? cond });
+    }
   }
 
   /** The active effect that carries a condition, if any. */
@@ -113,11 +129,11 @@ export default class TotTActor extends Actor {
   /*  Rolls                                       */
   /* -------------------------------------------- */
 
-  /** Primary attribute check: 1d20 + attribute modifier. */
+  /** Attribute check: 1d20 + the Primary or Compound Attribute modifier. */
   async rollAttribute(key, options = {}) {
-    const label = CONFIG.TOTT.primaryAttributes[key]?.label ?? key;
+    const label = CONFIG.TOTT.primaryAttributes[key]?.label ?? CONFIG.TOTT.compoundAttributes[key]?.label ?? key;
     return performRoll({
-      actor: this, parts: ["1d20", `@${key}`], rollType: "check", modifierTargets: ["check", `check.${key}`],
+      actor: this, parts: ["1d20", `@${key}`], rollType: "check", modifierTargets: ["check", `check.${key}`, ...(["str", "dex", "con"].includes(key) ? ["physical"] : [])],
       title: game.i18n.format("TOTT.Roll.AttributeCheck", { attr: label }), labels: [label],
       critSuccess: this.system.critRatio?.success, critFailure: this.system.critRatio?.failure,
       target: options.dc ? { type: "dc", value: options.dc } : undefined, ...options
@@ -218,11 +234,13 @@ export default class TotTActor extends Actor {
   }
 
   /**
-   * Skill check (Chapter 8).
-   *  Category check:  1d20 + Skill Die.
-   *  Known sub-skill: 1d20 with Advantage + Skill Die + the chosen related Attribute Modifier (asks when several apply).
-   *  Unknown sub-skill: 1d20 + Skill Die, no Attribute and no Advantage.
-   * The category's Bonus, Penalty, Crit and Fumble modifiers always apply.
+   * Skill check (Chapter 8.2–8.3).
+   *   Category: 1d20 + Skill Die.
+   *   Known sub-skill: 1d20 with Advantage + Skill Die + the chosen related Attribute Modifier
+   *     (when the sub-skill lists several Attributes, the player is asked which one is used).
+   *   Untrained sub-skill: 1d20 only.
+   * Only checks using Strength, Dexterity or Constitution suffer the over-Equip-Weight disadvantage.
+   * Shift+Click opens the roll window (bonus dice, bonuses, advantage, disadvantage…).
    */
   async rollSkill(category, { subSkill = null, attribute = null, dc = null, event, ...options } = {}) {
     const C = CONFIG.TOTT;
@@ -233,7 +251,7 @@ export default class TotTActor extends Actor {
     let attr = attribute;
     if (known && !attr) {
       const attrs = [...new Set([...(String(known.attr || "").split(",").map(a => a.trim()).filter(Boolean)), ...(def?.[1] ?? [])])].filter(k => C.primaryAttributes[k]);
-      if (attrs.length > 1 && !event?.shiftKey) {
+      if (attrs.length > 1) {
         const best = attrs.reduce((b, k) => (this.system.attributes[k]?.mod ?? -99) > (this.system.attributes[b]?.mod ?? -99) ? k : b, attrs[0]);
         attr = await DialogV2.wait({
           window: { title: `${C.skillCategories[category]}: ${known.name}` },
@@ -244,17 +262,21 @@ export default class TotTActor extends Actor {
         if (!attr) return null;
       } else attr = attrs[0] ?? null;
     }
+    const untrained = !!subSkill && !known;
     const parts = ["1d20"];
     const labels = [C.skillCategories[category]];
-    if (skill.rank > 0) { parts.push(skill.die); labels.push(`${game.i18n.localize("TOTT.Skill.Die")} ${skill.die}`); }
-    else labels.push(game.i18n.localize("TOTT.Skill.Untrained"));
+    if (!untrained && skill.rank > 0) { parts.push(skill.die); labels.push(`${game.i18n.localize("TOTT.Skill.Die")} ${skill.die}`); }
+    else if (!untrained) labels.push(game.i18n.localize("TOTT.Skill.Untrained"));
     if (known && attr) { parts.push(`@${attr}`); labels.push(C.primaryAttributes[attr]?.label); }
-    if (skill.rollBonus) { parts.push(String(skill.rollBonus)); labels.push(`${game.i18n.localize("TOTT.Skill.Bonus")} +${skill.rollBonus}`); }
+    if (!untrained && skill.rollBonus) { parts.push(String(skill.rollBonus)); labels.push(`${game.i18n.localize("TOTT.Skill.Bonus")} +${skill.rollBonus}`); }
     if (skill.rollPenalty) { parts.push(`-${skill.rollPenalty}`); labels.push(`${game.i18n.localize("TOTT.Skill.Penalty")} −${skill.rollPenalty}`); }
     if (known) labels.push(`${known.name} (${game.i18n.localize("TOTT.Roll.Advantage")})`);
     else if (subSkill) labels.push(`${subSkill} (${game.i18n.localize("TOTT.Skill.NotKnown")})`);
+    const targets = ["skill", `skill.${category}`];
+    if (attr) targets.push(`skill.attr.${attr}`);
+    if (["str", "dex", "con"].includes(attr)) targets.push("physical");
     return performRoll({
-      actor: this, parts, rollType: "skill", modifierTargets: ["skill", `skill.${category}`], event, labels,
+      actor: this, parts, rollType: "skill", modifierTargets: targets, event, labels,
       advantage: known ? 1 : 0,
       title: subSkill ? `${C.skillCategories[category]}: ${subSkill}` : game.i18n.format("TOTT.Roll.SkillCheck", { skill: C.skillCategories[category] }),
       critSuccess: skill.critSuccess ?? this.system.critRatio?.success, critFailure: skill.critFailure ?? this.system.critRatio?.failure,
@@ -262,7 +284,7 @@ export default class TotTActor extends Actor {
     });
   }
 
-  /** Spend and roll one Hit-Die of the given size, healing the result (+ Con modifier when addCon). */
+    /** Spend and roll one Hit-Die of the given size, healing the result (+ Con modifier when addCon). */
   async rollHitDie(faces = null, { addCon = true, heal = true, chat = true } = {}) {
     const hd = this.system.resources.hitDice;
     const pool = faces ? hd.pools.find(p => p.faces === Number(faces) && p.available > 0) : hd.pools.find(p => p.available > 0);
@@ -406,7 +428,12 @@ export default class TotTActor extends Actor {
     const con = this.system.attributes.con.score;
     const fatigue = this.system.resources.fatigue.value;
     const st = this.statuses;
-    const dead = hp.value <= -hp.max && hp.max > 0;
+    // Exhaustion lowers the ceiling healing can reach; current HP above it drops to it.
+    if (hp.exhaustion && hp.value > hp.max) {
+      await this.update({ "system.resources.hp.value": hp.max }, { tottDamage: true });
+    }
+    // Dead at −(real maximum) HP, or when exhaustion reaches the real maximum (Chapter 5.10).
+    const dead = (hp.value <= hp.deathAt && hp.realMax > 0) || !!hp.exhaustedDead;
     const dying = hp.value < 0 && !dead && !st.has("stable");
     // Unconscious at 0 or less, or fatigue above max HP. Consciousness returns at HP ≥ Con score (or any positive HP if never knocked out).
     let unconscious = hp.value <= 0 || fatigue > hp.max;
@@ -424,12 +451,12 @@ export default class TotTActor extends Actor {
   async progressDying() {
     const hp = this.system.resources.hp;
     if (hp.value >= 0 || this.statuses.has("stable") || this.statuses.has("dead")) return;
-    const next = Math.max(-hp.max, hp.value * 2);
+    const next = Math.max(hp.deathAt, hp.value * 2);
     await this.update({ "system.resources.hp.value": next, "system.resources.hp.dyingRounds": hp.dyingRounds + 1 }, { tottDamage: true });
     await this.updateHealthStatuses();
     await postInfoCard({
       actor: this, title: game.i18n.localize("TOTT.Dying.Title"),
-      description: next <= -hp.max ? game.i18n.format("TOTT.Dying.Dead", { name: this.name }) : game.i18n.format("TOTT.Dying.Progress", { name: this.name, hp: next, dc: (hp.dyingRounds + 1) * 4 })
+      description: next <= hp.deathAt ? game.i18n.format("TOTT.Dying.Dead", { name: this.name }) : game.i18n.format("TOTT.Dying.Progress", { name: this.name, hp: next, dc: (hp.dyingRounds + 1) * 4 })
     });
   }
 
@@ -470,141 +497,22 @@ export default class TotTActor extends Actor {
     return postInfoCard({ actor: this, title: game.i18n.localize("TOTT.Rest.Combat"), description: `<p>+${staminaGain} Stamina, −${endMod} Fatigue, Influence refreshed, per-encounter abilities reset.</p>` });
   }
 
-  /** Short Rest (Chapter 10). */
-  async shortRest({ dialog = true } = {}) {
-    const sys = this.system;
-    const r = sys.resources;
-    // Starving / Dehydrated: no recovery from Short Rests (Chapter 21.1).
-    const blocked = CONFIG.TOTT.conditionMechanics.noShortRest.filter(c => this.statuses.has(c));
-    if (blocked.length) {
-      return postInfoCard({ actor: this, title: game.i18n.localize("TOTT.Rest.Short"), description: `<p>${game.i18n.format("TOTT.Rest.NoRecovery", { conditions: blocked.map(c => CONFIG.TOTT.conditions[c].name).join(", ") })}</p>` });
-    }
-    let spendHD = null, meditate = false;
-    if (dialog) {
-      const pools = r.hitDice.pools.filter(p => p.available > 0);
-      const opts = [`<option value="">${game.i18n.localize("TOTT.Rest.NoHitDie")}</option>`, ...pools.map(p => `<option value="${p.faces}">${p.die} (${p.available} ${game.i18n.localize("TOTT.Rest.Available")})</option>`)].join("");
-      const result = await DialogV2.prompt({
-        window: { title: `${game.i18n.localize("TOTT.Rest.Short")}: ${this.name}` },
-        content: `<p>${game.i18n.localize("TOTT.Rest.ShortHint")}</p>
-          <div class="form-group"><label>${game.i18n.localize("TOTT.Rest.SpendHitDie")}</label><select name="hd">${opts}</select></div>
-          <div class="form-group"><label>${game.i18n.localize("TOTT.Rest.Meditate")}</label><input type="checkbox" name="meditate"></div>`,
-        ok: { label: game.i18n.localize("TOTT.Rest.Short"), callback: (ev, btn) => ({ hd: btn.form.elements.hd.value, meditate: btn.form.elements.meditate.checked }) },
-        rejectClose: false
-      });
-      if (!result) return null;
-      spendHD = result.hd ? Number(result.hd) : null;
-      meditate = result.meditate;
-    }
-    const lines = [];
-    let hdResult = 0;
-    let hp = r.hp.value + Math.ceil(r.hp.max * 0.1);
-    lines.push(`+${Math.ceil(r.hp.max * 0.1)} HP (10%)`);
-    const spent = foundry.utils.deepClone(r.hitDice.spent ?? {});
-    if (spendHD) {
-      const roll = await new TotTRoll(`1d${spendHD}`).evaluate();
-      hdResult = roll.total;
-      const gain = hdResult + sys.attributes.con.mod;
-      hp += Math.max(0, gain);
-      spent[spendHD] = (Number(spent[spendHD]) || 0) + 1;
-      lines.push(`Hit-Die d${spendHD}: ${hdResult} + CON ${sys.attributes.con.mod} = ${gain} HP`);
-    }
-    const unexpended = r.hitDice.pools.reduce((t, p) => t + (p.available - (p.faces === spendHD ? 1 : 0)) * p.faces, 0);
-    const manaGain = unexpended + (sys.level || 0);
-    const favorGain = Math.floor(sys.attributes.dis.score / 2);
-    const update = {
-      "system.resources.hp.value": Math.min(r.hp.max, hp),
-      "system.resources.hitDice.spent": spent,
-      "system.resources.stamina.value": r.stamina.max,
-      "system.resources.mana.value": Math.min(r.mana.max, r.mana.value + manaGain),
-      "system.resources.favor.value": r.favor.value < r.favor.min ? Math.min(r.favor.min, r.favor.value + favorGain) : r.favor.value,
-      "system.resources.influence.value": r.influence.max,
-      "system.resources.fatigue.value": Math.max(0, r.fatigue.value - (sys.compounds.end.score + hdResult)),
-      "system.resources.exhaustion.value": Math.max(0, r.exhaustion.value - (1 + hdResult))
-    };
-    if (meditate) { update["system.resources.ki.value"] = r.ki.max; lines.push("Ki restored (meditation)"); }
-    lines.push("Stamina restored", `Mana +${manaGain}`, "Influence refreshed");
-    await this.update(update);
-    await this.resetUses(["round", "encounter", "short"]);
-    await this.refreshActions({ encounter: true });
-    return postInfoCard({ actor: this, title: game.i18n.localize("TOTT.Rest.Short"), description: `<ul>${lines.map(l => `<li>${l}</li>`).join("")}</ul>` });
+  /** Short Rest (Chapter 5.12): see rest.mjs. */
+  async shortRest(options = {}) {
+    const { shortRest } = await import("./rest.mjs");
+    return shortRest(this, options);
   }
 
-  /** Long Rest (Chapter 10). */
-  async longRest({ dialog = true } = {}) {
-    const sys = this.system;
-    const r = sys.resources;
-    const available = r.hitDice.value;
-    const maxSpend = Math.ceil(available / 2);
-    let spendCount = 0;
-    if (dialog) {
-      const result = await DialogV2.prompt({
-        window: { title: `${game.i18n.localize("TOTT.Rest.Long")}: ${this.name}` },
-        content: `<p>${game.i18n.localize("TOTT.Rest.LongHint")}</p>
-          <div class="form-group"><label>${game.i18n.format("TOTT.Rest.SpendHitDice", { max: maxSpend })}</label><input type="number" name="count" value="0" min="0" max="${maxSpend}"></div>`,
-        ok: { label: game.i18n.localize("TOTT.Rest.Long"), callback: (ev, btn) => Math.clamp(Number(btn.form.elements.count.value) || 0, 0, maxSpend) },
-        rejectClose: false
-      });
-      if (result === null || result === undefined) return null;
-      spendCount = result;
-    }
-    const lines = [];
-    const conMod = sys.attributes.con.mod;
-    // Starving / Dehydrated: only half the normal recovery from Long Rests.
-    const halved = CONFIG.TOTT.conditionMechanics.noShortRest.filter(c => this.statuses.has(c));
-    const rf = halved.length ? 0.5 : 1;
-    const baseGain = Math.ceil((r.hp.max + sys.attributes.con.score) * 0.33 * rf);
-    let hp = r.hp.value + baseGain;
-    lines.push(`+${baseGain} HP (33% of max + CON)`);
-    if (halved.length) lines.push(game.i18n.format("TOTT.Rest.HalfRecovery", { conditions: halved.map(c => CONFIG.TOTT.conditions[c].name).join(", ") }));
-    const spent = foundry.utils.deepClone(r.hitDice.spent ?? {});
-    // Spend Hit-Dice (largest first); Con modifier added once.
-    let hdTotal = 0;
-    let remaining = spendCount;
-    for (const p of r.hitDice.pools) {
-      const n = Math.min(remaining, p.available - (Number(spent[p.faces] || 0) - p.spent));
-      if (n <= 0) continue;
-      const roll = await new TotTRoll(`${n}d${p.faces}`).evaluate();
-      hdTotal += roll.total;
-      spent[p.faces] = (Number(spent[p.faces]) || 0) + n;
-      remaining -= n;
-      lines.push(`${n}d${p.faces} Hit-Dice: ${roll.total}`);
-    }
-    if (spendCount) { hp += Math.max(0, hdTotal + conMod); lines.push(`CON modifier ${conMod >= 0 ? "+" : ""}${conMod}`); }
-    // Unexpended Hit-Dice roll (after spending) for mana & exhaustion.
-    const unexpendedFormula = r.hitDice.pools.map(p => ({ f: p.faces, n: p.total - (Number(spent[p.faces]) || 0) })).filter(x => x.n > 0).map(x => `${x.n}d${x.f}`).join(" + ");
-    const unexpRoll = unexpendedFormula ? (await new TotTRoll(unexpendedFormula).evaluate()).total : 0;
-    // Regain 1 + ½ Con mod Hit-Dice (min 1), largest first.
-    let regain = Math.max(1, 1 + Math.floor(conMod / 2));
-    for (const p of r.hitDice.pools) {
-      const used = Number(spent[p.faces]) || 0;
-      const back = Math.min(used, regain);
-      spent[p.faces] = used - back;
-      regain -= back;
-      if (regain <= 0) break;
-    }
-    lines.push(`Regained ${Math.max(1, 1 + Math.floor(conMod / 2))} Hit-Dice`);
-    const manaGain = Math.floor((sys.attributes.luk.score + unexpRoll) * rf);
-    const exhaustionLoss = Math.floor(Math.max(4, conMod + sys.compounds.end.mod + unexpRoll) * rf);
-    // Eldritch: uncast spellpower refunded.
-    const prepared = this.items.filter(i => i.type === "spell" && i.system.prepared);
-    await this.update({
-      "system.resources.hp.value": Math.min(r.hp.max, hp),
-      "system.resources.hitDice.spent": spent,
-      "system.resources.stamina.value": r.stamina.max,
-      "system.resources.mana.value": Math.min(r.mana.max + r.mana.burn, r.mana.value + manaGain),
-      "system.resources.mana.burn": 0,
-      "system.resources.favor.value": Math.max(r.favor.value, r.favor.min),
-      "system.resources.influence.value": r.influence.max,
-      "system.resources.spellpower.value": r.spellpower.max,
-      "system.resources.spellpower.committed": 0,
-      "system.resources.fatigue.value": 0,
-      "system.resources.exhaustion.value": Math.max(0, r.exhaustion.value - exhaustionLoss)
-    });
-    if (prepared.length) await this.updateEmbeddedDocuments("Item", prepared.map(i => ({ _id: i.id, "system.prepared": false })));
-    lines.push("Stamina restored", `Mana +${manaGain} (Luck + unexpended Hit-Dice ${unexpRoll})`, "Favor restored to minimum", "Spellpower restored", "Fatigue removed", `Exhaustion −${exhaustionLoss}`);
-    await this.resetUses(["round", "encounter", "short", "long", "day"]);
-    await this.refreshActions({ encounter: true });
-    return postInfoCard({ actor: this, title: game.i18n.localize("TOTT.Rest.Long"), description: `<ul>${lines.map(l => `<li>${l}</li>`).join("")}</ul>` });
+  /** Long Rest (Chapter 5.12): see rest.mjs. */
+  async longRest(options = {}) {
+    const { longRest } = await import("./rest.mjs");
+    return longRest(this, options);
+  }
+
+  /** Spend Hit-Dice of one size outside a rest, choosing how many. */
+  async spendHitDice(faces) {
+    const { spendHitDiceDialog } = await import("./rest.mjs");
+    return spendHitDiceDialog(this, faces);
   }
 
   /** Extended Rest (7 days): full recovery; pending XP becomes available. */
@@ -613,7 +521,7 @@ export default class TotTActor extends Actor {
     if (!ok) return null;
     const r = this.system.resources;
     const update = {
-      "system.resources.hp.value": r.hp.max, "system.resources.hp.dyingRounds": 0,
+      "system.resources.hp.value": r.hp.realMax ?? r.hp.max, "system.resources.hp.dyingRounds": 0, "system.resources.hp.temp": 0,
       "system.resources.hitDice.spent": {}, "system.resources.stamina.value": r.stamina.max,
       "system.resources.mana.value": r.mana.max + r.mana.burn, "system.resources.mana.burn": 0,
       "system.resources.favor.value": Math.max(r.favor.value, r.favor.min), "system.resources.ki.value": r.ki.max,
@@ -644,7 +552,27 @@ export default class TotTActor extends Actor {
    * @param {string} kind   attribute|compound|subSkill|resource|classLevel|weaponProf|armorProf
    * @param {string} key
    */
-  advancementCost(kind, key) {
+  /**
+   * XP cost of a language half (Chapter 15.11, group rule): 500 − 5 × (rolled WIS + rolled INT), 200 less when the
+   * other half (spoken / read & write) of that language is already known. Free while extra-language slots remain.
+   * @returns {{cost:number, free:boolean, base:number, discount:number}}
+   */
+  languageCost(key, mode = "spoken") {
+    const C = CONFIG.TOTT;
+    const sys = this.system;
+    const L = C.languageCost;
+    const rolled = (k) => sys.attributes[k]?.original ?? sys.attributes[k]?.base ?? 0;
+    const native = new Set(sys.languageInfo?.native ?? []);
+    const other = mode === "written" ? "spoken" : "written";
+    const knowsOther = native.has(key) || (sys.languages?.[other] ?? []).includes(key);
+    const base = Math.max(0, L.base - L.perPoint * (rolled("wis") + rolled("int")));
+    const discount = knowsOther ? L.otherHalf : 0;
+    const slots = mode === "written" ? (sys.languageInfo?.extraWritten ?? 0) : (sys.languageInfo?.extraSpoken ?? 0);
+    const used = (sys.freeLanguages?.[mode] ?? []).length;
+    return { cost: Math.max(0, base - discount), free: used < slots, base, discount, slotsLeft: Math.max(0, slots - used) };
+  }
+
+  advancementCost(kind, key, { name = "" } = {}) {
     const sys = this.system;
     switch (kind) {
       case "attribute": {
@@ -660,7 +588,7 @@ export default class TotTActor extends Actor {
       }
       case "weaponProf": return 100 * ((sys.proficiencies.weapons[key] || 0) + 1);
       case "armorProf": return 100 * ((sys.proficiencies.armor[key] || 0) + 1);
-      case "language": return CONFIG.TOTT.languageCost;
+      case "language": return this.languageCost(key, name === "written" ? "written" : "spoken").cost;
       case "action": return CONFIG.TOTT.actionPurchase.cost;
       case "feat": return 0; // the feature's own XP cost is used
     }
@@ -747,7 +675,7 @@ export default class TotTActor extends Actor {
     if (this.type !== "character") return false;
     const sys = this.system;
     const C = CONFIG.TOTT;
-    const cost = free ? 0 : this.advancementCost(kind, key);
+    const cost = free ? 0 : this.advancementCost(kind, key, { name });
     if (!free && sys.details.xp.available < cost) {
       ui.notifications.warn(game.i18n.format("TOTT.Warn.NotEnoughXP", { cost }));
       return false;
@@ -805,6 +733,8 @@ export default class TotTActor extends Actor {
         const known = sys.languages?.[mode] ?? [];
         if (known.includes(key)) { ui.notifications.warn(game.i18n.localize("TOTT.Warn.HaveLanguage")); return false; }
         update[`system.languages.${mode}`] = [...known, key];
+        // Taken with a free extra-language slot (Intelligence / Wisdom).
+        if (free) { update[`system.freeLanguages.${mode}`] = [...(sys.freeLanguages?.[mode] ?? []), key]; data.free = true; }
         label = `${C.languages[key]?.label ?? key} (${game.i18n.localize(mode === "written" ? "TOTT.Language.Written" : "TOTT.Language.Spoken")})`;
         prev = "—"; next = game.i18n.localize("TOTT.Language.Learned");
         data.name = mode;
@@ -813,6 +743,8 @@ export default class TotTActor extends Actor {
       case "action": {
         if (!C.actionPurchase.types.includes(key)) return false;
         const cur = sys.actions[key].purchased || 0;
+        const limit = C.actionPurchase.limits?.[key];
+        if (limit !== undefined && cur >= limit) { ui.notifications.warn(game.i18n.format("TOTT.Warn.ActionLimit", { action: C.actionTypes[key].label, n: limit })); return false; }
         update[`system.actions.${key}.purchased`] = cur + 1;
         label = C.actionTypes[key].label; prev = String(sys.actionMax[key]); next = String(sys.actionMax[key] + 1);
         break;
@@ -862,7 +794,12 @@ export default class TotTActor extends Actor {
       case "weaponProf": update[`system.proficiencies.weapons.${key}`] = Math.max(0, (sys.proficiencies.weapons[key] || 0) - 1); break;
       case "armorProf": update[`system.proficiencies.armor.${key}`] = Math.max(0, (sys.proficiencies.armor[key] || 0) - 1); break;
       case "classLevel": { const cls = this.items.get(key); if (cls) await cls.levelDown(); break; }
-      case "language": { const mode = name === "written" ? "written" : "spoken"; update[`system.languages.${mode}`] = (sys.languages?.[mode] ?? []).filter(l => l !== key); break; }
+      case "language": {
+        const mode = name === "written" ? "written" : "spoken";
+        update[`system.languages.${mode}`] = (sys.languages?.[mode] ?? []).filter(l => l !== key);
+        if (h.data?.free) update[`system.freeLanguages.${mode}`] = (sys.freeLanguages?.[mode] ?? []).filter(l => l !== key);
+        break;
+      }
       case "action": update[`system.actions.${key}.purchased`] = Math.max(0, (sys.actions[key].purchased || 0) - 1); break;
       case "feat": { const it = this.items.get(h.data.itemId); if (it) await it.delete(); break; }
     }

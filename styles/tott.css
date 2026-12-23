@@ -33,7 +33,7 @@
 /* ---------- Application shell ---------- */
 .tott.sheet .window-content,
 .tott.tott-roll-dialog .window-content,
-.tott.tott-attribute-generator .window-content {
+.tott.tott-character-creator .window-content {
   background: var(--tott-parchment) linear-gradient(180deg, #f6eedc 0%, #efe2c4 100%);
   color: var(--tott-ink);
   font-family: var(--tott-font);
@@ -276,11 +276,11 @@
 .tott-roll-dialog .roll-parts .tag { font-size: 10px; }
 
 /* ---------- Attribute generator ---------- */
-.tott-attribute-generator .method-row { display: flex; gap: 3px; }
-.tott-attribute-generator .generator-table td, .tott-attribute-generator .generator-table th { text-align: center; }
-.tott-attribute-generator tr.chosen { background: rgba(176, 138, 46, 0.25); }
-.tott-attribute-generator td.picked { background: rgba(46, 125, 50, 0.25); font-weight: 700; }
-.tott-attribute-generator .form-footer { display: flex; gap: 6px; margin-top: 6px; }
+.tott-character-creator .generator-table td, .tott-character-creator .generator-table th { text-align: center; }
+.tott-character-creator tr.chosen { background: rgba(176, 138, 46, 0.25); }
+.tott-character-creator tr.current { font-style: italic; color: var(--tott-ink-light); }
+.tott-character-creator td.picked { background: rgba(46, 125, 50, 0.25); font-weight: 700; }
+
 
 /* ---------- Chat cards ---------- */
 /* Cards carry their own parchment so they read the same in light and dark chat themes. */
@@ -510,3 +510,108 @@
 .tott-choice-list label.checkbox { display: flex; align-items: center; gap: 4px; font-size: var(--font-size-13, 13px); }
 .tott.item .skill-choice select { flex: 2; }
 .tott.item .skill-choice input[type="number"] { flex: 0 0 60px; }
+
+/* ---------- Character Creator ---------- */
+.tott-character-creator .window-content { padding: 0; }
+.tott-character-creator .creator-layout { display: grid; grid-template-columns: 190px 1fr; height: 100%; min-height: 0; }
+.tott-character-creator .creator-steps { display: flex; flex-direction: column; gap: 2px; padding: 8px 6px; border-right: 1px solid var(--tott-border); background: rgba(122, 31, 31, 0.06); }
+.tott-character-creator .creator-step { display: flex; align-items: center; gap: 6px; padding: 5px 6px; border-radius: 4px; color: var(--tott-ink); }
+.tott-character-creator .creator-step .num { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--tott-border); font-size: 11px; font-weight: 700; }
+.tott-character-creator .creator-step.done .num { background: #2e7d32; border-color: #2e7d32; color: #fff; }
+.tott-character-creator .creator-step.active { background: var(--tott-accent); color: #fff; }
+.tott-character-creator .creator-step.active .num { border-color: #fff; }
+.tott-character-creator .creator-ruleset { margin-top: auto; }
+.tott-character-creator .creator-main { display: flex; flex-direction: column; min-height: 0; padding: 8px 10px; }
+.tott-character-creator .creator-head h2 { margin: 0; border: none; }
+.tott-character-creator .creator-head .hint { margin: 2px 0 6px; }
+.tott-character-creator .creator-body { flex: 1; overflow-y: auto; min-height: 0; padding-right: 4px; }
+.tott-character-creator .creator-footer { display: flex; justify-content: space-between; gap: 6px; padding-top: 6px; border-top: 1px solid var(--tott-border); }
+.tott-character-creator .creator-footer button { flex: 0 0 auto; min-width: 120px; }
+.tott-character-creator .creator-filter { width: 100%; margin: 4px 0; }
+.tott-character-creator .creator-current { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; }
+.tott-character-creator .creator-current img { width: 32px; height: 32px; border: none; }
+.tott-character-creator .pick-list { list-style: none; margin: 0; padding: 0; }
+.tott-character-creator .pick-row { display: flex; align-items: center; gap: 8px; padding: 4px; border-bottom: 1px dotted var(--tott-border); }
+.tott-character-creator .pick-row[hidden] { display: none; }
+.tott-character-creator .pick-row img { width: 36px; height: 36px; border: none; cursor: pointer; flex: 0 0 36px; }
+.tott-character-creator .pick-row.picked { background: rgba(46, 125, 50, 0.15); }
+.tott-character-creator .pick-row.unmet { opacity: 0.55; }
+.tott-character-creator .pick-text { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.tott-character-creator .pick-text .summary, .tott-character-creator .pick-text .notes { font-size: 11px; color: var(--tott-ink-light); }
+.tott-character-creator .pick-text .notes { font-style: italic; }
+.tott-character-creator .pick-row button { flex: 0 0 auto; width: auto; }
+.tott-character-creator .pick-row .chosen { color: #2e7d32; font-weight: 700; white-space: nowrap; }
+.tott-character-creator .pick-list.compact .pick-row { padding: 2px 4px; }
+.tott-character-creator .creator-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tott-character-creator .creator-rules { width: 100%; }
+.tott-character-creator .creator-rules th { text-align: left; width: 160px; vertical-align: top; }
+.tott-character-creator .creator-stages th, .tott-character-creator .creator-stages td { text-align: center; font-size: 11px; }
+.tott-character-creator .equip-items { list-style: none; margin: 2px 0 6px 18px; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 12px; }
+.tott-character-creator .equip-items .found i { color: #2e7d32; }
+.tott-character-creator .equip-items .missing { color: var(--tott-ink-light); font-style: italic; }
+.tott-character-creator .warning { color: var(--tott-accent); font-weight: 700; }
+.tott-character-creator .life-stage { margin-left: 6px; }
+
+/* HP bar: the part of the maximum lost to exhaustion. */
+.tott .resource-bar .exhausted { position: absolute; inset: 0 0 0 auto; background: repeating-linear-gradient(45deg, rgba(60, 20, 20, 0.45) 0 4px, transparent 4px 8px); }
+.tott .resource-bar .real-max { font-size: 10px; font-weight: 400; opacity: 0.75; margin-left: 2px; }
+
+/* ---------- Overview: favorites, Misc (three columns, full width), conditions (six columns) ---------- */
+.tott .item-control.favorite.active { color: var(--tott-gold); }
+.tott .overview-grid .panel.misc { grid-column: 1 / -1; }
+.tott .overview-grid .misc-list { grid-template-columns: repeat(3, 1fr); gap: 1px 14px; }
+.tott .overview .condition-grid { grid-template-columns: repeat(6, 1fr); gap: 3px; }
+.tott .overview .condition { font-size: 12px; padding: 2px 3px; }
+.tott .overview .condition img { width: 36px; height: 36px; }
+.tott .effect-row .source.automated { flex: 1; font-size: 11px; font-style: italic; color: var(--tott-ink-light); }
+.tott-rest-dialog fieldset { margin: 4px 0; }
+.tott-rest-dialog .warning, .tott-rest-dialog + .warning { color: var(--tott-accent, #7a1f1f); font-weight: 700; }
+
+/* ---------- Attributes: compound attributes laid out like the Body / Mind / Soul groups ---------- */
+.tott .compound-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 10px; }
+.tott .compound-row .save { color: var(--tott-gold); }
+
+/* ---------- Combat: defense adjustments, DP per damage type, magic resistances, heavy loads ---------- */
+.tott .resistances .dr-columns { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 10px; }
+.tott .dr-table.dr-view { width: 100%; font-size: 12px; }
+.tott .dr-table.dr-view td.num { text-align: center; font-weight: 700; width: 36px; }
+.tott .dr-table.dr-view tr.dr-0 td { color: var(--tott-ink-light); }
+.tott .dr-table.dr-view tr:not(.dr-0) td { font-weight: 700; }
+.tott .dr-table.dr-view tbody { display: block; max-height: 260px; overflow-y: auto; }
+.tott .dr-table.dr-view thead, .tott .dr-table.dr-view tbody tr { display: table; width: 100%; table-layout: fixed; }
+.tott .heavy-loads { display: flex; gap: 14px; margin: 4px 0; font-size: 12px; }
+.tott .heavy-loads .load label { color: var(--tott-ink-light); }
+.tott .warning.equip-over { cursor: help; }
+
+/* ---------- Advancement: feats, proficiencies in two columns; Buy Feat window ---------- */
+.tott .feats-panel .owned-feats { margin: 4px 0; max-height: 220px; overflow-y: auto; }
+.tott .feats-panel .feat-cost { font-size: 11px; color: var(--tott-ink-light); white-space: nowrap; }
+.tott .advancement .prof-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tott.tott-feat-shop .window-content { background: var(--tott-parchment) linear-gradient(180deg, #f6eedc 0%, #efe2c4 100%); color: var(--tott-ink); font-family: var(--tott-font); font-size: 13px; display: flex; flex-direction: column; }
+.tott-feat-shop .feat-shop { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.tott-feat-shop .feat-shop-head { display: flex; align-items: center; gap: 8px; padding-bottom: 4px; border-bottom: 1px solid var(--tott-border); }
+.tott-feat-shop .feat-shop-head .feat-filter { flex: 1; }
+.tott-feat-shop .feat-shop-head label.checkbox { white-space: nowrap; display: flex; align-items: center; gap: 3px; }
+.tott-feat-shop .feat-list { list-style: none; margin: 0; padding: 0; flex: 1; overflow-y: auto; }
+.tott-feat-shop .feat-row { display: flex; align-items: center; gap: 8px; padding: 3px 2px; border-bottom: 1px dotted var(--tott-border); }
+.tott-feat-shop .feat-row[hidden] { display: none; }
+.tott-feat-shop .feat-row img { width: 32px; height: 32px; border: none; cursor: pointer; }
+.tott-feat-shop .feat-row.unmet { opacity: 0.6; }
+.tott-feat-shop .feat-text { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.tott-feat-shop .feat-text .summary { font-size: 11px; color: var(--tott-ink-light); }
+.tott-feat-shop .cost { font-weight: 700; white-space: nowrap; }
+.tott-feat-shop .cost.short { color: var(--tott-accent); }
+.tott-feat-shop .feat-row button { flex: 0 0 auto; width: auto; }
+.tott .size-value { font-weight: 700; }
+.tott .details-grid .honorific input { flex: 1; }
+.tott .details-grid .birth-group input { width: 60px; }
+.tott .need-max { font-weight: 700; display: inline-block; min-width: 32px; text-align: center; }
+
+/* Header: let the name shrink and the buttons wrap so nothing slides under the defence boxes. */
+.tott .name-row .actor-name { width: 0; min-width: 140px; }
+.tott .name-row .header-controls { flex: 0 1 auto; flex-wrap: wrap; justify-content: flex-end; align-items: center; min-width: 0; row-gap: 2px; }
+.tott .prof-columns { align-items: start; }
+.tott .panel.needs td { white-space: nowrap; }
+.tott .panel.needs input[type="number"] { width: 52px; }
+.tott .details-grid .birth-group .form-fields { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; }
+.tott .details-grid .birth-group label.mini { font-size: 11px; font-weight: 400; color: var(--tott-ink-light); }

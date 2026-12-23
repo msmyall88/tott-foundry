@@ -13,6 +13,8 @@
   <div class="panel weight-summary">
     <span data-tooltip="{{system.breakdown.equipMax}}">{{localize "TOTT.Weight.Equip"}}: {{system.weights.equip}} / {{system.weights.equipMax}} lb</span>
     <span data-tooltip="{{system.breakdown.carryMax}}">{{localize "TOTT.Weight.Carry"}}: {{system.weights.carry}} / {{system.weights.carryMax}} lb</span>
+    {{#each heavyLoads}}<span data-tooltip="{{tooltip}}">{{label}}: {{value}} lb</span>{{/each}}
+    {{#if system.weights.equipTier}}<span class="warning equip-over" data-tooltip="{{system.weights.tierTooltip}}">{{localize "TOTT.Weight.EquipOver"}} ({{system.weights.equipTier}}) <i class="fa-solid fa-circle-info"></i></span>{{/if}}
     {{#if system.weights.encumbered}}<span class="warning">{{localize "TOTT.Weight.Encumbered"}}</span>{{/if}}
   </div>
   {{#each inventory}}

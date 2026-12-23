@@ -1,19 +1,19 @@
 {
   "_id": "VPuCYFy5CwbX5a0w",
   "_key": "!items!VPuCYFy5CwbX5a0w",
-  "name": "",
+  "name": "Slithsorn, Immortal of Calamities",
   "type": "faction",
   "img": "icons/svg/temple.svg",
   "system": {
     "source": "ToTT Players Guide",
-    "identifier": "",
+    "identifier": "slithsorn-immortal-of-calamities",
     "quickNotes": "Chaos, Famine, Poison, Sickness, Venom, War",
     "description": "<p><strong>Chosen Skills:</strong> Personal — Airmanship; Social — Rapport; Survival — Astrogration, Navigation, Trekking.</p><p><strong>Chosen Weapons:</strong> Ranseur; Net.</p><p><strong>Holy Symbol:</strong> A spiral formed from a snake.</p><p><strong>Domains:</strong> Chaos, Famine, Poison, Sickness, Venom, War.</p><p><strong>Dogma:</strong> Disaster is the judge of all false strength. Followers honor poison, disease, war, domination, and calamity, believing that what cannot survive catastrophe never deserved permanence.</p>",
     "factionType": "religious",
-    "deity": "",
+    "deity": "Slithsorn, Immortal of Calamities",
     "domains": "Chaos, Famine, Poison, Sickness, Venom, War",
     "headquarters": "",
-    "leader": "",
+    "leader": "Slithsorn, Immortal of Calamities",
     "member": false
   },
   "effects": [],

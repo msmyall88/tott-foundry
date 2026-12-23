@@ -24,6 +24,17 @@
         <div class="form-group"><label>{{localize "TOTT.Combat.FumbleWiden"}}</label><input type="number" name="system.critical.failure" value="{{source.critical.failure}}"></div>
       </div>
       {{/if}}
+      <h4>{{localize "TOTT.Actions.Adjustments"}} {{#if editable}}<a data-action="arrayAdd" data-path="system.defenseAdjustments" data-default='{"label":"","defense":"gac","value":1}' data-tooltip="TOTT.Defense.AddAdjustment"><i class="fa-solid fa-plus"></i></a>{{/if}}</h4>
+      <table class="adjust-table">
+        {{#each source.defenseAdjustments}}
+        <tr>
+          <td><input type="text" name="system.defenseAdjustments.{{@index}}.label" value="{{label}}" placeholder="{{localize 'TOTT.Actions.Source'}}"></td>
+          <td><select name="system.defenseAdjustments.{{@index}}.defense">{{#each @root.config.acKeys as |label k|}}<option value="{{k}}" {{#if (tottEq k ../defense)}}selected{{/if}}>{{label}}</option>{{/each}}</select></td>
+          <td><input type="number" name="system.defenseAdjustments.{{@index}}.value" value="{{value}}"></td>
+          <td>{{#if @root.editable}}<a data-action="arrayRemove" data-path="system.defenseAdjustments" data-index="{{@index}}"><i class="fa-solid fa-trash"></i></a>{{/if}}</td>
+        </tr>
+        {{else}}<tr><td class="empty hint">{{localize "TOTT.Defense.AdjustHint"}}</td></tr>{{/each}}
+      </table>
     </div>
 
     <div class="panel actions-panel">
@@ -99,9 +110,12 @@
             </tbody>
           </table>
           {{else}}
-          <ul class="dr-list">
-            {{#each drList}}<li class="dr-{{value}}"><strong>{{label}}</strong> {{state}}</li>{{else}}<li class="empty">{{localize "TOTT.Defense.NoResistances"}}</li>{{/each}}
-          </ul>
+          <table class="dr-table dr-view">
+            <thead><tr><th></th><th>{{localize "TOTT.Defense.State"}}</th><th data-tooltip="{{system.breakdown.dp}}">DP</th></tr></thead>
+            <tbody>
+              {{#each system.defenses.drAll}}<tr class="dr-{{value}}"><td>{{label}}</td><td class="state-{{value}}">{{state}}</td><td class="num">{{dp}}</td></tr>{{/each}}
+            </tbody>
+          </table>
           {{/if}}
         </div>
         <div class="dr-column">
@@ -123,6 +137,28 @@
           </ul>
           {{/if}}
         </div>
+        <div class="dr-column">
+          <h4>{{localize "TOTT.Defense.Magic"}} {{#if editMode}}<a data-action="arrayAdd" data-path="system.defenses.magic" data-default='{"kind":"school","key":"","dr":1,"dp":0}' data-tooltip="TOTT.Defense.AddMagic"><i class="fa-solid fa-plus"></i></a>{{/if}}</h4>
+          {{#if editMode}}
+          <table class="dr-table">
+            <thead><tr><th></th><th></th><th>{{localize "TOTT.Defense.State"}}</th><th>DP</th><th></th></tr></thead>
+            <tbody>
+              {{#each source.defenses.magic}}
+              <tr>
+                <td><select name="system.defenses.magic.{{@index}}.kind"><option value="school" {{#if (tottEq kind "school")}}selected{{/if}}>{{localize "TOTT.Defense.School"}}</option><option value="domain" {{#if (tottEq kind "domain")}}selected{{/if}}>{{localize "TOTT.Defense.Domain"}}</option></select></td>
+                <td><select name="system.defenses.magic.{{@index}}.key"><option value=""></option>{{#if (tottEq kind "domain")}}{{selectOptions @root.config.spellDomains selected=key}}{{else}}{{selectOptions @root.schoolChoices selected=key}}{{/if}}</select></td>
+                <td><select name="system.defenses.magic.{{@index}}.dr" data-dtype="Number">{{#each @root.drStates as |s|}}<option value="{{s.value}}" {{#if (tottEq s.value ../dr)}}selected{{/if}}>{{s.label}}</option>{{/each}}</select></td>
+                <td><input type="number" name="system.defenses.magic.{{@index}}.dp" value="{{dp}}" min="0"></td>
+                <td><a data-action="arrayRemove" data-path="system.defenses.magic" data-index="{{@index}}"><i class="fa-solid fa-trash"></i></a></td>
+              </tr>
+              {{/each}}
+            </tbody>
+          </table>
+          {{/if}}
+          <ul class="dr-list">
+            {{#each system.defenses.magicList}}<li class="dr-{{value}}"><strong>{{label}}</strong> <small>({{kindLabel}})</small> {{#if value}}{{state}}{{/if}}{{#if dp}} · DP {{dp}}{{/if}}</li>{{else}}<li class="empty">{{localize "TOTT.Defense.NoMagic"}}</li>{{/each}}
+          </ul>
+        </div>
       </div>
       <p class="hint">{{localize "TOTT.Defense.StateHint"}}</p>
     </div>
@@ -131,7 +167,8 @@
       <h3>{{localize "TOTT.Weight.Title"}}</h3>
       <div class="meter" data-tooltip="{{system.breakdown.equipMax}}"><label>{{localize "TOTT.Weight.Equip"}}</label><div class="bar"><span class="fill {{#if system.weights.equipTier}}over{{/if}}" style="width: {{system.weights.equipPct}}%"></span><span class="values">{{system.weights.equip}} / {{system.weights.equipMax}} lb</span></div></div>
       <div class="meter" data-tooltip="{{system.breakdown.carryMax}}"><label>{{localize "TOTT.Weight.Carry"}}</label><div class="bar"><span class="fill {{#if system.weights.encumbered}}over{{/if}}" style="width: {{system.weights.carryPct}}%"></span><span class="values">{{system.weights.carry}} / {{system.weights.carryMax}} lb</span></div></div>
-      {{#if system.weights.equipTier}}<p class="warning">{{localize "TOTT.Weight.EquipOver"}} ({{system.weights.equipTier}})</p>{{/if}}
+      <div class="heavy-loads">{{#each heavyLoads}}<span class="load" data-tooltip="{{tooltip}}"><label>{{label}}</label> <strong>{{value}}</strong> lb</span>{{/each}}</div>
+      {{#if system.weights.equipTier}}<p class="warning equip-over" data-tooltip="{{system.weights.tierTooltip}}">{{localize "TOTT.Weight.EquipOver"}} ({{system.weights.equipTier}}): {{system.weights.tierLabel}} <i class="fa-solid fa-circle-info"></i></p>{{/if}}
       {{#if system.weights.overloaded}}<p class="warning">{{localize "TOTT.Weight.Overloaded"}}</p>{{else if system.weights.encumbered}}<p class="warning">{{localize "TOTT.Weight.Encumbered"}}</p>{{/if}}
     </div>
   </div>

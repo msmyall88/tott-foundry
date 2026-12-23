@@ -1,0 +1,21 @@
+<div class="feat-shop">
+  <header class="feat-shop-head">
+    <span class="xp"><strong>{{localize "TOTT.XP.Available"}}:</strong> {{xp}} XP</span>
+    <input type="search" class="feat-filter" placeholder="{{localize 'TOTT.Creator.Filter'}}">
+    <label class="checkbox"><input type="checkbox" data-action="toggleMeets" {{checked onlyMeets}}> {{localize "TOTT.FeatShop.OnlyMeets"}}</label>
+  </header>
+  <ol class="feat-list">
+    {{#each rows}}
+    <li class="feat-row {{#unless met}}unmet{{/unless}} {{#if owned}}owned{{/if}}" data-uuid="{{uuid}}" data-search="{{search}}" data-tooltip="{{notes}}">
+      <img src="{{img}}" alt="" data-action="view">
+      <div class="feat-text">
+        <strong>{{name}}</strong>{{#if owned}} <em>({{localize "TOTT.Creator.Owned"}})</em>{{/if}}
+        <span class="summary">{{category}}{{#if req}} · {{req}}{{/if}}</span>
+      </div>
+      <span class="cost {{#unless affordable}}short{{/unless}}">{{cost}} XP</span>
+      <button type="button" data-action="buy" {{#unless canBuy}}disabled{{/unless}}>{{localize "TOTT.FeatShop.Buy"}}</button>
+    </li>
+    {{else}}<li class="empty">{{localize "TOTT.FeatShop.None"}}</li>{{/each}}
+  </ol>
+  <p class="hint">{{localize "TOTT.FeatShop.Hint"}}</p>
+</div>

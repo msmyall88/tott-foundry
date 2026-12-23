@@ -26,23 +26,27 @@
     {{/each}}
   </div>
 
-  <div class="panel compounds">
+  <div class="panel compounds wide">
     <h3>{{localize "TOTT.Attr.Compound"}}</h3>
-    <table class="compound-table">
-      <thead><tr><th></th><th>{{localize "TOTT.Attr.Score"}}</th><th>{{localize "TOTT.Attr.Mod"}}</th><th>{{localize "TOTT.Attr.Racial"}}</th><th>{{localize "TOTT.Attr.Bonus"}}</th><th>{{localize "TOTT.Attr.Damage"}}</th><th></th></tr></thead>
-      <tbody>
-        {{#each compounds}}
-        <tr data-tooltip="{{tooltip}}">
-          <td><img class="attr-icon" src="{{img}}" alt=""> <a class="rollable" data-action="roll" data-roll-type="save" data-key="{{key}}">{{label}}</a></td>
-          <td class="score">{{score}}</td><td class="mod">{{modLabel}}</td>
-          <td>{{#if @root.editMode}}<input type="number" name="system.compounds.{{key}}.base" value="{{base}}">{{else}}{{base}}{{/if}}</td>
-          <td>{{#if @root.editMode}}<input type="number" name="system.compounds.{{key}}.bonus" value="{{bonus}}">{{else}}{{bonus}}{{/if}}</td>
-          <td><input type="number" name="system.compounds.{{key}}.damage" value="{{damage}}" min="0"></td>
-          <td><a class="rollable under" data-action="roll" data-roll-type="under" data-key="{{key}}" data-tooltip="TOTT.Roll.RollUnderHint"><i class="fa-solid fa-arrow-down-short-wide"></i></a></td>
-        </tr>
-        {{/each}}
-      </tbody>
-    </table>
+    <div class="compound-grid">
+      {{#each compounds}}
+      <div class="attribute-row compound-row">
+        <img class="attr-icon" src="{{img}}" alt="">
+        <a class="attr-name rollable" data-action="roll" data-roll-type="attribute" data-key="{{key}}" data-tooltip="<strong>{{label}}</strong>: 1d20 {{modLabel}}<br>{{tooltip}}">{{label}}</a>
+        <span class="attr-score">{{score}}</span>
+        <a class="attr-mod rollable" data-action="roll" data-roll-type="attribute" data-key="{{key}}">{{modLabel}}</a>
+        <a class="rollable save" data-action="roll" data-roll-type="save" data-key="{{key}}" data-tooltip="<strong>{{localize 'TOTT.Save.Roll'}}</strong><br>{{save}}"><i class="fa-solid fa-shield-heart"></i></a>
+        <a class="rollable under" data-action="roll" data-roll-type="under" data-key="{{key}}" data-tooltip="TOTT.Roll.RollUnderHint"><i class="fa-solid fa-arrow-down-short-wide"></i></a>
+        {{#if @root.editMode}}
+        <label class="mini">{{localize "TOTT.Attr.Racial"}}</label><input type="number" name="system.compounds.{{key}}.base" value="{{base}}">
+        <label class="mini">{{localize "TOTT.Attr.Bonus"}}</label><input type="number" name="system.compounds.{{key}}.bonus" value="{{bonus}}">
+        <label class="mini">{{localize "TOTT.Attr.Damage"}}</label><input type="number" name="system.compounds.{{key}}.damage" value="{{damage}}" min="0">
+        {{else}}
+        {{#if damage}}<span class="attr-damage" data-tooltip="TOTT.Attr.Damage">−{{damage}}</span>{{/if}}
+        {{/if}}
+      </div>
+      {{/each}}
+    </div>
   </div>
 
   <div class="panel resources-panel">
