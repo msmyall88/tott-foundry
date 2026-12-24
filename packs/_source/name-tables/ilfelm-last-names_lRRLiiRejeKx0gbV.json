@@ -3,9 +3,2310 @@
   "_key": "!tables!lRRLiiRejeKx0gbV",
   "name": "Ilfelm — Last Names",
   "img": "icons/svg/book.svg",
-  "description": "<p>Name table used by the Character Creator's <em>Randomize</em> button for last names. It is empty: import it into the world (right-click → Import), then add one result per name. The world copy is used before this one. The creator looks for the race's table first, then the folk type's.</p>",
-  "results": [],
-  "formula": "",
+  "description": "<p>Name table used by the Character Creator's <em>Randomize</em> button for last names. To change the names, import it into the world (right-click → Import) and edit it there. The world copy is used before this one. The creator looks for the race's table first, then the folk type's.</p>",
+  "results": [
+    {
+      "_id": "Viv7sUkOXdZkC2Wx",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.Viv7sUkOXdZkC2Wx",
+      "type": "text",
+      "name": "Ammo",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "kVitwrmSIYhhxpwT",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.kVitwrmSIYhhxpwT",
+      "type": "text",
+      "name": "Anhup",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "3vZAynN7JOeguwEp",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.3vZAynN7JOeguwEp",
+      "type": "text",
+      "name": "Ekihli",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "cScay3ycRlERmyEH",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.cScay3ycRlERmyEH",
+      "type": "text",
+      "name": "Eowumno",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "OjTP7cRMmNp7I9os",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.OjTP7cRMmNp7I9os",
+      "type": "text",
+      "name": "Ewwikamol",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "Tuytn3DHNuJH05il",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.Tuytn3DHNuJH05il",
+      "type": "text",
+      "name": "Eçukhi",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "j5E64GiSor9aDeAm",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.j5E64GiSor9aDeAm",
+      "type": "text",
+      "name": "Innaçilwa",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "PtgJXazTtCLjiAPT",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.PtgJXazTtCLjiAPT",
+      "type": "text",
+      "name": "Kamnimenpo",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "FjBd35Bfaa18395P",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.FjBd35Bfaa18395P",
+      "type": "text",
+      "name": "Kewwulewu",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "puZegAiK4AbMaPMp",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.puZegAiK4AbMaPMp",
+      "type": "text",
+      "name": "Kewwulumo",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        10,
+        10
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "dDpWq9uO7WOk4pTO",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.dDpWq9uO7WOk4pTO",
+      "type": "text",
+      "name": "Kewwumep",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        11,
+        11
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "kIl1W7seAc5Lc4Ci",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.kIl1W7seAc5Lc4Ci",
+      "type": "text",
+      "name": "Kewwuwiwa",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        12,
+        12
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "2Cg4zk8crGdylCiG",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.2Cg4zk8crGdylCiG",
+      "type": "text",
+      "name": "Kipkep",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        13,
+        13
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "aitfgQn1Li2pbrZw",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.aitfgQn1Li2pbrZw",
+      "type": "text",
+      "name": "Kipwep",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        14,
+        14
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "FY3W0BXc4aEui5DI",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.FY3W0BXc4aEui5DI",
+      "type": "text",
+      "name": "Kohkeloçukni",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        15,
+        15
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "3ZnroWDVI0uqUjOW",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.3ZnroWDVI0uqUjOW",
+      "type": "text",
+      "name": "Kohkemahi",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        16,
+        16
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "6CHaiWtKq2Ai5THb",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.6CHaiWtKq2Ai5THb",
+      "type": "text",
+      "name": "Kohkeolnil",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        17,
+        17
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "ivlCDkD1pboDzww7",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.ivlCDkD1pboDzww7",
+      "type": "text",
+      "name": "Konililumma",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        18,
+        18
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "RrSBSUUH2JvKnZaa",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.RrSBSUUH2JvKnZaa",
+      "type": "text",
+      "name": "Konnolomlil",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        19,
+        19
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "bemafrt186hmr3Xz",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.bemafrt186hmr3Xz",
+      "type": "text",
+      "name": "Konnoçukanpo",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        20,
+        20
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "nnlvSsmoi0BKueL9",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.nnlvSsmoi0BKueL9",
+      "type": "text",
+      "name": "Konpulepwi",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        21,
+        21
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "ErRmSDULjCYG4SVI",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.ErRmSDULjCYG4SVI",
+      "type": "text",
+      "name": "Konpuçapke",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        22,
+        22
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "Kq3W5s3NBq5mpfDY",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.Kq3W5s3NBq5mpfDY",
+      "type": "text",
+      "name": "Kuçulenna",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        23,
+        23
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "oq7paQNb9mn9wBu9",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.oq7paQNb9mn9wBu9",
+      "type": "text",
+      "name": "Kuçunolu",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        24,
+        24
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "ij63WqKE2bgzDSDN",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.ij63WqKE2bgzDSDN",
+      "type": "text",
+      "name": "Lahkelilonpa",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        25,
+        25
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "oNLAshhKuLoudURk",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.oNLAshhKuLoudURk",
+      "type": "text",
+      "name": "Lahkelinle",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        26,
+        26
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "x1BRdlADp98yRBuG",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.x1BRdlADp98yRBuG",
+      "type": "text",
+      "name": "Laçep",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        27,
+        27
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "FP4a3Ga66hyGwmVK",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.FP4a3Ga66hyGwmVK",
+      "type": "text",
+      "name": "Laçkep",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        28,
+        28
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "ZWtZWgu4WXI3W1p2",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.ZWtZWgu4WXI3W1p2",
+      "type": "text",
+      "name": "Leki",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        29,
+        29
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "eZHGTrBWFlAwIFBI",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.eZHGTrBWFlAwIFBI",
+      "type": "text",
+      "name": "Leknoçamla",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        30,
+        30
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "t4tB2O4pVtYeF5i3",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.t4tB2O4pVtYeF5i3",
+      "type": "text",
+      "name": "Lemmip",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        31,
+        31
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "fSJq18KZKoM6tDmN",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.fSJq18KZKoM6tDmN",
+      "type": "text",
+      "name": "Lewuliopke",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        32,
+        32
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "1elmkrZdiYPZ2Cq8",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.1elmkrZdiYPZ2Cq8",
+      "type": "text",
+      "name": "Likuçi",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        33,
+        33
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "7lR5LAhynkzBvtKj",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.7lR5LAhynkzBvtKj",
+      "type": "text",
+      "name": "Linhiwipo",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        34,
+        34
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "nWU9ENBglsNev6Rx",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.nWU9ENBglsNev6Rx",
+      "type": "text",
+      "name": "Liwaliniçanne",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        35,
+        35
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "L7rsjjJQywwKqtBB",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.L7rsjjJQywwKqtBB",
+      "type": "text",
+      "name": "Lolupwep",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        36,
+        36
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "NAGPqxz1BdK2XjiG",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.NAGPqxz1BdK2XjiG",
+      "type": "text",
+      "name": "Lomlinlinawla",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        37,
+        37
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "b66SETpbQhvzYSoG",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.b66SETpbQhvzYSoG",
+      "type": "text",
+      "name": "Luknokanpo",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        38,
+        38
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "DONdbsTgtnCQC0gk",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.DONdbsTgtnCQC0gk",
+      "type": "text",
+      "name": "Luknomapwa",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        39,
+        39
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "scrybHAwu4ZqUSeT",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.scrybHAwu4ZqUSeT",
+      "type": "text",
+      "name": "Lulwenonho",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        40,
+        40
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "5hs4rmwTGvWPTdJi",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.5hs4rmwTGvWPTdJi",
+      "type": "text",
+      "name": "Lumolilaçke",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        41,
+        41
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "1Hp8A71tm9FZm9uy",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.1Hp8A71tm9FZm9uy",
+      "type": "text",
+      "name": "Maep",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        42,
+        42
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "uO9Pf2SPBrXM11bl",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.uO9Pf2SPBrXM11bl",
+      "type": "text",
+      "name": "Mahiliwuko",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        43,
+        43
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "ywoqPa28bpjyOaUl",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.ywoqPa28bpjyOaUl",
+      "type": "text",
+      "name": "Mananinhu",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        44,
+        44
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "pcpF8kXapUsMvMf6",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.pcpF8kXapUsMvMf6",
+      "type": "text",
+      "name": "Manawukli",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        45,
+        45
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "9Ra03YvQsxjKG27r",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.9Ra03YvQsxjKG27r",
+      "type": "text",
+      "name": "Mapwalinopwa",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        46,
+        46
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "tOKMHjONQhAMMdXS",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.tOKMHjONQhAMMdXS",
+      "type": "text",
+      "name": "Meluklil",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        47,
+        47
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "Ew1uI5GYEJedrcKl",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.Ew1uI5GYEJedrcKl",
+      "type": "text",
+      "name": "Menpolimae",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        48,
+        48
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "LSmezJYCct2joViN",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.LSmezJYCct2joViN",
+      "type": "text",
+      "name": "Moelimunu",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        49,
+        49
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "FvGQQ7Ukn6HHNIeS",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.FvGQQ7Ukn6HHNIeS",
+      "type": "text",
+      "name": "Momlakal",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        50,
+        50
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "BKd73tnWFxJoMCKL",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.BKd73tnWFxJoMCKL",
+      "type": "text",
+      "name": "Mowwamalo",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        51,
+        51
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "DiGAP0Xj2CEVZVkL",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.DiGAP0Xj2CEVZVkL",
+      "type": "text",
+      "name": "Nelonnel",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        52,
+        52
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "LgMxJdlXvibr01WG",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.LgMxJdlXvibr01WG",
+      "type": "text",
+      "name": "Neçukomla",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        53,
+        53
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "MtEYX5R7lC5a1dwG",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.MtEYX5R7lC5a1dwG",
+      "type": "text",
+      "name": "Neçuçumla",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        54,
+        54
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "MaoxvYy1NSIYdxKg",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.MaoxvYy1NSIYdxKg",
+      "type": "text",
+      "name": "Nimloçuçemni",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        55,
+        55
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "fS2Qk9VwxkX5w9n6",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.fS2Qk9VwxkX5w9n6",
+      "type": "text",
+      "name": "Nonho",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        56,
+        56
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "kGZetH1X54kzKmd9",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.kGZetH1X54kzKmd9",
+      "type": "text",
+      "name": "Nonholiwiwa",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        57,
+        57
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "31rqbQCbR9XmFZjO",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.31rqbQCbR9XmFZjO",
+      "type": "text",
+      "name": "Nonlaliawlo",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        58,
+        58
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "PkAbKW2KKMrbTU9e",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.PkAbKW2KKMrbTU9e",
+      "type": "text",
+      "name": "Nonlalikenhu",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        59,
+        59
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "ZDGtAN3Q91wzBR7e",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.ZDGtAN3Q91wzBR7e",
+      "type": "text",
+      "name": "Nonlalikipkep",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        60,
+        60
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "uGPOOcgNRV7c7diy",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.uGPOOcgNRV7c7diy",
+      "type": "text",
+      "name": "Nonlalikipwep",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        61,
+        61
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "serHVhTDblIZqguF",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.serHVhTDblIZqguF",
+      "type": "text",
+      "name": "Nuhla",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        62,
+        62
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "xsjOfCyWRYvyMlkK",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.xsjOfCyWRYvyMlkK",
+      "type": "text",
+      "name": "Oelelna",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        63,
+        63
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "d0L9AUCnQFWOPUxa",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.d0L9AUCnQFWOPUxa",
+      "type": "text",
+      "name": "Ohkianhi",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        64,
+        64
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "xpXCORCcjuLqqalI",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.xpXCORCcjuLqqalI",
+      "type": "text",
+      "name": "Olokenne",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        65,
+        65
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "MHXuiZDtzStBDYqR",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.MHXuiZDtzStBDYqR",
+      "type": "text",
+      "name": "Uklilomlin",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        66,
+        66
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "6U3g6GrBWXrMLFhC",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.6U3g6GrBWXrMLFhC",
+      "type": "text",
+      "name": "Ukwu",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        67,
+        67
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "N5Qze2knsSSlDEoj",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.N5Qze2knsSSlDEoj",
+      "type": "text",
+      "name": "Unep",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        68,
+        68
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "bH7X7Gmpkq5gtGM8",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.bH7X7Gmpkq5gtGM8",
+      "type": "text",
+      "name": "Uçkikoni",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        69,
+        69
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "HmRwdsgczPT0cahK",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.HmRwdsgczPT0cahK",
+      "type": "text",
+      "name": "Wakwaikal",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        70,
+        70
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "DeZkF4vl5TtGHGCL",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.DeZkF4vl5TtGHGCL",
+      "type": "text",
+      "name": "Wanna",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        71,
+        71
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "Wb1XT0E4bEZQymHK",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.Wb1XT0E4bEZQymHK",
+      "type": "text",
+      "name": "Wawwip",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        72,
+        72
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "FRqRGsy7sstgDN73",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.FRqRGsy7sstgDN73",
+      "type": "text",
+      "name": "Weopkekehuhlo",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        73,
+        73
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "Le3NooadIeO1rdmP",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.Le3NooadIeO1rdmP",
+      "type": "text",
+      "name": "Weupoika",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        74,
+        74
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "Pcye2FrWPZKObTGL",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.Pcye2FrWPZKObTGL",
+      "type": "text",
+      "name": "Weupoçinle",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        75,
+        75
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "8nNOaNBHVwhzWioJ",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.8nNOaNBHVwhzWioJ",
+      "type": "text",
+      "name": "Wikwianpa",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        76,
+        76
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "ZUwYcwP8KbPoWyiD",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.ZUwYcwP8KbPoWyiD",
+      "type": "text",
+      "name": "Wikwiliwa",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        77,
+        77
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "ffTKjc4BXUS5w3WC",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.ffTKjc4BXUS5w3WC",
+      "type": "text",
+      "name": "Wimme",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        78,
+        78
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "JQxYxKS2x1ZYux9f",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.JQxYxKS2x1ZYux9f",
+      "type": "text",
+      "name": "Wimnap",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        79,
+        79
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "qvEBjMsJc2GkXGxj",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.qvEBjMsJc2GkXGxj",
+      "type": "text",
+      "name": "Woklop",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        80,
+        80
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "zaFxKq1TVZRi70ta",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.zaFxKq1TVZRi70ta",
+      "type": "text",
+      "name": "Wuklilepi",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        81,
+        81
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "1fdzcd73y77rWG8T",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.1fdzcd73y77rWG8T",
+      "type": "text",
+      "name": "Wuko",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        82,
+        82
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "dOSHuqwrlvfaHjwC",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.dOSHuqwrlvfaHjwC",
+      "type": "text",
+      "name": "Wulumne",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        83,
+        83
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "XomDyNfBGqgWtHaH",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.XomDyNfBGqgWtHaH",
+      "type": "text",
+      "name": "Wumnolikonho",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        84,
+        84
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "ZBMpFJkF8LK2aGgG",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.ZBMpFJkF8LK2aGgG",
+      "type": "text",
+      "name": "Wuwla",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        85,
+        85
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "cqvg30cc609reZJV",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.cqvg30cc609reZJV",
+      "type": "text",
+      "name": "Çahkaliloço",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        86,
+        86
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "PnC0cAD8cJwDuzBa",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.PnC0cAD8cJwDuzBa",
+      "type": "text",
+      "name": "Çapkelimonwo",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        87,
+        87
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "xs2xwp6F8TgNl3oQ",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.xs2xwp6F8TgNl3oQ",
+      "type": "text",
+      "name": "Çeamoe",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        88,
+        88
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "l3yMecXhaZvSu8jq",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.l3yMecXhaZvSu8jq",
+      "type": "text",
+      "name": "Çekeul",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        89,
+        89
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "jWgbniqMmsVz3xhG",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.jWgbniqMmsVz3xhG",
+      "type": "text",
+      "name": "Çemnumanpi",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        90,
+        90
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "LBOxf5pvctlE1oni",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.LBOxf5pvctlE1oni",
+      "type": "text",
+      "name": "Çemonwol",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        91,
+        91
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "4yOnfHOnpZQ3xsa7",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.4yOnfHOnpZQ3xsa7",
+      "type": "text",
+      "name": "Çenhuei",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        92,
+        92
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "DxppcRk3otRS0jZm",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.DxppcRk3otRS0jZm",
+      "type": "text",
+      "name": "Çewlolahke",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        93,
+        93
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "GPjDbtuC1UldlLzp",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.GPjDbtuC1UldlLzp",
+      "type": "text",
+      "name": "Çeçulepi",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        94,
+        94
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "312H2HmYe1ppetjA",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.312H2HmYe1ppetjA",
+      "type": "text",
+      "name": "Çinlelimalwi",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        95,
+        95
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "JMifmjmahaoJ3Jzl",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.JMifmjmahaoJ3Jzl",
+      "type": "text",
+      "name": "Çuhkililelna",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        96,
+        96
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "1hvJXb0m6SFVktDi",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.1hvJXb0m6SFVktDi",
+      "type": "text",
+      "name": "Çuhkiliçka",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        97,
+        97
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "o57nNt9C8thW83bB",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.o57nNt9C8thW83bB",
+      "type": "text",
+      "name": "Çuhkiliçukhi",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        98,
+        98
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "FykIRWZLeMMgd6mr",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.FykIRWZLeMMgd6mr",
+      "type": "text",
+      "name": "Çulnolikno",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        99,
+        99
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    },
+    {
+      "_id": "P70aKewKKTAoyVDx",
+      "_key": "!tables.results!lRRLiiRejeKx0gbV.P70aKewKKTAoyVDx",
+      "type": "text",
+      "name": "Çuwip",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        100,
+        100
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.4",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      }
+    }
+  ],
+  "formula": "1d100",
   "replacement": true,
   "displayRoll": true,
   "folder": "38AibNyyurlGFb0E",

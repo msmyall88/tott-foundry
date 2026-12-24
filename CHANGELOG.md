@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.4
+
+### Character Creator
+- **Class** is now two screens, like races. First, all 13 class types (Arcane, Civilian, Command, Divine, Eldritch, Martial, Mystic, Psionic, Social, Stealth, Technical, Wilder, Special), each with its icon, its classes in italics, its primary resources and its description; types with no classes yet are greyed out as *Coming Soon*. An **All Classes** card lists every class. Then the classes of that type, with the type's description, primary resources, strengths and weaknesses above them.
+- **All Races** uses its new icon.
+- **Names:** the race name tables are filled in with male first names, female first names and last names for Human, Ilfelm (Elven), Dwarf, Halfling, Orc, Cat-Kin, Dog-Kin, Kaptle and Saurian. The Orc last-name list was empty in the source, so Orc characters get a first name only.
+
+### Content
+- Class types: Command, Mystic, Psionic, Technical, Wilder and Special added to the list, with their descriptions.
+
 ## 0.3.3
 
 ### Character Creator

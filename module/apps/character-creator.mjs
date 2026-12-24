@@ -39,7 +39,7 @@ const STARTING_XP = { casual: 100, standard: 100, heroic: 200 };
 const SKILL_SOURCES = ["class", "background", "profession"];
 
 const defaults = () => ({
-  step: "race", raceView: "", folk: "",
+  step: "race", raceView: "", folk: "", classView: "", classType: "",
   filters: {
     race: { sort: "name", resist: "" },
     background: { category: "" },
@@ -130,6 +130,8 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
       view: CharacterCreator.#onView,
       raceView: CharacterCreator.#onRaceView,
       folk: CharacterCreator.#onFolk,
+      classView: CharacterCreator.#onClassView,
+      classType: CharacterCreator.#onClassType,
       ethnicity: CharacterCreator.#onEthnicity,
       deity: CharacterCreator.#onDeity,
       randomName: CharacterCreator.#onRandomName,
@@ -546,10 +548,41 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
 
   /* ---------- 4f Class ---------- */
 
+  /** Which class screen is showing: the class types, or the classes of one type (or all of them). */
+  #classView(owned) {
+    const view = this.progress.classView;
+    if (view === "types" || (view === "classes" && this.progress.classType)) return view;
+    return owned ? "classes" : (this.progress.classType ? "classes" : "types");
+  }
+
+  /** A class type's card text: icon, label, resources, strengths, weaknesses and description. */
+  static #classTypeInfo(key) {
+    const C = CONFIG.TOTT;
+    const k = (part) => { const id = `TOTT.ClassType.${key}.${part}`; const t = L(id); return t === id ? "" : t; };
+    return { key, label: C.classTypes[key] ?? key, img: C.classTypeIcons?.[key] ?? "", resources: k("Resources"), strengths: k("Strengths"),
+      weaknesses: k("Weaknesses"), description: k("Description") };
+  }
+
   async #classContext() {
     const C = CONFIG.TOTT;
     const f = this.progress.filters.class;
     const docs = await this.#documents("class");
+    const owned = this.#owned("class")[0] ?? null;
+    const view = this.#classView(owned);
+    const base = { classView: view, [`classView_${view}`]: true, allClassesImg: C.creatorIcons?.allClasses, ownedClass: owned };
+    if (view === "types") {
+      const known = Object.keys(C.classTypes);
+      const extra = [...new Set(docs.map(d => d.system.classType).filter(t => t && !known.includes(t)))];
+      base.classTypes = [...known, ...extra].map(key => {
+        const members = docs.filter(d => d.system.classType === key);
+        return { ...CharacterCreator.#classTypeInfo(key), classes: members.map(d => d.name).sort().join(", "), available: members.length > 0,
+          picked: owned?.system.classType === key };
+      }).sort((a, b) => (b.available - a.available) || known.indexOf(a.key) - known.indexOf(b.key));
+      base.allClasses = docs.length;
+      return base;
+    }
+    const type = view === "classes" && this.progress.classType ? this.progress.classType : (owned?.system.classType || "all");
+    const all = type === "all";
     const featureDocs = new Map((await this.#documents("feature")).map(d => [d.uuid, d]));
     let rows = docs.map(d => {
       const s = d.system;
@@ -574,12 +607,12 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
         picked: this.#isPicked(d, "class"), notes: s.quickNotes || "", search: `${d.name} ${s.classType ?? ""}`.toLowerCase()
       };
     });
-    const types = Object.fromEntries([...new Set(rows.map(r => r.type).filter(Boolean))].sort().map(t => [t, C.classTypes[t] ?? t]));
+    const typeSelect = { all: L("TOTT.Creator.AllClasses"), ...Object.fromEntries(Object.entries(C.classTypes).filter(([k]) => rows.some(r => r.type === k))) };
     const dice = Object.fromEntries([...new Set(rows.map(r => r.hitDie).filter(Boolean))].sort((a, b) => Number(a.slice(1)) - Number(b.slice(1))).map(d => [d, d]));
-    if (f.type) rows = rows.filter(r => r.type === f.type);
+    if (!all) rows = rows.filter(r => r.type === type);
     if (f.resource) rows = rows.filter(r => r.resources.includes(f.resource));
     if (f.hitDie) rows = rows.filter(r => r.hitDie === f.hitDie);
-    const sort = f.sort || "name";
+    const sort = f.sort === "type" && !all ? "name" : (f.sort || "name");
     rows.sort((a, b) => sort === "hitDie" ? (b.faces - a.faces || a.name.localeCompare(b.name))
       : sort === "type" ? (a.typeLabel.localeCompare(b.typeLabel) || a.name.localeCompare(b.name)) : a.name.localeCompare(b.name));
     const cls = this.#owned("class")[0];
@@ -589,9 +622,10 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
       sets = await Promise.all(Object.entries(opts).filter(([, t]) => t).map(async ([k, t]) => ({ key: k, label: k.toUpperCase(), checked: this.progress.equipment.class === k, items: await this.#resolve(t) })));
     }
     return {
-      owned: this.#owned("class"), list: rows, types, dice, sets, setGroup: "class",
+      ...base, owned: this.#owned("class"), list: rows, typeSelect, dice, sets, setGroup: "class",
+      classType: all ? { key: "all", label: L("TOTT.Creator.AllClasses"), img: C.creatorIcons?.allClasses, all: true } : CharacterCreator.#classTypeInfo(type),
       resourceChoices: Object.fromEntries(C.accessResources.map(r => [r, C.resources[r]?.label ?? r])),
-      sorts: { name: L("TOTT.Creator.Sort.Name"), hitDie: L("TOTT.Creator.Sort.HitDie"), type: L("TOTT.Creator.Sort.Type") }
+      sorts: { name: L("TOTT.Creator.Sort.Name"), hitDie: L("TOTT.Creator.Sort.HitDie"), ...(all ? { type: L("TOTT.Creator.Sort.Type") } : {}) }
     };
   }
 
@@ -1214,6 +1248,7 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
     if (data.system) Object.assign(update, foundry.utils.flattenObject({ system: data.system }));
     if (data.creator?.equipment) Object.assign(this.progress.equipment, data.creator.equipment);
     if (typeof data.creator?.folk === "string" && data.creator.folk) { this.progress.folk = data.creator.folk; this.progress.raceView = "races"; this._search = ""; }
+    if (typeof data.creator?.classType === "string" && data.creator.classType) { this.progress.classType = data.creator.classType; this.progress.classView = "classes"; this._search = ""; }
     if (data.filter) {
       const before = { shop: this.progress.filters.shop?.type, kind: this.progress.filters.powers?.kind };
       for (const [k, v] of Object.entries(data.filter)) Object.assign(this.progress.filters[k] ??= {}, v);
@@ -1259,7 +1294,7 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
     await this.actor.createEmbeddedDocuments("Item", [data], { tottCreator: true });
     if (type === "race") { this.progress.raceView = ""; this.progress.folk = doc.system.folk ?? ""; }
     if (["class", "background", "profession"].includes(type)) this.progress.skillsApplied = false;
-    if (type === "class") this.progress.equipment.class = "a";
+    if (type === "class") { this.progress.equipment.class = "a"; this.progress.classView = ""; this.progress.classType = doc.system.classType || this.progress.classType; }
     if (type === "profession") this.progress.equipment.profession = "a";
     await this.#save();
     this.render();
@@ -1272,6 +1307,27 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
     if (target.dataset.folk) this.progress.folk = target.dataset.folk;
     if (view === "races" && !this.progress.folk) this.progress.folk = this.#owned("race")[0]?.system.folk ?? "";
     if (view === "races" && !this.progress.folk) this.progress.raceView = "folk";
+    this._search = "";
+    await this.#save();
+    this.render();
+  }
+
+  /** Class screens: "types" (all class types), "classes" (the classes of the current type) or "" (the chosen class). */
+  static async #onClassView(event, target) {
+    this.progress.classView = target.dataset.view ?? "";
+    if (target.dataset.type) this.progress.classType = target.dataset.type;
+    if (this.progress.classView === "classes" && !this.progress.classType) this.progress.classType = this.#owned("class")[0]?.system.classType || "all";
+    this._search = "";
+    await this.#save();
+    this.render();
+  }
+
+  /** Pick a class type (or All Classes) and go on to its classes. Types without classes are "Coming Soon". */
+  static async #onClassType(event, target) {
+    const card = target.closest("[data-type]");
+    if (!card || card.classList.contains("unavailable")) return;
+    this.progress.classType = card.dataset.type;
+    this.progress.classView = "classes";
     this._search = "";
     await this.#save();
     this.render();

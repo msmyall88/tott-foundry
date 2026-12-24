@@ -25,7 +25,7 @@
       </div>
       <div class="folk-grid">
         <div class="folk-card available all-races" data-folk="all" data-action="folk">
-          <i class="fa-solid fa-people-group folk-symbol-icon"></i>
+          <img class="folk-symbol" src="{{config.creatorIcons.allRaces}}" alt="">
           <strong class="folk-name">{{localize "TOTT.Creator.AllRaces"}}</strong>
           <em class="folk-races">{{localize "TOTT.Creator.AllRacesHint" count=allRaces}}</em>
         </div>
@@ -47,7 +47,7 @@
       {{#if raceView_races}}
       <div class="creator-crumbs">
         <a class="change-link" data-action="raceView" data-view="folk"><i class="fa-solid fa-arrow-left"></i> {{localize "TOTT.Creator.AllFolkTypes"}}</a>
-        <span class="crumb">{{#if folk.img}}<img src="{{folk.img}}" alt="">{{else}}<i class="fa-solid fa-people-group"></i>{{/if}} {{folk.label}}</span>
+        <span class="crumb"><img src="{{#if folk.img}}{{folk.img}}{{else}}{{config.creatorIcons.allRaces}}{{/if}}" alt=""> {{folk.label}}</span>
         {{#if owned}}<a class="change-link" data-action="raceView" data-view=""><i class="fa-solid fa-arrow-right"></i> {{owned.name}}</a>{{/if}}
       </div>
       {{#if folk.racial}}<div class="folk-banner"><img class="folk-symbol" src="{{folk.img}}" alt=""><div class="folk-racial">{{#if folk.racial.name}}<strong>{{localize "TOTT.Creator.FolkRacial"}}: {{folk.racial.name}}</strong>{{/if}}{{{folk.racial.text}}}</div></div>{{/if}}
@@ -239,10 +239,52 @@
 
     {{!-- ============ 4f CLASS ============ --}}
     {{#if is_class}}
+      {{#if classView_types}}
+      <div class="creator-crumbs">
+        <strong>{{localize "TOTT.Creator.ChooseClassType"}}</strong>
+        {{#if ownedClass}}<a class="change-link" data-action="classView" data-view=""><i class="fa-solid fa-arrow-right"></i> {{ownedClass.name}}</a>{{/if}}
+      </div>
+      <div class="folk-grid class-type-grid">
+        <div class="folk-card available all-races" data-type="all" data-action="classType">
+          <img class="folk-symbol" src="{{allClassesImg}}" alt="">
+          <strong class="folk-name">{{localize "TOTT.Creator.AllClasses"}}</strong>
+          <em class="folk-races">{{localize "TOTT.Creator.AllClassesHint" count=allClasses}}</em>
+        </div>
+        {{#each classTypes}}
+        <div class="folk-card {{#if available}}available{{else}}unavailable{{/if}} {{#if picked}}selected{{/if}}" data-type="{{key}}" {{#if available}}data-action="classType"{{/if}}>
+          <img class="folk-symbol" src="{{img}}" alt="">
+          <strong class="folk-name">{{label}}</strong>
+          {{#if available}}<em class="folk-races">{{classes}}</em>{{else}}<span class="coming-soon">{{localize "TOTT.Creator.ComingSoon"}}</span>{{/if}}
+          {{#if resources}}<span class="class-type-resources"><b>{{localize "TOTT.Creator.PrimaryResources"}}:</b> {{resources}}</span>{{/if}}
+          {{#if description}}<p class="class-type-desc">{{description}}</p>{{/if}}
+        </div>
+        {{/each}}
+      </div>
+      {{/if}}
+
+      {{#if classView_classes}}
+      <div class="creator-crumbs">
+        <a class="change-link" data-action="classView" data-view="types"><i class="fa-solid fa-arrow-left"></i> {{localize "TOTT.Creator.AllClassTypes"}}</a>
+        <span class="crumb"><img src="{{classType.img}}" alt=""> {{classType.label}}</span>
+        {{#if ownedClass}}<span class="crumb-note">{{localize "TOTT.Creator.Chosen"}}: {{ownedClass.name}}</span>{{/if}}
+      </div>
       {{#if sets.length}}{{> setChoice}}{{/if}}
+      {{#unless classType.all}}
+      <div class="folk-banner class-type-banner">
+        <img class="folk-symbol" src="{{classType.img}}" alt="">
+        <div class="folk-racial">
+          {{#if classType.description}}<p><em>{{classType.description}}</em></p>{{/if}}
+          <dl class="deity-facts">
+            {{#if classType.resources}}<dt>{{localize "TOTT.Creator.PrimaryResources"}}</dt><dd>{{classType.resources}}</dd>{{/if}}
+            {{#if classType.strengths}}<dt>{{localize "TOTT.Creator.Strengths"}}</dt><dd>{{classType.strengths}}</dd>{{/if}}
+            {{#if classType.weaknesses}}<dt>{{localize "TOTT.Creator.Weaknesses"}}</dt><dd>{{classType.weaknesses}}</dd>{{/if}}
+          </dl>
+        </div>
+      </div>
+      {{/unless}}
       <div class="creator-filters">
+        <label>{{localize "TOTT.Class.Type"}} <select name="creator.classType">{{selectOptions typeSelect selected=classType.key}}</select></label>
         <label>{{localize "TOTT.Creator.SortBy"}} <select name="filter.class.sort">{{selectOptions sorts selected=filters.class.sort}}</select></label>
-        <label>{{localize "TOTT.Class.Type"}} <select name="filter.class.type"><option value="">{{localize "TOTT.Creator.All"}}</option>{{selectOptions types selected=filters.class.type}}</select></label>
         <label>{{localize "TOTT.Creator.Resource"}} <select name="filter.class.resource"><option value="">{{localize "TOTT.Creator.Any"}}</option>{{selectOptions resourceChoices selected=filters.class.resource}}</select></label>
         <label>{{localize "TOTT.Class.HitDie"}} <select name="filter.class.hitDie"><option value="">{{localize "TOTT.Creator.Any"}}</option>{{selectOptions dice selected=filters.class.hitDie}}</select></label>
         <input type="search" class="creator-filter" placeholder="{{localize 'TOTT.Creator.Filter'}}">
@@ -269,6 +311,7 @@
         </li>
         {{else}}<li class="empty">{{localize "TOTT.Creator.NoMatches"}}</li>{{/each}}
       </ol>
+      {{/if}}
     {{/if}}
 
     {{!-- ============ 4g SKILLS ============ --}}

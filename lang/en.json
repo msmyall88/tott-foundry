@@ -1134,7 +1134,7 @@
         "attributes": "Generate your Primary and Compound attributes with your ruleset's method and your race's dice.",
         "background": "Choose one background, grouped by type.",
         "profession": "Choose one profession, grouped by type, then its tool set. Filter by wage, attribute or who may take it.",
-        "class": "Choose your starting class (level 1) and one of its two equipment sets.",
+        "class": "Choose a class type, then your starting class (level 1) and one of its two equipment sets. Hover a class feature to read what it does.",
         "skills": "Your starting sub-skills from your class, background and profession. A sub-skill you already have from another source gives you a free pick in the same category instead.",
         "feats": "Choose your free starting feat and any flaws allowed by the ruleset. Requirements apply; no XP is paid.",
         "wealth": "Starting wealth from your profession (and background), by the normal method.",
@@ -1334,7 +1334,14 @@
       "EquipmentType": "Equipment type",
       "Slot": "Slot",
       "SpellType": "Spell type",
-      "Keyword": "Required keyword"
+      "Keyword": "Required keyword",
+      "ChooseClassType": "Choose a class type",
+      "AllClassTypes": "All class types",
+      "AllClasses": "All Classes",
+      "AllClassesHint": "Every class, of every type ({count})",
+      "PrimaryResources": "Primary Resources",
+      "Strengths": "Strengths",
+      "Weaknesses": "Weaknesses"
     },
     "Favorite": {
       "Add": "Add to Favorite Actions",
@@ -1357,6 +1364,86 @@
       "HolySymbol": "Holy Symbol",
       "HolySymbolImg": "Holy Symbol Image",
       "Dogma": "Dogma"
+    },
+    "ClassType": {
+      "arcane": {
+        "Resources": "Mana",
+        "Strengths": "A broad repertoire of Spells rewards experimentation and gives familiar magic unexpected uses.",
+        "Weaknesses": "Every Spell draws from the same reserve. A lavish display early in the day may leave little Mana for a later crisis.",
+        "Description": "Where others see a river in flood, an Arcane caster sees a bridge waiting for frost. Some spend a lifetime learning how magic moves through the world, while others feel its currents from childhood. Both draw upon Mana to give those currents shape and bend the properties of the world around them. Half the pleasure of learning a new Spell lies in discovering what its first author overlooked."
+      },
+      "civilian": {
+        "Resources": "Tools, Skills",
+        "Strengths": "Skilled labor and trade can keep a party supplied and turn a struggling settlement into a dependable home.",
+        "Weaknesses": "Even a master artisan can accomplish little without the right supplies or enough time to work.",
+        "Description": "A town remembers the mason who raised its walls long after the last soldier has gone home. Civilian Classes bring the practiced hands and shrewd judgment of a trade to the adventuring life. A merchant might secure winter provisions on the strength of an old acquaintance, while a smith coaxes another season from a battered plough. Their finest work can change the fortunes of an entire community."
+      },
+      "command": {
+        "Resources": "Influence, Mixed, Companion/Pet",
+        "Strengths": "Coordinated action lets several creatures cover one another’s weaknesses and pursue multiple objectives at once.",
+        "Weaknesses": "Isolation or a scattered company can leave a commander with few ways to put a plan into motion.",
+        "Description": "At a single dip of the standard, the front rank parts and the riders thunder through. Command Classes excel at recognizing what each creature can accomplish and choosing the moment to call upon it. One commander earns the devotion of a company over years, while another summons a host for a single battle. Their craft lies in making the efforts of many serve a common purpose."
+      },
+      "divine": {
+        "Resources": "Favor, Mixed",
+        "Strengths": "A deity’s Domains can grant powerful ways to shelter the faithful, restore the wounded, or punish an enemy.",
+        "Weaknesses": "A deed that wins mortal praise may still cost the worshipper Favor if it offends their deity.",
+        "Description": "A prayer carries the voice of a mortal to the heavens, and sometimes the heavens answer. Divine Classes cultivate a bond with a deity whose Domains shape the miracles they can perform. A servant of the hearth might bless a doorway against the dead, while a herald of storms calls judgment down upon a fleet. Every difficult choice gives the faithful cause to consider what their god truly values."
+      },
+      "eldritch": {
+        "Resources": "Spellpower",
+        "Strengths": "Curses and otherworldly bargains can reach foes beyond the protection of walls or armor.",
+        "Weaknesses": "A patron’s interests may clash with the party’s aims, and the consequences of a bargain can outlive its benefits.",
+        "Description": "Some doors open only in dreams, and something on the far side may already know your name. Eldritch Classes draw Spellpower from dealings with beings whose understanding of the world differs profoundly from our own. Through such ties, a practitioner might bind a curse to a promise or invite a wandering spirit to stand guard. The most unsettling part of a pact is often discovering why the other party agreed."
+      },
+      "martial": {
+        "Resources": "Stamina, Ki",
+        "Strengths": "Weapon mastery and precise Maneuvers let a trained combatant dictate the pace of a fight and defend nearby allies.",
+        "Weaknesses": "Sustained exertion wears down Stamina, while an enemy who controls the distance can deny a fighter their best techniques.",
+        "Description": "A veteran can read the beginning of a killing stroke in the turn of a shoulder. Martial Classes hone that keen eye through years of physical discipline and hard experience. They spend Stamina on Maneuvers that turn a parry into an opening or halt a charge at the point of a spear. In practiced hands, a single well-timed step can decide who walks away."
+      },
+      "mystic": {
+        "Resources": "Mixed, Ki, Influence, Mana, Spellpower, Stamina",
+        "Strengths": "Blending disciplines lets a Mystic change tactics mid-encounter and combine abilities in inventive ways.",
+        "Weaknesses": "A technique that draws on several reserves can falter as soon as one runs dry.",
+        "Description": "For a Mystic, the final stroke of a sword form might also complete a Spell. Mystic Classes weave distinct traditions into a discipline with a rhythm all its own. Some anchor supernatural power in the movements of the body, while others reconcile schools of magic that rarely share a tutor. Mastery comes with learning when to draw deeply from one source and when to let another carry the strain."
+      },
+      "psionic": {
+        "Resources": "Focus and concentration",
+        "Strengths": "Fine mental control allows subtle changes in perception or the precise movement of objects at a distance.",
+        "Weaknesses": "Divided attention can make delicate feats difficult to sustain amid the confusion of a fight.",
+        "Description": "A key stirs on its hook across the room, though the air in the cell is still. Psionic Classes cultivate the mind until a thought can exert force upon the world. Some turn that discipline inward to explore the hidden chambers of memory, while others reach into another creature’s senses. Their most delicate work demands the stillness of a clear mind even when the world around them erupts into chaos."
+      },
+      "social": {
+        "Resources": "Influence, Reputation",
+        "Strengths": "A well-chosen appeal can win allies, defuse a confrontation, or turn public opinion against a rival.",
+        "Weaknesses": "A damaged reputation can close doors, and even the finest speech needs an audience with a reason to listen.",
+        "Description": "The fate of a siege may turn on a few words exchanged over supper. Social Classes study what people desire and what they dread admitting in company. A gifted performer can lend courage to a frightened crowd, while a practiced intriguer can make an accusation sound like a confidence shared between friends. With enough Influence, either might persuade a city to open its gates before the first stone flies."
+      },
+      "stealth": {
+        "Resources": "Stamina, Skills, Tools, Mixed",
+        "Strengths": "Careful positioning lets an infiltrator bypass defenses, gather secrets, and strike at an exposed weakness.",
+        "Weaknesses": "An unexpected alarm or a blocked escape route can force a prolonged confrontation on unfavorable terms.",
+        "Description": "Every fortress has a quiet hour when the watch grows weary and the kitchens stir to life. Stealth Classes study such ordinary habits until they find a way through seemingly perfect defenses. They use concealment and deft movement to reach the place where a single precise action will matter most. Sometimes the only proof of their passing is a wax seal pressed back into place a little crooked."
+      },
+      "technical": {
+        "Resources": "Equipment, Fuel Resources, Items, Tools",
+        "Strengths": "Custom equipment lets an inventor prepare for specific threats and put specialized capabilities into the party’s hands.",
+        "Weaknesses": "Depleted ammunition or a broken component can sideline a crucial device far from a workshop.",
+        "Description": "The dragon has scales thick enough to turn a lance, and the engineer has spent all winter thinking about them. Technical Classes build devices that give a clever design the force to challenge extraordinary foes. A change in gearing might let a single scout draw a siege bow, while a clockwork sentry keeps vigil through the night. Their ingenuity shows as much in a field repair under fire as in the invention itself."
+      },
+      "wilder": {
+        "Resources": "Mixed, Mana, Stamina, Unusual Resources",
+        "Strengths": "Reading terrain and animal behavior helps a party find safe passage, locate prey, and anticipate danger.",
+        "Weaknesses": "Unfamiliar terrain can make signs difficult to interpret, and barren country offers little to replenish supplies.",
+        "Description": "A sudden hush in the reeds can tell a seasoned traveler more than a clear view of the road. Wilder Classes learn the habits of wild creatures and the subtle ways that weather shapes the land. A hunter might follow a wounded quarry over bare stone, while a guide reads last night’s rain in the color of a stream. Such knowledge can lead companions safely through country that has swallowed whole expeditions."
+      },
+      "special": {
+        "Resources": "Varies with the nature and origin of the Class",
+        "Strengths": "Exceptional circumstances can unlock rare abilities that reflect a character’s deeds or transformation.",
+        "Weaknesses": "The opportunity to enter a Special Class may lie beyond the character’s control, and the price of entry can be permanent.",
+        "Description": "Some paths begin on the day a hero accomplishes the impossible, while others begin on the night a curse takes hold. Special Classes arise from events that place extraordinary power within a character’s reach. One adventurer might earn a place at the side of a reclusive master, while another returns from death carrying a fragment of the underworld. Whatever the origin, the event leaves its mark on what that character can become."
+      }
     }
   }
 }

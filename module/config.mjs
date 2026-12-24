@@ -606,7 +606,10 @@ TOTT.physicalTypes = ["weapon", "armor", "equipment", "material"];
 /** What a feature can let a character learn (Character Creator step 4k). */
 TOTT.learnKinds = { spell: "Spells", maneuver: "Maneuvers", ability: "Abilities" };
 /** Class types used by the class compendium (free text on the class; these are the labels for the known ones). */
-TOTT.classTypes = { arcane: "Arcane", civilian: "Civilian", divine: "Divine", eldritch: "Eldritch", martial: "Martial", social: "Social", stealth: "Stealth" };
+TOTT.classTypes = { arcane: "Arcane", civilian: "Civilian", command: "Command", divine: "Divine", eldritch: "Eldritch", martial: "Martial", mystic: "Mystic", psionic: "Psionic", social: "Social", stealth: "Stealth", technical: "Technical", wilder: "Wilder", special: "Special" };
+/** Class type icons (Character Creator). Each type's resources, strengths, weaknesses and description are in TOTT.ClassType.<key> in the language file. */
+TOTT.classTypeIcons = Object.fromEntries(Object.keys(TOTT.classTypes).map(k => [k, `systems/tott/assets/class-types/${k}.webp`]));
+TOTT.creatorIcons = { allRaces: "systems/tott/assets/creator/all-races.webp", allClasses: "systems/tott/assets/creator/all-classes.webp" };
 /** Physical types that accept Materials on their Crafting tab. */
 TOTT.craftableTypes = ["weapon", "armor", "equipment"];
 /** Item types that represent "Powers". */
