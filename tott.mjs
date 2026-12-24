@@ -25,6 +25,11 @@ import CharacterCreator from "./module/apps/character-creator.mjs";
 import CompendiumBrowser from "./module/apps/compendium-browser.mjs";
 import { onRenderEffectConfig } from "./module/helpers/effect-keys.mjs";
 import { CONDITION_TEXT } from "./module/data/condition-text.mjs";
+import { calendar, registerCalendarSettings, configureFoundryCalendar, registerCalendarHooks } from "./module/calendar/calendar.mjs";
+import TotTCalendarApp from "./module/apps/calendar-app.mjs";
+import { weather, registerWeather } from "./module/canvas/weather.mjs";
+import { CombatCarousel, registerCarouselSettings } from "./module/apps/combat-carousel.mjs";
+import { registerDiceSoNice } from "./module/helpers/dice-so-nice.mjs";
 
 /* -------------------------------------------- */
 /*  Init                                        */
@@ -36,13 +41,24 @@ Hooks.once("init", () => {
 
   game.tott = {
     config: TOTT,
-    TotTRoll, TotTDie, RollDialog, CharacterCreator, CompendiumBrowser,
+    TotTRoll, TotTDie, RollDialog, CharacterCreator, CompendiumBrowser, TotTCalendarApp, CombatCarousel,
+    calendar, weather,
     openBrowser: (options) => CompendiumBrowser.open(options),
+    openCalendar: (options) => TotTCalendarApp.open(options),
     compileFormula, performRoll, quickRoll, postRollCard, postInfoCard,
     rollItemMacro
   };
 
   registerSettings();
+  registerCalendarSettings();
+  registerCarouselSettings();
+
+  // Calendar, weather, combat carousel and Dice So Nice support.
+  configureFoundryCalendar();
+  registerCalendarHooks();
+  registerWeather();
+  CombatCarousel.init();
+  registerDiceSoNice();
 
   // Documents
   CONFIG.Actor.documentClass = TotTActor;
@@ -135,6 +151,17 @@ for (const hook of ["renderCompendiumDirectory", "renderItemDirectory"]) Hooks.o
   target.append(btn);
 });
 
+/** Calendar button in the Token controls (the on-screen clock also opens it). */
+Hooks.on("getSceneControlButtons", (controls) => {
+  if (Array.isArray(controls)) return;
+  const tools = controls.tokens?.tools ?? controls.token?.tools;
+  if (!tools) return;
+  tools.tottCalendar = {
+    name: "tottCalendar", title: "TOTT.Calendar.Title", icon: "fa-solid fa-calendar-days", button: true, order: 90,
+    onChange: () => TotTCalendarApp.open()
+  };
+});
+
 /** Drag an owned item to the hotbar to create a "use item" macro. */
 Hooks.on("hotbarDrop", (bar, data, slot) => {
   if (data.type !== "Item") return;
@@ -185,7 +212,7 @@ function preloadTemplates() {
     "actor/parts/roleplay", "actor/parts/advancement", "actor/parts/effects", "actor/parts/npc", "actor/parts/mount", "actor/structure",
     "item/header", "item/description", "item/details", "item/modifiers", "item/effects",
     "item/parts/physical", "item/parts/damage", "item/parts/activation", "item/parts/resolution",
-    "item/crafting", "item/parts/extra-actions", "item/parts/subskills", "item/parts/skill-choices", "apps/roll-dialog", "apps/character-creator", "apps/feat-shop", "apps/compendium-browser", "chat/roll-card", "actor/parts/erp", "parts/edit-toggle"
+    "item/crafting", "item/parts/extra-actions", "item/parts/subskills", "item/parts/skill-choices", "apps/roll-dialog", "apps/character-creator", "apps/feat-shop", "apps/compendium-browser", "chat/roll-card", "actor/parts/erp", "parts/edit-toggle", "apps/calendar", "apps/combat-carousel"
   ];
   return foundry.applications.handlebars.loadTemplates(parts.map(p => `${base}/${p}.hbs`));
 }

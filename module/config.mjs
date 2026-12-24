@@ -639,3 +639,6 @@ TOTT.actionPurchase = { cost: 1000, types: ["attack", "bonus", "reaction", "move
 
 /** Success roll kinds offered by the Success Roll dialog (Chapter 2.1). */
 TOTT.successKinds = { normal: "Normal Success Roll", crafting: "Crafting Success Roll" };
+
+/** Dice So Nice! 3D models. d3Model: the path of a .glb d3 that lands face-up (see module/helpers/dice-so-nice.mjs). */
+TOTT.dice3d = { d3Model: null };

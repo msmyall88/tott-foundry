@@ -1,0 +1,73 @@
+<div class="carousel-controls">
+  <span class="carousel-round">{{#if social}}<i class="fa-solid fa-comments" data-tooltip="TOTT.Carousel.Social"></i> {{/if}}{{roundLabel}}</span>
+  <div class="carousel-buttons">
+    {{#if isGM}}
+      {{#if started}}
+      <button type="button" data-action="previous" data-tooltip="TOTT.Carousel.Previous"><i class="fa-solid fa-caret-left"></i></button>
+      <button type="button" data-action="next" data-tooltip="TOTT.Carousel.Next"><i class="fa-solid fa-caret-right"></i></button>
+      <button type="button" data-action="end" data-tooltip="TOTT.Carousel.End"><i class="fa-solid fa-flag-checkered"></i></button>
+      {{else}}
+      <button type="button" data-action="rollNPC" data-tooltip="TOTT.Carousel.RollNPC"><i class="fa-solid fa-dice-d20"></i></button>
+      <button type="button" data-action="start" data-tooltip="TOTT.Carousel.Start"><i class="fa-solid fa-play"></i></button>
+      {{/if}}
+    {{else if canEnd}}
+      <button type="button" class="end-turn" data-action="next"><i class="fa-solid fa-check"></i> {{localize "TOTT.Carousel.EndTurn"}}</button>
+    {{/if}}
+    <button type="button" data-action="tracker" data-tooltip="TOTT.Carousel.Tracker"><i class="fa-solid fa-list-ol"></i></button>
+    <button type="button" data-action="collapse" data-tooltip="TOTT.Carousel.Collapse"><i class="fa-solid {{#if collapsed}}fa-chevron-down{{else}}fa-chevron-up{{/if}}"></i></button>
+  </div>
+</div>
+<ol class="carousel-track">
+  {{#each cards}}
+  {{#if divider}}
+  <li class="carousel-divider"><span>{{label}}</span></li>
+  {{else}}
+  <li class="carousel-card {{#if active}}active{{/if}} {{#if defeated}}defeated{{/if}} {{#if hidden}}is-hidden{{/if}} {{#if owner}}owned{{/if}}" data-combatant="{{id}}">
+    <div class="card-portrait">
+      <img src="{{img}}" alt="">
+      {{#if initiative}}<span class="card-init" data-tooltip="TOTT.Carousel.Initiative">{{initiative}}</span>
+      {{else if canRoll}}<a class="card-init roll" data-action="roll" data-tooltip="TOTT.Carousel.RollInitiative"><i class="fa-solid fa-dice-d20"></i></a>{{/if}}
+      {{#if isGM}}<span class="card-gm">
+        <a data-action="hide" data-tooltip="TOTT.Carousel.ToggleHidden"><i class="fa-solid {{#if hidden}}fa-eye-slash{{else}}fa-eye{{/if}}"></i></a>
+        <a data-action="defeat" data-tooltip="TOTT.Carousel.ToggleDefeated"><i class="fa-solid fa-skull"></i></a>
+      </span>{{/if}}
+    </div>
+    <div class="card-name" title="{{name}}">{{name}}</div>
+    {{#if showBars}}
+    <div class="card-bars">
+      {{#each bars}}
+      <div class="card-bar {{cls}}" data-tooltip="{{title}}">
+        <span class="fill" style="width: {{pct}}%"></span>
+        <span class="bar-label">{{label}}</span>
+        {{#if ../numbers}}<span class="bar-value">{{#if single}}{{value}}{{else}}{{value}}/{{max}}{{/if}}{{#if temp}} <em>+{{temp}}</em>{{/if}}</span>{{/if}}
+      </div>
+      {{/each}}
+    </div>
+    {{/if}}
+    {{#if actions.length}}
+    <div class="card-actions">
+      {{#each actions}}
+      <div class="card-action" data-action-type="{{key}}" data-tooltip="{{label}}: {{value}}/{{max}}">
+        <span class="act-abbr">{{abbr}}</span>
+        <span class="dots">{{#each dots}}<a class="dot {{#if filled}}filled{{/if}}" data-action="dot" data-index="{{i}}"></a>{{/each}}</span>
+      </div>
+      {{/each}}
+    </div>
+    {{/if}}
+    {{#if hover}}
+    <template class="carousel-hover">
+      <h4>{{hover.name}}</h4>
+      {{#each hover.sections}}
+      <section>
+        <h5>{{label}}</h5>
+        {{#if stats}}<div class="tip-stats">{{#each stats}}<span class="tip-stat" {{#if tip}}data-tooltip="{{tip}}"{{/if}}><b>{{label}}</b> {{value}}</span>{{/each}}</div>{{/if}}
+        {{#if list}}<ul class="tip-list">{{#each list}}<li class="{{cls}}"><b>{{label}}</b> {{value}}</li>{{/each}}</ul>{{/if}}
+      </section>
+      {{/each}}
+      {{#if hover.statuses}}<div class="tip-statuses">{{#each hover.statuses}}<span><img src="{{img}}" alt=""> {{name}}</span>{{/each}}</div>{{/if}}
+    </template>
+    {{/if}}
+  </li>
+  {{/if}}
+  {{/each}}
+</ol>

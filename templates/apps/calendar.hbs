@@ -1,0 +1,111 @@
+<div class="tott-calendar-body">
+  <header class="cal-header season-{{now.season}}">
+    <div class="cal-now">
+      <span class="cal-date">{{now.full}}</span>
+      <span class="cal-time"><i class="fa-solid {{now.todIcon}}"></i> {{now.time}} <em>{{now.todLabel}}</em></span>
+    </div>
+    <div class="cal-now-right">
+      <span class="cal-season-tag">{{now.seasonLabel}}</span>
+      {{#if now.weather}}<span class="cal-weather-tag" data-tooltip="{{now.weather.tooltip}}"><i class="fa-solid {{now.weather.icon}}"></i> {{now.weather.label}}{{#if now.weather.intensityLabel}} <em>({{now.weather.intensityLabel}})</em>{{/if}}</span>{{/if}}
+    </div>
+  </header>
+
+  <div class="cal-main">
+    <section class="cal-month">
+      <nav class="cal-nav">
+        <button type="button" data-action="month" data-unit="year" data-step="-1" data-tooltip="TOTT.Calendar.PrevYear"><i class="fa-solid fa-angles-left"></i></button>
+        <button type="button" data-action="month" data-step="-1" data-tooltip="TOTT.Calendar.PrevMonth"><i class="fa-solid fa-angle-left"></i></button>
+        <h3 class="season-{{view.season}}">{{view.monthName}} <small>{{view.yearLabel}}</small></h3>
+        <button type="button" data-action="month" data-step="1" data-tooltip="TOTT.Calendar.NextMonth"><i class="fa-solid fa-angle-right"></i></button>
+        <button type="button" data-action="month" data-unit="year" data-step="1" data-tooltip="TOTT.Calendar.NextYear"><i class="fa-solid fa-angles-right"></i></button>
+        <button type="button" class="cal-today" data-action="today"><i class="fa-solid fa-calendar-day"></i> {{localize "TOTT.Calendar.Today"}}</button>
+      </nav>
+      <ol class="cal-grid season-{{view.season}}">
+        {{#each cells}}
+        <li class="cal-day {{#if today}}today{{/if}} {{#if selected}}selected{{/if}} {{#if past}}past{{/if}}" data-action="selectDay" data-day="{{day}}">
+          <span class="num">{{day}}</span>
+          <span class="marks">
+            {{#if notes}}<i class="fa-solid fa-note-sticky" data-tooltip="{{noteTip}}"></i>{{#if multi}}<sup>{{notes}}</sup>{{/if}}{{/if}}
+            {{#each birthdays}}<img src="{{img}}" alt="" data-tooltip="{{../birthdayTip}}">{{/each}}
+          </span>
+        </li>
+        {{/each}}
+      </ol>
+    </section>
+
+    <section class="cal-side">
+      <h3>{{selected.label}}{{#if selected.isToday}} <em class="today-tag">{{localize "TOTT.Calendar.Today"}}</em>{{/if}}</h3>
+      {{#if selected.birthdays.length}}
+      <ul class="cal-birthdays">
+        {{#each selected.birthdays}}
+        <li data-action="openSheet" data-actor="{{id}}"><img src="{{img}}" alt=""> <i class="fa-solid fa-cake-candles"></i> {{name}} {{#if age}}<em>{{age}}</em>{{/if}}</li>
+        {{/each}}
+      </ul>
+      {{/if}}
+      <ul class="cal-notes">
+        {{#each selected.notes}}
+        <li class="cal-note" data-note="{{id}}">
+          <div class="note-head">
+            <strong>{{title}}</strong>
+            {{#if timeLabel}}<span class="note-time">{{timeLabel}}</span>{{/if}}
+            {{#if repeatLabel}}<span class="note-tag"><i class="fa-solid fa-repeat"></i> {{repeatLabel}}</span>{{/if}}
+            {{#if gmOnly}}<span class="note-tag"><i class="fa-solid fa-eye-slash"></i> {{localize "TOTT.Calendar.VisibleGM"}}</span>{{/if}}
+            {{#if remind}}<i class="fa-solid fa-bell" data-tooltip="TOTT.Calendar.Remind"></i>{{/if}}
+            {{#if @root.isGM}}<span class="note-controls"><a data-action="editNote" data-tooltip="TOTT.Calendar.EditNote"><i class="fa-solid fa-pen"></i></a><a data-action="deleteNote" data-tooltip="TOTT.Calendar.DeleteNote"><i class="fa-solid fa-trash"></i></a></span>{{/if}}
+          </div>
+          {{#if text}}<p>{{text}}</p>{{/if}}
+        </li>
+        {{else}}
+        {{#unless selected.birthdays.length}}<li class="cal-empty">{{localize "TOTT.Calendar.NoNotes"}}</li>{{/unless}}
+        {{/each}}
+      </ul>
+      {{#if isGM}}<button type="button" data-action="addNote"><i class="fa-solid fa-plus"></i> {{localize "TOTT.Calendar.AddNote"}}</button>{{/if}}
+    </section>
+  </div>
+
+  {{#if isGM}}
+  <section class="cal-gm">
+    <div class="cal-row">
+      <span class="cal-label">{{localize "TOTT.Calendar.Time"}}</span>
+      <div class="cal-buttons">
+        {{#each back}}<button type="button" data-action="advance" data-seconds="{{seconds}}" data-tooltip="{{tip}}">{{label}}</button>{{/each}}
+        <span class="cal-sep"></span>
+        {{#each forward}}<button type="button" data-action="advance" data-seconds="{{seconds}}" data-tooltip="{{tip}}">{{label}}</button>{{/each}}
+      </div>
+    </div>
+    <div class="cal-row">
+      <span class="cal-label">{{localize "TOTT.Calendar.JumpTo"}}</span>
+      <div class="cal-buttons">
+        {{#each jumps}}<button type="button" data-action="jump" data-hour="{{hour}}"><i class="fa-solid {{icon}}"></i> {{localize label}}</button>{{/each}}
+        <span class="cal-sep"></span>
+        {{#each rests}}<button type="button" data-action="advance" data-seconds="{{seconds}}"><i class="fa-solid {{icon}}"></i> {{localize label}}</button>{{/each}}
+        <span class="cal-sep"></span>
+        <button type="button" data-action="setDate"><i class="fa-solid fa-calendar-check"></i> {{localize "TOTT.Calendar.SetDate"}}</button>
+      </div>
+    </div>
+    <div class="cal-row">
+      <span class="cal-label">{{localize "TOTT.Calendar.Clock"}}</span>
+      <div class="cal-buttons">
+        <button type="button" data-action="realtime" class="{{#if realtime.running}}active{{/if}}"><i class="fa-solid {{#if realtime.running}}fa-pause{{else}}fa-play{{/if}}"></i> {{#if realtime.running}}{{localize "TOTT.Calendar.StopClock"}}{{else}}{{localize "TOTT.Calendar.StartClock"}}{{/if}}</button>
+        <label class="cal-ratio" data-tooltip="TOTT.Calendar.RatioHint">{{localize "TOTT.Calendar.Ratio"}} <input type="number" data-change="ratio" value="{{realtime.ratio}}" min="0.1" step="0.1"></label>
+        <span class="cal-sep"></span>
+        <button type="button" data-action="syncAges" data-tooltip="TOTT.Calendar.SyncAgesHint"><i class="fa-solid fa-cake-candles"></i> {{localize "TOTT.Calendar.SyncAges"}}</button>
+      </div>
+    </div>
+    {{#if weather}}
+    <div class="cal-row">
+      <span class="cal-label">{{localize "TOTT.Weather.Title"}}</span>
+      <div class="cal-buttons">
+        <em class="cal-scene" data-tooltip="TOTT.Weather.SceneHint"><i class="fa-solid fa-map"></i> {{weather.scene}}</em>
+        <select data-change="weather">
+          <option value="">{{localize "TOTT.Weather.None"}}</option>
+          {{#each weather.groups}}<optgroup label="{{label}}">{{#each options}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</optgroup>{{/each}}
+        </select>
+        <select data-change="intensity" data-tooltip="TOTT.Weather.IntensityHint">{{selectOptions weather.intensities selected=weather.intensity}}</select>
+        <button type="button" data-action="postWeather" {{#unless weather.hasRules}}disabled{{/unless}}><i class="fa-solid fa-comment"></i> {{localize "TOTT.Weather.PostRules"}}</button>
+      </div>
+    </div>
+    {{/if}}
+  </section>
+  {{/if}}
+</div>

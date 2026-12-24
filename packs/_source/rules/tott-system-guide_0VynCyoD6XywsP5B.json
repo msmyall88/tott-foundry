@@ -247,6 +247,114 @@
       }
     },
     {
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.5",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      },
+      "_id": "4902401f8f414478",
+      "_key": "!journal.pages!0VynCyoD6XywsP5B.4902401f8f414478",
+      "name": "Calendar & Time",
+      "sort": 950000,
+      "text": {
+        "format": 1,
+        "content": "<p>The <strong>ToTT Calendar</strong> keeps the in-game date and time on top of Foundry's world time. A year has 18 months of 30 days (540 days): <em>Early, Mid</em> and <em>Late</em> Spring, Summer, Monsoon, Autumn, Fall and Winter. A day has 24 hours; a combat Round is 6 seconds, and Foundry advances the clock by a Round at each new combat round.</p>\n<h2>The clock and the calendar window</h2>\n<p>The clock at the top of the screen shows the date, year, season, time of day and the current scene's weather. Click it to open the calendar (also: the calendar button in the Token controls, or <code>game.tott.openCalendar()</code>). GMs get quick buttons on the clock when they hover it: back or forward 10 minutes or 1 hour, and start/stop the real-time clock.</p>\n<p>The calendar shows one month as a grid of 30 days with today highlighted. Days with notes show a note mark; characters' birthdays show their portrait. Click a day to see its notes and birthdays.</p>\n<h2>GM controls</h2>\n<ul><li><strong>Time:</strong> −1 day, −1 hour, −10 minutes, −1 minute, +1 Round, +1 minute, +10 minutes, +1 hour, +1 day, +1 month.</li>\n<li><strong>Jump to</strong> the next Dawn (06:00), Midday, Dusk (18:00) or Midnight; <strong>Short Rest</strong> (+1 hour) and <strong>Long Rest</strong> (+8 hours).</li>\n<li><strong>Set Date</strong>: moves the world time to a chosen date and time. Leave <em>Characters age</em> clear when you are setting the campaign date (for example the first session's date): ages stay as they are and no reminders are posted. Tick it when the time really passes.</li>\n<li><strong>Clock</strong>: start or stop the real-time clock; <em>Speed</em> is game seconds per real second. It stops while the game is paused or a combat is running.</li>\n<li><strong>Ages from birth years</strong>: sets each character's age from their birth date, and gives characters without a birth year the year that matches their age.</li>\n<li><strong>Weather</strong>: the weather and its intensity for the scene you are viewing, and a button to post its rules (see <em>Weather</em>).</li></ul>\n<h2>Notes</h2>\n<p>GMs add notes to any day: a title, text, a time, whether it repeats every month or every year, who can see it (everyone or GM only), and whether a reminder is posted in chat when the calendar reaches it.</p>\n<h2>Birthdays and aging</h2>\n<p>Set a character's <strong>Birth Month</strong> and <strong>Birth Day</strong> on the Character tab. Each time the calendar passes that date the character's Age goes up by one and a birthday message is posted; moving time back takes the year away again. Age drives the character's life stage and lifespan. The Character tab shows today's date and the days until the next birthday.</p>\n<h2>Settings</h2>\n<ul><li><em>Characters Age on Their Birthday</em> and <em>Birthday Messages</em>.</li>\n<li><em>Darkness Follows the Time of Day</em>: the active scene's darkness follows the clock (daylight 07:00–17:00, dusk to 20:00, night to 04:00, dawn to 07:00). Lock a scene's darkness to keep it out.</li>\n<li><em>First Year</em>: the year at world time 0.</li><li><em>Show the Clock</em> (per player).</li></ul>"
+      }
+    },
+    {
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.5",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      },
+      "_id": "1441df6b1c10f910",
+      "_key": "!journal.pages!0VynCyoD6XywsP5B.1441df6b1c10f910",
+      "name": "Weather",
+      "sort": 960000,
+      "text": {
+        "format": 1,
+        "content": "<p>The weather catalog of Chapter 21.4 is available as scene weather: <strong>Scene Configuration → Weather</strong> (the ToTT entries start with <em>ToTT ·</em>) or the calendar's weather controls. Every catalog weather is there — Acid Rain, Blizzard, Downpour, Drizzle, Dust Storm, Flash Flood, Flooding, Fog, Freezing Temperatures, Ghost Wind, Hail, Healing Rain, Heat Wave, Heavy Fog, High Winds, Hurricane, Lightning Strikes, Lunar Eclipse, Meteor Shower, Overcast, Psychic Storm, Rain, Sandstorm, Shadow Fog, Sleet, Smog, Snow, Solar Eclipse, Thunderstorm, Tornado and Tropical Storm — plus Clouds, Falling Leaves and Planar Interference as scenery.</p>\n<p>Weather is drawn with drifting clouds, storm clouds and fog, rain, snow, hail, wind streaks, leaves, sparks, meteors, lightning and colour washes. It stays outside roofs that restrict weather, like Foundry's own weather.</p>\n<h2>Intensity</h2>\n<p>Each scene has a <strong>Weather Intensity</strong> (calendar weather controls): Mild (DC 8), Moderate (DC 12), Severe (DC 16), Extreme (DC 20) or Catastrophic (DC 24+). It sets the typical DC, travel slowdown and exposure frequency shown on the rules card, and how dense the weather looks. Foundry's performance mode also scales it.</p>\n<h2>Rules card</h2>\n<p>When a scene's weather is set to a catalog weather, its rules are posted to chat: visibility, travel, ranged attacks and Flight, Saves, rest and duration, with the intensity line. The <em>Weather: Rules Card</em> setting posts it to everyone, to the GM only, or not at all; <em>Post rules</em> in the calendar posts it again.</p>\n<p><em>Weather: Lightning Flashes</em> (per player) turns off the flash of light that comes with lightning; Foundry's photosensitive mode turns it off too.</p>"
+      }
+    },
+    {
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.5",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      },
+      "_id": "93335cdbd6a0fcfc",
+      "_key": "!journal.pages!0VynCyoD6XywsP5B.93335cdbd6a0fcfc",
+      "name": "Combat Carousel",
+      "sort": 970000,
+      "text": {
+        "format": 1,
+        "content": "<p>During combat the turn order is shown as a strip of portraits across the top of the screen. The creature whose turn it is comes first, followed by the rest of the order; a marker shows where the next Round starts. Defeated creatures are greyed out; hidden ones are only shown to the GM.</p>\n<h2>On each card</h2>\n<ul><li>Initiative (owners click the dice to roll it when it is missing).</li>\n<li><strong>Hit-Points</strong> (with Temporary HP) and every resource the creature has access to: Stamina, Mana, Favor, Spellpower, Ki and Influence.</li>\n<li>A row of dots per action type: Attack, Bonus, Move, Reaction, Focus, Free and Legendary actions. Filled dots are actions left this turn. Owners click a dot to spend or restore it; actions refresh at the start of each turn as usual.</li></ul>\n<h2>Hover</h2>\n<p>Hover a card to see its General, Flat-Footed, Dodge and Magic Armor Class, Critical and Damage Protection, cover, Temporary HP, Fatigue and Exhaustion, movement speeds and movement left this turn, damage resistances and weaknesses with their Damage Protection, condition defenses, and current conditions.</p>\n<h2>Controls</h2>\n<p>Click a card to select and pan to its token; double-click to open its sheet. The GM has previous / next turn, begin / end combat and roll NPC initiative, and on each card hide/show and defeated. A player whose turn it is gets an <em>End Turn</em> button.</p>\n<h2>What players see</h2>\n<p>Player characters are always shown in full. For creatures no player owns, the world setting <em>Combat Carousel: Other Creatures</em> chooses: everything; bars without numbers, actions and movement (default); the Hit-Point bar only; or portrait and name only. With <em>Hide Armor Class Results</em> on, players never see enemy Armor Classes. Each player can turn the carousel off (<em>Combat Carousel</em>).</p>"
+      }
+    },
+    {
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "tott",
+        "systemVersion": "0.3.5",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "tottbuilder00000"
+      },
+      "_id": "a9018f5925158db0",
+      "_key": "!journal.pages!0VynCyoD6XywsP5B.a9018f5925158db0",
+      "name": "Dice So Nice",
+      "sort": 980000,
+      "text": {
+        "format": 1,
+        "content": "<p>With the <em>Dice So Nice!</em> module active, the system adds two dice looks to the players' dice settings under <em>Tomes of Tales &amp; Treasures</em>: <strong>ToTT Crimson &amp; Gold</strong> (the starting look for new players) and <strong>ToTT Parchment &amp; Ink</strong>.</p>\n<p>A 3D d3 model can be added as the <em>Tomes of Tales &amp; Treasures</em> dice system's d3. Dice So Nice reads the face that ends on top, so the model must land face-up — for example a six-sided die numbered 1, 2, 3, 1, 2, 3 aligned to the d6 template that comes with Dice So Nice. Until then Dice So Nice shows its own d3.</p>"
+      }
+    },
+    {
       "_id": "JmJNbdbfnJErwCR1",
       "_key": "!journal.pages!0VynCyoD6XywsP5B.JmJNbdbfnJErwCR1",
       "name": "Settings",
@@ -257,7 +365,7 @@
       },
       "text": {
         "format": 1,
-        "content": "<table><tbody>\n<tr><td>Campaign Ruleset</td><td>Casual, Standard, Heroic or Hardcore.</td></tr>\n<tr><td>Initiative Tie Resolution</td><td>How identical initiative totals are ordered.</td></tr>\n<tr><td>Automate Dying Progression</td><td>Advances dying creatures at the start of their turn.</td></tr>\n<tr><td>Track Action Economy</td><td>Refreshes and spends actions automatically.</td></tr>\n<tr><td>Enforce Resource Costs</td><td>Blocks a power when its costs cannot be paid. The GM can override.</td></tr>\n<tr><td>Damage Confirmation Popup</td><td>Never, only when the damage would cause Dying, or always.</td></tr>\n<tr><td>Hide Armor Class Results</td><td>Players see only the outcome of attacks.</td></tr>\n<tr><td>Skip Roll Dialog by Default</td><td>A per-user preference.</td></tr>\n<tr><td>Class Level Cost Rule</td><td>Character-level based or flat.</td></tr>\n<tr><td>Automate Encumbrance Condition</td><td>Toggles Encumbered based on carry weight.</td></tr>\n<tr><td>Apply Sex-Based Modifiers</td><td>Applies the group's sex-based rules: attribute rerolls of 1s at creation, hit-points, stamina, mana, spellpower, influence, lifespan, vision, hunger and weight limits.</td></tr>\n<tr><td>Enforce Feature Requirements</td><td>Blocks features whose requirements are enforced and not met. The GM can override.</td></tr>\n<tr><td>Erotic Roleplay (ERP) Content</td><td>Shows the ERP tab on player character sheets.</td></tr>\n</tbody></table>"
+        "content": "<table><tbody>\n<tr><td>Campaign Ruleset</td><td>Casual, Standard, Heroic or Hardcore.</td></tr>\n<tr><td>Initiative Tie Resolution</td><td>How identical initiative totals are ordered.</td></tr>\n<tr><td>Automate Dying Progression</td><td>Advances dying creatures at the start of their turn.</td></tr>\n<tr><td>Track Action Economy</td><td>Refreshes and spends actions automatically.</td></tr>\n<tr><td>Enforce Resource Costs</td><td>Blocks a power when its costs cannot be paid. The GM can override.</td></tr>\n<tr><td>Damage Confirmation Popup</td><td>Never, only when the damage would cause Dying, or always.</td></tr>\n<tr><td>Hide Armor Class Results</td><td>Players see only the outcome of attacks.</td></tr>\n<tr><td>Skip Roll Dialog by Default</td><td>A per-user preference.</td></tr>\n<tr><td>Class Level Cost Rule</td><td>Character-level based or flat.</td></tr>\n<tr><td>Automate Encumbrance Condition</td><td>Toggles Encumbered based on carry weight.</td></tr>\n<tr><td>Apply Sex-Based Modifiers</td><td>Applies the group's sex-based rules: attribute rerolls of 1s at creation, hit-points, stamina, mana, spellpower, influence, lifespan, vision, hunger and weight limits.</td></tr>\n<tr><td>Enforce Feature Requirements</td><td>Blocks features whose requirements are enforced and not met. The GM can override.</td></tr>\n<tr><td>Erotic Roleplay (ERP) Content</td><td>Shows the ERP tab on player character sheets.</td></tr>\n<tr><td>Calendar settings</td><td>Characters age on their birthday, birthday messages, darkness follows the time of day, first year, show the clock. See <em>Calendar &amp; Time</em>.</td></tr>\n<tr><td>Weather settings</td><td>Rules card (everyone, GM only or off) and lightning flashes. See <em>Weather</em>.</td></tr>\n<tr><td>Combat Carousel settings</td><td>Show the carousel (per player) and what players see of creatures they do not own. See <em>Combat Carousel</em>.</td></tr>\n</tbody></table>"
       },
       "sort": 1000000,
       "ownership": {

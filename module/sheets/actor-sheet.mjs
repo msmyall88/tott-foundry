@@ -502,6 +502,7 @@ export class TotTActorSheet extends TotTSheetMixin(HandlebarsApplicationMixin(Ac
     context.faith = sys.details.faith ?? {};
     context.lifeStageLabel = sys.lifeStageLabel ?? "";
     context.lifeStageDead = sys.lifeStage === "dead";
+    try { context.birthdayInfo = this.actor.type === "character" ? game.tott?.calendar?.birthdayInfo(this.actor) ?? null : null; } catch { context.birthdayInfo = null; }
     context.sexRulesOn = game.settings.get("tott", "sexModifiers");
 
     /* Languages: native (race / background) are known; each other half costs XP (see TotTActor#languageCost). */

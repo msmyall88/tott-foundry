@@ -740,3 +740,149 @@
 .tott-character-creator .class-type-banner .folk-symbol { width: 72px; height: 72px; flex-basis: 72px; }
 .tott-character-creator .crumb-note { font-size: 12px; color: var(--tott-ink-light); font-style: italic; }
 .tott-character-creator .folk-card.all-races .folk-symbol { width: 116px; height: 116px; }
+
+/* ======================================================================
+   0.3.4 — Calendar, clock, weather cards, combat carousel
+   ====================================================================== */
+.tott { --season-spring: #4f8a3a; --season-summer: #c8941c; --season-monsoon: #2f6f86; --season-autumn: #c0622a; --season-fall: #8a3a22; --season-winter: #5f7f9e; }
+.season-spring { --season: var(--season-spring); } .season-summer { --season: var(--season-summer); } .season-monsoon { --season: var(--season-monsoon); }
+.season-autumn { --season: var(--season-autumn); } .season-fall { --season: var(--season-fall); } .season-winter { --season: var(--season-winter); }
+
+/* ---------- On-screen clock ---------- */
+#tott-clock { pointer-events: all; align-self: center; display: flex; align-items: stretch; gap: 4px; margin: 4px auto 0; width: max-content; font-family: var(--tott-font);
+  background: rgba(30, 20, 10, 0.82); color: #f3ead6; border: 1px solid var(--tott-gold); border-top: 3px solid var(--season, var(--tott-gold)); border-radius: 6px; padding: 3px 8px; box-shadow: 0 2px 6px #0008; z-index: 60; }
+#tott-clock.floating { position: fixed; top: 6px; left: 50%; transform: translateX(-50%); }
+#tott-clock .clock-face { display: grid; grid-template-columns: auto auto; column-gap: 10px; align-items: baseline; cursor: pointer; }
+#tott-clock .clock-date { font-size: 15px; font-weight: 700; color: #f6e2a8; }
+#tott-clock .clock-year { font-size: 11px; color: #d8c8a0; }
+#tott-clock .clock-time { font-size: 13px; grid-column: 1; }
+#tott-clock .clock-time em { font-size: 11px; color: #d8c8a0; }
+#tott-clock .clock-weather { font-size: 11px; color: #cfe3f2; grid-column: 2; }
+#tott-clock .clock-controls { display: none; align-items: center; gap: 2px; border-left: 1px solid #fff3; padding-left: 4px; }
+#tott-clock:hover .clock-controls { display: flex; }
+#tott-clock .clock-controls button { width: 22px; height: 22px; line-height: 20px; padding: 0; font-size: 10px; background: #fff1; color: #f3ead6; border: 1px solid #fff3; border-radius: 3px; }
+#tott-clock .clock-controls button:hover, #tott-clock .clock-controls button.active { background: var(--tott-accent); border-color: var(--tott-gold); }
+
+/* ---------- Calendar window ---------- */
+.tott-calendar .window-content { padding: 0; }
+.tott-calendar .tott-calendar-body { display: flex; flex-direction: column; font-family: var(--tott-font); color: var(--tott-ink); background: var(--tott-parchment); }
+.tott-calendar .cal-header { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; color: #fff; background: linear-gradient(90deg, var(--season, var(--tott-accent)), color-mix(in srgb, var(--season, var(--tott-accent)) 55%, #1a1008)); }
+.tott-calendar .cal-now { display: flex; flex-direction: column; }
+.tott-calendar .cal-date { font-size: 20px; font-weight: 700; text-shadow: 0 1px 2px #0008; }
+.tott-calendar .cal-time { font-size: 14px; } .tott-calendar .cal-time em { opacity: 0.85; }
+.tott-calendar .cal-now-right { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+.tott-calendar .cal-season-tag, .tott-calendar .cal-weather-tag { background: #0003; border: 1px solid #fff5; border-radius: 10px; padding: 1px 8px; font-size: 12px; }
+.tott-calendar .cal-main { display: grid; grid-template-columns: 1fr 240px; gap: 10px; padding: 8px 10px; }
+.tott-calendar .cal-nav { display: flex; align-items: center; gap: 4px; margin-bottom: 6px; }
+.tott-calendar .cal-nav h3 { flex: 1; margin: 0; text-align: center; border: none; color: var(--season, var(--tott-heading)); font-size: 18px; }
+.tott-calendar .cal-nav h3 small { color: var(--tott-ink-light); font-size: 12px; font-weight: 400; }
+.tott-calendar .cal-nav button { flex: 0 0 auto; width: auto; min-width: 28px; height: 26px; line-height: 24px; padding: 0 6px; }
+.tott-calendar .cal-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.tott-calendar .cal-day { position: relative; min-height: 52px; border: 1px solid var(--tott-border); border-radius: 4px; background: #fffaf0; padding: 2px 4px; cursor: pointer; }
+.tott-calendar .cal-day:hover { border-color: var(--season, var(--tott-accent)); box-shadow: 0 0 0 1px var(--season, var(--tott-accent)); }
+.tott-calendar .cal-day.past { background: var(--tott-parchment-dark); color: var(--tott-ink-light); }
+.tott-calendar .cal-day.today { background: color-mix(in srgb, var(--season, var(--tott-gold)) 22%, #fffaf0); border: 2px solid var(--season, var(--tott-gold)); }
+.tott-calendar .cal-day.selected { outline: 2px solid var(--tott-accent); outline-offset: 1px; }
+.tott-calendar .cal-day .num { font-weight: 700; font-size: 14px; }
+.tott-calendar .cal-day .marks { position: absolute; right: 3px; bottom: 2px; display: flex; gap: 2px; align-items: center; font-size: 11px; color: var(--tott-accent); }
+.tott-calendar .cal-day .marks img { width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--tott-gold); object-fit: cover; }
+.tott-calendar .cal-side { border-left: 1px solid var(--tott-border); padding-left: 10px; display: flex; flex-direction: column; gap: 6px; }
+.tott-calendar .cal-side h3 { margin: 0; font-size: 15px; color: var(--tott-heading); border-bottom: 1px solid var(--tott-border); }
+.tott-calendar .today-tag { font-size: 11px; font-weight: 400; color: var(--tott-success); }
+.tott-calendar .cal-birthdays, .tott-calendar .cal-notes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; max-height: 260px; overflow-y: auto; }
+.tott-calendar .cal-birthdays li { display: flex; align-items: center; gap: 4px; cursor: pointer; }
+.tott-calendar .cal-birthdays img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; border: 1px solid var(--tott-gold); }
+.tott-calendar .cal-birthdays .fa-cake-candles { color: var(--tott-accent); }
+.tott-calendar .cal-note { border: 1px solid var(--tott-border); border-left: 3px solid var(--season, var(--tott-accent)); border-radius: 3px; background: #fffaf0; padding: 3px 5px; }
+.tott-calendar .cal-note .note-head { display: flex; flex-wrap: wrap; gap: 4px; align-items: baseline; }
+.tott-calendar .cal-note .note-head strong { flex: 1 1 auto; }
+.tott-calendar .cal-note .note-time, .tott-calendar .cal-note .note-tag { font-size: 11px; color: var(--tott-ink-light); }
+.tott-calendar .cal-note .note-controls a { margin-left: 4px; color: var(--tott-ink-light); }
+.tott-calendar .cal-note p { margin: 2px 0 0; font-size: 12px; white-space: pre-wrap; }
+.tott-calendar .cal-empty { font-style: italic; color: var(--tott-ink-light); font-size: 12px; }
+.tott-calendar .cal-gm { border-top: 2px solid var(--tott-accent); background: var(--tott-parchment-dark); padding: 6px 10px 8px; display: flex; flex-direction: column; gap: 4px; }
+.tott-calendar .cal-row { display: flex; align-items: center; gap: 8px; }
+.tott-calendar .cal-label { flex: 0 0 64px; font-weight: 700; font-size: 12px; color: var(--tott-heading); }
+.tott-calendar .cal-buttons { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; flex: 1; }
+.tott-calendar .cal-buttons button { flex: 0 0 auto; width: auto; height: 24px; line-height: 22px; padding: 0 7px; font-size: 12px; }
+.tott-calendar .cal-buttons button.active { background: var(--tott-accent); color: #fff; }
+.tott-calendar .cal-buttons select { width: auto; height: 24px; font-size: 12px; }
+.tott-calendar .cal-sep { width: 1px; height: 18px; background: var(--tott-border); margin: 0 3px; }
+.tott-calendar .cal-ratio { display: flex; align-items: center; gap: 3px; font-size: 12px; }
+.tott-calendar .cal-ratio input { width: 52px; height: 22px; }
+.tott-calendar .cal-scene { font-size: 12px; color: var(--tott-ink-light); }
+.tott-dialog-form .form-group input[type=number] { width: 70px; flex: 0 0 auto; }
+.tott-dialog-form .form-group.stacked { flex-direction: column; align-items: stretch; }
+
+/* ---------- Chat cards: calendar and weather ---------- */
+.tott-calendar-card { display: flex; gap: 8px; align-items: flex-start; font-family: var(--tott-font); }
+.tott-calendar-card img { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--tott-gold); object-fit: cover; flex: 0 0 40px; }
+.tott-calendar-card h3 { margin: 0; font-size: 14px; color: var(--tott-heading); border: none; }
+.tott-calendar-card p { margin: 2px 0; }
+.tott-calendar-card .note-bell { font-size: 22px; color: var(--tott-gold); }
+.tott-weather-card { font-family: var(--tott-font); }
+.tott-weather-card header { display: flex; align-items: center; gap: 6px; border-bottom: 2px solid var(--tott-accent); margin-bottom: 4px; }
+.tott-weather-card header i { font-size: 18px; color: var(--tott-mana); }
+.tott-weather-card header h3 { flex: 1; margin: 0; border: none; color: var(--tott-heading); font-size: 15px; }
+.tott-weather-card .tag { font-size: 10px; background: var(--tott-spellpower); color: #fff; border-radius: 8px; padding: 0 6px; }
+.tott-weather-card p { margin: 3px 0; font-size: 12px; }
+.tott-weather-card .intensity { background: #0000000d; border-radius: 3px; padding: 2px 4px; }
+
+/* ---------- Character tab ---------- */
+.tott.sheet .birthday-info { margin: 2px 0 0; font-size: 12px; color: var(--tott-ink-light); }
+.tott.sheet .birthday-info i { color: var(--tott-accent); }
+
+/* ---------- Combat carousel ---------- */
+#tott-carousel { pointer-events: all; align-self: center; display: flex; align-items: flex-start; gap: 6px; max-width: min(100%, calc(100vw - 680px)); margin: 4px auto 0; font-family: var(--tott-font); z-index: 60; }
+#tott-carousel.floating { position: fixed; top: 52px; left: 50%; transform: translateX(-50%); }
+#tott-carousel .carousel-controls { flex: 0 0 auto; display: flex; flex-direction: column; gap: 3px; background: rgba(30, 20, 10, 0.85); border: 1px solid var(--tott-gold); border-radius: 6px; padding: 4px; color: #f3ead6; }
+#tott-carousel .carousel-round { font-weight: 700; font-size: 13px; text-align: center; white-space: nowrap; color: #f6e2a8; }
+#tott-carousel .carousel-buttons { display: flex; gap: 2px; flex-wrap: wrap; justify-content: center; max-width: 96px; }
+#tott-carousel .carousel-buttons button { width: 26px; height: 24px; padding: 0; line-height: 22px; font-size: 12px; background: #fff1; color: #f3ead6; border: 1px solid #fff3; border-radius: 3px; }
+#tott-carousel .carousel-buttons button:hover { background: var(--tott-accent); }
+#tott-carousel .carousel-buttons button.end-turn { width: auto; padding: 0 6px; background: var(--tott-success); }
+#tott-carousel .carousel-track { list-style: none; margin: 0; padding: 2px 2px 6px; display: flex; gap: 6px; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; }
+#tott-carousel.collapsed .carousel-track { display: none; }
+#tott-carousel .carousel-divider { flex: 0 0 auto; display: flex; align-items: center; }
+#tott-carousel .carousel-divider span { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 11px; color: #f6e2a8; background: rgba(30, 20, 10, 0.8); border-radius: 4px; padding: 6px 2px; }
+#tott-carousel .carousel-card { flex: 0 0 92px; position: relative; display: flex; flex-direction: column; gap: 2px; background: rgba(243, 234, 214, 0.95); color: var(--tott-ink); border: 1px solid var(--tott-border); border-radius: 6px; padding: 3px; cursor: pointer; box-shadow: 0 2px 5px #0006; transition: transform 0.15s; }
+#tott-carousel .carousel-card:hover { transform: translateY(2px); border-color: var(--tott-gold); }
+#tott-carousel .carousel-card.active { flex-basis: 108px; border: 2px solid var(--tott-gold); box-shadow: 0 0 10px var(--tott-gold); }
+#tott-carousel .carousel-card.defeated { filter: grayscale(1); opacity: 0.6; }
+#tott-carousel .carousel-card.is-hidden { opacity: 0.55; border-style: dashed; }
+#tott-carousel .card-portrait { position: relative; }
+#tott-carousel .card-portrait img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; border: none; background: #0002; }
+#tott-carousel .card-init { position: absolute; top: -4px; left: -4px; min-width: 22px; height: 22px; line-height: 20px; text-align: center; font-size: 12px; font-weight: 700; color: #fff; background: var(--tott-accent); border: 1px solid var(--tott-gold); border-radius: 11px; padding: 0 4px; }
+#tott-carousel .card-init.roll { background: var(--tott-ink-light); }
+#tott-carousel .card-gm { position: absolute; top: 2px; right: 2px; display: none; gap: 3px; }
+#tott-carousel .carousel-card:hover .card-gm { display: flex; }
+#tott-carousel .card-gm a { width: 18px; height: 18px; line-height: 18px; text-align: center; font-size: 10px; color: #fff; background: #000a; border-radius: 3px; }
+#tott-carousel .card-name { font-size: 11px; font-weight: 700; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#tott-carousel .card-bars { display: flex; flex-direction: column; gap: 1px; }
+#tott-carousel .card-bar { position: relative; height: 12px; background: #0002; border-radius: 2px; overflow: hidden; font-size: 9px; line-height: 12px; color: #fff; text-shadow: 0 0 2px #000, 0 0 1px #000; }
+#tott-carousel .card-bar .fill { position: absolute; inset: 0 auto 0 0; background: var(--bar, var(--tott-hp)); }
+#tott-carousel .card-bar .bar-label { position: relative; padding-left: 3px; font-weight: 700; }
+#tott-carousel .card-bar .bar-value { position: absolute; right: 3px; top: 0; }
+#tott-carousel .card-bar .bar-value em { color: #9fe3ff; font-style: normal; }
+#tott-carousel .card-bar.hp { --bar: var(--tott-hp); } #tott-carousel .card-bar.hp.dying { --bar: #000; }
+#tott-carousel .card-bar.stamina { --bar: var(--tott-stamina); } #tott-carousel .card-bar.mana { --bar: var(--tott-mana); }
+#tott-carousel .card-bar.favor { --bar: var(--tott-favor); } #tott-carousel .card-bar.spellpower { --bar: var(--tott-spellpower); }
+#tott-carousel .card-bar.ki { --bar: var(--tott-ki); } #tott-carousel .card-bar.influence { --bar: var(--tott-influence); }
+#tott-carousel .card-actions { display: flex; flex-direction: column; gap: 1px; border-top: 1px dotted var(--tott-border); padding-top: 2px; }
+#tott-carousel .card-action { display: flex; align-items: center; gap: 3px; font-size: 9px; }
+#tott-carousel .act-abbr { flex: 0 0 24px; font-weight: 700; color: var(--tott-ink-light); }
+#tott-carousel .dots { display: flex; flex-wrap: wrap; gap: 2px; }
+#tott-carousel .dot { width: 9px; height: 9px; border-radius: 50%; border: 1px solid var(--tott-accent); background: transparent; }
+#tott-carousel .dot.filled { background: var(--tott-accent); }
+#tott-carousel .carousel-card:not(.owned) .dot { cursor: default; }
+.tott-carousel-tip { position: fixed; z-index: 1000; min-width: 200px; max-width: 320px; pointer-events: none; font-family: var(--tott-font); font-size: 12px; color: var(--tott-ink);
+  background: var(--tott-parchment); border: 1px solid var(--tott-gold); border-top: 3px solid var(--tott-accent); border-radius: 5px; padding: 5px 7px; box-shadow: 0 4px 12px #000a; }
+.tott-carousel-tip h4 { margin: 0 0 3px; font-size: 14px; color: var(--tott-heading); border-bottom: 1px solid var(--tott-border); }
+.tott-carousel-tip h5 { margin: 4px 0 1px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--tott-ink-light); }
+.tott-carousel-tip .tip-stats { display: flex; flex-wrap: wrap; gap: 3px 8px; }
+.tott-carousel-tip .tip-stat b { color: var(--tott-accent); }
+.tott-carousel-tip .tip-list { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 8px; }
+.tott-carousel-tip .tip-list li { break-inside: avoid; }
+.tott-carousel-tip .tip-list li.good b { color: var(--tott-success); } .tott-carousel-tip .tip-list li.bad b { color: var(--tott-failure); }
+.tott-carousel-tip .tip-statuses { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; border-top: 1px dotted var(--tott-border); padding-top: 3px; }
+.tott-carousel-tip .tip-statuses img { width: 16px; height: 16px; vertical-align: middle; border: none; }

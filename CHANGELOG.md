@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.3.5
+
+### Calendar & Time (built in)
+- **ToTT Calendar**: 18 months of 30 days (Early, Mid and Late Spring, Summer, Monsoon, Autumn, Fall, Winter), 540 days a year, on top of Foundry's world time. Foundry's own calendar is set to the same months; a combat Round is 6 seconds.
+- **Clock** at the top of the screen: date, year, season, time of day and the scene's weather; GM quick buttons (±10 minutes, ±1 hour, start/stop the real-time clock). Click it, or the calendar button in the Token controls, to open the calendar.
+- **Calendar window**: month grid with notes and birthdays; GM time buttons (−1 day … +1 month, +1 Round), jump to Dawn / Midday / Dusk / Midnight, Short Rest (+1 h) and Long Rest (+8 h), Set Date, real-time clock with a speed, weather controls.
+- **Birthdays**: characters age by one year each time the calendar passes their birth month and day (and lose it again if time goes back), with a birthday message. *Set Date* can move the campaign date without aging anyone. *Ages from birth years* recalculates ages. The Character tab shows today's date and the next birthday.
+- **Notes**: one-off, monthly or yearly, for everyone or GM only, with optional chat reminders.
+- Optional: scene darkness follows the time of day.
+
+### Weather (built in)
+- The Chapter 21.4 weather catalog (31 weathers, from Acid Rain to Tropical Storm) as scene weather, plus Clouds, Falling Leaves and Planar Interference. Drawn with the supplied cloud, storm-cloud, fog, rain, snow, lightning, crack and leaf art, plus wind, hail, sparks and meteors.
+- **Weather Intensity** per scene (Mild to Catastrophic) sets how dense it looks and the DC / travel / exposure line on its card.
+- A **rules card** is posted when a scene's weather changes (setting: everyone, GM only, off). Lightning flashes can be turned off, and are off in Foundry's photosensitive mode.
+
+### Combat Carousel (built in)
+- Turn order as portraits across the top of the screen: current creature first, next-round marker, defeated greyed out.
+- Always shown: Hit-Points and each accessible resource (Stamina, Mana, Favor, Spellpower, Ki, Influence), and action dots per action type that owners click to spend or restore.
+- Hover: GAC, FAC, DAC, MAC, CP, DP, cover, Temporary HP, Fatigue, Exhaustion, movement, resistances with Damage Protection, condition defenses and conditions.
+- GM controls (turns, begin/end, roll NPCs, hide, defeated) and an End Turn button for the player whose turn it is. A world setting chooses what players see of creatures they do not own; enemy Armor Classes follow *Hide Armor Class Results*.
+
+### Dice So Nice
+- Two ToTT dice looks (Crimson & Gold, Parchment & Ink) when Dice So Nice is active. A 3D d3 model can be plugged in (it must land face-up); the supplied prism model always lands edge-up, so it is not used yet.
+
 ## 0.3.4
 
 ### Character Creator
