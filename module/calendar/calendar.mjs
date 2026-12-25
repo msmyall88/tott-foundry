@@ -3,11 +3,27 @@
  *
  * - 18 months of 30 days (Early / Mid / Late of Spring, Summer, Monsoon, Autumn, Fall and Winter), 540 days a year.
  * - Characters age by one year each time the calendar passes their birthday (Character tab: birth month and day).
- * - Calendar notes (one-off, monthly or yearly) with optional chat reminders.
- * - Optional real-time clock and scene darkness that follows the time of day.
- * - A small clock on screen; the full calendar window opens from it.
+ * - Calendar notes (one-off, monthly or yearly) with a colour, a category and optional chat reminders.
+ * - Three moons (Tarn, Heth, Larot) with their phases; the moonlight feeds token vision.
+ * - Optional scene darkness that follows the time of day. Time only moves when the GM moves it
+ *   (or a combat round passes: 6 seconds).
+ * - A small clock between the hotbar and the player list; the full calendar window opens from it.
  */
 import * as M from "./calendar-math.mjs";
+import { expireEffects, registerEffectStartTime } from "./effect-expiry.mjs";
+
+/** Note highlight colours. */
+export const NOTE_COLORS = {
+  green: "#3f9b4a", blue: "#3a73c4", purple: "#7d4fc2", pink: "#d4589c",
+  red: "#c0392b", orange: "#e07b24", yellow: "#d9b42a", black: "#222222"
+};
+/** Note categories and their symbols. */
+export const NOTE_CATEGORIES = {
+  holiday: "fa-gift", majorEvent: "fa-star", minorEvent: "fa-circle-dot", war: "fa-shield-halved",
+  dueDate: "fa-hourglass-end", festival: "fa-masks-theater", meeting: "fa-handshake", travel: "fa-route",
+  religious: "fa-place-of-worship", celestial: "fa-moon", royal: "fa-crown", quest: "fa-scroll",
+  market: "fa-store", death: "fa-skull", other: "fa-note-sticky"
+};
 
 const L = (k) => game.i18n.localize(k);
 const F = (k, d) => game.i18n.format(k, d);
@@ -25,6 +41,45 @@ export const calendar = {
   /** World time of a calendar date. */
   time(date) { return M.fromDate(date, this.yearZero); },
   monthName(month) { return M.MONTHS[(month - 1 + M.MONTHS_PER_YEAR) % M.MONTHS_PER_YEAR]; },
+  /** The three moons at a world time (default: now). */
+  moons(time = game.time.worldTime, { size = 16 } = {}) {
+    const cfg = moonSettings();
+    return M.MOONS.map(moon => {
+      const p = M.moonPhase(time, moon, cfg[moon.key]?.fullDay ?? 0);
+      const phaseLabel = L(`TOTT.Calendar.Moon.Phase.${p.phase}`);
+      const tip = F("TOTT.Calendar.Moon.Tip", { name: moon.name, phase: phaseLabel, pct: Math.round(p.illumination * 100), days: Math.round(p.daysToFull) });
+      return { ...moon, ...p, phaseLabel, tip, svg: M.moonSVG(p.cycle, moon.color, size, tip) };
+    });
+  },
+  /** Moons that are full / new on a calendar day. */
+  moonEventsOn(year, month, day) {
+    const cfg = moonSettings();
+    const t = this.time({ year, month, day });
+    const out = [];
+    for (const moon of M.MOONS) {
+      const fd = cfg[moon.key]?.fullDay ?? 0;
+      if (M.fullMoonOnDay(t, moon, fd)) out.push({ ...moon, event: "full", cycle: 0.5 });
+      else if (M.newMoonOnDay(t, moon, fd)) out.push({ ...moon, event: "new", cycle: 0 });
+    }
+    return out.map(m => ({ ...m, svg: M.moonSVG(m.cycle, m.color, 11), tip: F(`TOTT.Calendar.Moon.${m.event === "full" ? "FullOn" : "NewOn"}`, { name: m.name }) }));
+  },
+  /**
+   * Night light from the moons for vision (the brightest moon counts): "full" (a full moon: dim light),
+   * "half" (a half moon) or "dark".
+   */
+  moonLight(time = game.time.worldTime) {
+    const order = { dark: 0, half: 1, full: 2 };
+    let best = "dark";
+    for (const m of this.moons(time)) if (order[m.light] > order[best]) best = m.light;
+    return best;
+  },
+  /** Make a moon full on a calendar day (GM). */
+  async setFullMoon(key, { year, month, day }) {
+    if (!game.user.isGM) return;
+    const cfg = foundry.utils.deepClone(moonSettings());
+    cfg[key] = { fullDay: Math.floor(this.time({ year, month, day }) / M.SECONDS_PER_DAY) + 0.5 };
+    await game.settings.set("tott", "calendarMoons", cfg);
+  },
   /** "14 Mid Monsoon, Year 1022" */
   format(date, { year = true, time = false } = {}) {
     const d = typeof date === "number" ? this.date(date) : date;
@@ -88,6 +143,10 @@ export const calendar = {
   open(options) { return game.tott.TotTCalendarApp?.open(options); }
 };
 
+function moonSettings() {
+  try { return game.settings.get("tott", "calendarMoons") ?? {}; } catch { return {}; }
+}
+
 function noteOccursOn(n, year, month, day) {
   switch (n.repeat) {
     case "yearly": return n.month === month && n.day === day;
@@ -109,7 +168,8 @@ export function registerCalendarSettings() {
   reg("calendarYearZero", { name: "TOTT.Calendar.Setting.YearZero", hint: "TOTT.Calendar.Setting.YearZeroHint", type: Number, default: 1, onChange: rerender });
   reg("calendarClock", { name: "TOTT.Calendar.Setting.Clock", hint: "TOTT.Calendar.Setting.ClockHint", type: Boolean, default: true, scope: "client", onChange: () => renderClock() });
   reg("calendarNotes", { type: Object, default: {}, config: false, onChange: rerender });
-  reg("calendarRealtime", { type: Object, default: { running: false, ratio: 1 }, config: false, onChange: rerender });
+  reg("calendarMoons", { type: Object, default: {}, config: false, onChange: () => { rerender(); Hooks.callAll("tottMoonsChanged"); } });
+  reg("effectExpiry", { name: "TOTT.Calendar.Setting.EffectExpiry", hint: "TOTT.Calendar.Setting.EffectExpiryHint", type: Boolean, default: true });
   reg("calendarSkip", { type: Object, default: {}, config: false });
 }
 
@@ -150,10 +210,12 @@ export function configureFoundryCalendar() {
 
 export function registerCalendarHooks() {
   Hooks.on("updateWorldTime", onUpdateWorldTime);
+  registerEffectStartTime();
   Hooks.once("ready", () => {
     renderClock();
-    startRealtimeClock();
+    window.addEventListener("resize", () => positionClock());
   });
+  for (const hook of ["renderHotbar", "renderPlayers", "renderPlayerList", "collapseSidebar", "tottHotbarScaled"]) Hooks.on(hook, () => positionClock());
   Hooks.on("updateScene", (scene, changes) => { if ("weather" in changes || foundry.utils.hasProperty(changes, "flags.tott")) refreshCalendarViews(); });
   Hooks.on("canvasReady", () => refreshCalendarViews());
 }
@@ -173,6 +235,7 @@ async function onUpdateWorldTime(worldTime, delta) {
     await game.settings.set("tott", "calendarSkip", {});
     if (Math.round(skip) === Math.round(worldTime)) return;
   }
+  if (S("effectExpiry")) await expireEffects(worldTime).catch(err => console.warn("ToTT | effect expiry", err));
   if (S("calendarAging")) await ageCharacters(t0, t1);
   await postReminders(t0, t1);
 }
@@ -234,25 +297,6 @@ async function syncDarkness(time) {
   await scene.update({ "environment.darknessLevel": level }, { animateDarkness: 3000 });
 }
 
-/** Real-time clock: while running and the game is not paused, game time passes at the chosen ratio. */
-let realtimeTimer = null;
-function startRealtimeClock() {
-  if (realtimeTimer) clearInterval(realtimeTimer);
-  const STEP = 10;
-  realtimeTimer = setInterval(() => {
-    if (!game.users.activeGM?.isSelf) return;
-    const rt = S("calendarRealtime") ?? {};
-    if (!rt.running || game.paused || game.combat?.started) return;
-    game.time.advance(Math.max(1, Math.round(STEP * (Number(rt.ratio) || 1))));
-  }, STEP * 1000);
-}
-
-export async function toggleRealtime(running) {
-  const rt = foundry.utils.deepClone(S("calendarRealtime") ?? { running: false, ratio: 1 });
-  rt.running = running ?? !rt.running;
-  await game.settings.set("tott", "calendarRealtime", rt);
-}
-
 /* -------------------------------------------- */
 /*  On-screen clock                             */
 /* -------------------------------------------- */
@@ -264,14 +308,33 @@ export function clockContext(time = game.time.worldTime) {
   const tod = M.timeOfDay(d.hour);
   const weather = game.tott?.weather?.current?.() ?? null;
   return {
-    date: calendar.format(d, { year: false }), year: F("TOTT.Calendar.YearN", { year: d.year }), time: M.formatTime(d),
+    date: calendar.format(d, { year: false }), year: F("TOTT.Calendar.YearN", { year: d.year }), time: M.formatTime(d, true),
     season: d.seasonName.toLowerCase(), seasonLabel: L(`TOTT.Calendar.Season.${d.seasonName}`),
     tod, todLabel: L(`TOTT.Calendar.TimeOfDay.${tod}`), todIcon: TOD_ICONS[tod],
-    weather, isGM: game.user.isGM, running: !!S("calendarRealtime")?.running
+    weather, isGM: game.user.isGM, moons: calendar.moons(time, { size: 14 })
   };
 }
 
-function renderClock() {
+/** Notes for the clock's popup: today's, then the next ones within 30 days (as this user may see them). */
+export function upcomingNotes(days = 30, limit = 8) {
+  const now = calendar.date();
+  const start = M.startOfDay(game.time.worldTime);
+  const out = [];
+  for (let i = 0; i <= days && out.length < limit; i++) {
+    const d = calendar.date(start + i * M.SECONDS_PER_DAY);
+    for (const n of calendar.notesOn(d.year, d.month, d.day)) {
+      out.push({
+        ...n, when: i === 0 ? L("TOTT.Calendar.Today") : i === 1 ? L("TOTT.Calendar.Tomorrow") : calendar.format(d, { year: d.year !== now.year }),
+        icon: NOTE_CATEGORIES[n.category] ?? NOTE_CATEGORIES.other, color: NOTE_COLORS[n.color] ?? null,
+        categoryLabel: L(`TOTT.Calendar.Category.${n.category ?? "other"}`)
+      });
+      if (out.length >= limit) break;
+    }
+  }
+  return out;
+}
+
+export function renderClock() {
   let el = document.getElementById("tott-clock");
   let show = true;
   try { show = S("calendarClock"); } catch { /* not ready */ }
@@ -280,31 +343,72 @@ function renderClock() {
     el = document.createElement("aside");
     el.id = "tott-clock";
     el.className = "tott-clock tott";
-    const host = document.getElementById("ui-top");
-    if (host) host.prepend(el);
-    else { el.classList.add("floating"); document.body.append(el); }
+    (document.getElementById("interface") ?? document.body).append(el);
     el.addEventListener("click", onClockClick);
   }
   const c = clockContext();
   const gm = c.isGM ? `<div class="clock-controls">
       <button type="button" data-advance="-3600" data-tooltip="${L("TOTT.Calendar.Back1h")}"><i class="fa-solid fa-backward"></i></button>
       <button type="button" data-advance="-600" data-tooltip="${L("TOTT.Calendar.Back10m")}"><i class="fa-solid fa-backward-step"></i></button>
-      <button type="button" data-action="realtime" class="${c.running ? "active" : ""}" data-tooltip="${L(c.running ? "TOTT.Calendar.StopClock" : "TOTT.Calendar.StartClock")}"><i class="fa-solid ${c.running ? "fa-pause" : "fa-play"}"></i></button>
+      <button type="button" data-advance="-6" data-tooltip="${L("TOTT.Calendar.BackRound")}">−6s</button>
+      <button type="button" data-advance="6" data-tooltip="${L("TOTT.Calendar.FwdRound")}">+6s</button>
       <button type="button" data-advance="600" data-tooltip="${L("TOTT.Calendar.Fwd10m")}"><i class="fa-solid fa-forward-step"></i></button>
       <button type="button" data-advance="3600" data-tooltip="${L("TOTT.Calendar.Fwd1h")}"><i class="fa-solid fa-forward"></i></button>
     </div>` : "";
-  const weather = c.weather ? `<span class="clock-weather" data-tooltip="${foundry.utils.escapeHTML?.(c.weather.tooltip) ?? ""}"><i class="fa-solid ${c.weather.icon}"></i> ${c.weather.label}</span>` : "";
-  el.className = `tott-clock tott season-${c.season}${el.classList.contains("floating") ? " floating" : ""}`;
+  const esc = (v) => foundry.utils.escapeHTML?.(String(v ?? "")) ?? String(v ?? "");
+  const weather = c.weather ? `<span class="clock-weather" data-tooltip="${esc(c.weather.tooltip)}"><i class="fa-solid ${c.weather.icon}"></i> ${c.weather.label}</span>` : "";
+  const moons = `<span class="clock-moons">${c.moons.map(m => `<span class="clock-moon" data-tooltip="${esc(m.tip)}">${m.svg}</span>`).join("")}</span>`;
+  const notes = upcomingNotes();
+  const popup = `<div class="clock-popup">
+      <h4><i class="fa-solid fa-calendar-days"></i> ${L("TOTT.Calendar.Upcoming")}</h4>
+      ${notes.length ? `<ul>${notes.map(n => `<li style="${n.color ? `--note:${n.color}` : ""}" class="${n.color ? "colored" : ""}">
+          <i class="fa-solid ${n.icon}" data-tooltip="${esc(n.categoryLabel)}"></i>
+          <span class="pop-title">${esc(n.title)}</span><span class="pop-when">${esc(n.when)}${(n.hour || n.minute) ? ` ${M.formatTime({ hour: n.hour ?? 0, minute: n.minute ?? 0 })}` : ""}</span>
+          ${n.text ? `<span class="pop-text">${esc(n.text).slice(0, 160)}</span>` : ""}</li>`).join("")}</ul>` : `<p class="pop-empty">${L("TOTT.Calendar.NoUpcoming")}</p>`}
+      <p class="pop-moons">${c.moons.map(m => `<span>${m.svg} ${m.name}: ${esc(m.phaseLabel)}</span>`).join("")}</p>
+    </div>`;
+  el.className = `tott-clock tott season-${c.season}${notes.length ? " has-notes" : ""}`;
   el.innerHTML = `<div class="clock-face" data-action="open" data-tooltip="${L("TOTT.Calendar.Open")}">
-      <span class="clock-date">${c.date}</span><span class="clock-year">${c.year} · ${c.seasonLabel}</span>
-      <span class="clock-time"><i class="fa-solid ${c.todIcon}"></i> ${c.time} <em>${c.todLabel}</em></span>${weather}
-    </div>${gm}`;
+      <span class="clock-date">${c.date}${notes.length ? ` <i class="fa-solid fa-note-sticky clock-note-flag"></i>` : ""}</span><span class="clock-year">${c.year} · ${c.seasonLabel}</span>
+      <span class="clock-time"><i class="fa-solid ${c.todIcon}"></i> ${c.time} <em>${c.todLabel}</em></span>
+      <span class="clock-row">${moons}${weather}</span>
+    </div>${gm}${popup}`;
+  positionClock();
+}
+
+/**
+ * Place the clock between the player list and the hotbar, bottoms aligned. When the gap is too narrow,
+ * it sits just above the player list.
+ */
+export function positionClock() {
+  const el = document.getElementById("tott-clock");
+  if (!el) return;
+  const players = document.getElementById("players");
+  const hotbar = document.getElementById("hotbar");
+  const pr = players?.getBoundingClientRect();
+  const hr = hotbar?.getBoundingClientRect();
+  const w = el.offsetWidth || 220;
+  const h = el.offsetHeight || 80;
+  const vw = window.innerWidth, vh = window.innerHeight;
+  const gap = 8;
+  const leftEdge = pr && pr.width ? pr.right + gap : gap;
+  const rightEdge = hr && hr.width ? hr.left - gap : vw / 2;
+  const bottom = Math.max(...[pr, hr].filter(r => r && r.height).map(r => r.bottom), 0) || vh - gap;
+  let left, top;
+  if (rightEdge - leftEdge >= w) {
+    left = leftEdge + (rightEdge - leftEdge - w) / 2;
+    top = bottom - h;
+  } else {
+    left = pr && pr.width ? pr.left : gap;
+    top = (pr && pr.height ? pr.top : vh) - h - gap;
+  }
+  el.style.left = `${Math.max(0, Math.round(left))}px`;
+  el.style.top = `${Math.max(0, Math.round(top))}px`;
 }
 
 function onClockClick(event) {
   const btn = event.target.closest("[data-advance], [data-action]");
   if (!btn) return;
   if (btn.dataset.advance) return calendar.advance(Number(btn.dataset.advance));
-  if (btn.dataset.action === "realtime") return toggleRealtime();
   if (btn.dataset.action === "open") return calendar.open();
 }

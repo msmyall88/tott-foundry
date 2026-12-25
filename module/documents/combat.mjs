@@ -124,22 +124,45 @@ export class TotTCombat extends Combat {
     return result;
   }
 
+  /** Each creature fighting in this combat once, even when several combatants share an actor. */
+  get creatures() {
+    const seen = new Set();
+    const out = [];
+    for (const c of this.combatants) {
+      const a = c.actor;
+      if (!a || a.type === "structure" || !a.isCreature || seen.has(a)) continue;
+      seen.add(a);
+      out.push(a);
+    }
+    return out;
+  }
+
+  /** @override — every creature's actions and movement recover at the start of each round (runs for the active GM). */
+  async _onStartRound(context) {
+    await super._onStartRound?.(context);
+    if (!game.settings.get("tott", "autoActions")) return;
+    for (const actor of this.creatures) {
+      await actor.refreshActions({ movement: true });
+      await actor.resetUses(["round"]);
+    }
+  }
+
   /** @override — start-of-turn upkeep (runs for the active GM). */
   async _onStartTurn(combatant, context) {
     await super._onStartTurn?.(combatant, context);
     const actor = combatant.actor;
     if (!actor || actor.type === "structure") return;
     const isExtra = !!combatant.getFlag("tott", "extraTurn");
-    if (game.settings.get("tott", "autoActions")) await actor.refreshActions({ movement: !isExtra });
+    // A natural-20 extra turn refreshes actions but not movement; everyone else recovered at the start of the round.
+    if (isExtra && game.settings.get("tott", "autoActions")) await actor.refreshActions({ movement: false });
     if (game.settings.get("tott", "autoDying") && !isExtra) await actor.progressDying();
     if (!isExtra && actor.isOwner) await actor.conditionTurnStart?.();
   }
 
   /** @override — first round: free actions and per-encounter state start fresh. */
   async startCombat() {
-    for (const c of this.combatants) {
-      const a = c.actor;
-      if (a?.isCreature && a.isOwner) {
+    for (const a of this.creatures) {
+      if (a.isOwner) {
         await a.refreshActions({ encounter: true });
         await a.setFlag("tott", "combatStaminaSpent", 0);
       }

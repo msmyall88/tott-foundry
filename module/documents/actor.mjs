@@ -45,6 +45,8 @@ export default class TotTActor extends Actor {
     const proto = {};
     if (this.type === "character") Object.assign(proto, { actorLink: true, disposition: CONST.TOKEN_DISPOSITIONS.FRIENDLY, sight: { enabled: true } });
     if (this.type === "structure") Object.assign(proto, { actorLink: true });
+    // Monsters and mounts: every token is its own creature with its own Hit-Points, actions and conditions.
+    if (this.type === "npc" || this.type === "mount") proto.actorLink = false;
     if (this.type !== "structure") {
       proto.bar1 = { attribute: "resources.hp" };
       proto.bar2 = { attribute: "resources.stamina" };
@@ -52,11 +54,39 @@ export default class TotTActor extends Actor {
     this.updateSource({ prototypeToken: proto });
   }
 
+  /**
+   * Hit-Point limits (Chapter 5): current HP cannot exceed Maximum Hit-Points (healing stops at the maximum,
+   * which exhaustion lowers) and temporary HP cannot exceed the Constitution score.
+   * @override
+   */
+  async _preUpdate(changed, options, user) {
+    if ((await super._preUpdate(changed, options, user)) === false) return false;
+    const hpc = changed.system?.resources?.hp;
+    if (!this.isCreature || !hpc || options.tottUncapped) return;
+    const hp = this.system.resources.hp;
+    // A change that also moves the maximum (bonus, override) is capped after the update instead.
+    const maxMoves = "bonus" in hpc || "override" in hpc || "rolled" in hpc || "permLoss" in hpc
+      || changed.system?.resources?.exhaustion || changed.system?.attributes || changed.system?.invest;
+    if ("value" in hpc && hpc.value !== null && !maxMoves && Number(hpc.value) > hp.max) hpc.value = hp.max;
+    if ("temp" in hpc && hpc.temp !== null && Number(hpc.temp) > hp.tempMax) hpc.temp = Math.max(0, hp.tempMax);
+  }
+
+  /** Bring current and temporary HP back within their limits after the maximum changed. */
+  async enforceHitPointLimits() {
+    if (!this.isCreature || !this.isOwner) return;
+    const hp = this.system.resources.hp;
+    const update = {};
+    if (hp.value > hp.max) update["system.resources.hp.value"] = hp.max;
+    if ((hp.temp || 0) > hp.tempMax) update["system.resources.hp.temp"] = Math.max(0, hp.tempMax);
+    if (!foundry.utils.isEmpty(update)) await this.update(update, { tottDamage: true });
+  }
+
   /** Keep health statuses in sync whenever HP or fatigue change through any path. */
   async _onUpdate(changed, options, userId) {
     await super._onUpdate(changed, options, userId);
     if (userId !== game.user.id || options.tottDamage) return;
     const r = changed.system?.resources;
+    if (changed.system && !options.tottUncapped) await this.enforceHitPointLimits();
     if (r && ("hp" in r || "fatigue" in r || "exhaustion" in r)) this.updateHealthStatuses();
     if (changed.system?.currency || changed.system?.attributes || changed.system?.compounds) this.syncEncumbrance();
   }
@@ -392,7 +422,7 @@ export default class TotTActor extends Actor {
     for (const [k, cfg] of Object.entries(CONFIG.TOTT.actionTypes)) {
       if (cfg.refresh === "round" || (encounter && cfg.refresh === "encounter")) update[`system.actions.${k}.value`] = this.system.actionMax[k];
     }
-    if (movement) update["system.movementUsed"] = 0;
+    if (movement) Object.assign(update, { "system.movementUsed": 0, "system.moveActionsUsed": 0, "system.hustleFatigue": 0 });
     return this.update(update);
   }
 
@@ -430,8 +460,8 @@ export default class TotTActor extends Actor {
     const con = this.system.attributes.con.score;
     const fatigue = this.system.resources.fatigue.value;
     const st = this.statuses;
-    // Exhaustion lowers the ceiling healing can reach; current HP above it drops to it.
-    if (hp.exhaustion && hp.value > hp.max) {
+    // Healing stops at the maximum (which exhaustion lowers); current HP above it drops to it.
+    if (hp.value > hp.max) {
       await this.update({ "system.resources.hp.value": hp.max }, { tottDamage: true });
     }
     // Dead at −(real maximum) HP, or when exhaustion reaches the real maximum (Chapter 5.10).

@@ -67,15 +67,18 @@ Weapons, armor and equipment also have a **Crafting** tab: drop Materials on it 
 - **Damage**: each recipient applies its own DP and immunity, resistance, weakness or vulnerability per damage type, plus Penetration, Non-Lethal, temporary HP and dying thresholds. The GM can undo. Players' damage on tokens they don't own is relayed to the GM.
 - **Saves, checks, skills and success rolls**: a 20 is a fumble and a 1 a critical success only on roll-under checks. The Success Roll window handles normal and crafting success rolls with any number of dice.
 - **Spellcasting**: arcane spends mana with Mana Burn, divine spends favor, eldritch requires preparation. Upcasting asks for the level and uses each spell's upcast step; channelled spells have damage and healing per channel.
-- **Combat**: Initiative or Enthusiasm initiative (social encounters), tie-breaking, extra turn on a natural 20, skipped turn on a natural 1, Hardcore per-round rerolls, action economy with its sources shown, dying progression and post-combat recovery.
+- **Combat**: Initiative or Enthusiasm initiative (social encounters), tie-breaking, extra turn on a natural 20, skipped turn on a natural 1, Hardcore per-round rerolls, action economy with its sources shown (every creature's actions and movement come back at the start of each round), movement tracking with Move Actions and Hustle Fatigue, dying progression and post-combat recovery. Several tokens of one monster are separate creatures.
 - **Rests**: Combat Recovery, Short, Long and Extended. Short and Long Rests ask for sleep quality, armor worn and which Hit Dice to roll (and how many), then let you choose which Hit Dice to regain. Exhaustion lowers the healing ceiling only, and kills at the real maximum HP.
 - **Advancement**: XP purchases of attributes, sub-skills, proficiencies, class levels, extra actions (1000 XP; one extra Focus Action), languages (500 XP per half, less 5 per point of rolled WIS and INT, 200 less when the other half is known; extra languages from INT/WIS are free) and feats from the Buy Feat list, with requirement checks. Every purchase is recorded and can be reversed.
 - **Character creation**: the Generate Character wizard follows the GM's ruleset through folk type, race and ethnicity (with the folk symbols and race banners), details (with a name randomizer), attributes, background, religion and deity, profession, class and equipment set, starting skills (duplicates become free picks), feat and flaws, starting wealth, an equipment shop, spells / maneuvers / abilities allowed by features, bonus languages and starting experience. The button hides once the character is finished (a GM can reopen it). Sex-based modifiers (optional setting) apply without being shown on the sheet; life stage comes from age and race; size from the race.
-- **Misc statistics**: breath, hunger, thirst, sleep, safe fall, hustle, vision range and radius, grip, grapple size, poison tolerance, comfortable temperature range, reading speed and fertility, each with its formula on hover and changeable by modifiers.
-- **Calendar & time**: 18 months of 30 days (Early/Mid/Late of the six seasons) on Foundry's world time, an on-screen clock, a calendar window with notes and reminders, GM time controls and a real-time clock. Characters age on their birthday; scene darkness can follow the time of day.
+- **Misc statistics**: breath, hunger, thirst, sleep, safe fall, hustle, vision range and angle, grip, grapple size, poison tolerance, comfortable temperature range, reading speed and fertility, each with its formula on hover, changeable by modifiers, and adjustable on the sheet (a bonus or a fixed value). Current Hit-Points are capped at the maximum, which the GM can override.
+- **Calendar & time**: 18 months of 30 days (Early/Mid/Late of the six seasons) on Foundry's world time, to the second; the three moons Tarn, Heth and Larot with their phases; a clock between the player list and the hotbar with a notes popup; a calendar window with coloured, categorised notes and reminders, GM time controls and rests (After Combat, Short, Long, Extended). Combat Rounds move the clock, and Active Effects end when their time is up. Characters age on their birthday; scene darkness can follow the time of day.
 - **Weather**: the Chapter 21.4 weather catalog as scene weather with an intensity per scene, drawn with clouds, rain, snow, fog, storms and lightning, and a rules card in chat.
-- **Combat Carousel**: the turn order across the top of the screen with HP, resources and clickable action dots on each card, and defenses, movement and resistances on hover.
-- **Dice So Nice**: ToTT dice looks when the module is active, ready for a 3D d3 model.
+- **Combat Carousel**: the turn order as portraits you can drag anywhere, with HP, Fatigue, Exhaustion, resources, action pips that disappear as they are spent, movement used and remaining (then Hustle) and condition icons; defenses, movement and resistances on hover. Only owners and the GM see the numbers; everyone else sees a health word (Uninjured, Bruised, …).
+- **Dice So Nice** (built in): 3D dice without installing the module, two ToTT dice looks, and the ToTT d3 model that rests on a flat and is read from the band opposite.
+- **Token vision**: sight from the character sheet (Vision Range, Vision Angle, Lowlight, Duskvision, Darkvision, Blindsight, Truesight, Tremorsense), conditions, scene weather and moonlight; shown in the token's Vision tab and switchable per token.
+- **Tokens and hotbar**: four token bars (Top, Bottom, Left, Right) with on/off toggles; the hotbar is drawn 35% smaller.
+- **Random portraits**: the Character Creator's random name also picks a portrait for the race, ethnicity and sex (supplied portraits go in `assets/portraits`).
 - **Conditions**: Foundry's default status effects are replaced by the ToTT conditions, with their mechanics and stacks, toggled from the token or the sheet. Each condition's tooltip lists what is automated. Unconscious, Dying, Stable and Dead follow HP; Encumbered follows carry weight.
 
 ### Compendiums
@@ -159,7 +162,11 @@ module/documents/      Actor, Item, Combat, ActiveEffect classes
 module/sheets/         ApplicationV2 sheets
 module/apps/           Roll dialog, attribute generator, compendium browser
 module/chat/           Chat cards and damage application
-module/helpers/        Socket relay, Handlebars helpers, effect keys, utilities
+module/helpers/        Socket relay, Handlebars helpers, effect keys, Dice So Nice setup, hotbar, portraits, utilities
+module/calendar/       Calendar, moons, effect expiry
+module/canvas/         Weather, token vision and bars
+module/combat/         Movement tracking
+dsn/                   Built-in Dice So Nice (AGPL-3.0; licence, changes and source in dsn/)
 templates/  styles/  lang/  assets/  packs/_source/
 .github/workflows/     Check (every push) and Release (on publishing a release)
 ```
@@ -169,3 +176,5 @@ Scripts can use `game.tott`, which exposes `performRoll`, `quickRoll`, `compileF
 ## Legal
 
 Tomes of Tales & Treasures game content belongs to its authors. This system is a fan-made tool for groups who own the books.
+
+The system includes a modified copy of **Dice So Nice** 6.4.6 by Simone Ricciardi, JDW and contributors, licensed under the GNU Affero General Public License v3.0. Because it is distributed as part of the system, the system as a whole is distributed under the AGPL-3.0. The licence is in `dsn/LICENSE.md`, the changes in `dsn/NOTICE.md`, and the modified source in `dsn/source/dsn-source.zip`.

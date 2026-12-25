@@ -48,6 +48,8 @@
         <li class="misc-stat rollable" data-action="miscCard" data-key="{{key}}" data-tooltip="{{tooltip}}">
           <span class="misc-label">{{label}}</span>
           {{#if tbd}}<span class="misc-value tbd">{{localize "TOTT.Misc.TBD"}}</span>{{else}}<span class="misc-value">{{value}}{{#if units}} <small>{{units}}</small>{{/if}}</span>{{/if}}
+          {{#if adjusted}}<i class="fa-solid fa-pen misc-adjusted" data-tooltip="TOTT.Misc.Adjusted"></i>{{/if}}
+          {{#if @root.editMode}}{{#if adjustable}}<a class="misc-adjust" data-action="miscAdjust" data-key="{{key}}" data-tooltip="TOTT.Misc.Adjust"><i class="fa-solid fa-sliders"></i></a>{{/if}}{{/if}}
         </li>
         {{/each}}
       </ul>

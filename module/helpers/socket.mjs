@@ -12,11 +12,13 @@ export function registerSocket() {
 const isResponsibleGM = () => game.users.activeGM?.isSelf ?? game.user.isGM;
 
 async function onMessage(msg) {
-  if (msg.type === "response") {
+  if (msg?.type === "response") {
     const p = pending.get(msg.requestId);
     if (p && msg.userId === game.user.id) { pending.delete(msg.requestId); p(msg.result); }
     return;
   }
+  // The built-in Dice So Nice shares this channel: only ToTT requests are ours.
+  if (msg?.type !== "request" || !msg.requestId) return;
   if (!isResponsibleGM()) return;
   let result = null;
   try {

@@ -29,6 +29,10 @@ import { calendar, registerCalendarSettings, configureFoundryCalendar, registerC
 import TotTCalendarApp from "./module/apps/calendar-app.mjs";
 import { weather, registerWeather } from "./module/canvas/weather.mjs";
 import { CombatCarousel, registerCarouselSettings } from "./module/apps/combat-carousel.mjs";
+import { registerMovementSettings, registerMovementTracking } from "./module/combat/movement.mjs";
+import { registerTokenHooks, registerTokenSettings, configureTokens } from "./module/canvas/token.mjs";
+import { registerHotbarScale } from "./module/helpers/hotbar.mjs";
+import { registerPortraitSettings } from "./module/helpers/portraits.mjs";
 import { registerDiceSoNice } from "./module/helpers/dice-so-nice.mjs";
 
 /* -------------------------------------------- */
@@ -52,12 +56,19 @@ Hooks.once("init", () => {
   registerSettings();
   registerCalendarSettings();
   registerCarouselSettings();
+  registerMovementSettings();
+  registerTokenSettings();
+  registerHotbarScale();
+  registerPortraitSettings();
 
   // Calendar, weather, combat carousel and Dice So Nice support.
   configureFoundryCalendar();
   registerCalendarHooks();
   registerWeather();
   CombatCarousel.init();
+  registerMovementTracking();
+  registerTokenHooks();
+  configureTokens();
   registerDiceSoNice();
 
   // Documents

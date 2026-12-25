@@ -1,5 +1,48 @@
 # Changelog
 
+## 0.3.6
+
+### Character sheet
+- **Misc values can be adjusted**: every Misc value (Breath Held, Hunger, Thirst, Sleep, Safe Fall, Hustle, Vision Range, Vision Angle, Grip, Grapple, Poison Tolerance, Temperature Range, Reading Speed, Fertility, Languages) has an adjust button in edit mode: add a bonus or set a fixed value. Adjusted values are marked and their hover says so.
+- **Current Hit-Points** can never go above the maximum (healing, editing or effects). The GM can set a **Maximum HP Override** in the resource settings; Temporary HP is capped at the CON score.
+- Resource colours: Fatigue light grey, Exhaustion dark grey, Influence a lighter pink.
+- **Vision Angle** is now 10° per point of PER Score (minimum 90°); males +15° under the Hardcore sex rules.
+
+### Calendar
+- The calendar window is about 30% smaller; the clock now sits between the player list and the hotbar.
+- **Seconds**: the clock and calendar keep time to the second; ±1 second and ±1 Round buttons. A combat Round moves the clock 6 seconds.
+- **Moons**: Tarn (full every 38 days), Heth (every 162 days) and Larot (every 3 years and 4 days) with their phases on the clock and calendar, full and new moons marked on the days, and a GM button to set when a moon is full.
+- **Rests on the calendar**: After Combat Rest (+5 minutes) and Extended Rest (+7 days) join Short and Long Rest.
+- **Effects end with time**: Active Effects with a duration end when that much game time has passed, from the calendar, rests or combat Rounds; owners and the GM are told in chat.
+- **Notes**: a category with its symbol (Holiday, Major Event, Minor Event, War, Due Date, Festival, Meeting, Travel, Religious, Celestial, Royal / Court, Quest, Market / Fair, Death / Memorial, Other) and a colour (Green, Blue, Purple, Pink, Red, Orange, Yellow, Black) that highlights the day. Hover the clock to see today's and upcoming notes (as each player may see them).
+- The real-time clock is gone: time only moves when the GM moves it.
+
+### Combat
+- **Actions recover at the start of each round** for every creature, not at the start of each creature's turn.
+- **Movement tracking**: feet moved each round count against the creature's movement; the first step spends a Move Action, more movement spends the next; with no Move Action left it is a Hustle (DEX score, 1 Fatigue per 5 ft, applied automatically).
+- **Fixed**: several tokens from one monster's sheet were tracked as one character. NPCs and mounts now make unlinked tokens, and a second token of a linked monster is made unlinked.
+
+### Combat Carousel
+- Drag it anywhere by its grip (double-click the grip to dock it again).
+- Action pips disappear as actions are spent (click to spend, right-click to get one back).
+- Movement used and remaining this round, then Hustle left.
+- Only owners and the GM see bars, pips and hover details; everyone else sees how hurt the creature looks (Invigorated, Uninjured, Bruised, Injured, Badly Injured, Bloodied, Unconscious, Dying, Dead).
+- Condition icons on each card, with a black outline. Fatigue and Exhaustion bars.
+
+### Dice
+- **Dice So Nice is built in** (6.4.6, AGPL-3.0): 3D dice roll without installing the module. If the stand-alone module is active the built-in copy stands aside.
+- The **d3** is the supplied ToTT d3 model: it settles on one of its three flats and reads the number on the band opposite, in the player's dice colours.
+
+### Tokens
+- **Vision automation**: token sight follows the character sheet (Vision Range, Vision Angle, Lowlight, Duskvision, Darkvision, Blindsight, Truesight, Tremorsense), conditions (Asleep, Unconscious, Dead), scene weather (fog, storms, blizzards…) and moonlight from the calendar (full moon: dim light to Vision Range; half moon: 20%, or full with Lowlight). A creature always sees its own square. The Vision tab shows a ToTT Vision panel; automation can be switched off per token, and scenes can be marked Indoors.
+- **Four bars**: Top, Bottom, Left and Right (the side bars are vertical), each with a Show toggle in the Resources tab.
+
+### Interface
+- The hotbar is 35% smaller (setting: Hotbar Size, per player).
+
+### Character Creator
+- **Random Name** also picks a random portrait for the race, ethnicity and sex; click the portrait to roll another. Portraits go in `assets/portraits/<race>/<ethnicity>/male-1.webp`… (run `tools/portraits.py`), or a world folder set in *Portrait Folder*.
+
 ## 0.3.5
 
 ### Calendar & Time (built in)

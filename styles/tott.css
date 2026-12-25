@@ -18,9 +18,9 @@
   --tott-favor: #c39a1c;
   --tott-spellpower: #6a2c91;
   --tott-ki: #c2571a;
-  --tott-influence: #8e3b6e;
-  --tott-fatigue: #6d6d6d;
-  --tott-exhaustion: #3d3d3d;
+  --tott-influence: #e58ac0;
+  --tott-fatigue: #c4c4c4;
+  --tott-exhaustion: #4f4f4f;
   --tott-success: #2e7d32;
   --tott-failure: #b71c1c;
   --tott-crit: #1b6e1b;
@@ -110,7 +110,7 @@
 .tott .resource-row { gap: 6px; }
 .tott .resource-bar { display: flex; flex-direction: column; min-width: 96px; flex: 1 1 96px; position: relative; }
 .tott .resource-bar label { font-size: 10px; display: flex; justify-content: space-between; }
-.tott .resource-bar .die { color: var(--tott-influence); }
+.tott .resource-bar .die { color: #b3407f; }
 .tott .resource-bar .bar { position: relative; height: 22px; border: 1px solid var(--tott-border); border-radius: 4px; background: rgba(0, 0, 0, 0.08); overflow: hidden; }
 .tott .resource-bar .fill { position: absolute; inset: 0 auto 0 0; opacity: 0.6; transition: width 0.25s; }
 .tott .resource-bar .values { position: relative; display: flex; align-items: center; justify-content: center; height: 100%; gap: 2px; font-weight: 700; }
@@ -125,7 +125,8 @@
 .tott .resource-bar.ki .fill { background: var(--tott-ki); }
 .tott .resource-bar.influence .fill { background: var(--tott-influence); }
 .tott .resource-bar.fatigue .fill { background: var(--tott-fatigue); }
-.tott .resource-bar.exhaustion .fill { background: var(--tott-exhaustion); }
+.tott .resource-bar.exhaustion .fill { background: var(--tott-exhaustion); opacity: 0.75; }
+.tott .resource-bar.fatigue .fill, .tott .resource-bar.influence .fill { opacity: 0.85; }
 
 /* ---------- Tabs ---------- */
 .tott .sheet-tabs { display: flex; flex: 0 0 auto; gap: 0; border-bottom: 1px solid var(--tott-border); margin: 4px 0; }
@@ -641,6 +642,10 @@
 .tott-character-creator .name-group { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
 .tott-character-creator .name-group input { flex: 1; font-size: 16px; }
 .tott-character-creator .name-group button { flex: 0 0 auto; width: auto; }
+.tott-character-creator .creator-portrait { position: relative; flex: 0 0 56px; width: 56px; height: 56px; cursor: pointer; }
+.tott-character-creator .creator-portrait img { width: 100%; height: 100%; object-fit: cover; border: 1px solid var(--tott-border); border-radius: 4px; }
+.tott-character-creator .creator-portrait i { position: absolute; right: 2px; bottom: 2px; font-size: 11px; color: #fff; text-shadow: 0 0 2px #000, 0 0 2px #000; }
+.tott-character-creator .creator-portrait:hover img { border-color: var(--tott-gold); box-shadow: 0 0 6px var(--tott-gold); }
 .tott-character-creator .birth-group .form-fields { display: flex; align-items: center; gap: 4px; }
 .tott-character-creator .birth-group input { width: 64px; }
 .tott-character-creator .birth-group label.mini { font-size: 11px; color: var(--tott-ink-light); }
@@ -749,18 +754,16 @@
 .season-autumn { --season: var(--season-autumn); } .season-fall { --season: var(--season-fall); } .season-winter { --season: var(--season-winter); }
 
 /* ---------- On-screen clock ---------- */
-#tott-clock { pointer-events: all; align-self: center; display: flex; align-items: stretch; gap: 4px; margin: 4px auto 0; width: max-content; font-family: var(--tott-font);
-  background: rgba(30, 20, 10, 0.82); color: #f3ead6; border: 1px solid var(--tott-gold); border-top: 3px solid var(--season, var(--tott-gold)); border-radius: 6px; padding: 3px 8px; box-shadow: 0 2px 6px #0008; z-index: 60; }
-#tott-clock.floating { position: fixed; top: 6px; left: 50%; transform: translateX(-50%); }
+#tott-clock { position: fixed; z-index: 40; pointer-events: all; display: flex; align-items: stretch; gap: 4px; width: max-content; font-family: var(--tott-font);
+  padding: 4px 8px; border-radius: 8px; color: #f3ead6; background: linear-gradient(180deg, rgba(30, 22, 16, 0.9), rgba(18, 12, 8, 0.92)); border: 1px solid var(--season, var(--tott-gold)); box-shadow: 0 2px 8px #0008; }
 #tott-clock .clock-face { display: grid; grid-template-columns: auto auto; column-gap: 10px; align-items: baseline; cursor: pointer; }
 #tott-clock .clock-date { font-size: 15px; font-weight: 700; color: #f6e2a8; }
 #tott-clock .clock-year { font-size: 11px; color: #d8c8a0; }
 #tott-clock .clock-time { font-size: 13px; grid-column: 1; }
 #tott-clock .clock-time em { font-size: 11px; color: #d8c8a0; }
 #tott-clock .clock-weather { font-size: 11px; color: #cfe3f2; grid-column: 2; }
-#tott-clock .clock-controls { display: none; align-items: center; gap: 2px; border-left: 1px solid #fff3; padding-left: 4px; }
-#tott-clock:hover .clock-controls { display: flex; }
-#tott-clock .clock-controls button { width: 22px; height: 22px; line-height: 20px; padding: 0; font-size: 10px; background: #fff1; color: #f3ead6; border: 1px solid #fff3; border-radius: 3px; }
+#tott-clock .clock-controls { display: grid; grid-template-columns: repeat(3, 24px); align-content: center; gap: 2px; border-left: 1px solid #fff3; padding-left: 6px; }
+#tott-clock .clock-controls button { width: 24px; height: 20px; line-height: 18px; padding: 0; font-size: 10px; background: #fff1; color: #f3ead6; border: 1px solid #fff3; border-radius: 3px; }
 #tott-clock .clock-controls button:hover, #tott-clock .clock-controls button.active { background: var(--tott-accent); border-color: var(--tott-gold); }
 
 /* ---------- Calendar window ---------- */
@@ -834,7 +837,13 @@
 
 /* ---------- Combat carousel ---------- */
 #tott-carousel { pointer-events: all; align-self: center; display: flex; align-items: flex-start; gap: 6px; max-width: min(100%, calc(100vw - 680px)); margin: 4px auto 0; font-family: var(--tott-font); z-index: 60; }
-#tott-carousel.floating { position: fixed; top: 52px; left: 50%; transform: translateX(-50%); }
+#tott-carousel.floating { position: fixed; margin: 0; max-width: calc(100vw - 16px); z-index: 70; }
+#tott-carousel.floating.default-spot { top: 52px; left: 50%; transform: translateX(-50%); }
+#tott-carousel.dragging { opacity: 0.85; cursor: grabbing; }
+#tott-carousel.dragging .carousel-card { pointer-events: none; }
+#tott-carousel .carousel-grip { display: block; text-align: center; height: 12px; line-height: 12px; font-size: 11px; color: #f6e2a8; cursor: grab; opacity: 0.75; }
+#tott-carousel .carousel-grip:hover { opacity: 1; color: #fff; }
+#tott-carousel.dragging .carousel-grip { cursor: grabbing; }
 #tott-carousel .carousel-controls { flex: 0 0 auto; display: flex; flex-direction: column; gap: 3px; background: rgba(30, 20, 10, 0.85); border: 1px solid var(--tott-gold); border-radius: 6px; padding: 4px; color: #f3ead6; }
 #tott-carousel .carousel-round { font-weight: 700; font-size: 13px; text-align: center; white-space: nowrap; color: #f6e2a8; }
 #tott-carousel .carousel-buttons { display: flex; gap: 2px; flex-wrap: wrap; justify-content: center; max-width: 96px; }
@@ -868,6 +877,32 @@
 #tott-carousel .card-bar.stamina { --bar: var(--tott-stamina); } #tott-carousel .card-bar.mana { --bar: var(--tott-mana); }
 #tott-carousel .card-bar.favor { --bar: var(--tott-favor); } #tott-carousel .card-bar.spellpower { --bar: var(--tott-spellpower); }
 #tott-carousel .card-bar.ki { --bar: var(--tott-ki); } #tott-carousel .card-bar.influence { --bar: var(--tott-influence); }
+#tott-carousel .card-bar.fatigue { --bar: var(--tott-fatigue); color: #222; text-shadow: 0 0 2px #fff; }
+#tott-carousel .card-bar.exhaustion { --bar: var(--tott-exhaustion); }
+#tott-carousel .card-bar .exhausted { position: absolute; inset: 0 0 0 auto; background: var(--tott-exhaustion); opacity: 0.85; }
+/* Condition icons: white symbols with a black outline so they read on any portrait. */
+#tott-carousel .card-statuses { position: absolute; left: 1px; right: 1px; bottom: 1px; display: flex; flex-wrap: wrap-reverse; gap: 1px; pointer-events: auto; }
+#tott-carousel .card-status { position: relative; width: 17px; height: 17px; }
+#tott-carousel .card-status img, .tott-status-icon { width: 100%; height: 100%; border: none; background: none; object-fit: contain;
+  filter: drop-shadow(1px 0 0 #000) drop-shadow(-1px 0 0 #000) drop-shadow(0 1px 0 #000) drop-shadow(0 -1px 0 #000); }
+#tott-carousel .card-status em { position: absolute; right: -2px; bottom: -3px; font-size: 9px; font-style: normal; font-weight: 700; color: #fff; text-shadow: 0 0 2px #000, 0 0 2px #000; }
+.tott-carousel-tip .tip-statuses img.tott-status-icon { width: 16px; height: 16px; }
+#combat .token-effects img, #combat-popout .token-effects img, .combat-tracker .token-effect { filter: drop-shadow(1px 0 0 #000) drop-shadow(-1px 0 0 #000) drop-shadow(0 1px 0 #000) drop-shadow(0 -1px 0 #000); }
+/* What players see of creatures they do not own. */
+#tott-carousel .card-health { text-align: center; font-size: 11px; font-weight: 700; padding: 2px 0; border-radius: 3px; background: #0001; color: var(--tott-ink); }
+#tott-carousel .card-health.invigorated { color: #1b6fa8; } #tott-carousel .card-health.uninjured { color: var(--tott-success); }
+#tott-carousel .card-health.bruised { color: #7a7a12; } #tott-carousel .card-health.injured { color: #b36b00; }
+#tott-carousel .card-health.badly-injured { color: #c0461b; } #tott-carousel .card-health.bloodied { color: var(--tott-failure); }
+#tott-carousel .card-health.unconscious, #tott-carousel .card-health.dying, #tott-carousel .card-health.dead { color: #fff; background: #222c; }
+/* Movement this round: current, remaining, then Hustle. */
+#tott-carousel .card-move { position: relative; display: flex; justify-content: space-between; align-items: center; font-size: 9px; font-weight: 700; padding: 1px 2px 3px; border-top: 1px dotted var(--tott-border); color: var(--tott-ink-light); }
+#tott-carousel .card-move .mv-rem { color: var(--tott-success); }
+#tott-carousel .card-move .mv-bar { position: absolute; left: 2px; right: 2px; bottom: 0; height: 2px; background: #0002; border-radius: 1px; overflow: hidden; }
+#tott-carousel .card-move .mv-bar span { display: block; height: 100%; background: var(--tott-success); }
+#tott-carousel .card-move.hustle .mv-rem, #tott-carousel .card-move.hustle i { color: #c96a00; }
+#tott-carousel .card-move.hustle .mv-bar span { background: #e08a1e; }
+#tott-carousel .card-move.over .mv-rem, #tott-carousel .card-move.over i { color: var(--tott-failure); }
+#tott-carousel .dots-empty { color: var(--tott-ink-light); opacity: 0.6; line-height: 9px; }
 #tott-carousel .card-actions { display: flex; flex-direction: column; gap: 1px; border-top: 1px dotted var(--tott-border); padding-top: 2px; }
 #tott-carousel .card-action { display: flex; align-items: center; gap: 3px; font-size: 9px; }
 #tott-carousel .act-abbr { flex: 0 0 24px; font-weight: 700; color: var(--tott-ink-light); }
@@ -886,3 +921,65 @@
 .tott-carousel-tip .tip-list li.good b { color: var(--tott-success); } .tott-carousel-tip .tip-list li.bad b { color: var(--tott-failure); }
 .tott-carousel-tip .tip-statuses { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; border-top: 1px dotted var(--tott-border); padding-top: 3px; }
 .tott-carousel-tip .tip-statuses img { width: 16px; height: 16px; vertical-align: middle; border: none; }
+
+/* 0.3.6: misc adjustments */
+.tott .misc-stat { position: relative; }
+.tott .misc-stat .misc-adjusted { font-size: 8px; color: var(--tott-accent); margin-left: 3px; }
+.tott .misc-stat .misc-adjust { margin-left: 4px; font-size: 11px; color: var(--tott-heading); }
+.tott-misc-adjust .misc-adjust-table { width: 100%; border-collapse: collapse; }
+.tott-misc-adjust .misc-adjust-table th { font-size: 11px; text-align: center; }
+.tott-misc-adjust .misc-adjust-table td { padding: 2px 4px; }
+.tott-misc-adjust .misc-adjust-table input { width: 80px; }
+
+/* 0.3.6: clock between the player list and the hotbar, moons, notes popup */
+#tott-clock .clock-row { grid-column: 1 / -1; display: flex; gap: 8px; align-items: center; }
+#tott-clock .clock-moons { display: inline-flex; gap: 2px; }
+#tott-clock .clock-moon svg { display: block; }
+#tott-clock .clock-note-flag { font-size: 10px; color: var(--tott-gold); }
+#tott-clock .clock-popup { display: none; position: absolute; left: 0; bottom: calc(100% + 6px); width: 280px; max-height: 340px; overflow-y: auto; padding: 6px 8px;
+  background: rgba(20, 14, 10, 0.96); border: 1px solid var(--tott-gold); border-radius: 6px; box-shadow: 0 4px 14px #000a; font-size: 12px; }
+#tott-clock:hover .clock-popup { display: block; }
+#tott-clock .clock-popup h4 { margin: 0 0 4px; font-size: 12px; color: #f6e2a8; border-bottom: 1px solid #fff2; }
+#tott-clock .clock-popup ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
+#tott-clock .clock-popup li { display: grid; grid-template-columns: 16px 1fr auto; gap: 2px 6px; align-items: baseline; padding: 2px 4px; border-left: 3px solid #fff3; border-radius: 2px; background: #ffffff08; }
+#tott-clock .clock-popup li.colored { border-left-color: var(--note); background: color-mix(in srgb, var(--note) 18%, transparent); }
+#tott-clock .clock-popup li i { color: var(--note, #f6e2a8); }
+#tott-clock .clock-popup .pop-title { font-weight: 700; }
+#tott-clock .clock-popup .pop-when { font-size: 10px; color: #d8c8a0; }
+#tott-clock .clock-popup .pop-text { grid-column: 2 / -1; font-size: 11px; color: #e6dccb; }
+#tott-clock .clock-popup .pop-empty { margin: 2px 0; font-style: italic; color: #d8c8a0; }
+#tott-clock .clock-popup .pop-moons { margin: 6px 0 0; display: flex; flex-direction: column; gap: 2px; font-size: 11px; color: #e6dccb; }
+#tott-clock .clock-popup .pop-moons span { display: flex; align-items: center; gap: 4px; }
+.tott-calendar .cal-moons-now { display: inline-flex; gap: 3px; margin-right: 6px; }
+.tott-calendar .cal-moon svg { display: block; }
+.tott-calendar .cal-day .day-moons { position: absolute; right: 3px; top: 3px; display: flex; gap: 1px; }
+.tott-calendar .cal-day .day-moons svg { display: block; }
+.tott-calendar .cal-day.noted { background: color-mix(in srgb, var(--day-note) 22%, #fffaf0); border-color: var(--day-note); box-shadow: inset 3px 0 0 var(--day-note); }
+.tott-calendar .cal-day.noted.past { background: color-mix(in srgb, var(--day-note) 14%, var(--tott-parchment-dark)); }
+.tott-calendar .cal-day .note-icons { display: inline-flex; gap: 1px; align-items: center; }
+.tott-calendar .cal-moon-list { list-style: none; margin: 0 0 6px; padding: 0; display: flex; flex-direction: column; gap: 2px; font-size: 12px; }
+.tott-calendar .cal-moon-list li { display: flex; align-items: center; gap: 6px; }
+.tott-calendar .cal-moon-list .moon-set { margin-left: auto; font-size: 10px; color: var(--tott-ink-light); }
+.tott-calendar .cal-note.colored { border-left-color: var(--note); background: color-mix(in srgb, var(--note) 10%, #fffaf0); }
+.tott-calendar .cal-note .note-cat { color: var(--note, var(--tott-accent)); }
+.tott-note-dialog .note-colors { display: flex; gap: 4px; flex-wrap: wrap; }
+.tott-note-dialog .note-color { position: relative; cursor: pointer; }
+.tott-note-dialog .note-color input { position: absolute; opacity: 0; pointer-events: none; }
+.tott-note-dialog .note-color span { display: block; width: 20px; height: 20px; border-radius: 50%; background: var(--c); border: 2px solid #0003; }
+.tott-note-dialog .note-color.none span { background: repeating-linear-gradient(45deg, #fff 0 4px, #ddd 4px 8px); }
+.tott-note-dialog .note-color input:checked + span { outline: 2px solid var(--tott-accent, #7a1f1f); outline-offset: 1px; border-color: #fff; }
+
+/* ---------- 0.3.6: hotbar size, token vision panel, four bars ---------- */
+#hotbar { zoom: var(--tott-hotbar-scale, 0.65); }
+.tott-vision { margin-bottom: 8px; border: 1px solid var(--tott-gold, #b08d3c); border-radius: 4px; }
+.tott-vision legend { font-weight: 700; }
+.tott-vision output.tott-vision-value { font-weight: 700; }
+.tott-vision .form-group .hint { flex-basis: 100%; }
+.tott-vision-auto > .form-group:has([name="sight.range"]),
+.tott-vision-auto > .form-group:has([name="sight.angle"]),
+.tott-vision-auto > .form-group:has([name="sight.visionMode"]),
+.tott-vision-auto fieldset:not(.tott-vision) .form-group:has([name="sight.range"]),
+.tott-vision-auto fieldset:not(.tott-vision) .form-group:has([name="sight.angle"]),
+.tott-vision-auto fieldset:not(.tott-vision) .form-group:has([name="sight.visionMode"]) { opacity: 0.45; }
+.tott-bar-toggle { display: inline-flex; align-items: center; gap: 3px; flex: 0 0 auto; white-space: nowrap; font-size: var(--font-size-12, 12px); }
+.tott-bars { margin-top: 6px; }

@@ -649,7 +649,13 @@
       "ExhaustionHint": "Exhaustion reduces maximum Hit-Points",
       "FatigueHint": "Fatigue above maximum HP causes unconsciousness",
       "ManaBurn": "Mana Burn",
-      "Title": "Resources"
+      "Title": "Resources",
+      "CurrentHP": "Current HP",
+      "MaxHPOverride": "Maximum HP Override",
+      "MaxHPOverrideHint": "Replaces the calculated Maximum Hit-Points. Leave empty to use the calculation.",
+      "HPCapped": "Current Hit-Points cannot exceed the Maximum Hit-Points ({max}); temporary Hit-Points cannot exceed the Constitution score ({temp}).",
+      "Mana": "Mana",
+      "Favor": "Favor"
     },
     "Rest": {
       "Available": "Available",
@@ -981,7 +987,14 @@
       "HustleHint": "Dexterity score rounded down to 5 ft; costs 1 Fatigue per 5 ft.",
       "Used": "Movement Used",
       "Base": "Base",
-      "Short": "Move"
+      "Short": "Move",
+      "OverLimit": "{name} has moved {ft} ft past their movement and Hustle for this round.",
+      "Setting": {
+        "Track": "Track Movement in Combat",
+        "TrackHint": "Count the feet each combatant's token moves during a round. Moving past the first Move Action's allowance spends the next Move Action; once none are left, movement is a Hustle (DEX score, 1 Fatigue per 5 ft). Resets at the start of each round.",
+        "HustleFatigue": "Hustle Costs Fatigue",
+        "HustleFatigueHint": "Apply 1 Fatigue Damage for every 5 ft a combatant Hustles (Chapter 15.1)."
+      }
     },
     "Actions": {
       "AddAdjustment": "Add an action bonus or penalty",
@@ -1108,7 +1121,12 @@
       "Formula": "Formula",
       "NoFormula": "No formula in the rules yet.",
       "TBD": "TBD",
-      "Title": "Misc"
+      "Title": "Misc",
+      "Adjust": "Adjust",
+      "Adjusted": "Adjusted on the sheet",
+      "Current": "Current value",
+      "Apply": "Apply",
+      "AdjustHint": "A Bonus adds to the calculated value (use a negative number to lower it). An Override replaces the value; leave it empty to use the calculation."
     },
     "Success": {
       "CheckFailed": "The crafting check ({check}) did not meet the DC ({dc}).",
@@ -1477,10 +1495,6 @@
       "Fwd1mo": "Forward 1 month (30 days)",
       "ShortRest": "Short Rest (1 h)",
       "LongRest": "Long Rest (8 h)",
-      "StartClock": "Start the clock",
-      "StopClock": "Stop the clock",
-      "Ratio": "Speed",
-      "RatioHint": "Game seconds per real second while the clock runs. The clock stops while the game is paused or a combat is running.",
       "SetDate": "Set Date",
       "SetDateAge": "Characters age for the time that passes",
       "SetDateHint": "Moves the world time to this date. Leave the box clear when you are setting the campaign's date rather than letting time pass: characters keep their age and no note reminders are posted.",
@@ -1539,8 +1553,71 @@
         "YearZero": "Calendar: First Year",
         "YearZeroHint": "The year at world time 0. Changing it renumbers every year without moving the time. Usually you set the date from the calendar instead.",
         "Clock": "Calendar: Show the Clock",
-        "ClockHint": "Show the date, time and weather at the top of the screen. Click it to open the calendar."
-      }
+        "ClockHint": "Show the date, time and weather at the top of the screen. Click it to open the calendar.",
+        "EffectExpiry": "Effects end with time",
+        "EffectExpiryHint": "Active Effects with a duration end when that much game time has passed (Rounds count as 6 seconds). The owners and the GM are told in chat."
+      },
+      "Moon": {
+        "Phase": {
+          "new": "New",
+          "waxingCrescent": "Waxing Crescent",
+          "firstQuarter": "First Quarter (half)",
+          "waxingGibbous": "Waxing Gibbous",
+          "full": "Full",
+          "waningGibbous": "Waning Gibbous",
+          "lastQuarter": "Last Quarter (half)",
+          "waningCrescent": "Waning Crescent"
+        },
+        "Tip": "{name}: {phase}, {pct}% lit · full in {days} days",
+        "FullOn": "{name} is full",
+        "NewOn": "{name} is new",
+        "SetFull": "Make this moon full on the selected day (its cycle continues from there)"
+      },
+      "EffectsEnded": "Effects ended",
+      "EffectsEndedText": "{name}: {effects}",
+      "Upcoming": "Today & upcoming",
+      "NoUpcoming": "No notes in the next 30 days.",
+      "Tomorrow": "Tomorrow",
+      "CategoryLabel": "Category",
+      "ColorLabel": "Colour",
+      "Category": {
+        "holiday": "Holiday",
+        "majorEvent": "Major Event",
+        "minorEvent": "Minor Event",
+        "war": "War",
+        "dueDate": "Due Date",
+        "festival": "Festival",
+        "meeting": "Meeting",
+        "travel": "Travel",
+        "religious": "Religious",
+        "celestial": "Celestial",
+        "royal": "Royal / Court",
+        "quest": "Quest",
+        "market": "Market / Fair",
+        "death": "Death / Memorial",
+        "other": "Other"
+      },
+      "Color": {
+        "none": "No colour",
+        "green": "Green",
+        "blue": "Blue",
+        "purple": "Purple",
+        "pink": "Pink",
+        "red": "Red",
+        "orange": "Orange",
+        "yellow": "Yellow",
+        "black": "Black"
+      },
+      "AfterCombatRest": "After Combat Rest",
+      "AfterCombatRestHint": "5 minutes (after combat ends)",
+      "ShortRestHint": "1 hour",
+      "LongRestHint": "8 hours",
+      "ExtendedRest": "Extended Rest",
+      "ExtendedRestHint": "7 days",
+      "BackRound": "Back 1 Round (6 seconds)",
+      "Back1s": "Back 1 second",
+      "Fwd1s": "Forward 1 second",
+      "Characters": "Characters"
     },
     "Weather": {
       "Title": "Weather",
@@ -1600,18 +1677,82 @@
       "Fatigue": "Fatigue",
       "Exhaustion": "Exhaustion",
       "Movement": "Movement",
-      "MoveLeft": "Left this turn",
       "Resistances": "Resistances & Damage Protection",
       "ConditionDefenses": "Condition Defenses",
       "Setting": {
         "Enabled": "Combat Carousel",
-        "EnabledHint": "Show the turn order as portraits across the top of the screen during combat.",
-        "Detail": "Combat Carousel: Other Creatures",
-        "DetailHint": "What players see on the carousel of creatures that no player owns. Player characters are always shown in full; with \"Hide Armor Class Results\" on, players never see enemy Armor Classes.",
-        "DetailFull": "Everything (bars with numbers, actions, defenses)",
-        "DetailBars": "Bars without numbers, actions and movement",
-        "DetailHP": "Hit-Point bar only",
-        "DetailNone": "Portrait and name only"
+        "EnabledHint": "Show the turn order as portraits during combat. Drag it by its grip to move it; double-click the grip to put it back at the top."
+      },
+      "Drag": "Drag to move · double-click to put it back at the top",
+      "PipHint": "Click a pip to spend it · right-click to get one back",
+      "MoveCurrent": "Current: {ft} ft moved this round",
+      "MoveRemaining": "Remaining: {ft} ft before Hustling",
+      "MoveHustle": "Hustle: {ft} of {max} ft left (1 Fatigue per 5 ft)",
+      "MoveOver": "{ft} ft past this round's movement and Hustle",
+      "Current": "Current",
+      "Remaining": "Remaining"
+    },
+    "Dice3D": {
+      "ModuleActive": "Tomes of Tales & Treasures has Dice So Nice built in. The stand-alone Dice So Nice module is active, so it is used instead and the ToTT d3 model is not shown. Disable the module to use the built-in dice."
+    },
+    "Vision": {
+      "Title": "ToTT Vision",
+      "Automate": "Automate from Character Sheet",
+      "AutomateHint": "Vision range, angle, senses, conditions, weather and moonlight set this token's sight; the Foundry settings below are overridden while this is on.",
+      "WorldOff": "Vision automation is switched off in the system settings.",
+      "Range": "Vision Range",
+      "RangeHint": "Vision Rating × PER Score, from the character sheet (Misc).",
+      "Angle": "Vision Angle",
+      "AngleHint": "10° per point of PER Score (minimum 90°); sex rules may change it.",
+      "Moonlight": "Moonlight Now",
+      "Weather": "Weather",
+      "InLight": "Sight in Light",
+      "InDark": "Sight in Darkness",
+      "Indoors": "Indoors (no moonlight)",
+      "Moon": {
+        "full": "Full moon: see as in dim light to Vision Range",
+        "half": "Half moon: 20% of Vision Range (Lowlight: full)",
+        "dark": "No useful moonlight"
+      },
+      "Note": {
+        "FullMoon": "Full moon: dim light to {ft} ft",
+        "HalfMoonLowlight": "Half moon with Lowlight: {ft} ft",
+        "HalfMoon": "Half moon: 20% = {ft} ft",
+        "NoMoon": "No moonlight",
+        "Dusk": "Duskvision {ft} ft",
+        "Dark": "Darkvision {ft} ft",
+        "Weather": "{weather}: sight limited to {ft} ft",
+        "Incapacitated": "{condition}: cannot see"
+      },
+      "SceneIndoors": "Indoors (ToTT vision)",
+      "SceneIndoorsHint": "Moonlight and weather do not change token sight in this scene.",
+      "Setting": {
+        "Auto": "Automate Token Vision",
+        "AutoHint": "Tokens see according to their character sheet (Vision Range, Lowlight, Duskvision, Darkvision, Blindsight, Truesight, Tremorsense, Vision Angle), conditions, the scene's weather and the moons on the calendar. Each token can switch this off in its Vision tab."
+      }
+    },
+    "Bars": {
+      "Top": "Top Bar",
+      "Bottom": "Bottom Bar",
+      "Left": "Left Bar",
+      "Right": "Right Bar",
+      "Show": "Show",
+      "Toggle": "Show or hide this bar",
+      "Side": "Side Bars",
+      "SideHint": "The Left and Right bars run up the sides of the token, filling from the bottom."
+    },
+    "Hotbar": {
+      "Setting": {
+        "Scale": "Hotbar Size",
+        "ScaleHint": "How large the macro hotbar is drawn (0.65 = 35% smaller than Foundry's)."
+      }
+    },
+    "Portraits": {
+      "RandomHint": "Roll a random portrait for your race, ethnicity and sex",
+      "None": "No portraits have been supplied for this race, ethnicity and sex yet.",
+      "Setting": {
+        "Folder": "Portrait Folder",
+        "FolderHint": "Optional folder of your own random portraits for the Character Creator, laid out as <race>/<ethnicity>/male-1.webp, female-1.webp... (see assets/portraits/README.md). Used before the system's portraits."
       }
     }
   }

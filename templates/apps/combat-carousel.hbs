@@ -1,4 +1,5 @@
 <div class="carousel-controls">
+  <a class="carousel-grip" data-tooltip="TOTT.Carousel.Drag"><i class="fa-solid fa-grip-lines"></i></a>
   <span class="carousel-round">{{#if social}}<i class="fa-solid fa-comments" data-tooltip="TOTT.Carousel.Social"></i> {{/if}}{{roundLabel}}</span>
   <div class="carousel-buttons">
     {{#if isGM}}
@@ -31,15 +32,20 @@
         <a data-action="hide" data-tooltip="TOTT.Carousel.ToggleHidden"><i class="fa-solid {{#if hidden}}fa-eye-slash{{else}}fa-eye{{/if}}"></i></a>
         <a data-action="defeat" data-tooltip="TOTT.Carousel.ToggleDefeated"><i class="fa-solid fa-skull"></i></a>
       </span>{{/if}}
+      {{#if statuses.length}}<span class="card-statuses">{{#each statuses}}<span class="card-status" data-tooltip="{{name}}"><img src="{{img}}" alt="">{{#if stacks}}<em>{{stacks}}</em>{{/if}}</span>{{/each}}</span>{{/if}}
     </div>
     <div class="card-name" title="{{name}}">{{name}}</div>
+    {{#if health}}
+    <div class="card-health {{health.cls}}">{{health.label}}</div>
+    {{/if}}
     {{#if showBars}}
     <div class="card-bars">
       {{#each bars}}
       <div class="card-bar {{cls}}" data-tooltip="{{title}}">
         <span class="fill" style="width: {{pct}}%"></span>
+        {{#if exhaustPct}}<span class="exhausted" style="width: {{exhaustPct}}%"></span>{{/if}}
         <span class="bar-label">{{label}}</span>
-        {{#if ../numbers}}<span class="bar-value">{{#if single}}{{value}}{{else}}{{value}}/{{max}}{{/if}}{{#if temp}} <em>+{{temp}}</em>{{/if}}</span>{{/if}}
+        {{#if ../numbers}}<span class="bar-value">{{#if single}}{{value}}{{else}}{{value}}{{#if max}}/{{max}}{{/if}}{{/if}}{{#if temp}} <em>+{{temp}}</em>{{/if}}</span>{{/if}}
       </div>
       {{/each}}
     </div>
@@ -47,11 +53,18 @@
     {{#if actions.length}}
     <div class="card-actions">
       {{#each actions}}
-      <div class="card-action" data-action-type="{{key}}" data-tooltip="{{label}}: {{value}}/{{max}}">
+      <div class="card-action" data-action-type="{{key}}" data-tooltip="{{label}}: {{value}}/{{max}}<br>{{localize "TOTT.Carousel.PipHint"}}">
         <span class="act-abbr">{{abbr}}</span>
-        <span class="dots">{{#each dots}}<a class="dot {{#if filled}}filled{{/if}}" data-action="dot" data-index="{{i}}"></a>{{/each}}</span>
+        <span class="dots">{{#each dots}}<a class="dot filled" data-action="dot" data-index="{{i}}"></a>{{else}}<span class="dots-empty">–</span>{{/each}}</span>
       </div>
       {{/each}}
+    </div>
+    {{/if}}
+    {{#if move}}
+    <div class="card-move {{move.state}}" data-tooltip="{{move.tip}}">
+      <span class="mv-cur"><i class="fa-solid {{move.icon}}"></i> {{move.current}}</span>
+      <span class="mv-rem">{{move.label}}</span>
+      <span class="mv-bar"><span style="width: {{move.pct}}%"></span></span>
     </div>
     {{/if}}
     {{#if hover}}
@@ -64,7 +77,7 @@
         {{#if list}}<ul class="tip-list">{{#each list}}<li class="{{cls}}"><b>{{label}}</b> {{value}}</li>{{/each}}</ul>{{/if}}
       </section>
       {{/each}}
-      {{#if hover.statuses}}<div class="tip-statuses">{{#each hover.statuses}}<span><img src="{{img}}" alt=""> {{name}}</span>{{/each}}</div>{{/if}}
+      {{#if hover.statuses}}<div class="tip-statuses">{{#each hover.statuses}}<span><img class="tott-status-icon" src="{{img}}" alt=""> {{name}}</span>{{/each}}</div>{{/if}}
     </template>
     {{/if}}
   </li>

@@ -1,3 +1,4 @@
+import { randomPortrait } from "../helpers/portraits.mjs";
 import { getRuleset } from "../data/derived.mjs";
 import { applyTotTTheme } from "../helpers/theme.mjs";
 import { skillInfo } from "../data/skill-info.mjs";
@@ -135,6 +136,7 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
       ethnicity: CharacterCreator.#onEthnicity,
       deity: CharacterCreator.#onDeity,
       randomName: CharacterCreator.#onRandomName,
+      randomPortrait: CharacterCreator.#onRandomPortrait,
       bodyRoll: CharacterCreator.#onBodyRoll,
       generate: CharacterCreator.#onGenerate,
       choose: CharacterCreator.#onChoose,
@@ -404,7 +406,7 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
     const w = race?.system.bodyWeight?.[sex] ?? { min: 0, max: 0 };
     const ft = (i) => `${Math.floor(i / 12)}'${Math.round(i % 12)}"`;
     return {
-      race, name: this.actor.name, details: sys.details, lifeStage: sys.lifeStageLabel, lifespan: sys.lifespan,
+      race, name: this.actor.name, portrait: this.actor.img, details: sys.details, lifeStage: sys.lifeStageLabel, lifespan: sys.lifespan,
       sexes: C.sexes, sexualities: C.sexualities, alignments: C.alignments,
       heightRange: h.max ? `${ft(h.min)} – ${ft(h.max)}` : "", weightRange: w.max ? `${w.min} – ${w.max} lb` : "",
       hasRanges: !!(h.max || w.max), size: sys.sizeLabel,
@@ -1422,7 +1424,26 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
     const last = await this.#drawName(keys, "last", sex);
     if (!first && !last) return ui.notifications.warn(F("TOTT.Creator.NoNames", { race: race.name, folk: CONFIG.TOTT.folkTypes[race.system.folk] ?? race.system.folk }));
     const name = [first, last].filter(Boolean).join(" ");
-    await this.actor.update({ name, "prototypeToken.name": name });
+    const update = { name, "prototypeToken.name": name };
+    // A random portrait to go with the name, for the race, ethnicity and sex.
+    const img = await this.#pickPortrait(race, sex);
+    if (img) Object.assign(update, { img, "prototypeToken.texture.src": img });
+    await this.actor.update(update);
+    this.render();
+  }
+
+  /** A random portrait for the race's chosen ethnicity and the character's sex (null when none is supplied). */
+  async #pickPortrait(race, sex) {
+    const ethnicity = race.system.ethnicities?.[race.system.ethnicity]?.name ?? "";
+    return randomPortrait({ race: race.system.identifier || slug(race.name), ethnicity, sex }, this.actor.img);
+  }
+
+  static async #onRandomPortrait() {
+    const race = this.#owned("race")[0];
+    if (!race) return ui.notifications.warn(L("TOTT.Creator.Warn.Race"));
+    const img = await this.#pickPortrait(race, this.actor.system.details.sex);
+    if (!img) return ui.notifications.info(L("TOTT.Portraits.None"));
+    await this.actor.update({ img, "prototypeToken.texture.src": img });
     this.render();
   }
 

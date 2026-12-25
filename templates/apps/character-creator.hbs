@@ -103,7 +103,9 @@
     {{!-- ============ 4b DETAILS ============ --}}
     {{#if is_details}}
       {{#unless race}}<p class="warning">{{localize "TOTT.Creator.Warn.Race"}}</p>{{/unless}}
-      <div class="form-group wide name-group"><label>{{localize "TOTT.Sheet.Name"}}</label>
+      <div class="form-group wide name-group">
+        <a class="creator-portrait" data-action="randomPortrait" data-tooltip="TOTT.Portraits.RandomHint"><img src="{{portrait}}" alt=""><i class="fa-solid fa-dice"></i></a>
+        <label>{{localize "TOTT.Sheet.Name"}}</label>
         <input type="text" name="name" value="{{name}}">
         <button type="button" data-action="randomName" data-tooltip="TOTT.Creator.RandomNameHint"><i class="fa-solid fa-dice"></i> {{localize "TOTT.Creator.RandomName"}}</button></div>
       <div class="form-grid">

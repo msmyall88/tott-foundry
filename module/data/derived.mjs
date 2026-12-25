@@ -77,13 +77,29 @@ export function computeCreatureData(sys) {
   const bd = sys.breakdown = {};
   const statMods = collectStatModifiers(actor);
   /** Apply "stat.<key>" modifiers to a value; records the sources for tooltips. */
+  // Sheet adjustments (edit mode on the Miscellaneous panel): a Bonus adds to the value, an Override replaces it.
+  const sheetAdj = (key) => {
+    const a = sys.miscMods?.[key.replace(/\./g, "_")];
+    if (!a) return null;
+    const bonus = Number(a.bonus) || 0;
+    const override = a.override === null || a.override === undefined || a.override === "" ? null : Number(a.override);
+    return bonus || Number.isFinite(override) ? { bonus, override: Number.isFinite(override) ? override : null } : null;
+  };
   const stat = (key, base, { min = -Infinity, round = Math.floor } = {}) => {
+    const adj = sheetAdj(key);
+    if (adj?.override !== null && adj?.override !== undefined) return adj.override;
     const m = statMods.get(key);
-    if (!m) return base;
-    const v = base * (1 + m.pct / 100) + m.flat;
+    if (!m && !adj) return base;
+    const v = base * (1 + (m?.pct ?? 0) / 100) + (m?.flat ?? 0) + (adj?.bonus ?? 0);
     return Math.max(min, round(v));
   };
-  const statNotes = (key) => statMods.get(key)?.sources ?? [];
+  const statNotes = (key) => {
+    const adj = sheetAdj(key);
+    const notes = [...(statMods.get(key)?.sources ?? [])];
+    if (adj?.override !== null && adj?.override !== undefined) notes.push(`Set on the sheet: ${adj.override}`);
+    else if (adj?.bonus) notes.push(`Sheet adjustment ${adj.bonus >= 0 ? "+" : ""}${adj.bonus}`);
+    return notes;
+  };
   sys.statSources = Object.fromEntries([...statMods].map(([k, v]) => [k, v.sources]));
   const sexRules = (() => { try { return game.settings.get("tott", "sexModifiers"); } catch { return true; } })();
   const sex = sexRules ? (sys.details?.sex ?? "") : "";
@@ -205,7 +221,8 @@ export function computeCreatureData(sys) {
   hp.pct = realMax ? Math.clamp(Math.round((Math.max(0, hp.value) / realMax) * 100), 0, 100) : 0;
   hp.deathAt = -realMax;
   hp.exhaustedDead = realMax > 0 && exhaustion >= realMax;
-  const pctRaw = realMax ? (hp.value / realMax) * 100 : 0;
+  // Temporary Hit-Points carry a creature above 100% ("Invigorated").
+  const pctRaw = realMax ? ((hp.value + (hp.value > 0 ? Math.max(0, hp.temp || 0) : 0)) / realMax) * 100 : 0;
   hp.state = hp.exhaustedDead ? "Dead" : hp.value < 0 ? "Dying" : hp.value === 0 ? "Unconscious" : (C.visibleHealth.find(h => pctRaw >= h.min)?.label ?? "Bloodied");
   sys.resources.fatigue.max = hp.max;
 
@@ -439,8 +456,24 @@ export function computeCreatureData(sys) {
     bd.movementTypes[k] = [...notes, ...mvMods.notes].filter(Boolean).join("<br>") || "No modifiers";
   }
   sys.movementFinal.max = Math.max(...Object.keys(C.movementTypes).map(k => sys.movementFinal[k]));
-  sys.movementFinal.hustle = C.conditionMechanics.noHustle.some(c => statuses.has(c)) || sys.movementFinal.max === 0 ? 0 : Math.max(5, Math.floor(A.dex.score / 5) * 5);
-  sys.movementFinal.remaining = Math.max(0, sys.movementFinal.max - (sys.movementUsed || 0));
+  sys.movementFinal.hustle = C.conditionMechanics.noHustle.some(c => statuses.has(c)) || sys.movementFinal.max === 0 ? 0 : Math.max(0, stat("hustle", Math.max(5, Math.floor(A.dex.score / 5) * 5)));
+  // Movement this round (Chapter 15.1): each Move Action spent on movement gives one allowance of the highest speed;
+  // once every Move Action's allowance is used up, further movement is a Hustle (DEX score, 1 Fatigue per 5 ft).
+  {
+    const mf = sys.movementFinal;
+    const used = Math.max(0, Number(sys.movementUsed) || 0);
+    const spent = Math.max(0, Number(sys.moveActionsUsed) || 0);
+    const avail = Math.max(0, Number(sys.actions?.move?.value) || 0);
+    const allowance = (spent + avail) * mf.max;
+    const canHustle = mf.hustle > 0 && spent + avail > 0;
+    mf.used = used;
+    mf.allowance = allowance;
+    mf.remaining = Math.max(0, allowance - used);
+    mf.hustleUsed = canHustle ? Math.clamp(used - allowance, 0, mf.hustle) : 0;
+    mf.hustleLeft = canHustle ? mf.hustle - mf.hustleUsed : 0;
+    mf.hustling = canHustle && used > allowance;
+    mf.over = Math.max(0, used - allowance - (canHustle ? mf.hustle : 0));
+  }
   bd.movement = mvMods.notes.join("<br>") || "No modifiers";
 
   /* ---------- Senses ---------- */
@@ -455,7 +488,7 @@ export function computeCreatureData(sys) {
     const femaleBonus = isVision ? pctBonus(dist, SX.visionPct) : 0;
     dist = stat(`sense.${k}`, dist + femaleBonus);
     sys.sensesFinal[k] = Math.max(0, Math.round(dist));
-    if (rating || statMods.has(`sense.${k}`)) sys.sensesList.push({
+    if (rating || statMods.has(`sense.${k}`) || sheetAdj(`sense.${k}`)) sys.sensesList.push({
       key: k, label, rating, value: sys.sensesFinal[k], vision: isVision, desc: C.senseDescriptions[k],
       tooltip: [`${C.senseDescriptions[k]}`, `Rating ${rating}${own ? "" : racial ? " (race)" : ""} × PER ${A.per.score}`, ...statNotes(`sense.${k}`)].filter(Boolean).join("<br>")
     });
@@ -570,8 +603,10 @@ export function computeCreatureData(sys) {
   misc.breath = { value: stat("breath", 6 + mod("con") + Math.max(0, endMod)), tooltip: [`6 + CON Modifier ${signed(mod("con"))}`, `+ positive END Modifier ${signed(Math.max(0, endMod))}`, ...statNotes("breath")].join("<br>") };
   misc.hunger = { value: stat("hunger", 6 + mod("con") + (SX.hunger ?? 0)), tooltip: [`6 + CON Modifier ${signed(mod("con"))}`, "Starving below half", ...statNotes("hunger")].filter(Boolean).join("<br>") };
   misc.thirst = { value: stat("thirst", Math.max(1, 3 + mod("con"))), tooltip: [`3 + CON Modifier ${signed(mod("con"))} (minimum 1)`, "Dehydrated below half", ...statNotes("thirst")].join("<br>") };
-  misc.safeFall = { value: heightIn ? Math.floor((heightIn * 2) / 12 * 10) / 10 : null, tooltip: heightIn ? `2 × height (${Math.floor(heightIn / 12)}'${Math.round(heightIn % 12)}")` : "Enter the character's height" };
-  misc.hustle = { value: sys.movementFinal.hustle, tooltip: `DEX Score ${A.dex.score}, rounded down to 5 ft` };
+  const safeFallBase = heightIn ? Math.floor((heightIn * 2) / 12 * 10) / 10 : null;
+  const safeFall = safeFallBase === null ? (sheetAdj("safeFall")?.override ?? null) : stat("safeFall", safeFallBase, { round: v => Math.round(v * 10) / 10 });
+  misc.safeFall = { value: safeFall, tooltip: [heightIn ? `2 × height (${Math.floor(heightIn / 12)}'${Math.round(heightIn % 12)}")` : "Enter the character's height", ...statNotes("safeFall")].join("<br>") };
+  misc.hustle = { value: sys.movementFinal.hustle, tooltip: [`DEX Score ${A.dex.score}, rounded down to 5 ft`, ...statNotes("hustle")].join("<br>") };
   misc.vision = { value: sys.sensesFinal.vision, tooltip: sys.sensesList.find(x => x.key === "vision")?.tooltip ?? "" };
   misc.languages = { value: `${sys.languageInfo.extraSpoken} / ${sys.languageInfo.extraWritten}`, tooltip: `Speak: INT Modifier ${signed(mod("int"))} − 1 = ${sys.languageInfo.extraSpoken}<br>Read & write: WIS Modifier ${signed(mod("wis"))} − 1 = ${sys.languageInfo.extraWritten}` };
 
@@ -620,9 +655,10 @@ export function computeCreatureData(sys) {
   const tri = (n) => (n * (n + 1)) / 2;
   misc.poison = { value: tol, tooltip: [`Maximum Hit-Points ${hpCap}`, `${tolBase} stacks deal ${tri(tolBase)} damage in total; ${tolBase + 1} stacks deal ${tri(tolBase + 1)}`, "Before poison resistance or saving throws", ...statNotes("poisonTolerance")].join("<br>") };
 
-  // Vision radius: 180° + PER Score, up to 360°.
-  const arc = stat("visionArc", Math.min(360, 180 + A.per.score + (hc === "male" ? 15 : 0)), { round: v => Math.min(360, Math.floor(v)) });
-  misc.visionArc = { value: arc, tooltip: [`180° + PER Score ${A.per.score} (maximum 360°)`, ...statNotes("visionArc")].join("<br>") };
+  // Vision angle: 10° per point of PER Score (minimum 90°, maximum 360°); males +15° under Hardcore sex rules.
+  const arcBase = Math.max(90, 10 * A.per.score);
+  const arc = stat("visionArc", Math.min(360, arcBase + (hc === "male" ? 15 : 0)), { round: v => Math.clamp(Math.floor(v), 0, 360) });
+  misc.visionArc = { value: arc, tooltip: [`10° × PER Score ${A.per.score} = ${10 * A.per.score}° (minimum 90°, maximum 360°)`, hc === "male" ? "Male +15°" : null, ...statNotes("visionArc")].filter(Boolean).join("<br>") };
 
   // Comfortable temperature range (°F).
   const raceTemp = raceSys?.temperature ?? {};

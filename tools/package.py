@@ -52,8 +52,11 @@ elif args.repo or args.tag:
     sys.exit("--repo and --tag must be given together")
 
 # What Foundry loads at runtime.
-INCLUDE = ["README.md", "LICENSE", "CHANGELOG.md", *manifest["esmodules"], "module", "templates", "styles", "lang", "assets"]
+INCLUDE = ["README.md", "LICENSE", "CHANGELOG.md", *manifest["esmodules"], "module", "templates", "styles", "lang", "assets", "dsn"]
 INCLUDE += [p["path"] for p in manifest.get("packs", [])]
+# Files inside an included folder (dsn/main.js inside dsn) come with the folder.
+_dirs = {i.rstrip("/") for i in INCLUDE if (ROOT / i).is_dir()}
+INCLUDE = list(dict.fromkeys(i for i in INCLUDE if not any(i != d and i.startswith(d + "/") for d in _dirs)))
 SKIP_NAMES = {"LOCK", "LOG", "LOG.old", ".DS_Store", "Thumbs.db"}
 
 def problems():

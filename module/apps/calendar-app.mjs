@@ -1,5 +1,5 @@
 import { applyTotTTheme } from "../helpers/theme.mjs";
-import { calendar, clockContext, toggleRealtime } from "../calendar/calendar.mjs";
+import { calendar, clockContext, NOTE_COLORS, NOTE_CATEGORIES } from "../calendar/calendar.mjs";
 import * as M from "../calendar/calendar-math.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
@@ -24,7 +24,8 @@ export default class TotTCalendarApp extends HandlebarsApplicationMixin(Applicat
     id: "tott-calendar",
     classes: ["tott", "tott-calendar"],
     window: { title: "TOTT.Calendar.Title", icon: "fa-solid fa-calendar-days", resizable: true },
-    position: { width: 760, height: "auto" },
+    // The window is drawn at 70% of its size.
+    position: { width: 760, height: "auto", scale: 0.7 },
     actions: {
       month: TotTCalendarApp.#onMonth,
       today: TotTCalendarApp.#onToday,
@@ -32,7 +33,7 @@ export default class TotTCalendarApp extends HandlebarsApplicationMixin(Applicat
       advance: TotTCalendarApp.#onAdvance,
       jump: TotTCalendarApp.#onJump,
       setDate: TotTCalendarApp.#onSetDate,
-      realtime: TotTCalendarApp.#onRealtime,
+      fullMoon: TotTCalendarApp.#onFullMoon,
       addNote: TotTCalendarApp.#onAddNote,
       editNote: TotTCalendarApp.#onEditNote,
       deleteNote: TotTCalendarApp.#onDeleteNote,
@@ -68,10 +69,15 @@ export default class TotTCalendarApp extends HandlebarsApplicationMixin(Applicat
       const notes = calendar.notesOn(year, month, day);
       const birthdays = calendar.birthdaysOn(month, day).map(a => ({ name: a.name, img: a.img }));
       const cmp = (year - now.year) || (month - now.month) || (day - now.day);
+      const colors = notes.map(n => NOTE_COLORS[n.color]).filter(Boolean);
       cells.push({
         day, today: cmp === 0, past: cmp < 0,
         selected: sel.year === year && sel.month === month && sel.day === day,
-        notes: notes.length, multi: notes.length > 1, noteTip: notes.map(n => n.title).join(" · "),
+        notes: notes.length, multi: notes.length > 1,
+        noteTip: notes.map(n => `${n.title}${n.category && n.category !== "other" ? ` (${L(`TOTT.Calendar.Category.${n.category}`)})` : ""}`).join(" · "),
+        noteIcons: notes.slice(0, 3).map(n => ({ icon: NOTE_CATEGORIES[n.category] ?? NOTE_CATEGORIES.other, color: NOTE_COLORS[n.color] ?? "" })),
+        highlight: colors.length ? `--day-note:${colors[0]};` : "", colored: colors.length > 0,
+        moons: calendar.moonEventsOn(year, month, day),
         birthdays, birthdayTip: birthdays.map(b => F("TOTT.Calendar.BirthdayOf", { name: b.name })).join(" · ")
       });
     }
@@ -79,8 +85,12 @@ export default class TotTCalendarApp extends HandlebarsApplicationMixin(Applicat
       ...n, text: n.text ?? "",
       timeLabel: (n.hour || n.minute) ? M.formatTime({ hour: n.hour ?? 0, minute: n.minute ?? 0 }) : "",
       repeatLabel: n.repeat && n.repeat !== "none" ? L(`TOTT.Calendar.Repeat.${n.repeat}`) : "",
-      gmOnly: n.visibility === "gm"
+      gmOnly: n.visibility === "gm",
+      icon: NOTE_CATEGORIES[n.category] ?? NOTE_CATEGORIES.other, categoryLabel: L(`TOTT.Calendar.Category.${n.category ?? "other"}`),
+      colorValue: NOTE_COLORS[n.color] ?? ""
     }));
+    const selTime = calendar.time({ ...sel, hour: 23, minute: 59 });
+    const selMoons = calendar.moons(sel.year === now.year && sel.month === now.month && sel.day === now.day ? game.time.worldTime : selTime - 12 * 3600, { size: 22 });
     const selBirthdays = calendar.birthdaysOn(sel.month, sel.day).map(a => {
       const b = a.system.details.birth;
       const age = (b.year !== null && b.year !== undefined) ? sel.year - b.year : null;
@@ -91,16 +101,20 @@ export default class TotTCalendarApp extends HandlebarsApplicationMixin(Applicat
       now: { ...clock, full: calendar.format(now) },
       view: { year, month, monthName: calendar.monthName(month), yearLabel: F("TOTT.Calendar.YearN", { year }), season: season.toLowerCase(), seasonLabel: L(`TOTT.Calendar.Season.${season}`) },
       cells,
-      selected: { label: calendar.format(sel), notes: selNotes, birthdays: selBirthdays, isToday: sel.year === now.year && sel.month === now.month && sel.day === now.day }
+      selected: { label: calendar.format(sel), notes: selNotes, birthdays: selBirthdays, moons: selMoons, isToday: sel.year === now.year && sel.month === now.month && sel.day === now.day },
+      moonsNow: clock.moons
     };
     if (game.user.isGM) {
       ctx.back = [
         { seconds: -M.SECONDS_PER_DAY, label: "−1d", tip: "TOTT.Calendar.Back1d" },
         { seconds: -3600, label: "−1h", tip: "TOTT.Calendar.Back1h" },
         { seconds: -600, label: "−10m", tip: "TOTT.Calendar.Back10m" },
-        { seconds: -60, label: "−1m", tip: "TOTT.Calendar.Back1m" }
+        { seconds: -60, label: "−1m", tip: "TOTT.Calendar.Back1m" },
+        { seconds: -6, label: "−1 rd", tip: "TOTT.Calendar.BackRound" },
+        { seconds: -1, label: "−1s", tip: "TOTT.Calendar.Back1s" }
       ];
       ctx.forward = [
+        { seconds: 1, label: "+1s", tip: "TOTT.Calendar.Fwd1s" },
         { seconds: 6, label: "+1 rd", tip: "TOTT.Calendar.FwdRound" },
         { seconds: 60, label: "+1m", tip: "TOTT.Calendar.Fwd1m" },
         { seconds: 600, label: "+10m", tip: "TOTT.Calendar.Fwd10m" },
@@ -108,9 +122,12 @@ export default class TotTCalendarApp extends HandlebarsApplicationMixin(Applicat
         { seconds: M.SECONDS_PER_DAY, label: "+1d", tip: "TOTT.Calendar.Fwd1d" },
         { seconds: M.SECONDS_PER_MONTH, label: "+1 mo", tip: "TOTT.Calendar.Fwd1mo" }
       ];
+      // Rest lengths (Chapter 13): After Combat 5 minutes, Short 1 hour, Long 8 hours, Extended 7 days.
       ctx.rests = [
-        { seconds: 3600, label: "TOTT.Calendar.ShortRest", icon: "fa-mug-hot" },
-        { seconds: 8 * 3600, label: "TOTT.Calendar.LongRest", icon: "fa-bed" }
+        { seconds: 300, label: "TOTT.Calendar.AfterCombatRest", icon: "fa-heart-pulse", tip: "TOTT.Calendar.AfterCombatRestHint" },
+        { seconds: 3600, label: "TOTT.Calendar.ShortRest", icon: "fa-mug-hot", tip: "TOTT.Calendar.ShortRestHint" },
+        { seconds: 8 * 3600, label: "TOTT.Calendar.LongRest", icon: "fa-bed", tip: "TOTT.Calendar.LongRestHint" },
+        { seconds: 7 * M.SECONDS_PER_DAY, label: "TOTT.Calendar.ExtendedRest", icon: "fa-house-chimney", tip: "TOTT.Calendar.ExtendedRestHint" }
       ];
       ctx.jumps = [
         { hour: 6, label: "TOTT.Calendar.TimeOfDay.dawn", icon: "fa-cloud-sun" },
@@ -118,8 +135,6 @@ export default class TotTCalendarApp extends HandlebarsApplicationMixin(Applicat
         { hour: 18, label: "TOTT.Calendar.TimeOfDay.dusk", icon: "fa-cloud-moon" },
         { hour: 0, label: "TOTT.Calendar.Midnight", icon: "fa-moon" }
       ];
-      const rt = game.settings.get("tott", "calendarRealtime") ?? {};
-      ctx.realtime = { running: !!rt.running, ratio: rt.ratio ?? 1 };
       const W = game.tott?.weather;
       const scene = canvas?.scene ?? null;
       if (W && scene) ctx.weather = { scene: scene.name, ...W.controls(scene) };
@@ -133,12 +148,6 @@ export default class TotTCalendarApp extends HandlebarsApplicationMixin(Applicat
     switch (el.dataset.change) {
       case "weather": if (canvas?.scene) await W?.setWeather(canvas.scene, el.value); break;
       case "intensity": if (canvas?.scene) await W?.setIntensity(canvas.scene, el.value); break;
-      case "ratio": {
-        const rt = foundry.utils.deepClone(game.settings.get("tott", "calendarRealtime") ?? {});
-        rt.ratio = Math.max(0.1, Number(el.value) || 1);
-        await game.settings.set("tott", "calendarRealtime", rt);
-        break;
-      }
       case "goto": {
         const [y, m] = [Number(this.element.querySelector("[name=gotoYear]")?.value), Number(this.element.querySelector("[name=gotoMonth]")?.value)];
         if (Number.isFinite(y)) this.view.year = y;
@@ -180,8 +189,10 @@ export default class TotTCalendarApp extends HandlebarsApplicationMixin(Applicat
     return calendar.advance(t - game.time.worldTime);
   }
 
-  static async #onRealtime() {
-    await toggleRealtime();
+  /** Make a moon full on the selected day. */
+  static async #onFullMoon(event, target) {
+    await calendar.setFullMoon(target.dataset.moon, this.selected);
+    this.render();
   }
 
   /** Set the date and time (prefilled with the selected day and the current time). */
@@ -214,7 +225,7 @@ export default class TotTCalendarApp extends HandlebarsApplicationMixin(Applicat
 
   static async #noteDialog(note) {
     const s = this.selected;
-    const n = note ?? { title: "", text: "", year: s.year, month: s.month, day: s.day, hour: 0, minute: 0, repeat: "none", visibility: "all", remind: false };
+    const n = note ?? { title: "", text: "", year: s.year, month: s.month, day: s.day, hour: 0, minute: 0, repeat: "none", visibility: "all", remind: false, color: "", category: "other" };
     const months = M.MONTHS.map((m, i) => `<option value="${i + 1}" ${i + 1 === n.month ? "selected" : ""}>${m}</option>`).join("");
     const opt = (v, cur, label) => `<option value="${v}" ${v === cur ? "selected" : ""}>${L(label)}</option>`;
     const content = `<div class="tott-dialog-form">
@@ -223,12 +234,17 @@ export default class TotTCalendarApp extends HandlebarsApplicationMixin(Applicat
       <div class="form-group"><label>${L("TOTT.Calendar.Date")}</label>
         <input type="number" name="day" value="${n.day}" min="1" max="30" step="1"> <select name="month">${months}</select> <input type="number" name="year" value="${n.year}" step="1"></div>
       <div class="form-group"><label>${L("TOTT.Calendar.Time")}</label><input type="number" name="hour" value="${n.hour ?? 0}" min="0" max="23" step="1"> : <input type="number" name="minute" value="${n.minute ?? 0}" min="0" max="59" step="1"></div>
+      <div class="form-group"><label>${L("TOTT.Calendar.CategoryLabel")}</label><select name="category">${Object.keys(NOTE_CATEGORIES).map(k => `<option value="${k}" ${k === (n.category ?? "other") ? "selected" : ""}>${L(`TOTT.Calendar.Category.${k}`)}</option>`).join("")}</select></div>
+      <div class="form-group"><label>${L("TOTT.Calendar.ColorLabel")}</label><div class="note-colors">
+        <label class="note-color none" data-tooltip="${L("TOTT.Calendar.Color.none")}"><input type="radio" name="color" value="" ${!n.color ? "checked" : ""}><span></span></label>
+        ${Object.entries(NOTE_COLORS).map(([k, c]) => `<label class="note-color" style="--c:${c}" data-tooltip="${L(`TOTT.Calendar.Color.${k}`)}"><input type="radio" name="color" value="${k}" ${n.color === k ? "checked" : ""}><span></span></label>`).join("")}
+      </div></div>
       <div class="form-group"><label>${L("TOTT.Calendar.RepeatLabel")}</label><select name="repeat">${opt("none", n.repeat, "TOTT.Calendar.Repeat.none")}${opt("monthly", n.repeat, "TOTT.Calendar.Repeat.monthly")}${opt("yearly", n.repeat, "TOTT.Calendar.Repeat.yearly")}</select></div>
       <div class="form-group"><label>${L("TOTT.Calendar.Visibility")}</label><select name="visibility">${opt("all", n.visibility, "TOTT.Calendar.VisibleAll")}${opt("gm", n.visibility, "TOTT.Calendar.VisibleGM")}</select></div>
       <div class="form-group"><label><input type="checkbox" name="remind" ${n.remind ? "checked" : ""}> ${L("TOTT.Calendar.Remind")}</label></div></div>`;
     const data = await DialogV2.prompt({
       window: { title: L(note ? "TOTT.Calendar.EditNote" : "TOTT.Calendar.AddNote"), icon: "fa-solid fa-note-sticky" }, content,
-      position: { width: 460 },
+      classes: ["tott", "tott-note-dialog"], position: { width: 480 },
       ok: { label: L("TOTT.Calendar.SaveNote"), callback: (ev, button) => new (FDE())(button.form).object }, rejectClose: false
     }).catch(() => null);
     if (!data || !String(data.title ?? "").trim()) return;
@@ -236,7 +252,8 @@ export default class TotTCalendarApp extends HandlebarsApplicationMixin(Applicat
       ...(note ?? {}), title: String(data.title).trim(), text: String(data.text ?? ""),
       year: Number(data.year), month: Math.clamp(Number(data.month) || 1, 1, 18), day: Math.clamp(Number(data.day) || 1, 1, 30),
       hour: Math.clamp(Number(data.hour) || 0, 0, 23), minute: Math.clamp(Number(data.minute) || 0, 0, 59),
-      repeat: data.repeat || "none", visibility: data.visibility || "all", remind: !!data.remind
+      repeat: data.repeat || "none", visibility: data.visibility || "all", remind: !!data.remind,
+      color: data.color in NOTE_COLORS ? data.color : "", category: data.category in NOTE_CATEGORIES ? data.category : "other"
     });
   }
 

@@ -5,6 +5,7 @@
       <span class="cal-time"><i class="fa-solid {{now.todIcon}}"></i> {{now.time}} <em>{{now.todLabel}}</em></span>
     </div>
     <div class="cal-now-right">
+      <span class="cal-moons-now">{{#each moonsNow}}<span class="cal-moon" data-tooltip="{{tip}}">{{{svg}}}</span>{{/each}}</span>
       <span class="cal-season-tag">{{now.seasonLabel}}</span>
       {{#if now.weather}}<span class="cal-weather-tag" data-tooltip="{{now.weather.tooltip}}"><i class="fa-solid {{now.weather.icon}}"></i> {{now.weather.label}}{{#if now.weather.intensityLabel}} <em>({{now.weather.intensityLabel}})</em>{{/if}}</span>{{/if}}
     </div>
@@ -22,10 +23,11 @@
       </nav>
       <ol class="cal-grid season-{{view.season}}">
         {{#each cells}}
-        <li class="cal-day {{#if today}}today{{/if}} {{#if selected}}selected{{/if}} {{#if past}}past{{/if}}" data-action="selectDay" data-day="{{day}}">
+        <li class="cal-day {{#if today}}today{{/if}} {{#if selected}}selected{{/if}} {{#if past}}past{{/if}} {{#if colored}}noted{{/if}}" style="{{highlight}}" data-action="selectDay" data-day="{{day}}">
           <span class="num">{{day}}</span>
+          {{#if moons.length}}<span class="day-moons">{{#each moons}}<span data-tooltip="{{tip}}">{{{svg}}}</span>{{/each}}</span>{{/if}}
           <span class="marks">
-            {{#if notes}}<i class="fa-solid fa-note-sticky" data-tooltip="{{noteTip}}"></i>{{#if multi}}<sup>{{notes}}</sup>{{/if}}{{/if}}
+            {{#if notes}}<span class="note-icons" data-tooltip="{{noteTip}}">{{#each noteIcons}}<i class="fa-solid {{icon}}" style="{{#if color}}color: {{color}}{{/if}}"></i>{{/each}}{{#if multi}}<sup>{{notes}}</sup>{{/if}}</span>{{/if}}
             {{#each birthdays}}<img src="{{img}}" alt="" data-tooltip="{{../birthdayTip}}">{{/each}}
           </span>
         </li>
@@ -42,10 +44,17 @@
         {{/each}}
       </ul>
       {{/if}}
+      <ul class="cal-moon-list">
+        {{#each selected.moons}}
+        <li><span class="cal-moon">{{{svg}}}</span> <strong>{{name}}</strong> <span>{{phaseLabel}}</span>
+          {{#if @root.isGM}}<a class="moon-set" data-action="fullMoon" data-moon="{{key}}" data-tooltip="TOTT.Calendar.Moon.SetFull"><i class="fa-solid fa-circle"></i></a>{{/if}}</li>
+        {{/each}}
+      </ul>
       <ul class="cal-notes">
         {{#each selected.notes}}
-        <li class="cal-note" data-note="{{id}}">
+        <li class="cal-note {{#if colorValue}}colored{{/if}}" data-note="{{id}}" style="{{#if colorValue}}--note: {{colorValue}};{{/if}}">
           <div class="note-head">
+            <i class="fa-solid {{icon}} note-cat" data-tooltip="{{categoryLabel}}"></i>
             <strong>{{title}}</strong>
             {{#if timeLabel}}<span class="note-time">{{timeLabel}}</span>{{/if}}
             {{#if repeatLabel}}<span class="note-tag"><i class="fa-solid fa-repeat"></i> {{repeatLabel}}</span>{{/if}}
@@ -78,17 +87,14 @@
       <div class="cal-buttons">
         {{#each jumps}}<button type="button" data-action="jump" data-hour="{{hour}}"><i class="fa-solid {{icon}}"></i> {{localize label}}</button>{{/each}}
         <span class="cal-sep"></span>
-        {{#each rests}}<button type="button" data-action="advance" data-seconds="{{seconds}}"><i class="fa-solid {{icon}}"></i> {{localize label}}</button>{{/each}}
+        {{#each rests}}<button type="button" data-action="advance" data-seconds="{{seconds}}" data-tooltip="{{tip}}"><i class="fa-solid {{icon}}"></i> {{localize label}}</button>{{/each}}
         <span class="cal-sep"></span>
         <button type="button" data-action="setDate"><i class="fa-solid fa-calendar-check"></i> {{localize "TOTT.Calendar.SetDate"}}</button>
       </div>
     </div>
     <div class="cal-row">
-      <span class="cal-label">{{localize "TOTT.Calendar.Clock"}}</span>
+      <span class="cal-label">{{localize "TOTT.Calendar.Characters"}}</span>
       <div class="cal-buttons">
-        <button type="button" data-action="realtime" class="{{#if realtime.running}}active{{/if}}"><i class="fa-solid {{#if realtime.running}}fa-pause{{else}}fa-play{{/if}}"></i> {{#if realtime.running}}{{localize "TOTT.Calendar.StopClock"}}{{else}}{{localize "TOTT.Calendar.StartClock"}}{{/if}}</button>
-        <label class="cal-ratio" data-tooltip="TOTT.Calendar.RatioHint">{{localize "TOTT.Calendar.Ratio"}} <input type="number" data-change="ratio" value="{{realtime.ratio}}" min="0.1" step="0.1"></label>
-        <span class="cal-sep"></span>
         <button type="button" data-action="syncAges" data-tooltip="TOTT.Calendar.SyncAgesHint"><i class="fa-solid fa-cake-candles"></i> {{localize "TOTT.Calendar.SyncAges"}}</button>
       </div>
     </div>

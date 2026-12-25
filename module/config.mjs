@@ -295,7 +295,7 @@ TOTT.statTargets = {
   grip: "Grip / Deadhang (Rounds)", grappleHeight: "Grapple Height (inches)", sizeSteps: "Size Categories (+1 larger / -1 smaller)",
   "fertility.same": "Fertility, Same Folk (%)", "fertility.other": "Fertility, Other Folk (%)", "fertility.creature": "Fertility, Other Creature (%)",
   sleepUninterrupted: "Uninterrupted Sleep Needed (minutes)", sleepTotal: "Total Sleep Needed (minutes)", poisonTolerance: "Poison Tolerance (Stacks)",
-  visionArc: "Vision Radius (degrees)", tempMin: "Minimum Comfortable Temperature (°F)", tempMax: "Maximum Comfortable Temperature (°F)", pagesPerMin: "Pages Read per Minute",
+  visionArc: "Vision Angle (degrees)", tempMin: "Minimum Comfortable Temperature (°F)", tempMax: "Maximum Comfortable Temperature (°F)", pagesPerMin: "Pages Read per Minute",
   shortRestHitDice: "Hit-Dice Spent per Short Rest"
 };
 for (const [k, v] of Object.entries(TOTT.primaryAttributes)) TOTT.statTargets[`attr.${k}`] = `${v.label} Score`;
@@ -318,7 +318,7 @@ TOTT.miscStats = {
   safeFall: { label: "Safe Fall", units: "ft", formula: "2 × Height", source: "Chapter 21.2" },
   hustle: { label: "Hustle", units: "ft", formula: "DEX Score rounded down to 5 ft", source: "Chapter 15.1" },
   vision: { label: "Vision Range", units: "ft", formula: "Vision Rating × PER Score", source: "Chapter 15.3" },
-  visionArc: { label: "Vision Radius", units: "°", formula: "180° + PER Score (maximum 360°)", source: "Chapter 15.3" },
+  visionArc: { label: "Vision Angle", units: "°", formula: "10° × PER Score (minimum 90°, maximum 360°)", source: "Chapter 15.3" },
   grip: { label: "Grip / Deadhang", units: "rnds", formula: "(STR Score + END Score × 1.5) ÷ 6", source: "Chapter 21" },
   grapple: { label: "Grapple Size", units: "", formula: "Height × (1 + 10% per STR point above or below 10) + STR Score in inches; grapple creatures up to that size", source: "Chapter 21 (Grappling)" },
   poison: { label: "Poison Tolerance", units: "stacks", formula: "Largest Poison Stack whose total damage (1 + 2 + … + stacks) you can take from full health without falling below 0 HP", source: "Chapter 21.1 (Poisoned)" },
@@ -327,6 +327,30 @@ TOTT.miscStats = {
   fertility: { label: "Fertility", units: "", formula: "Same Folk: CON Score + MET Modifier · Other Folk: half, rounded up · Other Creature: CON Modifier + MET Modifier (minimum 1)", source: "Chapter 21.3" },
   languages: { label: "Extra Languages", units: "", formula: "Speak: INT Mod − 1 · Read/Write: WIS Mod − 1 (min 0)", source: "Chapter 15.11" }
 };
+
+/**
+ * Sheet adjustments of the Miscellaneous statistics: each statistic lists the values a player or GM may
+ * raise, lower (Bonus) or replace (Override) in edit mode. "stat" is the modifier key the value uses
+ * (items and effects use the same key as "stat.<key>"); "store" is where the sheet keeps the adjustment.
+ */
+TOTT.miscAdjust = {
+  breath: [{ stat: "breath", label: "Breath Held", units: "rnds" }],
+  hunger: [{ stat: "hunger", label: "Hunger Rating", units: "" }],
+  thirst: [{ stat: "thirst", label: "Thirst Rating", units: "" }],
+  sleep: [{ stat: "sleepUninterrupted", label: "Uninterrupted sleep", units: "min" }, { stat: "sleepTotal", label: "Total rest", units: "min" }],
+  safeFall: [{ stat: "safeFall", label: "Safe Fall", units: "ft" }],
+  hustle: [{ stat: "hustle", label: "Hustle", units: "ft" }],
+  vision: [{ stat: "sense.vision", label: "Vision Range", units: "ft" }],
+  visionArc: [{ stat: "visionArc", label: "Vision Angle", units: "°" }],
+  grip: [{ stat: "grip", label: "Grip / Deadhang", units: "rnds" }],
+  grapple: [{ stat: "grappleHeight", label: "Grapple height", units: "in" }],
+  poison: [{ stat: "poisonTolerance", label: "Poison Tolerance", units: "stacks" }],
+  temperature: [{ stat: "tempMin", label: "Minimum temperature", units: "°F" }, { stat: "tempMax", label: "Maximum temperature", units: "°F" }],
+  pages: [{ stat: "pagesPerMin", label: "Pages / Min", units: "" }],
+  fertility: [{ stat: "fertility.same", label: "Same Folk", units: "%" }, { stat: "fertility.other", label: "Other Folk", units: "%" }, { stat: "fertility.creature", label: "Other Creature", units: "%" }],
+  languages: [{ stat: "languagesSpoken", label: "Extra spoken", units: "" }, { stat: "languagesWritten", label: "Extra read & write", units: "" }]
+};
+for (const list of Object.values(TOTT.miscAdjust)) for (const e of list) e.store = e.stat.replace(/\./g, "_");
 
 /**
  * Push, drag and lift weights (Chapter 14). The rules name these weights but give no formula:
@@ -640,5 +664,3 @@ TOTT.actionPurchase = { cost: 1000, types: ["attack", "bonus", "reaction", "move
 /** Success roll kinds offered by the Success Roll dialog (Chapter 2.1). */
 TOTT.successKinds = { normal: "Normal Success Roll", crafting: "Crafting Success Roll" };
 
-/** Dice So Nice! 3D models. d3Model: the path of a .glb d3 that lands face-up (see module/helpers/dice-so-nice.mjs). */
-TOTT.dice3d = { d3Model: null };

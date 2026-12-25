@@ -14,7 +14,7 @@ export function registerSettings() {
     choices: { playerPriority: "Player Priority", attributePriority: "Attribute Priority (Agility, Initiative, Dexterity)", stable: "Stable Order" }
   });
   reg("autoDying", { name: "Automate Dying Progression", hint: "Double negative Hit-Points at the start of each dying creature's turn and apply Dying / Dead conditions.", type: Boolean, default: true });
-  reg("autoActions", { name: "Track Action Economy", hint: "Refresh actions at the start of each turn and spend them when powers or weapons are used.", type: Boolean, default: true });
+  reg("autoActions", { name: "Track Action Economy", hint: "Refresh every creature's actions and movement at the start of each round, and spend them when powers or weapons are used or a token moves.", type: Boolean, default: true });
   reg("enforceCosts", { name: "Enforce Resource Costs", hint: "Prevent activation of powers when the actor lacks the required resource or actions (GM may always override).", type: Boolean, default: true });
   reg("confirmDamage", { name: "Damage Confirmation Popup", hint: "Show the recipient-specific calculation before applying damage.", type: String, default: "never", choices: { never: "Never", significant: "When it would cause Dying or Death", always: "Always" } });
   reg("hideAC", { name: "Hide Armor Class Results", hint: "Players see only Hit / Glancing Blow / Miss — never the target's AC.", type: Boolean, default: true });

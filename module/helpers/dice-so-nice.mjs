@@ -1,13 +1,18 @@
 /**
- * Dice So Nice! support (when that module is installed and active).
+ * Dice So Nice! is built into the system (systems/tott/dsn, AGPL-3.0, see dsn/NOTICE.md).
+ * This file adds the ToTT look to it:
  * - Two ToTT colour sets in the players' dice settings; Crimson & Gold is the starting look for new players.
- * - A 3D d3: when CONFIG.TOTT.dice3d.d3Model names a .glb model, it is registered as the d3 of the
- *   "Tomes of Tales & Treasures" dice system and used for every d3 by default. Dice So Nice reads the face that
- *   ends on top, so the model must land face-up (for example a six-sided die numbered 1–3 twice, aligned to the
- *   d6 template that comes with Dice So Nice).
+ * - The d3 is the ToTT d3 model; the built-in copy registers it as the standard d3 (dsn/models/d3.glb).
+ * If the stand-alone Dice So Nice module is also active, the built-in copy stands down and the GM is told
+ * that the module replaces the ToTT d3.
  */
 export function registerDiceSoNice() {
-  Hooks.once("diceSoNiceReady", async (dice3d) => {
+  Hooks.once("ready", () => {
+    if (!game.user.isGM || !game.modules.get("dice-so-nice")?.active) return;
+    ui.notifications.warn(game.i18n.localize("TOTT.Dice3D.ModuleActive"), { permanent: true });
+  });
+
+  Hooks.once("diceSoNiceReady", (dice3d) => {
     const group = "Tomes of Tales & Treasures";
     try {
       dice3d.addColorset({
@@ -21,23 +26,6 @@ export function registerDiceSoNice() {
       dice3d.addRole?.({ id: "basic", defaults: { global: { colorset: "tott-crimson" } } }, { package: "tott" });
     } catch (err) {
       console.warn("ToTT | Dice So Nice colour sets", err);
-    }
-
-    const model = CONFIG.TOTT.dice3d?.d3Model;
-    if (!model) return;
-    try {
-      let system;
-      try {
-        const { DiceSystem } = await import("/modules/dice-so-nice/api.js");
-        system = new DiceSystem("tott", group, "default", group);
-        system.setRoleDefaults?.("basic", { d3: {} });
-      } catch {
-        system = { id: "tott", name: group };
-      }
-      dice3d.addSystem(system, "default");
-      dice3d.addDicePreset({ type: "d3", modelFile: model, system: "tott" });
-    } catch (err) {
-      console.warn("ToTT | Dice So Nice d3 model", err);
     }
   });
 }

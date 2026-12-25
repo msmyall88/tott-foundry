@@ -81,7 +81,8 @@
     <h3>{{localize "TOTT.Resource.Config"}}</h3>
     <div class="form-row">
       <div class="form-group"><label>{{localize "TOTT.Resource.HPBonus"}}</label><input type="number" name="system.resources.hp.bonus" value="{{source.resources.hp.bonus}}"></div>
-      <div class="form-group"><label>{{localize "TOTT.Resource.TempHP"}}</label><input type="number" name="system.resources.hp.temp" value="{{source.resources.hp.temp}}"></div>
+      {{#if isGM}}<div class="form-group"><label>{{localize "TOTT.Resource.MaxHPOverride"}}</label><input type="number" name="system.resources.hp.override" value="{{source.resources.hp.override}}" placeholder="{{system.resources.hp.baseMax}}" data-tooltip="TOTT.Resource.MaxHPOverrideHint"></div>{{/if}}
+      <div class="form-group"><label>{{localize "TOTT.Resource.TempHP"}}</label><input type="number" name="system.resources.hp.temp" value="{{source.resources.hp.temp}}" min="0" max="{{system.resources.hp.tempMax}}"></div>
       <div class="form-group"><label>{{localize "TOTT.Resource.Fatigue"}}</label><input type="number" name="system.resources.fatigue.value" value="{{source.resources.fatigue.value}}"></div>
       <div class="form-group"><label>{{localize "TOTT.Resource.Exhaustion"}}</label><input type="number" name="system.resources.exhaustion.value" value="{{source.resources.exhaustion.value}}"></div>
     </div>

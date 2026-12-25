@@ -2,7 +2,7 @@
   "id": "tott",
   "title": "Tomes of Tales & Treasures",
   "description": "A game system for Tomes of Tales & Treasures (ToTT) on Foundry Virtual Tabletop v14. Player Character, NPC, Mount and Structure actors; Race, Class, Background, Profession, Weapon, Armor, Equipment, Material, Feature, Maneuver, Spell, Ability and Faction items; the ToTT roll engine (Advantage levels, Protection, Doubt, Dice Upgrades, Take Number, Rerolls, Exploding dice, Critical Ratios); chat cards with damage application (DP, DR, Glancing Blows, Critical Protection, Fatigue/Exhaustion); the ToTT conditions; crafting with materials and craft levels; experience advancement; compendiums of races, classes, feats, blessings, curses, flaws, backgrounds, professions, deities, weapons, armor and gear; and a multi-criteria compendium browser.",
-  "version": "0.3.5",
+  "version": "0.3.6",
   "compatibility": {
     "minimum": "13",
     "verified": "14"
@@ -13,16 +13,120 @@
     }
   ],
   "esmodules": [
-    "tott.mjs"
+    "tott.mjs",
+    "dsn/main.js"
   ],
   "styles": [
-    "styles/tott.css"
+    "styles/tott.css",
+    "dsn/css/style.css",
+    "dsn/css/dice-roles.css",
+    "dsn/css/slimselect.css"
   ],
   "languages": [
     {
       "lang": "en",
       "name": "English",
       "path": "lang/en.json"
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "dsn/lang/en.json"
+    },
+    {
+      "lang": "it",
+      "name": "Italian",
+      "path": "dsn/lang/it.json"
+    },
+    {
+      "lang": "es",
+      "name": "Español",
+      "path": "dsn/lang/es.json"
+    },
+    {
+      "lang": "ca",
+      "name": "Català",
+      "path": "dsn/lang/ca.json"
+    },
+    {
+      "lang": "zh-tw",
+      "name": "正體中文",
+      "path": "dsn/lang/zh-tw.json"
+    },
+    {
+      "lang": "ko",
+      "name": "Korean",
+      "path": "dsn/lang/ko.json"
+    },
+    {
+      "lang": "pt-BR",
+      "name": "Português (Brasil)",
+      "path": "dsn/lang/pt-BR.json"
+    },
+    {
+      "lang": "fr",
+      "name": "Français",
+      "path": "dsn/lang/fr.json"
+    },
+    {
+      "lang": "ja",
+      "name": "日本語",
+      "path": "dsn/lang/ja.json"
+    },
+    {
+      "lang": "de",
+      "name": "Deutsch",
+      "path": "dsn/lang/de.json"
+    },
+    {
+      "lang": "cs",
+      "name": "Česky",
+      "path": "dsn/lang/cs.json"
+    },
+    {
+      "lang": "fi",
+      "name": "Suomi",
+      "path": "dsn/lang/fi.json"
+    },
+    {
+      "lang": "sv",
+      "name": "Svenska",
+      "path": "dsn/lang/sv.json"
+    },
+    {
+      "lang": "ro",
+      "name": "Română",
+      "path": "dsn/lang/ro.json"
+    },
+    {
+      "lang": "ru",
+      "name": "Русский",
+      "path": "dsn/lang/ru.json"
+    },
+    {
+      "lang": "pl",
+      "name": "polski",
+      "path": "dsn/lang/pl.json"
+    },
+    {
+      "lang": "cn",
+      "name": "中文（简体）",
+      "path": "dsn/lang/zh_Hans.json"
+    },
+    {
+      "lang": "hu",
+      "name": "Magyar",
+      "path": "dsn/lang/hu.json"
+    },
+    {
+      "lang": "tr",
+      "name": "Türkçe",
+      "path": "dsn/lang/tr.json"
+    },
+    {
+      "lang": "nl",
+      "name": "Nederlands",
+      "path": "dsn/lang/nl.json"
     }
   ],
   "socket": true,
@@ -372,5 +476,5 @@
   "url": "https://github.com/msmyall88/tott-foundry",
   "license": "",
   "bugs": "https://github.com/msmyall88/tott-foundry/issues",
-  "changelog": "https://github.com/msmyall88/tott-foundry/releases/tag/v0.3.5"
+  "changelog": "https://github.com/msmyall88/tott-foundry/releases/tag/v0.3.6"
 }

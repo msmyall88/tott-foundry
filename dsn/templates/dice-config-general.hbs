@@ -1,0 +1,52 @@
+<div class="tab {{tab.cssClass}}" data-tab="general" data-group="dsn-main">
+    <div class="settings-list">
+        {{#if roleSwitcher}}
+        <div class="form-group dsn-role-switcher">
+            <label>{{localize "DICESONICE.RoleSwitcher"}}</label>
+            <div class="form-fields">
+                <select data-role-switcher {{#if roleSwitcher.disabled}}disabled{{/if}}>
+                    <option value="basic" {{#if roleSwitcher.basicSelected}}selected{{/if}}>{{roleSwitcher.basicLabel}}</option>
+                    {{#each roleSwitcher.ungrouped}}
+                    <option value="{{this.id}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+                    {{/each}}
+                    {{#each roleSwitcher.groups}}
+                    <optgroup label="{{this.label}}">
+                        {{#each this.roles}}
+                        <option value="{{this.id}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+                        {{/each}}
+                    </optgroup>
+                    {{/each}}
+                </select>
+                <button type="button" data-role-reset title="{{localize "DICESONICE.RoleResetTooltip"}}" {{#if roleSwitcher.basicSelected}}hidden{{/if}}>
+                    <i class="fa-solid fa-rotate-left"></i>
+                </button>
+            </div>
+            <p class="hint">{{localize "DICESONICE.RoleSwitcherHint"}}</p>
+        </div>
+        {{/if}}
+        <div id="dice-configuration-canvas-container"></div>
+        <div class="dsn-settings-container">
+            <hr />
+            {{#if isUser}}
+            <div class="form-group">
+                <label>{{localize "DICESONICE.showExtraDice"}}</label>
+                <input type="checkbox" name="showExtraDice" data-showExtraDice data-dtype="Boolean" {{checked showExtraDice}} />
+            </div>
+            {{/if}}
+            <hr />
+            <a class="dice-more-theme" href="https://riccisi.gitlab.io/foundryvtt-dice-so-nice/addons/" target="_blank">
+                <i class="fa-solid fa-store"></i> {{localize "DICESONICE.FindMoreTheme"}}
+            </a>
+            <nav class="tabs dsn-appearance-tabs">
+                <span class="item" data-action="tab" data-group="dsn-dice" data-tab="global">Global</span>
+                <span class="dsn-appearance-hint" {{{displayHint}}}>{{localize "DICESONICE.navAppearanceHint"}}</span>
+                {{#each navAppearance as |name key|}}
+                <span class="item" data-action="tab" data-group="dsn-dice" data-tab="{{key}}">{{name}} <i class="fa-solid fa-times" data-close-tab></i></span>
+                {{/each}}
+            </nav>
+            <section id="dsn-appearance-content">
+                {{{tabsAppearance}}}
+            </section>
+        </div>
+    </div>
+</div>

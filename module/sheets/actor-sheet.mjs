@@ -54,6 +54,7 @@ export class TotTActorSheet extends TotTSheetMixin(HandlebarsApplicationMixin(Ac
       generateAttributes: TotTActorSheet.#onGenerateAttributes,
       successDialog: TotTActorSheet.#onSuccessDialog,
       miscCard: TotTActorSheet.#onMiscCard,
+      miscAdjust: TotTActorSheet.#onMiscAdjust,
       adjust: TotTActorSheet.#onAdjust,
       actionPip: TotTActorSheet.#onActionPip,
       arrayAdd: TotTActorSheet.#onArrayAdd,
@@ -199,7 +200,12 @@ export class TotTActorSheet extends TotTSheetMixin(HandlebarsApplicationMixin(Ac
     context.misc = Object.entries(C.miscStats).map(([k, cfg]) => {
       const m = sys.misc?.[k] ?? {};
       const tbd = cfg.formula === null || m.value === null || m.value === undefined;
-      return { key: k, label: cfg.label, units: cfg.units, value: tbd ? null : m.value, tbd, formula: cfg.formula, tooltip: [cfg.formula ? `<strong>${cfg.formula}</strong>` : `<strong>${L("TOTT.Misc.TBD")}</strong>`, m.tooltip].filter(Boolean).join("<hr>") };
+      const adjusted = (C.miscAdjust?.[k] ?? []).some(e => {
+        const a = sys.miscMods?.[e.store];
+        return a && (Number(a.bonus) || (a.override !== null && a.override !== undefined && a.override !== ""));
+      });
+      return { key: k, label: cfg.label, units: cfg.units, value: tbd ? null : m.value, tbd, formula: cfg.formula, adjusted, adjustable: !!C.miscAdjust?.[k],
+        tooltip: [cfg.formula ? `<strong>${cfg.formula}</strong>` : `<strong>${L("TOTT.Misc.TBD")}</strong>`, m.tooltip].filter(Boolean).join("<hr>") };
     });
 
     this.#prepareItems(context);
@@ -261,7 +267,8 @@ export class TotTActorSheet extends TotTSheetMixin(HandlebarsApplicationMixin(Ac
       });
     }
     out.push({ key: "fatigue", label: L("TOTT.Resource.Fatigue"), abbr: "FTG", value: r.fatigue.value, max: r.fatigue.max, pct: r.fatigue.max ? Math.clamp(Math.round((r.fatigue.value / r.fatigue.max) * 100), 0, 100) : 0, cls: "fatigue", tooltip: L("TOTT.Resource.FatigueHint") });
-    out.push({ key: "exhaustion", label: L("TOTT.Resource.Exhaustion"), abbr: "EXH", value: r.exhaustion.value, max: null, pct: 0, cls: "exhaustion", tooltip: L("TOTT.Resource.ExhaustionHint") });
+    // Exhaustion fills against the real maximum it eats into (death when it reaches it).
+    out.push({ key: "exhaustion", label: L("TOTT.Resource.Exhaustion"), abbr: "EXH", value: r.exhaustion.value, max: null, pct: r.hp.exhaustPct ?? 0, cls: "exhaustion", tooltip: L("TOTT.Resource.ExhaustionHint") });
     return out;
   }
 
@@ -711,6 +718,43 @@ export class TotTActorSheet extends TotTSheetMixin(HandlebarsApplicationMixin(Ac
       actor: this.actor, title: cfg.label, subtitle: value,
       description: `<p><strong>${L("TOTT.Misc.Formula")}:</strong> ${cfg.formula ?? L("TOTT.Misc.NoFormula")}</p>${m.tooltip ? `<p>${m.tooltip}</p>` : ""}<p class="hint">${cfg.source}</p>`
     });
+  }
+
+  /** Edit mode: raise, lower or replace a Miscellaneous statistic (each of its parts). */
+  static async #onMiscAdjust(event, target) {
+    event.stopPropagation();
+    const k = target.dataset.key;
+    const cfg = CONFIG.TOTT.miscStats[k];
+    const parts = CONFIG.TOTT.miscAdjust?.[k];
+    if (!cfg || !parts) return;
+    const src = this.actor.toObject().system.miscMods ?? {};
+    const esc = foundry.utils.escapeHTML ?? (v => v);
+    const value = this.actor.system.misc?.[k]?.value;
+    const rows = parts.map(e => {
+      const a = src[e.store] ?? {};
+      return `<tr><td>${esc(e.label)}${e.units ? ` <small>(${esc(e.units)})</small>` : ""}</td>
+        <td><input type="number" step="any" name="${e.store}.bonus" value="${Number(a.bonus) || 0}"></td>
+        <td><input type="number" step="any" name="${e.store}.override" value="${a.override ?? ""}" placeholder="—"></td></tr>`;
+    }).join("");
+    const result = await DialogV2.prompt({
+      window: { title: `${cfg.label}: ${L("TOTT.Misc.Adjust")}`, icon: "fa-solid fa-sliders" },
+      classes: ["tott", "tott-misc-adjust"],
+      content: `<p class="hint">${L("TOTT.Misc.Current")}: <strong>${value ?? L("TOTT.Misc.TBD")}${cfg.units ? ` ${cfg.units}` : ""}</strong></p>
+        <table class="misc-adjust-table"><thead><tr><th></th><th>${L("TOTT.Attr.Bonus")}</th><th>${L("TOTT.Attr.Override")}</th></tr></thead><tbody>${rows}</tbody></table>
+        <p class="hint">${L("TOTT.Misc.AdjustHint")}</p>`,
+      ok: { label: L("TOTT.Misc.Apply"), callback: (ev, btn) => {
+        const out = {};
+        for (const e of parts) {
+          const b = Number(btn.form.elements[`${e.store}.bonus`].value) || 0;
+          const raw = btn.form.elements[`${e.store}.override`].value.trim();
+          out[e.store] = { bonus: b, override: raw === "" || !Number.isFinite(Number(raw)) ? null : Number(raw) };
+        }
+        return out;
+      } },
+      rejectClose: false
+    });
+    if (!result) return;
+    return this.actor.update(Object.fromEntries(Object.entries(result).map(([store, v]) => [`system.miscMods.${store}`, v])));
   }
 
   static #onItemUse(event, target) { return this.#item(target)?.use({ event }); }
