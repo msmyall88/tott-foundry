@@ -1,0 +1,15 @@
+{{!-- What this item lets a character choose in the Character Creator. --}}
+<fieldset><legend data-tooltip="TOTT.Feature.LearnsHint">{{localize "TOTT.Feature.Learns"}} {{#if editable}}<a data-action="arrayAdd" data-path="system.learns" data-default='{"kind":"spell","count":"1","minLevel":0,"maxLevel":10,"filter":"","note":""}' data-tooltip="TOTT.Feature.AddLearns"><i class="fa-solid fa-plus"></i></a>{{/if}}</legend>
+  <table class="requirement-table learns-table">
+    {{#if source.learns.length}}<tr><th>{{localize "TOTT.Feature.LearnKind"}}</th><th>{{localize "TOTT.Feature.LearnCount"}}</th><th data-tooltip="TOTT.Feature.LearnLevelsHint">{{localize "TOTT.Feature.LearnLevels"}}</th><th>{{localize "TOTT.Feature.LearnFilter"}}</th><th></th></tr>{{/if}}
+    {{#each source.learns}}
+    <tr>
+      <td><select name="system.learns.{{@index}}.kind">{{selectOptions @root.config.learnKinds selected=kind}}</select></td>
+      <td><input type="text" name="system.learns.{{@index}}.count" value="{{count}}" placeholder="1 / @dis"></td>
+      <td><input type="number" name="system.learns.{{@index}}.minLevel" value="{{minLevel}}" min="0"> – <input type="number" name="system.learns.{{@index}}.maxLevel" value="{{maxLevel}}" min="0"></td>
+      <td><input type="text" name="system.learns.{{@index}}.filter" value="{{filter}}" placeholder="{{localize 'TOTT.Feature.LearnFilterPlaceholder'}}"></td>
+      <td><a data-action="arrayRemove" data-path="system.learns" data-index="{{@index}}"><i class="fa-solid fa-trash"></i></a></td>
+    </tr>
+    {{else}}<tr><td class="hint">{{localize "TOTT.Feature.LearnsNone"}}</td></tr>{{/each}}
+  </table>
+</fieldset>

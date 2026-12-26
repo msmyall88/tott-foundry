@@ -423,7 +423,9 @@
     ],
     "banners": [
       "systems/tott/assets/races/cat-kin.webp"
-    ]
+    ],
+    "blurb": "Cat-Kin communities favor independence, visible displays, social influence, skepticism, and personal judgment.",
+    "miscNotes": ""
   },
   "effects": [],
   "folder": "LWQryQ2viZuW5HxZ",

@@ -39,7 +39,9 @@ export const grantField = () => obj({
   level: int(1, { min: 0 }),
   optional: bool(false),
   /** Name of the earlier granted feature this one replaces (blank = automatic: "Name II" replaces "Name I"). */
-  replaces: str("")
+  replaces: str(""),
+  /** Races: only granted with this ethnicity (its name); blank = every ethnicity. */
+  ethnicity: str("")
 });
 
 /** Per-damage-type numeric map with all configured damage types. */

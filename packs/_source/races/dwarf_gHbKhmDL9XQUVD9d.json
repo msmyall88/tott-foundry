@@ -396,7 +396,9 @@
     ],
     "banners": [
       "systems/tott/assets/races/dwarf.webp"
-    ]
+    ],
+    "blurb": "Dwarven society is strongly concerned with craft, clan, responsibility, and standards.",
+    "miscNotes": ""
   },
   "effects": [],
   "folder": "LWQryQ2viZuW5HxZ",

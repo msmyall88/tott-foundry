@@ -26,17 +26,18 @@
   <p class="hint">{{localize "TOTT.Grants.Hint"}}</p>
   <div class="grants-drop drop-zone">
     <table class="grant-table">
-      <thead><tr><th>{{localize "TOTT.Grants.Item"}}</th><th>{{localize "TOTT.Level"}}</th><th>{{localize "TOTT.Modifier.Optional"}}</th><th data-tooltip="TOTT.Grants.ReplacesHint">{{localize "TOTT.Grants.Replaces"}}</th><th></th></tr></thead>
+      <thead><tr><th>{{localize "TOTT.Grants.Item"}}</th><th>{{localize "TOTT.Level"}}</th><th>{{localize "TOTT.Modifier.Optional"}}</th>{{#if ethnicityNames}}<th data-tooltip="TOTT.Grants.EthnicityHint">{{localize "TOTT.Race.Ethnicity"}}</th>{{/if}}<th data-tooltip="TOTT.Grants.ReplacesHint">{{localize "TOTT.Grants.Replaces"}}</th><th></th></tr></thead>
       <tbody>
         {{#each grants}}
         <tr>
           <td><a data-action="grantOpen" data-uuid="{{uuid}}">{{name}}</a></td>
           <td><input type="number" name="system.grants.{{index}}.level" value="{{level}}" min="0"></td>
           <td><input type="checkbox" name="system.grants.{{index}}.optional" {{checked optional}}></td>
+          {{#if @root.ethnicityNames}}<td><select name="system.grants.{{index}}.ethnicity"><option value="">{{localize "TOTT.Grants.AllEthnicities"}}</option>{{selectOptions @root.ethnicityNames selected=ethnicity}}</select></td>{{/if}}
           <td><input type="text" name="system.grants.{{index}}.replaces" value="{{replaces}}" placeholder="{{localize 'TOTT.Grants.ReplacesPlaceholder'}}"></td>
           <td><a data-action="arrayRemove" data-path="system.grants" data-index="{{index}}"><i class="fa-solid fa-trash"></i></a></td>
         </tr>
-        {{else}}<tr><td colspan="5" class="empty drop-hint">{{localize "TOTT.Grants.Drop"}}</td></tr>{{/each}}
+        {{else}}<tr><td colspan="6" class="empty drop-hint">{{localize "TOTT.Grants.Drop"}}</td></tr>{{/each}}
       </tbody>
     </table>
   </div>

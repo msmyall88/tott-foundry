@@ -331,7 +331,9 @@
     ],
     "banners": [
       "systems/tott/assets/races/orc.webp"
-    ]
+    ],
+    "blurb": "Orc communities are commonly reserved and druidic, regarding themselves as protectors of land and resources.",
+    "miscNotes": ""
   },
   "effects": [],
   "folder": "LWQryQ2viZuW5HxZ",

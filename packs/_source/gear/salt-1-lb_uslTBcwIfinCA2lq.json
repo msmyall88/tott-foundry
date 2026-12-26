@@ -14,13 +14,14 @@
     "value": 3.0,
     "location": "carried",
     "identified": true,
-    "equipmentType": "consumable",
+    "equipmentType": "goods",
     "consumable": true,
     "activation": {
       "type": "none",
       "cost": 0,
       "trigger": ""
-    }
+    },
+    "subtype": ""
   },
   "effects": [],
   "folder": "soUMYCF9CmaJ6g8f",

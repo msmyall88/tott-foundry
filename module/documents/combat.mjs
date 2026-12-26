@@ -157,6 +157,20 @@ export class TotTCombat extends Combat {
     if (isExtra && game.settings.get("tott", "autoActions")) await actor.refreshActions({ movement: false });
     if (game.settings.get("tott", "autoDying") && !isExtra) await actor.progressDying();
     if (!isExtra && actor.isOwner) await actor.conditionTurnStart?.();
+    // Unconscious creatures lose their turns until they wake (dying still progresses above).
+    if (this._shouldSkipTurn(combatant)) {
+      const id = combatant.id, round = this.round, turn = this.turn;
+      setTimeout(() => {
+        if (this.started && this.combatant?.id === id && this.round === round && this.turn === turn) this.nextTurn();
+      }, 300);
+    }
+  }
+
+  /** Whether a combatant's turn is skipped: it is unconscious and someone else in the fight is not. */
+  _shouldSkipTurn(combatant) {
+    const out = (c) => !!c.actor?.statuses?.has("unconscious") && !c.actor?.flags?.tott?.actWhileUnconscious;
+    if (!out(combatant)) return false;
+    return this.turns.some(c => c !== combatant && !c.isDefeated && !out(c));
   }
 
   /** @override — first round: free actions and per-encounter state start fresh. */

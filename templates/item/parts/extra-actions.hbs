@@ -19,6 +19,7 @@
       <div class="form-group"><label>{{localize "TOTT.Save.Attribute"}}</label><select name="{{../path}}.{{@index}}.saveAttribute">{{selectOptions @root.compoundAttributes selected=saveAttribute}}</select></div>
       <div class="form-group"><label>{{localize "TOTT.Save.DC"}}</label><input type="text" name="{{../path}}.{{@index}}.saveDC" value="{{saveDC}}"></div>
       {{/if}}
+      {{#if (tottEq resolution "rollUnder")}}<div class="form-group"><label>{{localize "TOTT.Resolution.RollUnderAttr"}}</label><select name="{{../path}}.{{@index}}.saveAttribute">{{selectOptions @root.allAttributes selected=saveAttribute}}</select></div>{{/if}}
       <div class="form-group"><label>{{localize "TOTT.Damage.Formula"}}</label><input type="text" name="{{../path}}.{{@index}}.damage" value="{{damage}}" placeholder="1d6"></div>
       <div class="form-group"><label>{{localize "TOTT.Damage.Type"}}</label><select name="{{../path}}.{{@index}}.damageType">{{selectOptions @root.damageTypes selected=damageType}}</select></div>
       <div class="form-group"><label>{{localize "TOTT.Damage.Healing"}}</label><input type="text" name="{{../path}}.{{@index}}.healing" value="{{healing}}"></div>

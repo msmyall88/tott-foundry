@@ -14,13 +14,14 @@
     "value": 8.0,
     "location": "carried",
     "identified": true,
-    "equipmentType": "tool",
+    "equipmentType": "fuel",
     "consumable": false,
     "activation": {
       "type": "none",
       "cost": 0,
       "trigger": ""
-    }
+    },
+    "subtype": ""
   },
   "effects": [],
   "folder": "lFpxiuDTGqT2a4ie",

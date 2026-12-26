@@ -70,6 +70,15 @@ export async function updateFromInput(doc, el) {
   const field = fieldForPath(doc, name);
   const value = coerceValue(field, raw, el);
   if (value === undefined) return el.closest?.(".application") ? null : null;
+  // Current Hit-Points typed above the maximum: healing stops at the maximum and the rest becomes Temporary
+  // Hit-Points (up to the CON score), the only way above 100% ("Invigorated", Chapter 5).
+  if (name === "system.resources.hp.value" && doc.isCreature && Number(value) > (doc.system.resources?.hp?.max ?? Infinity)) {
+    const hp = doc.system.resources.hp;
+    const excess = Number(value) - hp.max;
+    const temp = Math.min(Math.max(0, hp.tempMax ?? 0), Math.max(Number(hp.temp) || 0, excess));
+    if (temp > (Number(hp.temp) || 0)) ui.notifications?.info(game.i18n.format("TOTT.Resource.ExcessToTemp", { temp }));
+    return doc.update({ "system.resources.hp.value": hp.max, "system.resources.hp.temp": temp });
+  }
   // Array element: update the whole array so validation sees a complete list.
   const m = name.match(/^(.*?)\.(\d+)(?:\.(.+))?$/);
   if (m) {

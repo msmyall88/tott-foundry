@@ -20,7 +20,8 @@
       "type": "none",
       "cost": 0,
       "trigger": ""
-    }
+    },
+    "subtype": "food"
   },
   "effects": [],
   "folder": "soUMYCF9CmaJ6g8f",

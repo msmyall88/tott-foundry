@@ -17,6 +17,7 @@ export function registerSettings() {
   reg("autoActions", { name: "Track Action Economy", hint: "Refresh every creature's actions and movement at the start of each round, and spend them when powers or weapons are used or a token moves.", type: Boolean, default: true });
   reg("enforceCosts", { name: "Enforce Resource Costs", hint: "Prevent activation of powers when the actor lacks the required resource or actions (GM may always override).", type: Boolean, default: true });
   reg("confirmDamage", { name: "Damage Confirmation Popup", hint: "Show the recipient-specific calculation before applying damage.", type: String, default: "never", choices: { never: "Never", significant: "When it would cause Dying or Death", always: "Always" } });
+  reg("revealSaveDC", { name: "TOTT.Setting.RevealDC", hint: "TOTT.Setting.RevealDCHint", type: Boolean, default: false });
   reg("hideAC", { name: "Hide Armor Class Results", hint: "Players see only Hit / Glancing Blow / Miss — never the target's AC.", type: Boolean, default: true });
   reg("skipDialogDefault", { name: "Quick Rolls (Shift+Click for the Roll Window)", hint: "On (default): a click rolls straight away and Shift+Click opens the roll window to add bonus dice, bonuses, advantage or disadvantage. Off: a click opens the roll window and Shift+Click rolls straight away. Ctrl+Click always opens the advanced window.", type: Boolean, default: true, scope: "client" });
   reg("classLevelCost", {

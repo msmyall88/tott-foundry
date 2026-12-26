@@ -198,7 +198,10 @@
       "Targets": "Targets",
       "Undo": "Undo all damage applied from this card",
       "Undone": "Damage from this card has been undone.",
-      "RollAttack": "Roll Attack"
+      "RollAttack": "Roll Attack",
+      "RollSaveNoDC": "{save} Save",
+      "RollUnderButton": "Roll Under: {attr}",
+      "Total": "Total"
     },
     "Check": {
       "Skill": "Skill"
@@ -234,7 +237,9 @@
       "SkillChoices": "Sub-Skills of Choice",
       "SkillChoicesHint": "\"Any N of choice\" skills. When this is the character's primary class (or their background), the player picks this many sub-skills from the category.",
       "ChoiceCount": "Number of sub-skills to choose",
-      "ChooseSkillsN": "{name}: choose {count} {category} sub-skill(s)."
+      "ChooseSkillsN": "{name}: choose {count} {category} sub-skill(s).",
+      "Banner": "Banner",
+      "BannerHint": "Wide art shown in the Character Creator once this class is chosen. Blank uses assets/class-banners/<identifier>.webp."
     },
     "Combat": {
       "Armor": "Armor",
@@ -323,7 +328,9 @@
       "Capacity": "Capacity",
       "Consumable": "Consumable",
       "DestroyOnEmpty": "Destroy On Empty",
-      "Type": "Type"
+      "Type": "Type",
+      "Subtype": "Sub-type",
+      "CapacityHint": "How much weight (lb) the container holds; 0 means no limit."
     },
     "Faction": {
       "Benefits": "Benefits",
@@ -358,14 +365,16 @@
       "ReqMode": "Requirement mode",
       "RequirementsHint": "No coded requirements. Add attribute, level, class or other requirements to enforce them.",
       "RequirementsText": "Requirements (text)",
-      "Learns": "Learns at Creation",
-      "LearnsHint": "Spells, maneuvers or abilities this feature lets the character learn (Character Creator). Count can be a number or a formula, e.g. @dis (Discipline modifier) or @attributes.luk.score; Filter lists domains or schools, or 'faith' for the deity's domains.",
+      "Learns": "Choices at Creation",
+      "LearnsHint": "What this lets the character choose in the Character Creator: spells, maneuvers or abilities (Spells & Maneuvers step), feats or flaws (Feats step), backgrounds, professions, or items (Shop step, free). Count can be a number or a formula, e.g. @dis (Discipline modifier) or @attributes.luk.score. Filter: for spells, domains or schools, or 'faith' for the deity's domains; for maneuvers, schools; for the others, names, categories, types or keywords (blank allows any).",
       "AddLearns": "Add",
       "LearnKind": "Kind",
       "LearnCount": "Count",
       "LearnLevels": "Levels",
       "LearnFilter": "Domains / schools",
-      "LearnsNone": "Nothing to learn."
+      "LearnsNone": "Nothing to learn.",
+      "LearnFilterPlaceholder": "fire, water / faith / Combat / Arrow",
+      "LearnLevelsHint": "Spell, maneuver and ability levels only."
     },
     "Generation": {
       "Apply": "Apply",
@@ -394,7 +403,9 @@
       "Title": "Granted Items",
       "Replaces": "Replaces",
       "ReplacesHint": "Name of an earlier feature this one replaces when granted (e.g. 'Arcane Surge I'). 'Name II' replaces 'Name I' automatically.",
-      "ReplacesPlaceholder": "auto"
+      "ReplacesPlaceholder": "auto",
+      "AllEthnicities": "Any",
+      "EthnicityHint": "Races: grant this only to characters of the chosen ethnicity."
     },
     "Item": {
       "Attuned": "Attuned",
@@ -444,7 +455,15 @@
       "QuickNotes": "Quick Notes",
       "QuickNotesHint": "A one-line summary shown in the Note column of the character sheet",
       "QuickNotesPlaceholder": "One-line summary…",
-      "UsesHint": "Click to spend a use (Shift-click to restore)"
+      "UsesHint": "Click to spend a use (Shift-click to restore)",
+      "Mode": {
+        "OneHanded": "One-Handed",
+        "TwoHanded": "Two-Handed",
+        "Thrown": "Thrown",
+        "Melee": "Melee Attack",
+        "Attack": "Attack"
+      },
+      "AutocompleteHint": "Type an item name; pick from the list, then type the next"
     },
     "Level": "Level",
     "Maneuver": {
@@ -471,7 +490,8 @@
       "Stamina": "Stamina",
       "HandsReq": "Required Grip",
       "AnyGrip": "Any grip",
-      "KeywordReq": "Required Weapon Keywords"
+      "KeywordReq": "Required Weapon Keywords",
+      "Perform": "Perform"
     },
     "Modifier": {
       "Enabled": "Enabled",
@@ -605,7 +625,20 @@
       "Temperature": "Comfortable Temperature",
       "TemperatureHint": "Minimum and maximum comfortable temperature in °F. Empty uses 59°F to 89°F.",
       "Banners": "Ethnicity Banners",
-      "BannersHint": "Art showing what the race's ethnicities look like. It is shown above the ethnicities in the Character Creator."
+      "BannersHint": "Art showing what the race's ethnicities look like. It is shown above the ethnicities in the Character Creator.",
+      "HeadSize": "{size} Size",
+      "HeadEthnicity": "{n} Ethnicity",
+      "HeadEthnicities": "{n} Ethnicities",
+      "HeadLifespan": "Lifespan {years} Years",
+      "Blurb": "Quick Description",
+      "BlurbHint": "One or two lines shown in italics under the race's headline in the Character Creator and on this sheet.",
+      "Misc": "Miscellaneous",
+      "MiscHint": "House rules, changes and adjustments to this race's base. Players see this on the Details tab.",
+      "Body": "Body & Traits",
+      "Ethnicity": "Ethnicity",
+      "EthnicityDrop": "Drop a trait (feature) here to grant it with this ethnicity",
+      "EthnicityDropHint": "Items dropped here are granted to a character who picks this ethnicity, and removed if they change ethnicity.",
+      "FromGrantsTab": "Set on the Modifiers tab (Granted Items, Ethnicity column)"
     },
     "Relationships": {
       "Attitude": "Attitude",
@@ -631,7 +664,9 @@
       "Conditions": "Conditions",
       "EffectText": "Effect Text",
       "Title": "Resolution",
-      "Type": "Type"
+      "Type": "Type",
+      "RollUnderAttr": "Roll Under Attribute",
+      "RollUnderHint": "The card shows a Roll Under button: each creature rolls a d20 and must roll under its own score in this attribute."
     },
     "Resource": {
       "Access": "Access",
@@ -647,7 +682,7 @@
       "CommittedShort": "committed",
       "Current": "Current",
       "ExhaustionHint": "Exhaustion reduces maximum Hit-Points",
-      "FatigueHint": "Fatigue above maximum HP causes unconsciousness",
+      "FatigueHint": "Fatigue that reaches its maximum (the maximum HP) makes the character Unconscious until Fatigue is healed below it.",
       "ManaBurn": "Mana Burn",
       "Title": "Resources",
       "CurrentHP": "Current HP",
@@ -655,7 +690,8 @@
       "MaxHPOverrideHint": "Replaces the calculated Maximum Hit-Points. Leave empty to use the calculation.",
       "HPCapped": "Current Hit-Points cannot exceed the Maximum Hit-Points ({max}); temporary Hit-Points cannot exceed the Constitution score ({temp}).",
       "Mana": "Mana",
-      "Favor": "Favor"
+      "Favor": "Favor",
+      "ExcessToTemp": "Healing stops at maximum Hit-Points; the rest became Temporary Hit-Points ({temp}, Invigorated)."
     },
     "Rest": {
       "Available": "Available",
@@ -721,8 +757,21 @@
         "FatigueGone": "All Fatigue removed",
         "FatigueHalf": "Half of the Fatigue removed",
         "Regained": "Regained",
-        "PermLoss": "{condition}: Maximum HP −{n} permanently"
-      }
+        "PermLoss": "{condition}: Maximum HP −{n} permanently",
+        "Ate": "Ate {item}: Hunger {value} / {max}",
+        "NoFood": "No food: Hunger {value} / {max}",
+        "Drank": "Drank {item}: Thirst {value} / {max}",
+        "NoDrink": "No drink: Thirst {value} / {max}",
+        "ExtraHunger": "{condition}: Hunger −{n}"
+      },
+      "Meals": "Food & Drink",
+      "Food": "Food",
+      "Drink": "Drink",
+      "NoMeal": "None",
+      "NoFoodLong": "None (Hunger −1)",
+      "NoDrinkLong": "None (Thirst −1)",
+      "MealsHintLong": "Hunger {food} / {foodMax}, Thirst {water} / {waterMax}. Eating or drinking an item uses one and adds 1; going without lowers it by 1.",
+      "MealsHintShort": "Hunger {food} / {foodMax}, Thirst {water} / {waterMax}. You may eat or drink during a Short Rest (adds 1); going without costs nothing."
     },
     "Roleplay": {
       "Appearance": "Appearance",
@@ -769,7 +818,10 @@
       "TargetValue": "Target #",
       "Upgrades": "Upgrades",
       "UpgradesHint": "Upgrade (+) or downgrade (−) the dice along the ToTT progression chart.",
-      "Visibility": "Roll Visibility"
+      "Visibility": "Roll Visibility",
+      "RollUnderShort": "Roll Under",
+      "Extra": "Extra",
+      "CritDoubled": "Critical: dice doubled"
     },
     "Save": {
       "Attribute": "Attribute",
@@ -870,7 +922,8 @@
       "UpcastStep": "Every N levels",
       "UpcastStepHint": "The upcast bonus applies once for every N levels above the spell's level (1 = every level, 2 = every 2nd level, 3 = every 3rd level)",
       "Verbal": "Verbal",
-      "VerbalFail": "The verbal component fails ({conditions})."
+      "VerbalFail": "The verbal component fails ({conditions}).",
+      "Upcast": "Upcast"
     },
     "Structure": {
       "Collapsed": "Collapsed",
@@ -956,7 +1009,8 @@
       "Capacity": "Capacity",
       "KeywordsHint": "Keywords apply to attack and damage rolls automatically where possible.",
       "Loaded": "Loaded",
-      "NoAmmo": "—"
+      "NoAmmo": "—",
+      "DamagePenalty": "Damage Penalty"
     },
     "Weight": {
       "Carry": "Carry",
@@ -982,7 +1036,7 @@
       "Tooltip": "Available XP (pending XP in brackets)"
     },
     "Movement": {
-      "Title": "Movement",
+      "Title": "{name}: Movement",
       "Hustle": "Hustle",
       "HustleHint": "Dexterity score rounded down to 5 ft; costs 1 Fatigue per 5 ft.",
       "Used": "Movement Used",
@@ -991,10 +1045,25 @@
       "OverLimit": "{name} has moved {ft} ft past their movement and Hustle for this round.",
       "Setting": {
         "Track": "Track Movement in Combat",
-        "TrackHint": "Count the feet each combatant's token moves during a round. Moving past the first Move Action's allowance spends the next Move Action; once none are left, movement is a Hustle (DEX score, 1 Fatigue per 5 ft). Resets at the start of each round.",
+        "TrackHint": "Count the feet each combatant's token moves during a round (plus difficult terrain). Normal movement costs no action; Hustle and Sprint spend a Move Action. Resets at the start of each round.",
         "HustleFatigue": "Hustle Costs Fatigue",
-        "HustleFatigueHint": "Apply 1 Fatigue Damage for every 5 ft a combatant Hustles (Chapter 15.1)."
-      }
+        "HustleFatigueHint": "Apply Fatigue Damage for Hustling (1 per 5 ft beyond normal movement) and Sprinting (1 per 5 ft of the whole distance), Chapter 15.1.",
+        "Enforce": "Stop Movement Past the Limit",
+        "EnforceHint": "In combat, a token cannot move further than its movement for the round; the mover is offered Hustle or Sprint (Move Action). The GM can let a move through."
+      },
+      "Sprint": "Sprint",
+      "OutOfMovement": "{name} has <strong>{left} ft</strong> of movement left this round ({used} of {allowance} ft used); this move costs <strong>{cost} ft</strong>.",
+      "TerrainCost": "Includes {ft} ft for difficult terrain.",
+      "HustleButton": "Hustle: +{ft} ft (Move Action)",
+      "SprintButton": "Sprint: {ft} ft this round (Move Action)",
+      "ModeHint": "Hustle: 1 Fatigue per 5 ft beyond normal movement. Sprint: twice your Hustle movement, 1 Fatigue per 5 ft of the whole distance.",
+      "NoMoveAction": "No Move Action is left to Hustle or Sprint this round.",
+      "MoveAnyway": "Move anyway (GM)",
+      "StillTooFar": "{name} still cannot move that far: {left} ft left.",
+      "Unconscious": "{name} is Unconscious and cannot move.",
+      "CannotMove": "{name} cannot move (a condition stops all movement).",
+      "StandNeedsMove": "{name} needs a Move Action to stand up from Prone.",
+      "Stood": "{name} stands up: a Move Action and this round's normal movement are spent."
     },
     "Actions": {
       "AddAdjustment": "Add an action bonus or penalty",
@@ -1237,7 +1306,8 @@
         "Profession": "Choose a profession.",
         "ProfessionSex": "This profession is for {sex} characters only.",
         "Sex": "Choose your character's sex.",
-        "Skills": "Choose every sub-skill pick first."
+        "Skills": "Choose every sub-skill pick first.",
+        "PickFirst": "Choose an entry from the list first."
       },
       "OpenHint": "Create this character step by step: ruleset, race, body, attributes, background, profession, class, feats and flaws, equipment, then starting experience and wealth.",
       "AbilityType": "Type",
@@ -1359,7 +1429,11 @@
       "AllClassesHint": "Every class, of every type ({count})",
       "PrimaryResources": "Primary Resources",
       "Strengths": "Strengths",
-      "Weaknesses": "Weaknesses"
+      "Weaknesses": "Weaknesses",
+      "RaceDescription": "Description",
+      "ExtraChoices": "Extra choices",
+      "Take": "Take",
+      "Taken": "Taken"
     },
     "Favorite": {
       "Add": "Add to Favorite Actions",
@@ -1686,11 +1760,13 @@
       "Drag": "Drag to move · double-click to put it back at the top",
       "PipHint": "Click a pip to spend it · right-click to get one back",
       "MoveCurrent": "Current: {ft} ft moved this round",
-      "MoveRemaining": "Remaining: {ft} ft before Hustling",
-      "MoveHustle": "Hustle: {ft} of {max} ft left (1 Fatigue per 5 ft)",
+      "MoveRemaining": "Remaining: {ft} ft this round",
       "MoveOver": "{ft} ft past this round's movement and Hustle",
       "Current": "Current",
-      "Remaining": "Remaining"
+      "Remaining": "Remaining",
+      "MoveHustling": "Hustling (Move Action spent)",
+      "MoveSprinting": "Sprinting (Move Action spent)",
+      "MoveOptions": "When it runs out: Hustle +{hustle} ft or Sprint to {sprint} ft (Move Action)"
     },
     "Dice3D": {
       "ModuleActive": "Tomes of Tales & Treasures has Dice So Nice built in. The stand-alone Dice So Nice module is active, so it is used instead and the ToTT d3 model is not shown. Disable the module to use the built-in dice."
@@ -1754,6 +1830,26 @@
         "Folder": "Portrait Folder",
         "FolderHint": "Optional folder of your own random portraits for the Character Creator, laid out as <race>/<ethnicity>/male-1.webp, female-1.webp... (see assets/portraits/README.md). Used before the system's portraits."
       }
+    },
+    "Terrain": {
+      "Tool": "Difficult Terrain (click or drag squares)",
+      "Clear": "Clear Difficult Terrain",
+      "ClearConfirm": "Remove all difficult terrain from this scene?",
+      "PaintHint": "Difficult Terrain: click or drag across squares to mark them; start on a marked square to erase."
+    },
+    "Container": {
+      "Contents": "Contents",
+      "Empty": "Nothing inside. Drop items onto the container's row on the character sheet to put them in.",
+      "Hint": "Items inside add their weight to the container. Drag an item onto the container's row on the character sheet to put it in, or use the take-out control on its row.",
+      "Over": "Over capacity",
+      "Info": "({n} inside, {weight} lb{capacity})",
+      "WeightTip": "Container {own} lb + contents {inside} lb",
+      "DropHint": "Drop an item here to put it inside",
+      "TakeOut": "Take out of the container"
+    },
+    "Setting": {
+      "RevealDC": "Always Show Save DCs",
+      "RevealDCHint": "Save and check DCs on chat cards are normally shown only to the GM and the owner of the item that asks for the save. Turn on to show them to everyone."
     }
   }
 }

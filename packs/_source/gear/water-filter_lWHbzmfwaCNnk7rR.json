@@ -14,13 +14,14 @@
     "value": 20.0,
     "location": "carried",
     "identified": true,
-    "equipmentType": "container",
+    "equipmentType": "tool",
     "consumable": false,
     "activation": {
       "type": "none",
       "cost": 0,
       "trigger": ""
-    }
+    },
+    "subtype": ""
   },
   "effects": [],
   "folder": "EreONTU1t9Ibry0T",

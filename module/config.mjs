@@ -1,6 +1,7 @@
 import { SUBSKILLS } from "./skill-list.mjs";
 import { SKILL_CATEGORY_TEXT } from "./data/skill-info.mjs";
 import { CONDITION_TEXT } from "./data/condition-text.mjs";
+import { FOLK_DESCRIPTIONS } from "./data/folk-info.mjs";
 
 /**
  * Central configuration for Tomes of Tales & Treasures.
@@ -147,7 +148,19 @@ TOTT.materialCategories = { metal: "Metal", wood: "Wood", stone: "Stone", leathe
 /** How a material's modifiers are applied: by percentage of the item's composition. */
 TOTT.materialAppliesTo = { weapon: "Weapons", armor: "Armor / Shields / Accessories", equipment: "Objects / Equipment" };
 
-TOTT.equipmentTypes = { object: "Object", consumable: "Consumable", tool: "Tool", container: "Container", furniture: "Furniture", ammunition: "Ammunition", goods: "Goods / Trade", component: "Spell Component", loot: "Treasure" };
+TOTT.equipmentTypes = {
+  ammunition: "Ammunition", consumable: "Consumable", container: "Container", fuel: "Fuel", furniture: "Furniture", goods: "Goods",
+  misc: "Misc", perishable: "Perishable", tool: "Tool", trade: "Trade", treasure: "Treasure"
+};
+/** Sub-types of some equipment types (alphabetical; "Other" last). */
+TOTT.equipmentSubtypes = {
+  consumable: { beverage: "Beverage", food: "Food", potion: "Potion", other: "Other" },
+  perishable: { blood: "Blood", eggs: "Eggs", fruit: "Fruit", meat: "Meat", organs: "Organs", vegetable: "Vegetable" },
+  ammunition: { arrow: "Arrow", bolt: "Bolt", bullet: "Bullet", dart: "Dart", needle: "Needle", shot: "Shot", stone: "Stone", other: "Other" }
+};
+/** What can be eaten or drunk during a rest: [equipment type, sub-type]. */
+TOTT.restFood = [["consumable", "food"], ["perishable", "*"]];
+TOTT.restDrink = [["consumable", "beverage"], ["consumable", "potion"], ["perishable", "blood"]];
 TOTT.itemLocations = { equipped: "Equipped", carried: "Carried", stored: "Stored" };
 
 /** Currency (Chapter 14.1). Each converts upward in increments of 100. Weights per coin in lb. */
@@ -403,6 +416,8 @@ TOTT.conditionMechanics = {
   halfHealing: ["burned", "sickened"],
   halfInitiative: ["sickened"],
   noShortRest: ["dehydrated", "starving"],
+  /** Extra Hunger lost at the end of each Short / Long Rest (Pregnant, 2nd and 3rd Trimester). */
+  restHungerLoss: { short: { pregnant2: 1, pregnant3: 1 }, long: { pregnant3: 1 } },
   verbalFail: ["muted", "suffocation"],
   actionFailChance: { nauseous: 50 },
   sensoryDisadvantage: { asleep: 3, blinded: 1 },
@@ -412,6 +427,8 @@ TOTT.conditionMechanics = {
   noPerAC: ["blinded"],
   /** Cannot Hustle (or Sprint). */
   noHustle: ["hypothermic"],
+  /** Cannot Sprint (may still Hustle). */
+  noSprint: ["pregnant3"],
   /** Disadvantage on these Compound Attributes' saving throws and checks. */
   checkDisadvantage: { pregnant3: ["agi", "ini", "end"] },
   /** Optional disadvantage on saving throws (ticked in the roll window when it applies). */
@@ -458,6 +475,7 @@ TOTT.conditionAutomation = function(id) {
   if (has(M.actionFailChance)) out.push(`${M.actionFailChance[id]}% chance an action fails`);
   if (has(M.sensoryDisadvantage)) out.push(`Disadvantage on Sensory checks${M.sensoryDisadvantage[id] > 1 ? ` (×${M.sensoryDisadvantage[id]})` : ""}`);
   if (has(M.noHustle)) out.push("Cannot Hustle or Sprint");
+  if (has(M.noSprint)) out.push("Cannot Sprint");
   if (has(M.dr)) out.push(Object.entries(M.dr[id]).map(([t, v]) => `${TOTT.damageTypes[t]?.label ?? t} ${TOTT.drStates[String(v)] ?? v}`).join(", "));
   if (has(M.extraFatigue)) out.push(`+${M.extraFatigue[id]} Fatigue and Exhaustion damage taken`);
   if (has(M.turnStart)) out.push(`${M.turnStart[id].formula} ${TOTT.damageTypes[M.turnStart[id].type]?.label ?? M.turnStart[id].type} damage at the start of each turn`);
@@ -467,7 +485,8 @@ TOTT.conditionAutomation = function(id) {
   if (id === "burned") out.push("Damage taken increased by the stacks");
   if (id === "overheated") out.push("1 Fatigue damage per action");
   if (id === "encumbered") out.push("Movement halved");
-  if (id === "dead" || id === "dying" || id === "unconscious" || id === "stable") out.push("Set from Hit-Points automatically");
+  if (id === "dead" || id === "dying" || id === "stable") out.push("Set from Hit-Points automatically");
+  if (id === "unconscious") out.push("Set automatically at 0 Hit-Points or less, or when Fatigue reaches its maximum; turns are skipped in combat and the creature cannot move");
   return out;
 };
 
@@ -493,6 +512,8 @@ TOTT.languageCost = { base: 500, otherHalf: 200, perPoint: 5 };
 
 /** Folk types (Chapter 7.2) and creature types. Folk first, then creature types, each alphabetical. */
 TOTT.folkTypes = { bug: "Bug Folk", critter: "Critter Folk", elf: "Elf Folk", fae: "Fae Folk", giant: "Giant Folk", goblin: "Goblin Folk", green: "Green Folk", holy: "Holy Folk", human: "Human Folk", ivory: "Ivory Folk", made: "Made Folk", monster: "Monster Folk", paw: "Paw Folk", scale: "Scale Folk", sea: "Sea Folk", sky: "Sky Folk", slick: "Slick Folk", strange: "Strange Folk", undead: "Undead Folk", unholy: "Unholy Folk" };
+/** Folk Type descriptions (§7.2). */
+TOTT.folkDescriptions = FOLK_DESCRIPTIONS;
 /** The books give no creature-type list; this is an editable default list. */
 TOTT.creatureTypes = { aberration: "Aberration", animal: "Animal", beast: "Beast", celestial: "Celestial", construct: "Construct", dragon: "Dragon", elemental: "Elemental", fey: "Fey", fiend: "Fiend", giantType: "Giant", humanoid: "Humanoid", monstrosity: "Monstrosity", ooze: "Ooze", plant: "Plant", spirit: "Spirit", undeadType: "Undead", vermin: "Vermin" };
 
@@ -628,7 +649,10 @@ TOTT.defaultIcons = {
 /** Physical item types (count toward inventory and weight). */
 TOTT.physicalTypes = ["weapon", "armor", "equipment", "material"];
 /** What a feature can let a character learn (Character Creator step 4k). */
-TOTT.learnKinds = { spell: "Spells", maneuver: "Maneuvers", ability: "Abilities" };
+/** What a feature, race, class, background or profession can let a character choose (Character Creator). */
+TOTT.learnKinds = { ability: "Abilities", background: "Backgrounds", feat: "Feats", flaw: "Flaws", item: "Items", maneuver: "Maneuvers", profession: "Professions", spell: "Spells" };
+/** The kinds chosen on the creator's Spells & Maneuvers step. */
+TOTT.powerKinds = { ability: "Abilities", maneuver: "Maneuvers", spell: "Spells" };
 /** Class types used by the class compendium (free text on the class; these are the labels for the known ones). */
 TOTT.classTypes = { arcane: "Arcane", civilian: "Civilian", command: "Command", divine: "Divine", eldritch: "Eldritch", martial: "Martial", mystic: "Mystic", psionic: "Psionic", social: "Social", stealth: "Stealth", technical: "Technical", wilder: "Wilder", special: "Special" };
 /** Class type icons (Character Creator). Each type's resources, strengths, weaknesses and description are in TOTT.ClassType.<key> in the language file. */

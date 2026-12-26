@@ -32,7 +32,6 @@
         <a data-action="hide" data-tooltip="TOTT.Carousel.ToggleHidden"><i class="fa-solid {{#if hidden}}fa-eye-slash{{else}}fa-eye{{/if}}"></i></a>
         <a data-action="defeat" data-tooltip="TOTT.Carousel.ToggleDefeated"><i class="fa-solid fa-skull"></i></a>
       </span>{{/if}}
-      {{#if statuses.length}}<span class="card-statuses">{{#each statuses}}<span class="card-status" data-tooltip="{{name}}"><img src="{{img}}" alt="">{{#if stacks}}<em>{{stacks}}</em>{{/if}}</span>{{/each}}</span>{{/if}}
     </div>
     <div class="card-name" title="{{name}}">{{name}}</div>
     {{#if health}}

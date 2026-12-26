@@ -1,0 +1,55 @@
+{{!-- Race details as players see them (the GM sees the editing fields). --}}
+<div class="race-view">
+  <div class="race-headline">{{system.headline}}</div>
+  {{#if system.blurb}}<p class="race-blurb"><em>{{system.blurb}}</em></p>{{/if}}
+
+  <div class="race-view-grid">
+    <fieldset><legend>{{localize "TOTT.Race.Attributes"}}</legend>
+      <table class="race-table view">
+        <tbody>
+          {{#each raceAttributes}}<tr><td>{{label}}</td><td>{{formula}}{{#if base}} <small>({{localize "TOTT.Race.Base"}} {{base}})</small>{{/if}}</td>{{#if max}}<td class="hint">max {{max}}</td>{{/if}}</tr>{{/each}}
+          {{#each raceCompounds}}<tr class="compound"><td>{{label}}</td><td>{{formula}}{{#if base}} <small>({{localize "TOTT.Race.Base"}} {{base}})</small>{{/if}}</td>{{#if max}}<td class="hint">max {{max}}</td>{{/if}}</tr>{{/each}}
+        </tbody>
+      </table>
+    </fieldset>
+    <fieldset><legend>{{localize "TOTT.Race.Body"}}</legend>
+      <dl class="race-facts">
+        {{#each heightRows}}<dt>{{label}}</dt><dd>{{hLabel}}{{#if w.max}}, {{w.min}}–{{w.max}} lb{{/if}}</dd>{{/each}}
+        {{#if raceView.temperature}}<dt>{{localize "TOTT.Race.Temperature"}}</dt><dd>{{raceView.temperature}}</dd>{{/if}}
+        {{#if raceView.movement}}<dt>{{localize "TOTT.Movement.Title"}}</dt><dd>{{raceView.movement}}</dd>{{/if}}
+        {{#if raceView.senses}}<dt>{{localize "TOTT.Senses"}}</dt><dd>{{raceView.senses}}</dd>{{/if}}
+        {{#if raceView.languages}}<dt>{{localize "TOTT.Language.Title"}}</dt><dd>{{raceView.languages}}</dd>{{/if}}
+        {{#if raceView.access}}<dt>{{localize "TOTT.Race.ResourceAccess"}}</dt><dd>{{raceView.access}}</dd>{{/if}}
+        {{#if raceView.stages}}<dt>{{localize "TOTT.Race.LifeStages"}}</dt><dd>{{raceView.stages}}</dd>{{/if}}
+      </dl>
+    </fieldset>
+  </div>
+
+  {{#if ethnicities.length}}
+  <fieldset><legend>{{localize "TOTT.Race.Ethnicities"}}</legend>
+    <div class="ethnicity-view-grid">
+      {{#each ethnicities}}
+      <div class="ethnicity-view {{#if selected}}selected{{/if}}">
+        <strong>{{name}}</strong>{{#if selected}} <i class="fa-solid fa-check" data-tooltip="TOTT.Race.SelectedEthnicity"></i>{{/if}}
+        {{#if bonusText}}<span class="bonuses">{{bonusText}}</span>{{/if}}
+        {{#if trait}}<span class="trait">{{trait}}</span>{{/if}}
+        {{#each grantList}}<a class="grant-chip" data-action="grantOpen" data-uuid="{{uuid}}"><i class="fa-solid fa-gift"></i> {{name}}</a>{{/each}}
+      </div>
+      {{/each}}
+    </div>
+    {{#if canPickEthnicity}}<div class="form-group"><label>{{localize "TOTT.Race.SelectedEthnicity"}}</label><select name="system.ethnicity" data-dtype="Number">{{selectOptions ethnicityChoices selected=source.ethnicity}}</select></div>{{/if}}
+  </fieldset>
+  {{/if}}
+
+  {{#if raceView.defenses}}
+  <fieldset><legend>{{localize "TOTT.Race.Defenses"}}</legend>
+    <div class="race-defenses">{{#each raceView.defenses}}<span class="def {{cls}}">{{#if img}}<img src="{{img}}" alt="">{{/if}}{{label}}</span>{{/each}}</div>
+  </fieldset>
+  {{/if}}
+
+  {{#if enriched.miscNotes}}
+  <fieldset><legend>{{localize "TOTT.Race.Misc"}}</legend>
+    <div class="race-misc">{{{enriched.miscNotes}}}</div>
+  </fieldset>
+  {{/if}}
+</div>

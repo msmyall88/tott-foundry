@@ -213,6 +213,9 @@ export async function performRoll(config) {
     rollType: config.rollType ?? "generic",
     critSuccess: Number(state.critSuccess || config.critSuccess || 20),
     critFailure: Number(config.critFailure || 1),
+    // For the formula breakdown on the chat card.
+    partLabels: (config.labels ?? []).filter(Boolean),
+    modLabels: (state.modifiers ?? []).filter(m => m.enabled).map(m => `${m.label}: ${m.type === "bonus" || m.type === "dice" ? m.value : `${CONFIG.TOTT.modifierTypes?.[m.type] ?? m.type} ${m.value}`}`),
     ...(config.rollOptions ?? {})
   };
   const roll = new TotTRoll(formula, data, rollOptions);

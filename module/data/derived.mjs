@@ -270,12 +270,34 @@ export function computeCreatureData(sys) {
   let equipWeight = 0, carryWeight = 0;
   const armorProf = sys.proficiencies.armor;
   const armorWeight = [];
+  // Containers: an item stored in a container (system.container) adds its weight to the container instead.
+  const byId = new Map([...items].map(i => [i.id, i]));
+  const isContainer = (i) => i?.type === "equipment" && i.system?.equipmentType === "container";
+  const holder = (i) => { const c = byId.get(i.system?.container); return isContainer(c) && c !== i ? c : null; };
+  const contents = new Map();
   for (const i of items) {
     if (!C.physicalTypes.includes(i.type)) continue;
+    const c = holder(i);
+    if (c) { if (!contents.has(c.id)) contents.set(c.id, []); contents.get(c.id).push(i); }
+  }
+  const ownWeight = (i) => (i.system.final?.weight ?? i.system.weight ?? 0) * (i.system.quantity ?? 1);
+  const totalWeight = (i, depth = 0) => ownWeight(i) + (depth > 8 ? 0 : (contents.get(i.id) ?? []).reduce((n, x) => n + totalWeight(x, depth + 1), 0));
+  for (const [id, list] of contents) {
+    const c = byId.get(id);
+    const inside = totalWeight(c) - ownWeight(c);
+    c.system.contentsWeight = Math.round(inside * 100) / 100;
+    c.system.contentsCount = list.length;
+    c.system.totalWeight = Math.round(totalWeight(c) * 100) / 100;
+    c.system.overCapacity = (c.system.capacity || 0) > 0 && inside > c.system.capacity;
+  }
+  for (const i of items) {
+    if (!C.physicalTypes.includes(i.type)) continue;
+    if (holder(i)) continue;
     const s = i.system;
     const qty = s.quantity ?? 1;
     const unitWeight = s.final?.weight ?? s.weight ?? 0;
-    let w = unitWeight * qty;
+    const inside = isContainer(i) ? totalWeight(i) - ownWeight(i) : 0;
+    let w = unitWeight * qty + inside;
     const loc = s.location ?? (s.equipped ? "equipped" : "carried");
     if (i.type === "armor" && loc === "equipped") {
       const f = s.final ?? s;
@@ -296,7 +318,7 @@ export function computeCreatureData(sys) {
       w = w * (1 - red / 100);
     }
     if (loc === "equipped") equipWeight += w;
-    if (loc !== "stored") carryWeight += unitWeight * qty;
+    if (loc !== "stored") carryWeight += unitWeight * qty + inside;
   }
   let coinWeight = 0;
   for (const [k, c] of Object.entries(C.currencies)) coinWeight += (sys.currency[k] || 0) * c.weight;
@@ -439,7 +461,8 @@ export function computeCreatureData(sys) {
     mvMods.notes.push(`${C.conditions[cond].name} −${amount * stacks} ft`);
   }
   for (const [cond, ft] of Object.entries(CM.fixedMove)) if (statuses.has(cond)) { mvMods.fixed = ft; mvMods.notes.push(`${C.conditions[cond].name}: ${ft} ft`); }
-  const stopBy = CM.noMove.filter(s => statuses.has(s));
+  const canMoveOut = !!actor.flags?.tott?.canMoveUnconscious;
+  const stopBy = CM.noMove.filter(s => statuses.has(s) && !(canMoveOut && (s === "unconscious" || s === "asleep")));
   if (stopBy.length) { mvMods.mult = 0; mvMods.notes.push(`${stopBy.map(s => C.conditions[s].name).join(", ")}: no movement`); }
   sys.movementFinal = {};
   bd.movementTypes = {};
@@ -457,22 +480,27 @@ export function computeCreatureData(sys) {
   }
   sys.movementFinal.max = Math.max(...Object.keys(C.movementTypes).map(k => sys.movementFinal[k]));
   sys.movementFinal.hustle = C.conditionMechanics.noHustle.some(c => statuses.has(c)) || sys.movementFinal.max === 0 ? 0 : Math.max(0, stat("hustle", Math.max(5, Math.floor(A.dex.score / 5) * 5)));
-  // Movement this round (Chapter 15.1): each Move Action spent on movement gives one allowance of the highest speed;
-  // once every Move Action's allowance is used up, further movement is a Hustle (DEX score, 1 Fatigue per 5 ft).
+  // Movement this round (Chapter 15.1): normal movement up to the highest speed costs no action. Spending a Move Action
+  // to Hustle adds the Hustle distance (1 Fatigue per 5 ft beyond normal movement); spending one to Sprint allows twice
+  // the Hustle movement (1 Fatigue per 5 ft of the whole distance).
   {
     const mf = sys.movementFinal;
     const used = Math.max(0, Number(sys.movementUsed) || 0);
-    const spent = Math.max(0, Number(sys.moveActionsUsed) || 0);
-    const avail = Math.max(0, Number(sys.actions?.move?.value) || 0);
-    const allowance = (spent + avail) * mf.max;
-    const canHustle = mf.hustle > 0 && spent + avail > 0;
+    const mode = sys.movementMode || "";
+    const A = mf.max, H = mf.hustle;
+    mf.canHustle = H > 0;
+    mf.canSprint = H > 0 && !C.conditionMechanics.noSprint.some(c => statuses.has(c));
+    mf.sprint = mf.canSprint ? 2 * (A + H) : 0;
+    const allowance = mode === "sprint" ? 2 * (A + H) : mode === "hustle" ? A + H : A;
+    mf.mode = mode;
     mf.used = used;
     mf.allowance = allowance;
     mf.remaining = Math.max(0, allowance - used);
-    mf.hustleUsed = canHustle ? Math.clamp(used - allowance, 0, mf.hustle) : 0;
-    mf.hustleLeft = canHustle ? mf.hustle - mf.hustleUsed : 0;
-    mf.hustling = canHustle && used > allowance;
-    mf.over = Math.max(0, used - allowance - (canHustle ? mf.hustle : 0));
+    mf.hustling = mode === "hustle";
+    mf.sprinting = mode === "sprint";
+    mf.hustleUsed = mode === "hustle" ? Math.clamp(used - A, 0, H) : 0;
+    mf.hustleLeft = mode === "hustle" ? Math.max(0, allowance - used) : 0;
+    mf.over = Math.max(0, used - allowance);
   }
   bd.movement = mvMods.notes.join("<br>") || "No modifiers";
 
@@ -685,6 +713,8 @@ export function computeCreatureData(sys) {
   if (sys.needs) {
     sys.needs.food.max = misc.hunger.value;
     sys.needs.water.max = misc.thirst.value;
+    if (sys.needs.food.value === null || sys.needs.food.value === undefined) sys.needs.food.value = sys.needs.food.max;
+    if (sys.needs.water.value === null || sys.needs.water.value === undefined) sys.needs.water.value = sys.needs.water.max;
     sys.needs.sleep.max = Math.round((sleepTotal / 60) * 10) / 10;
   }
 }

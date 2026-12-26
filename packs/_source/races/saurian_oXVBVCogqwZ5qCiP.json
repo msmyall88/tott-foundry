@@ -360,7 +360,9 @@
     ],
     "banners": [
       "systems/tott/assets/races/saurian.webp"
-    ]
+    ],
+    "blurb": "Saurians possess a much more openly confrontational culture than many other Scale Folk.",
+    "miscNotes": ""
   },
   "effects": [],
   "folder": "LWQryQ2viZuW5HxZ",

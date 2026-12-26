@@ -655,7 +655,9 @@
     "banners": [
       "systems/tott/assets/races/dog-kin.webp",
       "systems/tott/assets/races/dog-kin-2.webp"
-    ]
+    ],
+    "blurb": "Dog-Kin society traditionally emphasizes pack hierarchy, defined authority, loyalty, affirmation, and clearly understood social roles.",
+    "miscNotes": ""
   },
   "effects": [],
   "folder": "LWQryQ2viZuW5HxZ",

@@ -1,5 +1,42 @@
 # Changelog
 
+## 0.3.7
+
+### Conditions and attributes
+- **Fatigue at its maximum makes a creature Unconscious** (until the Fatigue is healed below the maximum). The existing Unconscious condition is used.
+- **Invigorated fixed**: Current HP typed above the maximum becomes the maximum, and the excess becomes Temporary HP (up to its cap), so the character shows Invigorated. Healing still stops at the maximum, as the rules say.
+- **Luck** is now added to attack rolls.
+
+### Movement and combat
+- **Normal movement no longer spends a Move Action.** When a move would go past the movement left, it is stopped and the player is asked to **Hustle** or **Sprint** (each spends a Move Action, with their Fatigue); the GM can move anyway. Setting: *Enforce Movement*.
+- **Prone**: standing up in combat spends a Move Action and uses up normal movement.
+- **Unconscious** creatures cannot move (unless a feature allows it) and their turns are skipped in combat until it ends or they recover.
+- **Difficult terrain**: a GM tool under Walls paints difficult squares (a dotted inner edge on the grid). Each one entered costs 5 ft more, except when flying, blinking or burrowing, or for creatures with a feature that ignores it.
+- Combat Carousel: condition icons are no longer drawn on the portraits (they are in the hover panel); the movement row shows Hustle and Sprint.
+
+### Equipment
+- New equipment types: Ammunition, Consumable, Container, Fuel, Furniture, Goods, Misc, Perishable, Tool, Trade and Treasure, with sub-types for Consumables (Beverage, Food, Potion, Other), Perishables (Blood, Eggs, Fruit, Meat, Organs, Vegetable) and Ammunition. Existing items are converted (Object and Spell Component become Misc, Loot becomes Treasure), and the gear compendium is sorted into the new types.
+- **Containers hold items**: drag an item onto a container's row; its contents are listed under it and add to its weight. Optional capacity with an over-capacity warning.
+- **Items with several actions or modes** ask which to use: extra actions (now on weapons, armor, features and abilities too), one- or two-handed grips, and thrown attacks.
+
+### Rests
+- **Food and Drink** on Short and Long Rests: pick an item from the inventory. Eating or drinking uses one and adds 1 to Hunger or Thirst; going without on a Long Rest lowers each by 1. Starving and Dehydrated follow. Pregnancy's extra Hunger loss is applied.
+
+### Race sheet and Character Creator
+- Race sheets: a **Quick Description** and a **Miscellaneous** section; players see the Details laid out, the GM sees the editing fields. Ethnicities take a dropped trait, and race grants can be tied to an ethnicity; changing ethnicity swaps the traits.
+- Creator: race headline (*Medium Size - Paw Folk - 7 Ethnicities - Lifespan 58 Years*) with an italic summary; folk descriptions; background, profession and class descriptions once chosen; **class banners** (put them in `assets/class-banners/`).
+- **Choices at Creation** on features, races, classes, backgrounds and professions: extra feats, flaws, backgrounds, professions and items, besides spells, maneuvers and abilities, chosen in the creator. Classes can limit which spells and maneuvers their members learn.
+
+### Chat cards
+- Hover any roll's formula (on any card) for its **breakdown**.
+- **Save** and **Roll Under** buttons; the DC is shown only to the GM and the item's owner (setting *Always Show Save DCs*).
+- Attack cards list the weapon's keywords, with what each does on hover, without the damage and critical line.
+- **Damage placards** with the damage type art and the result; click to expand, hover for the breakdown. Apply buttons are larger icons with their words on hover.
+
+### Everywhere
+- Dropdowns are alphabetical unless the list has an order of its own (sizes, levels, craft tiers…).
+- Fields that list items (starting equipment, tool sets) suggest item names as you type.
+
 ## 0.3.6
 
 ### Character sheet

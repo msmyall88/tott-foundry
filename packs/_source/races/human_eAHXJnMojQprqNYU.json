@@ -592,7 +592,9 @@
     ],
     "banners": [
       "systems/tott/assets/races/human.webp"
-    ]
+    ],
+    "blurb": "Humans are the most broadly adaptable Human Folk Race.",
+    "miscNotes": ""
   },
   "effects": [],
   "folder": "LWQryQ2viZuW5HxZ",

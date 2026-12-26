@@ -14,7 +14,7 @@ import TotTDie from "./module/dice/tott-die.mjs";
 import TotTRoll from "./module/dice/tott-roll.mjs";
 import { compileFormula } from "./module/dice/compiler.mjs";
 import { performRoll, quickRoll } from "./module/dice/rolls.mjs";
-import { onRenderChatMessage, postRollCard, postInfoCard } from "./module/chat/cards.mjs";
+import { onRenderChatMessage, addFormulaTooltips, postRollCard, postInfoCard } from "./module/chat/cards.mjs";
 import { registerSocket } from "./module/helpers/socket.mjs";
 import { registerHandlebarsHelpers } from "./module/helpers/handlebars.mjs";
 import { TotTCharacterSheet, TotTNPCSheet, TotTMountSheet } from "./module/sheets/actor-sheet.mjs";
@@ -33,6 +33,9 @@ import { registerMovementSettings, registerMovementTracking } from "./module/com
 import { registerTokenHooks, registerTokenSettings, configureTokens } from "./module/canvas/token.mjs";
 import { registerHotbarScale } from "./module/helpers/hotbar.mjs";
 import { registerPortraitSettings } from "./module/helpers/portraits.mjs";
+import { registerTerrain } from "./module/canvas/terrain.mjs";
+import { registerAutocompleteHooks } from "./module/helpers/autocomplete.mjs";
+import { registerSortedSelects } from "./module/helpers/sort-selects.mjs";
 import { registerDiceSoNice } from "./module/helpers/dice-so-nice.mjs";
 
 /* -------------------------------------------- */
@@ -69,6 +72,9 @@ Hooks.once("init", () => {
   registerMovementTracking();
   registerTokenHooks();
   configureTokens();
+  registerTerrain();
+  registerAutocompleteHooks();
+  registerSortedSelects();
   registerDiceSoNice();
 
   // Documents
@@ -144,7 +150,7 @@ Hooks.once("ready", () => {
   registerSocket();
 });
 
-Hooks.on("renderChatMessageHTML", (message, html) => onRenderChatMessage(message, html));
+Hooks.on("renderChatMessageHTML", (message, html) => { onRenderChatMessage(message, html); addFormulaTooltips(message, html); });
 
 /** Active Effect attribute-key autocomplete. */
 Hooks.on("renderActiveEffectConfig", (app, html) => onRenderEffectConfig(app, html));
@@ -223,7 +229,7 @@ function preloadTemplates() {
     "actor/parts/roleplay", "actor/parts/advancement", "actor/parts/effects", "actor/parts/npc", "actor/parts/mount", "actor/structure",
     "item/header", "item/description", "item/details", "item/modifiers", "item/effects",
     "item/parts/physical", "item/parts/damage", "item/parts/activation", "item/parts/resolution",
-    "item/crafting", "item/parts/extra-actions", "item/parts/subskills", "item/parts/skill-choices", "apps/roll-dialog", "apps/character-creator", "apps/feat-shop", "apps/compendium-browser", "chat/roll-card", "actor/parts/erp", "parts/edit-toggle", "apps/calendar", "apps/combat-carousel"
+    "item/crafting", "item/parts/extra-actions", "item/parts/subskills", "item/parts/skill-choices", "item/parts/race-view", "item/parts/learns", "apps/roll-dialog", "apps/character-creator", "apps/feat-shop", "apps/compendium-browser", "chat/roll-card", "actor/parts/erp", "parts/edit-toggle", "apps/calendar", "apps/combat-carousel"
   ];
   return foundry.applications.handlebars.loadTemplates(parts.map(p => `${base}/${p}.hbs`));
 }

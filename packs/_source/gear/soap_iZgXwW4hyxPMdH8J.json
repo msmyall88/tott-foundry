@@ -20,7 +20,8 @@
       "type": "none",
       "cost": 0,
       "trigger": ""
-    }
+    },
+    "subtype": "other"
   },
   "effects": [],
   "folder": "DGOwzoePl24eftPF",

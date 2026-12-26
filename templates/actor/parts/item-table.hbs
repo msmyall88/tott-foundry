@@ -10,10 +10,10 @@
   </thead>
   <tbody>
     {{#each rows}}
-    <tr class="item-row {{rowClass}}" data-item-id="{{id}}" data-document-class="Item" draggable="true">
-      <td class="col-img"><img class="item-img rollable" src="{{img}}" data-action="itemUse" data-tooltip="TOTT.Item.Use" alt=""></td>
+    <tr class="item-row {{rowClass}}{{#if isContainer}} is-container{{/if}}" data-item-id="{{id}}" data-document-class="Item" draggable="true">
+      <td class="col-img"{{#if indent}} style="padding-left: {{indent}}px"{{/if}}>{{#if contained}}<i class="fa-solid fa-turn-up fa-rotate-90 contained-mark"></i>{{/if}}<img class="item-img rollable" src="{{img}}" data-action="itemUse" data-tooltip="TOTT.Item.Use" alt=""></td>
       <td class="col-name" data-action="itemEdit" data-tooltip="{{tooltip}}">
-        <span class="name" style="{{nameStyle}}">{{name}}</span>
+        <span class="name" style="{{nameStyle}}">{{name}}</span>{{#if isContainer}} <span class="container-info{{#if system.overCapacity}} over{{/if}}" data-tooltip="TOTT.Container.DropHint">{{containerInfo}}</span>{{/if}}
         {{#if granted}}<i class="fa-solid fa-link granted" data-tooltip="{{sourceName}}"></i>{{/if}}
         {{#if system.broken}}<span class="tag broken-tag">{{localize "TOTT.Item.Broken"}}</span>{{else if system.damaged}}<span class="tag damaged-tag" data-tooltip="{{localize 'TOTT.Item.DamagedHint'}} (−{{system.damagePenalty}})">{{localize "TOTT.Item.Damaged"}}</span>{{/if}}
       </td>
@@ -28,6 +28,7 @@
         <a class="item-control" data-action="itemDamage" data-critical="true" data-tooltip="TOTT.Chat.RollCritical"><i class="fa-solid fa-explosion"></i></a>
         {{/if}}
         {{#if (tottEq type "spell")}}{{#if (tottEq system.spellType "eldritch")}}<a class="item-control {{#if system.prepared}}active{{/if}}" data-action="itemPrepare" data-tooltip="TOTT.Spell.Prepare"><i class="fa-solid fa-book-open"></i></a>{{/if}}{{/if}}
+        {{#if contained}}<a class="item-control" data-action="itemTakeOut" data-tooltip="TOTT.Container.TakeOut"><i class="fa-solid fa-arrow-up-from-bracket"></i></a>{{/if}}
         {{#if physical}}<a class="item-control location loc-{{system.location}}" data-action="itemLocation" data-tooltip="{{locationLabel}}"><i class="fa-solid {{#if (tottEq system.location 'equipped')}}fa-shield-halved{{else if (tottEq system.location 'carried')}}fa-sack{{else}}fa-box-archive{{/if}}"></i></a>{{/if}}
         <a class="item-control" data-action="itemChat" data-tooltip="TOTT.Item.Chat"><i class="fa-solid fa-comment"></i></a>
         {{#if @root.editable}}<a class="item-control" data-action="itemDelete" data-tooltip="TOTT.Item.Delete"><i class="fa-solid fa-trash"></i></a>{{/if}}

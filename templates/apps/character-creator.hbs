@@ -30,7 +30,7 @@
           <em class="folk-races">{{localize "TOTT.Creator.AllRacesHint" count=allRaces}}</em>
         </div>
         {{#each folks}}
-        <div class="folk-card {{#if available}}available{{else}}unavailable{{/if}} {{#if picked}}selected{{/if}}" data-folk="{{key}}" {{#if available}}data-action="folk"{{/if}}>
+        <div class="folk-card {{#if available}}available{{else}}unavailable{{/if}} {{#if picked}}selected{{/if}}" data-folk="{{key}}" {{#if available}}data-action="folk"{{/if}} {{#if description}}data-tooltip="{{description}}" data-tooltip-class="tott-tooltip wide"{{/if}}>
           <img class="folk-symbol" src="{{img}}" alt="">
           <strong class="folk-name">{{label}}</strong>
           {{#if available}}
@@ -50,7 +50,9 @@
         <span class="crumb"><img src="{{#if folk.img}}{{folk.img}}{{else}}{{config.creatorIcons.allRaces}}{{/if}}" alt=""> {{folk.label}}</span>
         {{#if owned}}<a class="change-link" data-action="raceView" data-view=""><i class="fa-solid fa-arrow-right"></i> {{owned.name}}</a>{{/if}}
       </div>
-      {{#if folk.racial}}<div class="folk-banner"><img class="folk-symbol" src="{{folk.img}}" alt=""><div class="folk-racial">{{#if folk.racial.name}}<strong>{{localize "TOTT.Creator.FolkRacial"}}: {{folk.racial.name}}</strong>{{/if}}{{{folk.racial.text}}}</div></div>{{/if}}
+      {{#if (tottOr folk.racial folk.description)}}<div class="folk-banner"><img class="folk-symbol" src="{{folk.img}}" alt=""><div class="folk-racial">
+        {{#if folk.description}}<div class="folk-description">{{{folk.description}}}</div>{{/if}}
+        {{#if folk.racial}}{{#if folk.racial.name}}<strong>{{localize "TOTT.Creator.FolkRacial"}}: {{folk.racial.name}}</strong>{{/if}}{{{folk.racial.text}}}{{/if}}</div></div>{{/if}}
       <div class="creator-filters">
         <label>{{localize "TOTT.Character.Folk"}} <select name="creator.folk">{{selectOptions folkSelect selected=folk.key}}</select></label>
         <label>{{localize "TOTT.Creator.SortBy"}} <select name="filter.race.sort">{{selectOptions sorts selected=filters.race.sort}}</select></label>
@@ -62,7 +64,8 @@
         <li class="pick-row {{#if picked}}picked{{/if}}" data-uuid="{{uuid}}" data-search="{{search}}">
           <img src="{{img}}" alt="" data-action="view" data-tooltip="TOTT.Creator.View">
           <div class="pick-text">
-            <strong>{{name}}</strong><span class="summary">{{#if ../folk.all}}{{folkLabel}} · {{/if}}{{#if size}}{{size}}{{/if}}{{#if lifespan}} · {{lifespan}} yr{{/if}}{{#if ethnicityCount}} · {{ethnicityCount}} {{localize "TOTT.Creator.Ethnicities"}}{{/if}}</span>
+            <strong>{{name}}</strong><span class="summary race-headline-line">{{headline}}</span>
+            {{#if blurb}}<em class="race-blurb-line" {{#if description}}data-tooltip="{{description}}" data-tooltip-class="tott-tooltip wide"{{/if}}>{{blurb}}</em>{{/if}}
             <span class="attr-dice">{{#each attrs}}<span class="{{#if sorted}}sorted{{/if}}" data-tooltip="avg {{avg}} · max {{max}}"><b>{{abbr}}</b> {{formula}}</span>{{/each}}</span>
             {{#if defenses.length}}<span class="defenses">{{#each defenses}}<span class="def {{cls}}">{{label}}</span>{{/each}}</span>{{/if}}
             {{#if racial}}<div class="race-feat"><strong>{{localize "TOTT.Creator.RaceFeat"}}{{#if racial.name}}: {{racial.name}}{{/if}}</strong>{{{racial.text}}}</div>{{/if}}
@@ -82,6 +85,11 @@
         <span class="crumb"><img src="{{owned.img}}" alt=""> {{owned.name}}</span>
       </div>
       {{#each banners}}<img class="race-banner" src="{{this}}" alt="{{../owned.name}}">{{/each}}
+      {{#if raceInfo}}<div class="creator-race-info">
+        <div class="race-headline">{{raceInfo.headline}}</div>
+        {{#if raceInfo.blurb}}<p class="race-blurb"><em>{{raceInfo.blurb}}</em></p>{{/if}}
+        {{#if raceInfo.description}}<details class="race-description"><summary>{{localize "TOTT.Creator.RaceDescription"}}</summary>{{{raceInfo.description}}}</details>{{/if}}
+      </div>{{/if}}
       {{#if ethnicities.length}}
       <h3>{{localize "TOTT.Creator.ChooseEthnicity"}}</h3>
       {{#if needEthnicity}}<p class="warning">{{localize "TOTT.Creator.Warn.Ethnicity"}}</p>{{/if}}
@@ -171,6 +179,8 @@
 
     {{!-- ============ 4d BACKGROUND ============ --}}
     {{#if is_background}}
+      {{#if chosen}}{{> chosenPanel}}{{/if}}
+      {{#if extra}}{{> extraChoices}}{{/if}}
       <div class="creator-filters">
         <label>{{localize "TOTT.Creator.BackgroundType"}} <select name="filter.background.category"><option value="">{{localize "TOTT.Creator.All"}}</option>{{selectOptions categories selected=filters.background.category}}</select></label>
         <input type="search" class="creator-filter" placeholder="{{localize 'TOTT.Creator.Filter'}}">
@@ -225,6 +235,8 @@
 
     {{!-- ============ 4e PROFESSION ============ --}}
     {{#if is_profession}}
+      {{#if chosen}}{{> chosenPanel}}{{/if}}
+      {{#if extra}}{{> extraChoices}}{{/if}}
       {{#if sets.length}}{{> setChoice}}{{/if}}
       <div class="creator-filters">
         <label>{{localize "TOTT.Creator.ProfessionType"}} <select name="filter.profession.category"><option value="">{{localize "TOTT.Creator.All"}}</option>{{selectOptions types selected=filters.profession.category}}</select></label>
@@ -270,6 +282,7 @@
         <span class="crumb"><img src="{{classType.img}}" alt=""> {{classType.label}}</span>
         {{#if ownedClass}}<span class="crumb-note">{{localize "TOTT.Creator.Chosen"}}: {{ownedClass.name}}</span>{{/if}}
       </div>
+      {{#if chosen}}{{> chosenPanel}}{{/if}}
       {{#if sets.length}}{{> setChoice}}{{/if}}
       {{#unless classType.all}}
       <div class="folk-banner class-type-banner">
@@ -344,6 +357,7 @@
 
     {{!-- ============ 4h FEATS & FLAWS ============ --}}
     {{#if is_feats}}
+      {{#if extra}}{{> extraChoices}}{{/if}}
       <p class="creator-counter"><strong>{{localize "TOTT.Creator.FreeFeats"}}:</strong> {{chosenFeats}} / {{free}}
         · <strong>{{localize "TOTT.Creator.Flaws"}}:</strong> {{flawCount}}{{#if needFlaw}} <span class="warning">{{localize "TOTT.Creator.Warn.Flaw"}}</span>{{/if}}</p>
       <div class="creator-filters">
@@ -395,6 +409,7 @@
 
     {{!-- ============ 4j EQUIPMENT ============ --}}
     {{#if is_shop}}
+      {{#if extra}}{{> extraChoices}}{{/if}}
       <div class="creator-columns shop-top">
         <div>
           <h3>{{localize "TOTT.Creator.StartingEquipment"}}</h3>
@@ -522,6 +537,29 @@
   {{#if picked}}<span class="chosen"><i class="fa-solid fa-check"></i> {{localize "TOTT.Creator.Chosen"}}</span>
   {{else}}<button type="button" data-action="select" {{#if disabled}}disabled{{/if}}>{{localize "TOTT.Creator.Choose"}}</button>{{/if}}
 </li>
+{{/inline}}
+
+{{#*inline "chosenPanel"}}
+<div class="creator-chosen">
+  {{#if chosen.banner}}<img class="class-banner" src="{{chosen.banner}}" alt="{{chosen.name}}" onerror="this.remove()">{{/if}}
+  <div class="chosen-head"><img src="{{chosen.img}}" alt=""><div><strong>{{chosen.name}}</strong> <span class="chosen"><i class="fa-solid fa-check"></i> {{localize "TOTT.Creator.Chosen"}}</span>
+    {{#if chosen.summary}}<span class="summary">{{chosen.summary}}</span>{{/if}}{{#if chosen.notes}}<span class="notes">{{chosen.notes}}</span>{{/if}}</div></div>
+  {{#if chosen.description}}<div class="chosen-description">{{{chosen.description}}}</div>{{/if}}
+</div>
+{{/inline}}
+
+{{#*inline "extraChoices"}}
+<fieldset class="creator-extra-choices">
+  <legend><i class="fa-solid fa-gift"></i> {{localize "TOTT.Creator.ExtraChoices"}}</legend>
+  {{#each extra.rows}}
+  <div class="extra-choice" data-allowance="{{id}}">
+    <span class="extra-source"><strong>{{source}}</strong>: {{kindLabel}} <b>{{left}} / {{count}}</b> {{localize "TOTT.Creator.Left"}}{{#if filterText}} · <em>{{filterText}}</em>{{/if}}{{#if note}} <span class="hint">{{note}}</span>{{/if}}</span>
+    {{#if left}}<select><option value="">—</option>{{#each options}}<option value="{{uuid}}">{{name}}</option>{{/each}}</select>
+    <button type="button" data-action="learnChoice"><i class="fa-solid fa-plus"></i> {{localize "TOTT.Creator.Take"}}</button>{{/if}}
+  </div>
+  {{/each}}
+  {{#if extra.chosen.length}}<p class="learned">{{localize "TOTT.Creator.Taken"}}: {{#each extra.chosen}}<span class="tag" data-item-id="{{id}}">{{name}} <a data-action="unlearn"><i class="fa-solid fa-xmark"></i></a></span>{{/each}}</p>{{/if}}
+</fieldset>
 {{/inline}}
 
 {{#*inline "setChoice"}}

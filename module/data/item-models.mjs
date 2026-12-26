@@ -5,6 +5,9 @@ import { num, int, nullNum, str, bool, html, obj, arr, anyObj, strArr, usesField
 /* -------------------------------------------- */
 
 /** Fields every item has: the four description fields, modifiers and grants. */
+/** What an item lets a character choose: spells, maneuvers, abilities, feats, flaws, backgrounds, professions or items (Character Creator). */
+const learnsField = () => arr(obj({ kind: str("spell"), count: str("1"), minLevel: int(0, { min: 0 }), maxLevel: int(10, { min: 0 }), filter: str(""), note: str("") }));
+
 const common = () => ({
   quickNotes: str(""),
   description: html(),
@@ -207,6 +210,10 @@ export class RaceData extends ItemData {
       ...common(),
       folk: str(""),
       playable: bool(true),
+      /** A one- or two-line description shown under the race's headline (Character Creator, race sheet). */
+      blurb: str(""),
+      /** Miscellaneous: house-rule changes and adjustments to this race's base. */
+      miscNotes: html(),
       /** Ethnicity line-up art shown above the ethnicities in the Character Creator (one or more image paths). */
       banners: strArr(),
       culture: html(),
@@ -236,6 +243,7 @@ export class RaceData extends ItemData {
       ethnicities: arr(obj({ name: str(""), bonuses: obj(bonuses), trait: str(""), grants: arr(grantField()) })),
       ethnicity: int(-1),
       hybrid: obj({ enabled: bool(false), secondRace: str(""), notes: str("") }),
+      learns: learnsField(),
       gmLocked: bool(false)
     };
   }
@@ -259,6 +267,20 @@ export class RaceData extends ItemData {
       for (const c of source.conditionImmunities) source.conditionDefenses[c] ??= 2;
     }
     return super.migrateData(source);
+  }
+
+  /** "Medium Size - Paw Folk - 7 Ethnicities - Lifespan 58 Years". */
+  get headline() {
+    const C = CONFIG.TOTT;
+    const parts = [];
+    const size = C.sizes[this.size]?.label;
+    if (size) parts.push(game.i18n.format("TOTT.Race.HeadSize", { size }));
+    const folk = C.folkTypes[this.folk] ?? C.creatureTypes[this.folk] ?? this.folk;
+    if (folk) parts.push(folk);
+    const n = this.ethnicities.length;
+    if (n) parts.push(game.i18n.format(n === 1 ? "TOTT.Race.HeadEthnicity" : "TOTT.Race.HeadEthnicities", { n }));
+    if (this.lifespan) parts.push(game.i18n.format("TOTT.Race.HeadLifespan", { years: this.lifespan }));
+    return parts.join(" - ");
   }
 
   prepareDerivedData() {
@@ -290,6 +312,10 @@ export class ClassData extends ItemData {
     return {
       ...common(),
       classType: str("martial"),
+      /** Banner art shown in the Character Creator once chosen; blank uses assets/class-banners/<identifier>.webp. */
+      banner: str(""),
+      /** Spells, maneuvers and other choices the class allows (Character Creator). */
+      learns: learnsField(),
       levels: int(1, { min: 0, max: 10 }),
       maxLevel: int(10),
       hitDie: str("d8"),
@@ -330,6 +356,7 @@ export class BackgroundData extends ItemData {
       subSkills: arr(obj({ category: str("academics"), name: str("") })),
       /** "Any N of choice" sub-skills the player picks when the background is added. */
       skillChoices: arr(obj({ category: str(""), count: int(1, { min: 0 }) })),
+      learns: learnsField(),
       skills: str(""),
       feature: str(""),
       attribute: str(""),
@@ -363,7 +390,8 @@ export class ProfessionData extends ItemData {
       sex: str(""),
       primary: bool(true),
       tier: int(1, { min: 0 }),
-      wage: str("")
+      wage: str(""),
+      learns: learnsField()
     };
   }
   static migrateData(source) {
@@ -404,6 +432,8 @@ export class WeaponData extends ItemData {
   static defineSchema() {
     return {
       ...common(),
+      /** Additional actions / modes of this item (asked which when used). */
+      actions: arr(extraAction()),
       ...physical(),
       ...crafting(),
       category: str("straightSword"),
@@ -444,6 +474,8 @@ export class ArmorData extends ItemData {
   static defineSchema() {
     return {
       ...common(),
+      /** Additional actions / modes of this item (asked which when used). */
+      actions: arr(extraAction()),
       ...physical(),
       ...crafting(),
       category: str("light"),
@@ -474,7 +506,8 @@ export class EquipmentData extends ItemData {
       ...resolution(),
       /** Additional actions / abilities of this item ("+" on the Details tab). */
       actions: arr(extraAction()),
-      equipmentType: str("object"),
+      equipmentType: str("misc"),
+      subtype: str(""),
       consumable: bool(false),
       destroyOnEmpty: bool(false),
       capacity: num(0),
@@ -483,6 +516,13 @@ export class EquipmentData extends ItemData {
     };
   }
   prepareDerivedData() { computePhysical(this, "equipment"); }
+
+  static migrateData(source) {
+    // 0.3.7 equipment types: Object → Misc, Treasure/loot → Treasure, Goods / Trade → Goods, Spell Component → Misc.
+    const old = { object: "misc", loot: "treasure", component: "misc" };
+    if (source.equipmentType in old) source.equipmentType = old[source.equipmentType];
+    return super.migrateData(source);
+  }
 }
 
 /**
@@ -526,6 +566,8 @@ export class FeatureData extends ItemData {
   static defineSchema() {
     return {
       ...common(),
+      /** Additional actions / modes of this item (asked which when used). */
+      actions: arr(extraAction()),
       ...activation(),
       ...resolution(),
       featureType: str("feat"),
@@ -554,7 +596,7 @@ export class FeatureData extends ItemData {
        * count: number or formula (e.g. "@dis" for the Discipline modifier, "@attributes.luk.score");
        * filter: comma list of spell domains / schools or maneuver schools ("faith" = the character's deity domains).
        */
-      learns: arr(obj({ kind: str("spell"), count: str("1"), minLevel: int(0, { min: 0 }), maxLevel: int(10, { min: 0 }), filter: str(""), note: str("") }))
+      learns: learnsField()
     };
   }
   static migrateData(source) {
@@ -643,6 +685,8 @@ export class AbilityData extends ItemData {
   static defineSchema() {
     return {
       ...common(),
+      /** Additional actions / modes of this item (asked which when used). */
+      actions: arr(extraAction()),
       ...activation(),
       ...resolution(),
       level: int(0, { min: 0 }),

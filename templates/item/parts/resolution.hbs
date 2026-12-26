@@ -19,6 +19,12 @@
     <div class="form-group"><label>{{localize "TOTT.Save.OnSuccess"}}</label><select name="system.save.onSuccess">{{selectOptions config.saveEffects selected=source.save.onSuccess}}</select></div>
   </div>
   {{/if}}
+  {{#if (tottEq source.resolution "rollUnder")}}
+  <div class="form-grid">
+    <div class="form-group"><label data-tooltip="TOTT.Resolution.RollUnderHint">{{localize "TOTT.Resolution.RollUnderAttr"}}</label><select name="system.save.attribute">{{selectOptions allAttributes selected=source.save.attribute}}</select></div>
+    <div class="form-group"><label>{{localize "TOTT.Save.OnSuccess"}}</label><select name="system.save.onSuccess">{{selectOptions config.saveEffects selected=source.save.onSuccess}}</select></div>
+  </div>
+  {{/if}}
   {{#if (tottEq source.resolution "check")}}
   <div class="form-grid">
     <div class="form-group"><label>{{localize "TOTT.Check.Skill"}}</label><select name="system.check.category"><option value="">—</option>{{selectOptions config.skillCategories selected=source.check.category}}</select></div>

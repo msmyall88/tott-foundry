@@ -31,6 +31,7 @@ export class TotTActorSheet extends TotTSheetMixin(HandlebarsApplicationMixin(Ac
       itemCreate: TotTActorSheet.#onItemCreate,
       itemChat: TotTActorSheet.#onItemChat,
       itemLocation: TotTActorSheet.#onItemLocation,
+      itemTakeOut: TotTActorSheet.#onItemTakeOut,
       itemQuantity: TotTActorSheet.#onItemQuantity,
       itemPrepare: TotTActorSheet.#onItemPrepare,
       itemDamage: TotTActorSheet.#onItemDamage,
@@ -309,6 +310,9 @@ export class TotTActorSheet extends TotTSheetMixin(HandlebarsApplicationMixin(Ac
       nameStyle: isPhysical && s.craftColor && s.craftLevel !== "common" ? `color: ${s.craftColor}` : "",
       craftLabel: isPhysical ? s.craftLabel : "",
       rowClass: classes.join(" "), physical: isPhysical,
+      isContainer: i.type === "equipment" && s.equipmentType === "container",
+      containerInfo: i.type === "equipment" && s.equipmentType === "container"
+        ? game.i18n.format("TOTT.Container.Info", { n: s.contentsCount ?? 0, weight: s.contentsWeight ?? 0, capacity: s.capacity ? ` / ${s.capacity} lb` : "" }) : "",
       favorite: !!i.getFlag("tott", "favorite"), canFavorite: TotTActorSheet.FAVORITE_TYPES.includes(i.type),
       cells: this.#cells(i),
       subtitle: this.#itemSubtitle(i)
@@ -359,9 +363,9 @@ export class TotTActorSheet extends TotTSheetMixin(HandlebarsApplicationMixin(Ac
         { value: s.final?.hpMax ? `${s.hpValue}/${s.final.hpMax}` : "—", cls: "num" }
       ];
       case "equipment": case "material": return [
-        { value: i.type === "material" ? (C.materialCategories[s.category] ?? "") : (C.equipmentTypes[s.equipmentType] ?? "") },
+        { value: i.type === "material" ? (C.materialCategories[s.category] ?? "") : [C.equipmentTypes[s.equipmentType], C.equipmentSubtypes[s.equipmentType]?.[s.subtype]].filter(Boolean).join(" · ") },
         { value: `<input class="item-qty" type="number" value="${Number(s.quantity) || 0}" data-item-field="system.quantity" min="0">`, cls: "num", html: true },
-        { value: Math.round(((s.final?.weight ?? s.weight) * (s.quantity || 0)) * 100) / 100, cls: "num" }
+        { value: Math.round((s.totalWeight ?? ((s.final?.weight ?? s.weight) * (s.quantity || 0))) * 100) / 100, cls: "num", tooltip: s.contentsWeight ? game.i18n.format("TOTT.Container.WeightTip", { own: Math.round(((s.final?.weight ?? s.weight) * (s.quantity || 0)) * 100) / 100, inside: s.contentsWeight }) : "" }
       ];
     }
     return [];
@@ -402,10 +406,23 @@ export class TotTActorSheet extends TotTSheetMixin(HandlebarsApplicationMixin(Ac
     context.backgrounds = by("background").map(row);
     context.professions = by("profession").map(row);
     context.factions = by("faction").map(row);
-    const weapons = by("weapon").sort(sortName).map(row);
-    const armor = by("armor").sort(sortName).map(row);
-    const equipment = by("equipment").sort(sortName).map(row);
-    const materials = by("material").sort(sortName).map(row);
+    // Containers: what is inside one is listed under it (in the Equipment list), indented, and not in its own list.
+    const byId = new Map(items.map(i => [i.id, i]));
+    const isContainer = (i) => i?.type === "equipment" && i.system?.equipmentType === "container";
+    const holderOf = (i) => { const c = byId.get(i.system?.container); return isContainer(c) && c !== i ? c : null; };
+    const inside = new Set(items.filter(i => C.physicalTypes.includes(i.type) && holderOf(i)).map(i => i.id));
+    const withContents = (list, depth = 0) => list.flatMap(r => {
+      const it = byId.get(r.id);
+      if (!isContainer(it) || depth > 6) return [r];
+      const kids = items.filter(i => inside.has(i.id) && i.system.container === it.id).sort(sortName)
+        .map(i => { const k = row(i); return { ...k, contained: true, depth: depth + 1, indent: (depth + 1) * 14, rowClass: `${k.rowClass} in-container` }; });
+      return [r, ...withContents(kids, depth + 1)];
+    });
+    const all = { weapon: by("weapon").sort(sortName).map(row), armor: by("armor").sort(sortName).map(row) };
+    const weapons = all.weapon.filter(r => !inside.has(r.id));
+    const armor = all.armor.filter(r => !inside.has(r.id));
+    const equipment = withContents(by("equipment").filter(i => !inside.has(i.id)).sort(sortName).map(row));
+    const materials = withContents(by("material").filter(i => !inside.has(i.id)).sort(sortName).map(row));
     context.weapons = weapons;
     context.armor = armor;
     // The Combat tab shows only what is equipped; the Inventory tab lists everything.
@@ -453,7 +470,7 @@ export class TotTActorSheet extends TotTSheetMixin(HandlebarsApplicationMixin(Ac
       case "profession": return [C.professionCompetency[s.competency]?.label, s.dailyWage ? `${s.dailyWage} IP/day` : null].filter(Boolean).join(" · ");
       case "feature": return C.featureTypes[s.featureType] ?? "";
       case "ability": return [C.abilityClassifications[s.classification], C.activationTypes[s.activation?.type]].filter(Boolean).join(" · ");
-      case "equipment": return C.equipmentTypes[s.equipmentType] ?? "";
+      case "equipment": return [C.equipmentTypes[s.equipmentType], C.equipmentSubtypes[s.equipmentType]?.[s.subtype]].filter(Boolean).join(" · ");
       case "faction": return s.rankName;
     }
     return "";
@@ -564,6 +581,15 @@ export class TotTActorSheet extends TotTSheetMixin(HandlebarsApplicationMixin(Ac
       const value = el.type === "checkbox" ? el.checked : (el.type === "number" ? Number(el.value) : el.value);
       await item.update({ [el.dataset.itemField]: value });
     }, true);
+    // Highlight a container row while an item is dragged over it.
+    const clear = () => this.element.querySelectorAll("tr.is-container.drag-over").forEach(r => r.classList.remove("drag-over"));
+    this.element.addEventListener("dragover", ev => {
+      const row = ev.target.closest?.("tr.is-container");
+      if (row && !row.classList.contains("drag-over")) { clear(); row.classList.add("drag-over"); }
+      else if (!row) clear();
+    });
+    this.element.addEventListener("dragleave", ev => { if (!this.element.contains(ev.relatedTarget)) clear(); });
+    this.element.addEventListener("drop", clear);
     new foundry.applications.ux.ContextMenu.implementation(this.element, "[data-item-id].item-row", this.#itemContextOptions(), { jQuery: false, fixed: true });
   }
 
@@ -582,9 +608,27 @@ export class TotTActorSheet extends TotTSheetMixin(HandlebarsApplicationMixin(Ac
   /*  Drag & Drop                                 */
   /* -------------------------------------------- */
 
+  /** The container item a drop landed on, if any. */
+  #dropContainer(event, item) {
+    const id = event?.target?.closest?.("[data-item-id]")?.dataset.itemId;
+    const target = id ? this.actor.items.get(id) : null;
+    if (!target || target.type !== "equipment" || target.system.equipmentType !== "container") return null;
+    if (!CONFIG.TOTT.physicalTypes.includes(item.type) || target.id === item.id) return null;
+    // A container cannot go inside something it holds.
+    let c = target;
+    for (let n = 0; c && n < 10; n++) { if (c.id === item.id) return null; c = this.actor.items.get(c.system.container); }
+    return target;
+  }
+
   async _onDropItem(event, item) {
     if (!this.actor.isOwner) return null;
-    if (this.actor.uuid === item.parent?.uuid) return super._onDropItem?.(event, item) ?? null;
+    const container = this.#dropContainer(event, item);
+    if (this.actor.uuid === item.parent?.uuid) {
+      // Moving an owned item into a container, or out of one onto the list.
+      if (container) return item.update({ "system.container": container.id, "system.location": container.system.location === "stored" ? "stored" : "carried" });
+      if (item.system?.container && !event?.target?.closest?.(".in-container")) return item.update({ "system.container": "" });
+      return super._onDropItem?.(event, item) ?? null;
+    }
     const actor = this.actor;
     // A deity dropped on Faith (Character tab) becomes the character's faith.
     if (actor.type === "character" && event?.target?.closest?.('[data-drop="faith"]')) {
@@ -621,12 +665,15 @@ export class TotTActorSheet extends TotTSheetMixin(HandlebarsApplicationMixin(Ac
     }
     const data = item.toObject();
     const C = CONFIG.TOTT;
-    if (C.physicalTypes.includes(item.type)) data.system.location = "carried";
+    if (C.physicalTypes.includes(item.type)) {
+      data.system.location = container?.system.location === "stored" ? "stored" : "carried";
+      data.system.container = container?.id ?? "";
+    }
     if (item.type === "class" && actor.type === "character") { data.system.levels = 1; data.system.hpRolls = []; }
     foundry.utils.setProperty(data, "_stats.compendiumSource", item.uuid);
     // Stack identical physical items.
     if (["equipment", "material"].includes(item.type)) {
-      const stack = actor.items.find(i => i.type === item.type && i.name === item.name && i.system.location !== "equipped" && (i._stats?.compendiumSource === item.uuid || i.getFlag("core", "sourceId") === item.uuid));
+      const stack = actor.items.find(i => i.type === item.type && i.name === item.name && i.system.location !== "equipped" && (i.system.container || "") === (data.system.container || "") && (i._stats?.compendiumSource === item.uuid || i.getFlag("core", "sourceId") === item.uuid));
       if (stack) return stack.update({ "system.quantity": stack.system.quantity + (data.system.quantity || 1) });
     }
     return Item.implementation.create(data, { parent: actor });
@@ -795,6 +842,14 @@ export class TotTActorSheet extends TotTSheetMixin(HandlebarsApplicationMixin(Ac
     const order = ["carried", "equipped", "stored"];
     const next = target.dataset.location ?? order[(order.indexOf(item.system.location) + 1) % order.length];
     return item.update({ "system.location": next });
+  }
+
+  /** Take an item out of its container. */
+  static async #onItemTakeOut(event, target) {
+    const item = this.#item(target);
+    if (!item) return;
+    const holder = this.actor.items.get(item.system.container);
+    return item.update({ "system.container": "", "system.location": holder?.system.location === "stored" ? "stored" : "carried" });
   }
 
   static async #onItemQuantity(event, target) {

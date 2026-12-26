@@ -2,7 +2,7 @@
   "id": "tott",
   "title": "Tomes of Tales & Treasures",
   "description": "A game system for Tomes of Tales & Treasures (ToTT) on Foundry Virtual Tabletop v14. Player Character, NPC, Mount and Structure actors; Race, Class, Background, Profession, Weapon, Armor, Equipment, Material, Feature, Maneuver, Spell, Ability and Faction items; the ToTT roll engine (Advantage levels, Protection, Doubt, Dice Upgrades, Take Number, Rerolls, Exploding dice, Critical Ratios); chat cards with damage application (DP, DR, Glancing Blows, Critical Protection, Fatigue/Exhaustion); the ToTT conditions; crafting with materials and craft levels; experience advancement; compendiums of races, classes, feats, blessings, curses, flaws, backgrounds, professions, deities, weapons, armor and gear; and a multi-criteria compendium browser.",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "compatibility": {
     "minimum": "13",
     "verified": "14"

@@ -1,4 +1,5 @@
 import { TotTSheetMixin } from "./sheet-mixin.mjs";
+import { attachItemAutocomplete } from "../helpers/autocomplete.mjs";
 import { skillInfo } from "../data/skill-info.mjs";
 
 const { HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
@@ -31,7 +32,8 @@ export default class TotTItemSheet extends TotTSheetMixin(HandlebarsApplicationM
       subSkillAdd: TotTItemSheet.#onSubSkillAdd,
       materialOpen: TotTItemSheet.#onMaterialOpen,
       use: TotTItemSheet.#onUse,
-      rollHP: TotTItemSheet.#onRollHP
+      rollHP: TotTItemSheet.#onRollHP,
+      ethnicityGrantRemove: TotTItemSheet.#onEthnicityGrantRemove
     }
   };
 
@@ -93,6 +95,7 @@ export default class TotTItemSheet extends TotTSheetMixin(HandlebarsApplicationM
         baseEffect: item.type === "maneuver" ? await enrich(sys.baseEffect) : "",
         staminaEffect: item.type === "maneuver" ? await enrich(sys.staminaEffect) : "",
         culture: item.type === "race" ? await enrich(sys.culture) : "",
+        miscNotes: item.type === "race" ? await enrich(sys.miscNotes) : "",
         psychology: item.type === "race" ? await enrich(sys.psychology) : "",
         progression: item.type === "class" ? await enrich(sys.progression) : "",
         benefits: item.type === "faction" ? await enrich(sys.benefits) : "",
@@ -101,6 +104,11 @@ export default class TotTItemSheet extends TotTSheetMixin(HandlebarsApplicationM
         properties: item.type === "material" ? await enrich(sys.properties) : "",
         upcastText: item.type === "spell" ? await enrich(sys.upcasting?.text) : ""
       },
+      equipmentSubtypes: item.type === "equipment" ? (C.equipmentSubtypes[source.equipmentType] ?? null) : null,
+      containerContents: item.type === "equipment" && source.equipmentType === "container" && item.actor
+        ? item.actor.items.filter(i => i.system?.container === item.id).sort((a, b) => a.name.localeCompare(b.name))
+          .map(i => ({ id: i.id, name: i.name, img: i.img, qty: i.system.quantity ?? 1, weight: Math.round(((i.system.totalWeight ?? ((i.system.final?.weight ?? i.system.weight ?? 0) * (i.system.quantity ?? 1)))) * 100) / 100 }))
+        : null,
       damageTypes: Object.fromEntries(Object.entries(C.damageTypes).map(([k, v]) => [k, v.label])),
       realDamageTypes: Object.entries(C.damageTypes).filter(([k, v]) => !v.healing && k !== "ammo").map(([k, v]) => ({ key: k, label: v.label, img: C.art.damage[k] })),
       primaryAttributes: Object.fromEntries(Object.entries(C.primaryAttributes).map(([k, v]) => [k, v.label])),
@@ -194,8 +202,33 @@ export default class TotTItemSheet extends TotTSheetMixin(HandlebarsApplicationM
     const C = CONFIG.TOTT;
     context.raceAttributes = Object.entries(C.primaryAttributes).map(([k, a]) => ({ key: k, label: a.label, ...source.attributes[k] }));
     context.raceCompounds = Object.entries(C.compoundAttributes).map(([k, a]) => ({ key: k, label: a.label, ...source.compounds[k] }));
-    context.ethnicities = source.ethnicities.map((e, i) => ({ ...e, index: i, selected: source.ethnicity === i, bonusList: Object.entries(e.bonuses ?? {}).map(([k, v]) => ({ key: k, label: C.primaryAttributes[k]?.abbr ?? C.compoundAttributes[k]?.abbr ?? k, value: v })) }));
+    const abbr = (k) => C.primaryAttributes[k]?.abbr ?? C.compoundAttributes[k]?.abbr ?? k;
+    context.ethnicities = source.ethnicities.map((e, i) => ({
+      ...e, index: i, selected: source.ethnicity === i,
+      bonusList: Object.entries(e.bonuses ?? {}).map(([k, v]) => ({ key: k, label: abbr(k), value: v })),
+      bonusText: Object.entries(e.bonuses ?? {}).filter(([, v]) => v).map(([k, v]) => `${abbr(k)} ${v > 0 ? "+" : ""}${v}`).join(", "),
+      grantList: [...(e.grants ?? []).map((g, j) => ({ ...g, j })), ...(source.grants ?? []).filter(g => g.ethnicity && g.ethnicity === e.name).map(g => ({ ...g, j: -1 }))]
+    }));
     context.ethnicityChoices = { "-1": "—", ...Object.fromEntries(source.ethnicities.map((e, i) => [i, e.name || `#${i + 1}`])) };
+    context.ethnicityNames = Object.fromEntries(source.ethnicities.map(e => e.name).filter(Boolean).sort((a, b) => a.localeCompare(b)).map(n => [n, n]));
+    context.canPickEthnicity = !!this.item.actor && this.isEditable;
+    // The players' read-only view.
+    const temp = source.temperature ?? {};
+    const drLabel = (v) => C.drStates[String(v)] ?? v;
+    context.raceView = {
+      temperature: `${temp.min ?? 59}–${temp.max ?? 89} °F`,
+      movement: Object.entries(C.movementTypes).filter(([k]) => source.movement?.[k]).map(([k, label]) => `${label} ${source.movement[k]} ft`).join(", "),
+      senses: [...Object.entries(C.allSenses).filter(([k]) => source.senses?.[k]).map(([k, label]) => `${label} ${source.senses[k]}`), source.senses?.special].filter(Boolean).join(", "),
+      languages: (source.languageKeys ?? []).map(k => C.languages[k]?.label ?? k).sort((a, b) => a.localeCompare(b)).join(", ") || source.languages || "",
+      access: C.accessResources.filter(r => source.resourceAccess?.[r]).map(r => C.resources[r].label).join(", "),
+      stages: C.lifeStages.filter(k => source.stages?.[k]).map(k => `${C.lifeStageLabels[k]} ${source.stages[k]}`).join(" · "),
+      defenses: [
+        ...(source.dp ? [{ cls: "good", label: `DP ${source.dp}` }] : []),
+        ...Object.entries(source.drTypes ?? {}).filter(([, v]) => Number(v)).map(([t, v]) => ({ cls: v > 0 ? "good" : "bad", img: C.art.damage[t], label: `${C.damageTypes[t]?.label ?? t} ${drLabel(v)}` })),
+        ...Object.entries(source.dpTypes ?? {}).filter(([, v]) => Number(v)).map(([t, v]) => ({ cls: "good", img: C.art.damage[t], label: `DP ${C.damageTypes[t]?.label ?? t} ${v}` })),
+        ...Object.entries(source.conditionDefenses ?? {}).filter(([, v]) => Number(v)).map(([c, v]) => ({ cls: v > 0 ? "good" : "bad", img: C.conditions[c]?.img, label: `${C.conditions[c]?.name ?? c} ${drLabel(v)}` }))
+      ]
+    };
     context.folkGroups = [
       { label: L("TOTT.Race.FolkTypes"), options: sortedEntries(C.folkTypes).map(([k, v]) => ({ key: k, label: v, selected: source.folk === k })) },
       { label: L("TOTT.Race.CreatureTypes"), options: sortedEntries(C.creatureTypes).map(([k, v]) => ({ key: k, label: v, selected: source.folk === k })) }
@@ -242,10 +275,15 @@ export default class TotTItemSheet extends TotTSheetMixin(HandlebarsApplicationM
 
   _onRender(context, options) {
     super._onRender?.(context, options);
+    attachItemAutocomplete(this.element);
     const zone = this.element.querySelector(".grants-drop");
     if (zone) {
       zone.addEventListener("dragover", ev => ev.preventDefault());
       zone.addEventListener("drop", ev => { ev.preventDefault(); ev.stopPropagation(); this.#onDropGrant(ev); });
+    }
+    for (const ez of this.element.querySelectorAll(".ethnicity-drop")) {
+      ez.addEventListener("dragover", ev => ev.preventDefault());
+      ez.addEventListener("drop", ev => { ev.preventDefault(); ev.stopPropagation(); this.#onDropEthnicityGrant(ev, Number(ez.dataset.index)); });
     }
     const mzone = this.element.querySelector(".materials-drop");
     if (mzone) {
@@ -273,6 +311,32 @@ export default class TotTItemSheet extends TotTSheetMixin(HandlebarsApplicationM
     const grants = foundry.utils.deepClone(this.item.toObject().system.grants ?? []);
     grants.push({ uuid: doc.uuid, name: doc.name, level: this.item.type === "class" ? 1 : 0, optional: false, replaces: "" });
     return this.item.update({ "system.grants": grants });
+  }
+
+  /** An item dropped on an ethnicity becomes that ethnicity's granted trait. */
+  async #onDropEthnicityGrant(event, index) {
+    const data = TE().getDragEventData(event);
+    if (data?.type !== "Item" || !this.isEditable) return;
+    const doc = await fromUuid(data.uuid);
+    if (!doc || doc.uuid === this.item.uuid) return;
+    const list = foundry.utils.deepClone(this.item.toObject().system.ethnicities ?? []);
+    const eth = list[index];
+    if (!eth) return;
+    eth.grants ??= [];
+    if (eth.grants.some(g => g.uuid === doc.uuid)) return;
+    eth.grants.push({ uuid: doc.uuid, name: doc.name, level: 0, optional: false, replaces: "", ethnicity: "" });
+    if (!eth.trait) eth.trait = doc.name;
+    return this.item.update({ "system.ethnicities": list });
+  }
+
+  static async #onEthnicityGrantRemove(event, target) {
+    const list = foundry.utils.deepClone(this.item.toObject().system.ethnicities ?? []);
+    const eth = list[Number(target.dataset.index)];
+    const j = Number(target.dataset.grant);
+    if (!eth || j < 0) return;
+    const [gone] = eth.grants.splice(j, 1);
+    if (gone && eth.trait === gone.name) eth.trait = "";
+    return this.item.update({ "system.ethnicities": list });
   }
 
   async #onDropMaterial(event) {

@@ -363,7 +363,9 @@
     ],
     "banners": [
       "systems/tott/assets/races/halfling.webp"
-    ]
+    ],
+    "blurb": "Halfling culture centers heavily upon family and household identity.",
+    "miscNotes": ""
   },
   "effects": [],
   "folder": "LWQryQ2viZuW5HxZ",

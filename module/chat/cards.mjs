@@ -39,9 +39,41 @@ export function currentTargets() {
   return Array.from(game.user.targets).map(t => t.actor ? { uuid: t.actor.uuid, tokenUuid: t.document.uuid, name: t.name, img: t.document.texture?.src ?? t.actor.img } : null).filter(Boolean);
 }
 
+const esc = (t) => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+/**
+ * A roll's breakdown for the formula tooltip: each die with its results, each number, what the parts are
+ * (roll.options.partLabels), the modifiers used and the total.
+ */
+export function rollBreakdown(roll, { modifiers = [] } = {}) {
+  if (!roll?.terms) return "";
+  const T = foundry.dice?.terms ?? {};
+  const bits = [];
+  for (const t of roll.terms) {
+    if (T.OperatorTerm && t instanceof T.OperatorTerm) bits.push(`<span class="bd-op">${esc(t.operator)}</span>`);
+    else if (T.DiceTerm && t instanceof T.DiceTerm) {
+      const res = (t.results ?? []).map(r => (r.active === false || r.discarded) ? `<s>${r.result}</s>` : `${r.result}`).join(", ");
+      bits.push(`<span class="bd-die">${esc(t.expression ?? t.formula)} <span class="bd-res">[${res}]</span> = <b>${t.total ?? "?"}</b></span>`);
+    } else if (T.NumericTerm && t instanceof T.NumericTerm) bits.push(`<span class="bd-num">${t.number}</span>`);
+    else if (t.formula || t.expression) bits.push(`<span class="bd-num">${esc(t.formula ?? t.expression)}${Number.isFinite(t.total) ? ` = <b>${t.total}</b>` : ""}</span>`);
+  }
+  const labels = (roll.options?.partLabels ?? []).filter(Boolean);
+  const total = Number.isInteger(roll.total) ? roll.total : Math.round((roll.total ?? 0) * 100) / 100;
+  return `<div class="tott-breakdown"><div class="bd-formula">${esc(roll.formula)}</div><div class="bd-terms">${bits.join(" ")}</div>`
+    + (labels.length ? `<ul class="bd-labels">${labels.map(l => `<li>${esc(l)}</li>`).join("")}</ul>` : "")
+    + (modifiers.length ? `<ul class="bd-mods">${modifiers.map(m => `<li>${esc(m)}</li>`).join("")}</ul>` : "")
+    + `<div class="bd-total">= <b>${total}</b></div></div>`;
+}
+
 async function rollContext(roll) {
   const o = roll.outcome ?? {};
+  const C = CONFIG.TOTT;
+  const type = roll.options.damageType;
+  const isDamage = ["damage", "healing"].includes(roll.options.rollType) && !!type;
   return {
+    breakdown: rollBreakdown(roll, { modifiers: roll.options.modLabels ?? [] }),
+    isDamage,
+    damageImg: isDamage ? (C.art.damage[type] ?? (C.damageTypes[type]?.healing ? `systems/tott/assets/damage/h.webp` : "systems/tott/assets/damage/u.webp")) : null,
     formula: roll.formula,
     total: Number.isInteger(roll.total) ? roll.total : Math.round(roll.total * 100) / 100,
     tooltip: await roll.getTooltip(),
@@ -76,6 +108,8 @@ export async function postRollCard({ actor, item, rolls = [], title, flavor, rol
     item: item ? { name: item.name, img: item.img, uuid: item.uuid, type: item.type } : null,
     title: title ?? item?.name ?? C.rollTypes[rollType] ?? "Roll",
     subtitle: card.subtitle ?? C.rollTypes[rollType] ?? "",
+    subtitleSecret: card.subtitleSecret ?? "",
+    isDamageCard: ["damage", "healing"].includes(rollType),
     flavor,
     rolls: await Promise.all(rolls.map(rollContext)),
     description: card.description ?? "",
@@ -88,6 +122,11 @@ export async function postRollCard({ actor, item, rolls = [], title, flavor, rol
     modifiers: modifiersUsed.map(m => `${m.label}: ${m.type === "bonus" || m.type === "dice" ? m.value : `${C.modifierTypes[m.type] ?? m.type} ${m.value}`}`),
     footer: card.footer ?? ""
   };
+  // Damage placards show each part's final total (after minimums), the grand total once if there are several.
+  if (flags.damage?.parts?.length === ctx.rolls.length) {
+    flags.damage.parts.forEach((p, i) => { if (ctx.rolls[i]?.isDamage) ctx.rolls[i].total = p.total; });
+    if (ctx.rolls.length > 1) ctx.damageTotal = flags.damage.parts.reduce((t, p) => t + (Number(p.total) || 0), 0);
+  }
   // Automatic damage buttons
   if (flags.damage) ctx.applyButtons = true;
   const content = await renderCardContent(ctx);
@@ -108,8 +147,8 @@ export async function postRollCard({ actor, item, rolls = [], title, flavor, rol
 /**
  * Post a plain informational card (item use without a roll, rest summaries, etc.).
  */
-export async function postInfoCard({ actor, item, title, subtitle = "", description = "", tags = [], buttons = [], flags = {}, rollMode }) {
-  return postRollCard({ actor, item, title, rollType: "generic", rollMode, card: { subtitle, description, tags, buttons }, flags });
+export async function postInfoCard({ actor, item, title, subtitle = "", subtitleSecret = "", description = "", tags = [], buttons = [], flags = {}, rollMode }) {
+  return postRollCard({ actor, item, title, rollType: "generic", rollMode, card: { subtitle, subtitleSecret, description, tags, buttons }, flags });
 }
 
 /* -------------------------------------------- */
@@ -122,6 +161,11 @@ export function onRenderChatMessage(message, html) {
   const isGM = game.user.isGM;
   html.querySelectorAll("[data-gm-only]").forEach(el => { if (!isGM) el.remove(); });
   html.querySelectorAll("[data-owner-only]").forEach(el => { if (!(isGM || message.isAuthor)) el.remove(); });
+  // Save DCs: the item's owner and the GM see them; others only if the world setting reveals them.
+  if (!isGM && !message.isAuthor && !game.settings.get("tott", "revealSaveDC")) {
+    const owner = flags.actorUuid ? fromUuidSync(flags.actorUuid)?.isOwner : false;
+    if (!owner) html.querySelectorAll("[data-dc-secret]").forEach(el => el.remove());
+  }
   if (!isGM && game.settings.get("tott", "hideAC")) html.querySelectorAll(".target-ac").forEach(el => el.remove());
   // Show receipts
   const receipts = Object.values(flags.receipts ?? {});
@@ -134,7 +178,24 @@ export function onRenderChatMessage(message, html) {
   html.querySelectorAll(".tott-card .dice-roll").forEach(el => el.addEventListener("click", ev => {
     if (ev.target.closest("button")) return;
     el.querySelector(".dice-tooltip")?.classList.toggle("expanded");
+    el.classList.toggle("expanded");
   }));
+}
+
+/** Every roll in chat (ToTT cards and core rolls alike) shows its breakdown when the formula is hovered. */
+export function addFormulaTooltips(message, html) {
+  const rolls = message.rolls ?? [];
+  if (!rolls.length) return;
+  const formulas = html.querySelectorAll(".dice-roll .dice-formula, .dice-roll .damage-placard");
+  formulas.forEach((el, i) => {
+    if (el.dataset.tooltip || el.dataset.tooltipHtml) return;
+    const roll = rolls[Math.min(i, rolls.length - 1)];
+    const bd = rollBreakdown(roll, { modifiers: roll.options?.modLabels ?? [] });
+    if (!bd) return;
+    el.dataset.tooltip = bd;
+    el.dataset.tooltipClass = "tott-tooltip tott-breakdown-tip";
+    el.dataset.tooltipDirection = "LEFT";
+  });
 }
 
 const escape = (t) => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -185,6 +246,7 @@ async function onCardAction(event, message) {
       case "apply": return await applyFromCard(message, btn.dataset.mode ?? "full", btn.dataset.to ?? "selected");
       case "undo": return await undoFromCard(message);
       case "save": return await rollSaveFromCard(message, btn.dataset, event);
+      case "rollUnder": return await rollUnderFromCard(message, btn.dataset, event);
       case "cover": return await rollCoverFromCard(message, event);
       case "mac": return await rollMACFromCard(message, event);
       case "condition": return await applyConditionFromCard(btn.dataset.status, btn.dataset.to ?? "targets");
@@ -298,6 +360,15 @@ async function rollSaveFromCard(message, dataset, event) {
   if (!actors.length && game.user.character) actors = [game.user.character];
   if (!actors.length) return ui.notifications.warn(game.i18n.localize("TOTT.Warn.NoSelection"));
   for (const a of actors) await a.rollSave(save, { dc, event, damageType: message.flags.tott.save?.damageType });
+}
+
+/** Roll Under for each selected / owned actor against its own score in the card's attribute. */
+async function rollUnderFromCard(message, dataset, event) {
+  const key = dataset.attr || message.flags.tott.save?.type;
+  let actors = (canvas.tokens?.controlled ?? []).map(t => t.actor).filter(a => a?.isOwner);
+  if (!actors.length && game.user.character) actors = [game.user.character];
+  if (!actors.length) return ui.notifications.warn(game.i18n.localize("TOTT.Warn.NoSelection"));
+  for (const a of actors) await a.rollUnder(key, { event });
 }
 
 /** Roll a cover check (d100 must exceed cover %). */

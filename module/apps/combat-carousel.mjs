@@ -4,9 +4,9 @@
  *
  * Owners and the GM see, on each card: Hit-Points, Fatigue, Exhaustion and every resource the creature has access to,
  * one pip per action still available (click a pip to spend it, right-click the row to get one back), the movement
- * used and remaining this round (then Hustle), and on hover its Armor Classes, Critical and Damage Protection,
- * cover, movement, resistances and conditions. Everyone else sees only how hurt the creature looks (Uninjured,
- * Bruised, ...). Condition icons show on every card.
+ * used and remaining this round (Hustling or Sprinting), and on hover its Armor Classes, Critical and Damage Protection,
+ * cover, movement, resistances and conditions (with outlined icons). Everyone else sees only how hurt the creature
+ * looks (Uninjured, Bruised, ...).
  */
 
 const L = (k) => game.i18n.localize(k);
@@ -127,7 +127,7 @@ export class CombatCarousel {
       canRoll: !Number.isFinite(c.initiative) && c.isOwner,
       active, defeated: c.isDefeated, hidden: c.hidden, owner: c.isOwner, isGM: game.user.isGM,
       detail, full, numbers: full, showBars: full,
-      bars: [], actions: [], move: null, hover: null, health: null, statuses: this.statuses(actor)
+      bars: [], actions: [], move: null, hover: null, health: null
     };
     if (!actor || !sys) return card;
 
@@ -176,7 +176,7 @@ export class CombatCarousel {
     return card;
   }
 
-  /** Movement used and remaining this round; once it is gone, the Hustle left. */
+  /** Movement used and remaining this round (normal, Hustling or Sprinting). */
   static movement(sys) {
     const mf = sys.movementFinal;
     if (!mf || !(mf.max > 0)) return null;
@@ -184,12 +184,14 @@ export class CombatCarousel {
     const tip = [
       F("TOTT.Carousel.MoveCurrent", { ft: mf.used ?? 0 }),
       F("TOTT.Carousel.MoveRemaining", { ft: mf.remaining ?? 0 }),
-      mf.hustle ? F("TOTT.Carousel.MoveHustle", { ft: mf.hustleLeft ?? 0, max: mf.hustle }) : null,
+      mf.sprinting ? L("TOTT.Carousel.MoveSprinting") : mf.hustling ? L("TOTT.Carousel.MoveHustling") : (mf.hustle ? F("TOTT.Carousel.MoveOptions", { hustle: mf.hustle, sprint: mf.sprint || 0 }) : null),
       mf.over ? F("TOTT.Carousel.MoveOver", { ft: mf.over }) : null
     ].filter(Boolean).join("<br>");
-    if (mf.over) return { state: "over", icon: "fa-triangle-exclamation", current: mf.used, remaining: 0, label: ft(mf.over), pct: 0, tip };
-    if (mf.hustling) return { state: "hustle", icon: "fa-person-running", current: mf.used, remaining: mf.hustleLeft, label: ft(mf.hustleLeft), pct: pct(mf.hustleLeft, mf.hustle), tip };
-    return { state: "", icon: "fa-shoe-prints", current: mf.used ?? 0, remaining: mf.remaining ?? 0, label: ft(mf.remaining ?? 0), pct: pct(mf.remaining, mf.allowance || mf.max), tip };
+    const pctLeft = pct(mf.remaining, mf.allowance || mf.max);
+    if (mf.over) return { state: "over", icon: "fa-triangle-exclamation", current: mf.used, remaining: 0, label: ft(0), pct: 0, tip };
+    if (mf.sprinting) return { state: "sprint", icon: "fa-wind", current: mf.used, remaining: mf.remaining, label: ft(mf.remaining), pct: pctLeft, tip };
+    if (mf.hustling) return { state: "hustle", icon: "fa-person-running", current: mf.used, remaining: mf.remaining, label: ft(mf.remaining), pct: pctLeft, tip };
+    return { state: mf.remaining > 0 ? "" : "spent", icon: "fa-shoe-prints", current: mf.used ?? 0, remaining: mf.remaining ?? 0, label: ft(mf.remaining ?? 0), pct: pctLeft, tip };
   }
 
   /** Condition icons for the card. */
@@ -233,7 +235,7 @@ export class CombatCarousel {
     if (sys.movementFinal) {
       const mf = sys.movementFinal;
       moves.push({ label: L("TOTT.Carousel.Current"), value: `${mf.used ?? 0} ft` }, { label: L("TOTT.Carousel.Remaining"), value: `${mf.remaining ?? 0} ft` });
-      if (mf.hustle) moves.push({ label: L("TOTT.Movement.Hustle"), value: `${mf.hustleLeft ?? 0}/${mf.hustle} ft` });
+      if (mf.hustle) moves.push({ label: L("TOTT.Movement.Hustle"), value: `+${mf.hustle} ft` }, { label: L("TOTT.Movement.Sprint"), value: mf.sprint ? `${mf.sprint} ft` : "—" });
     }
     if (moves.length) out.sections.push({ label: L("TOTT.Carousel.Movement"), stats: moves });
     {
@@ -246,7 +248,7 @@ export class CombatCarousel {
       const conds = (def.conditionList ?? []).map(d => ({ label: d.label, cls: d.value > 0 ? "good" : "bad", value: d.state }));
       if (conds.length) out.sections.push({ label: L("TOTT.Carousel.ConditionDefenses"), list: conds });
     }
-    const statuses = [...(actor.statuses ?? [])].map(id => C.conditions?.[id]).filter(Boolean).map(s => ({ img: s.img, name: game.i18n.has?.(s.name) ? L(s.name) : s.name }));
+    const statuses = this.statuses(actor).map(s => ({ ...s, name: s.stacks ? `${s.name} ×${s.stacks}` : s.name }));
     if (statuses.length) out.statuses = statuses;
     return out.sections.length || out.statuses ? out : null;
   }

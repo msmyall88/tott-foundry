@@ -422,7 +422,7 @@ export default class TotTActor extends Actor {
     for (const [k, cfg] of Object.entries(CONFIG.TOTT.actionTypes)) {
       if (cfg.refresh === "round" || (encounter && cfg.refresh === "encounter")) update[`system.actions.${k}.value`] = this.system.actionMax[k];
     }
-    if (movement) Object.assign(update, { "system.movementUsed": 0, "system.moveActionsUsed": 0, "system.hustleFatigue": 0 });
+    if (movement) Object.assign(update, { "system.movementUsed": 0, "system.moveActionsUsed": 0, "system.hustleFatigue": 0, "system.movementMode": "" });
     return this.update(update);
   }
 
@@ -467,16 +467,19 @@ export default class TotTActor extends Actor {
     // Dead at −(real maximum) HP, or when exhaustion reaches the real maximum (Chapter 5.10).
     const dead = (hp.value <= hp.deathAt && hp.realMax > 0) || !!hp.exhaustedDead;
     const dying = hp.value < 0 && !dead && !st.has("stable");
-    // Unconscious at 0 or less, or fatigue above max HP. Consciousness returns at HP ≥ Con score (or any positive HP if never knocked out).
-    let unconscious = hp.value <= 0 || fatigue > hp.max;
+    // Unconscious at 0 HP or less, or when Fatigue reaches its maximum (the maximum HP) until Fatigue is healed below it.
+    // After being knocked out by damage, consciousness returns at HP ≥ CON score.
+    const fatigueOut = hp.max > 0 && fatigue >= hp.max;
+    let unconscious = hp.value <= 0 || fatigueOut;
     if (!unconscious && st.has("unconscious") && hp.value < con && this.getFlag("tott", "knockedOut")) unconscious = true;
     const set = async (id, active) => { if (st.has(id) !== active) await this.toggleStatusEffect(id, { active, overlay: id === "dead" }); };
     await set("dead", dead);
     await set("dying", dying);
     await set("unconscious", unconscious && !dead);
     if (hp.value >= 0 && st.has("stable") && hp.value > 0) await set("stable", false);
-    if (unconscious && !this.getFlag("tott", "knockedOut")) await this.setFlag("tott", "knockedOut", true);
+    if (hp.value <= 0 && !this.getFlag("tott", "knockedOut")) await this.setFlag("tott", "knockedOut", true);
     if (!unconscious && this.getFlag("tott", "knockedOut")) await this.unsetFlag("tott", "knockedOut");
+    if (fatigueOut !== !!this.getFlag("tott", "fatigueOut")) await this.setFlag("tott", "fatigueOut", fatigueOut);
   }
 
   /** Start-of-turn dying progression: negative HP doubles each round; death at −max HP. */
@@ -924,7 +927,9 @@ export default class TotTActor extends Actor {
    * @param {object[]} [options.grants]  explicit grant list (defaults to source.system.grants)
    */
   async applyGrants(source, { minLevel = 0, maxLevel = Infinity, grants = null } = {}) {
-    const list = (grants ?? source.system.grants ?? []).filter(g => g.uuid && g.level >= minLevel && g.level <= maxLevel);
+    // Race grants tied to an ethnicity apply only while that ethnicity is chosen.
+    const eth = source.type === "race" ? (source.system.selectedEthnicity?.name ?? "") : null;
+    const list = (grants ?? source.system.grants ?? []).filter(g => g.uuid && g.level >= minLevel && g.level <= maxLevel && (eth === null || !g.ethnicity || g.ethnicity === eth));
     if (!list.length) return [];
     const existing = new Set(this.items.filter(i => i.getFlag("tott", "sourceId") === source.id).map(i => i.getFlag("tott", "grantUuid")));
     let pending = list.filter(g => !existing.has(g.uuid));
@@ -949,6 +954,7 @@ export default class TotTActor extends Actor {
       foundry.utils.setProperty(data, "flags.tott.sourceId", source.id);
       foundry.utils.setProperty(data, "flags.tott.grantUuid", g.uuid);
       foundry.utils.setProperty(data, "flags.tott.grantLevel", g.level);
+      if (g.ethnicity) foundry.utils.setProperty(data, "flags.tott.grantEthnicity", g.ethnicity);
       foundry.utils.setProperty(data, "_stats.compendiumSource", g.uuid);
       // Upgrades replace the earlier rank ("Name II" replaces "Name I"), or the feature named in "replaces".
       const replaced = this.findReplacedGrant(source, data.name, g.replaces);

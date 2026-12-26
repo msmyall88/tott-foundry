@@ -140,15 +140,26 @@ export default class TotTItem extends Item {
     await super._onDelete(options, userId);
     if (userId !== game.user.id || !this.actor) return;
     if (CONFIG.TOTT.physicalTypes.includes(this.type)) this.actor.syncEncumbrance?.();
+    // A deleted container drops what it held onto the inventory.
+    if (this.type === "equipment" && this.system.equipmentType === "container") {
+      const held = this.actor.items.filter(i => i.system?.container === this.id);
+      if (held.length) await this.actor.updateEmbeddedDocuments("Item", held.map(i => ({ _id: i.id, "system.container": "" })));
+    }
     if (["class", "background", "profession"].includes(this.type) && !options.tottReplaced) await this.actor.removeSubSkills?.(this);
     if (options.tottKeepChildren) return;
     const children = this.actor.grantedBy(this.id).filter(i => this.actor.items.has(i.id));
     if (children.length) await this.actor.deleteEmbeddedDocuments("Item", children.map(i => i.id), { tottKeepChildren: true });
   }
 
+  /** Apply the chosen ethnicity's grants (its own list, and race grants tied to it); remove another ethnicity's. */
   async #applyEthnicityGrants() {
     const eth = this.system.selectedEthnicity;
-    if (eth?.grants?.length) await this.actor.applyGrants(this, { grants: eth.grants });
+    const name = eth?.name ?? "";
+    const stale = this.actor.items.filter(i => i.getFlag("tott", "sourceId") === this.id && i.getFlag("tott", "grantEthnicity") && i.getFlag("tott", "grantEthnicity") !== name);
+    if (stale.length) await this.actor.deleteEmbeddedDocuments("Item", stale.map(i => i.id), { tottKeepChildren: false });
+    if (!eth) return;
+    const grants = [...(eth.grants ?? []).map(g => ({ ...g, ethnicity: name })), ...(this.system.grants ?? []).filter(g => g.ethnicity === name)];
+    if (grants.length) await this.actor.applyGrants(this, { grants });
   }
 
   /* -------------------------------------------- */
@@ -216,15 +227,51 @@ export default class TotTItem extends Item {
   /** Generic entry point from sheets and macros. */
   async use({ event } = {}) {
     if (!this.actor) return ui.notifications.warn(game.i18n.localize("TOTT.Warn.NoActor"));
+    // An item with more than one way to use it (extra actions, grips, thrown) asks which.
+    const modes = this.useModes();
+    if (modes.length > 1) return this.chooseAction({ event, modes });
+    return this.#useMain({ event });
+  }
+
+  /** The item's main use. */
+  async #useMain({ event, mode = null } = {}) {
     switch (this.type) {
-      case "weapon": return this.rollAttack({ event });
+      case "weapon": return this.rollAttack({ event, mode });
       case "spell": return this.cast({ event });
       case "maneuver": return this.performManeuver({ event });
-      case "equipment": return this.system.actions?.length ? this.chooseAction({ event }) : this.activate({ event });
-      case "ability": case "feature": return this.activate({ event });
+      case "equipment": case "armor": case "ability": case "feature": return this.activate({ event });
       case "profession": return this.wageCheck({ event });
       default: return this.toChat();
     }
+  }
+
+  /**
+   * Every way this item can be used: { id, label, icon, hint }. Weapons offer one- and two-handed grips
+   * (Hands: one or two) and a thrown attack (Thrown keywords); every item adds its extra actions.
+   */
+  useModes() {
+    const s = this.system;
+    const C = CONFIG.TOTT;
+    const L = (k) => game.i18n.localize(k);
+    const out = [];
+    const act = (type, cost) => (type && type !== "none" ? `${cost ?? 1} ${C.activationTypes[type] ?? type}` : "");
+    if (this.type === "weapon") {
+      const kw = s.keywords ?? [];
+      const thrown = kw.find(k => /^Thrown/.test(k));
+      const melee = !(s.ranged || RANGED_CATEGORIES.includes(s.category));
+      if (s.hands === "half") {
+        out.push({ id: "one", label: L("TOTT.Item.Mode.OneHanded"), icon: "fa-solid fa-hand-fist", hint: s.damageLabel });
+        out.push({ id: "two", label: L("TOTT.Item.Mode.TwoHanded"), icon: "fa-solid fa-hands", hint: s.damageLabel });
+      } else out.push({ id: "main", label: L(melee ? "TOTT.Item.Mode.Melee" : "TOTT.Item.Mode.Attack"), icon: "fa-solid fa-sword", hint: s.damageLabel });
+      if (thrown && melee) out.push({ id: "thrown", label: `${L("TOTT.Item.Mode.Thrown")} (${thrown.replace(/^Thrown\s*/, "")})`, icon: "fa-solid fa-person-throwing", hint: C.weaponKeywords[thrown] ?? "" });
+    } else {
+      const label = { spell: "TOTT.Spell.Cast", maneuver: "TOTT.Maneuver.Perform" }[this.type] ?? "TOTT.Item.MainAction";
+      if (this.type !== "equipment" || s.activation?.type !== "none" || s.resolution !== "none" || !s.actions?.length)
+        out.push({ id: "main", label: L(label), icon: "fa-solid fa-play", hint: act(s.activation?.type, s.activation?.cost) });
+    }
+    (s.actions ?? []).forEach((a, i) => out.push({ id: `a${i}`, label: a.name || `${L("TOTT.Item.Action")} ${i + 1}`, icon: "fa-solid fa-bolt",
+      hint: [act(a.activationType, a.activationCost), C.resolutionTypes?.[a.resolution], a.damage ? `${a.damage} ${C.damageTypes[a.damageType]?.label ?? ""}` : ""].filter(Boolean).join(" · ") }));
+    return out;
   }
 
   /** Post the item description to chat. */
@@ -236,11 +283,18 @@ export default class TotTItem extends Item {
     return postInfoCard({ actor: this.actor, item: this, title: this.name, subtitle: game.i18n.localize(CONFIG.Item.typeLabels[this.type]), description, tags: this.chatTags() });
   }
 
-  chatTags() {
+  /**
+   * Tags for chat cards. Weapon keywords carry their rules text as a hover tooltip ({label, tooltip}).
+   * @param {object} [options]
+   * @param {boolean} [options.attack]  an attack card: no damage or critical line
+   */
+  chatTags({ attack = false } = {}) {
     const s = this.system;
     const C = CONFIG.TOTT;
     const t = [];
-    if (this.type === "weapon") t.push(C.weaponCategories[s.category], C.weaponHands[s.hands], s.damageLabel, `Crit ${s.critLabel}`, ...s.keywords);
+    const kw = (k) => ({ label: k, tooltip: C.weaponKeywords?.[k] ?? "", keyword: true });
+    if (this.type === "weapon") t.push(C.weaponCategories[s.category], C.weaponHands[s.hands], attack ? null : s.damageLabel, attack ? null : `Crit ${s.critLabel}`, ...[...(s.keywords ?? [])].sort().map(kw));
+    else if (s.keywords?.length) t.push(...[...s.keywords].sort().map(kw));
     if (this.type === "spell") t.push(C.spellTypes[s.spellType], s.levelLabel, s.schoolLabel, s.subschoolLabel, s.componentLabel);
     if (C.craftableTypes.includes(this.type) && s.craftLevel && s.craftLevel !== "common") t.push(C.craftLevels[s.craftLevel]?.label);
     if (this.type === "maneuver") t.push(C.maneuverSchools[s.school], `${s.staminaCost} Stamina`);
@@ -303,7 +357,7 @@ export default class TotTItem extends Item {
       }
       case "heal": return this.rollDamage({ healing: true, event, level });
       case "mac": return this.postSaveCard({ level, extraDamage, mac: true });
-      case "rollUnder": return this.toChat();
+      case "rollUnder": return this.postSaveCard({ level, extraDamage, rollUnder: true });
       default: {
         const buttons = this.hasDamage ? [{ action: "damage", label: game.i18n.localize("TOTT.Chat.RollDamage"), icon: "fa-solid fa-burst" }] : [];
         if (s.channeling?.enabled && s.channeling.damagePerRound) buttons.push({ action: "channelDamage", label: game.i18n.localize("TOTT.Spell.ChannelDamage"), icon: "fa-solid fa-wand-magic-sparkles" });
@@ -352,7 +406,8 @@ export default class TotTItem extends Item {
     if (!this.actor) return [];
     const want = String(this.system.ammo?.type ?? "").toLowerCase();
     return this.actor.items.filter(i => i.type === "equipment" && i.system.equipmentType === "ammunition" && (i.system.quantity ?? 0) > 0
-      && (!want || i.name.toLowerCase().includes(want) || (i.system.keywords ?? []).some(k => k.toLowerCase() === want)));
+      && (!want || i.system.subtype === want || i.name.toLowerCase().includes(want) || (i.system.keywords ?? []).some(k => k.toLowerCase() === want)))
+      .sort((a, b) => a.name.localeCompare(b.name));
   }
 
   /** Whether this weapon fires ammunition (keywords Ammo / Arrow / Bolt / Stone, or an ammunition type set). */
@@ -389,7 +444,7 @@ export default class TotTItem extends Item {
   }
 
   /** Roll an attack (weapon, or spell/ability/maneuver with attack resolution). Works with or without targets. */
-  async rollAttack({ event, payCosts = true, level = null, extraDamage = "", advantage = 0 } = {}) {
+  async rollAttack({ event, payCosts = true, level = null, extraDamage = "", advantage = 0, mode = null } = {}) {
     const actor = this.actor;
     if (!actor) return null;
     const C = CONFIG.TOTT;
@@ -399,7 +454,7 @@ export default class TotTItem extends Item {
 
     // Heavy keyword: Strength must equal the weight to wield two-handed, twice the weight one-handed.
     if (this.type === "weapon" && keywords.includes("Heavy")) {
-      const need = (s.final?.weight ?? s.weight) * (s.hands === "two" || s.grip === "two" ? 1 : 2);
+      const need = (s.final?.weight ?? s.weight) * (s.hands === "two" || (mode ? mode === "two" : s.grip === "two") ? 1 : 2);
       if ((actor.system.attributes?.str?.score ?? 0) < need) ui.notifications.warn(game.i18n.format("TOTT.Warn.Heavy", { name: this.name, need }));
     }
 
@@ -433,7 +488,8 @@ export default class TotTItem extends Item {
     } else if (payCosts && !(await this.payCosts())) return null;
     if (await actor.actionFails?.("attack")) return null;
 
-    const attr = this.attackAttribute;
+    // Thrown weapons use Perception to hit (Thrown keywords).
+    const attr = mode === "thrown" ? "per" : this.attackAttribute;
     const cat = this.proficiencyCategory;
     const profDie = cat ? (actor.system.profDice?.weapons?.[cat] ?? "0") : "0";
     const bonus = this.type === "weapon" ? s.attackBonus : s.attack?.bonus;
@@ -442,7 +498,7 @@ export default class TotTItem extends Item {
     const critFail = this.type === "weapon" ? s.critFailure : (s.attack?.critFailure ?? 1);
     const critSuccess = Math.max(2, critBase - (actor.system.critical?.success || 0));
     const critFailure = Math.max(0, critFail + (actor.system.critical?.failure || 0));
-    const melee = this.type === "weapon" ? !(s.ranged || RANGED_CATEGORIES.includes(s.category)) : false;
+    const melee = this.type === "weapon" ? !(s.ranged || RANGED_CATEGORIES.includes(s.category)) && mode !== "thrown" : false;
     const targets = ["attack", melee ? "attack.melee" : "attack.ranged"];
     if (this.type === "spell") targets.push("attack.spell");
     // Targets that are Prone or Asleep are attacked with Advantage.
@@ -451,15 +507,16 @@ export default class TotTItem extends Item {
 
     return performRoll({
       actor, item: this, event, rollType: "attack", modifierTargets: targets,
-      parts: ["1d20", profDie, `@${attr}`, bonus || "0", materialBonus],
-      labels: [`${C.primaryAttributes[attr]?.label ?? attr}`, cat ? `${C.weaponCategories[cat] ?? cat} ${profDie}` : null,
+      // Attack Roll = 1d20 + proficiency die + attack attribute modifier + Luck modifier (+ bonuses).
+      parts: ["1d20", profDie, `@${attr}`, attr === "luk" ? "0" : "@luk", bonus || "0", materialBonus],
+      labels: [`${C.primaryAttributes[attr]?.label ?? attr}`, attr === "luk" ? null : (C.primaryAttributes.luk?.label ?? "Luck"), cat ? `${C.weaponCategories[cat] ?? cat} ${profDie}` : null,
         advBy.length ? `${advBy.map(c => C.conditions[c].name).join(", ")}: ${game.i18n.localize("TOTT.Roll.Advantage")}` : null,
         ammo ? `${game.i18n.localize("TOTT.Weapon.Ammunition")}: ${ammo.name}` : null],
       title: this.name, advantage, critSuccess, critFailure,
       target: t0 && targetTokens.length === 1 ? { type: "ac", value: t0.system.defenses?.[acKey]?.value ?? t0.system.defenses?.gac?.value } : undefined,
       rollOptions: { critProtection: t0?.system.defenses?.cp?.value ?? 0, dac: t0?.system.defenses?.dac?.value ?? 0 },
-      card: { tags: [...this.chatTags(), t0 ? C.acTargets[acKey] : null].filter(Boolean) },
-      flags: { attack: { acKey, ammoId: ammo?.id ?? null }, level, extraDamage },
+      card: { tags: [...this.chatTags({ attack: true }), mode ? game.i18n.localize(`TOTT.Item.Mode.${{ one: "OneHanded", two: "TwoHanded", thrown: "Thrown" }[mode]}`) : null, t0 ? C.acTargets[acKey] : null].filter(Boolean) },
+      flags: { attack: { acKey, ammoId: ammo?.id ?? null, mode }, level, extraDamage },
       afterRoll: async (roll, card, flags) => {
         const results = [];
         for (const t of currentTargets()) {
@@ -541,25 +598,27 @@ export default class TotTItem extends Item {
     const step = Math.max(1, s.upcasting?.step || 1);
     const extraLevels = (this.type === "spell" && level !== null) ? Math.floor(Math.max(0, level - s.level) / step) : 0;
     const perLevel = healing ? s.upcasting?.healingPerLevel : s.upcasting?.damagePerLevel;
-    if (!channel && extraLevels && perLevel) defs[0].formula += ` + ${perLevel}`.repeat(extraLevels);
-    if (extraDamage) defs[0].formula += ` + ${extraDamage}`;
+    // What went into the first damage formula, for the hover breakdown.
+    const added = defs[0]?.formula ? [`${this.name}: ${defs[0].formula}`] : [];
+    if (!channel && extraLevels && perLevel) { defs[0].formula += ` + ${perLevel}`.repeat(extraLevels); added.push(`${game.i18n.localize("TOTT.Spell.Upcast")} ×${extraLevels}: ${perLevel}`); }
+    if (extraDamage) { defs[0].formula += ` + ${extraDamage}`; added.push(`${game.i18n.localize("TOTT.Roll.Extra")}: ${extraDamage}`); }
 
     const notes = [];
     if (this.type === "weapon" && !healing) {
-      if (s.damageBonus && s.damageBonus !== "0") defs[0].formula += ` + ${s.damageBonus}`;
-      if (s.damagePenalty) defs[0].formula += ` - ${s.damagePenalty}`;
-      for (const x of s.final?.extraDamage ?? []) defs.push({ formula: x.formula, type: x.type });
-      if (keywords.includes("Compound")) { defs[0].formula += " + @str"; notes.push("Compound: + STR Modifier"); }
+      if (s.damageBonus && s.damageBonus !== "0") { defs[0].formula += ` + ${s.damageBonus}`; added.push(`${game.i18n.localize("TOTT.Weapon.DamageBonus")}: ${s.damageBonus}`); }
+      if (s.damagePenalty) { defs[0].formula += ` - ${s.damagePenalty}`; added.push(`${game.i18n.localize("TOTT.Weapon.DamagePenalty")}: −${s.damagePenalty}`); }
+      for (const x of s.final?.extraDamage ?? []) defs.push({ formula: x.formula, type: x.type, labels: [`${x.source ?? ""}: ${x.formula}`.replace(/^: /, "")] });
+      if (keywords.includes("Compound")) { defs[0].formula += " + @str"; notes.push("Compound: + STR Modifier"); added.push(`Compound: STR ${actor?.system.attributes?.str?.mod ?? 0}`); }
       if (keywords.includes("Explosive")) for (const d of defs) d.formula = d.formula.replace(/(\d*d\d+)(?![\dx])/g, "$1x");
       if (critical && natural20 && keywords.includes("Precision")) {
         const die = actor?.system.profDice?.weapons?.[this.proficiencyCategory];
-        if (die && die !== "0") { defs[0].formula += ` + ${die}`; notes.push(`Precision: + ${die}`); }
+        if (die && die !== "0") { defs[0].formula += ` + ${die}`; notes.push(`Precision: + ${die}`); added.push(`Precision: ${die}`); }
       }
     }
     // Modifier Engine (non-optional damage modifiers).
     const mtargets = healing ? ["healing"] : ["damage", this.type === "spell" ? "damage.spell" : "damage.weapon"];
     const mods = collectModifiers(actor, mtargets, this).filter(m => !m.optional && ["bonus", "dice"].includes(m.type));
-    for (const m of mods) defs[0].formula += ` + ${m.value}`;
+    for (const m of mods) { defs[0].formula += ` + ${m.value}`; added.push(`${m.label}: ${m.value}`); }
 
     const hasCritParts = s.damage?.critParts?.some(p => p.formula);
     const deadly = critical && natural20 && keywords.includes("Deadly");
@@ -568,7 +627,8 @@ export default class TotTItem extends Item {
     const parts = [];
     for (const d of defs) {
       const make = () => {
-        let r = new TotTRoll(d.formula, data, { rollType: healing ? "healing" : "damage", damageType: d.type, label: C.damageTypes[d.type]?.label });
+        let r = new TotTRoll(d.formula, data, { rollType: healing ? "healing" : "damage", damageType: d.type, label: C.damageTypes[d.type]?.label,
+          partLabels: [...(d === defs[0] ? added : d.labels ?? []), critical ? game.i18n.localize(hasCritParts ? "TOTT.Chat.CriticalDamage" : "TOTT.Roll.CritDoubled") : null].filter(Boolean) });
         if (critical && !hasCritParts) r = r.alter(2, 0);
         if (lethal) r = r.alter(2, 0);
         return r;
@@ -609,22 +669,28 @@ export default class TotTItem extends Item {
   }
 
   /** Post a card asking targets to roll a saving throw (or MAC check). */
-  async postSaveCard({ level = null, extraDamage = "", mac = false } = {}) {
+  async postSaveCard({ level = null, extraDamage = "", mac = false, rollUnder = false } = {}) {
     const s = this.system;
     const C = CONFIG.TOTT;
-    const dc = evalStatic(s.save.dc, this.getRollData());
+    const dc = rollUnder ? 0 : evalStatic(s.save.dc, this.getRollData());
+    const attrLabel = C.compoundAttributes[s.save.attribute]?.label ?? C.primaryAttributes[s.save.attribute]?.label ?? s.save.attribute;
     const buttons = [];
+    // The DC is shown only to the item's owner and the GM, unless the world setting reveals it.
     if (mac) buttons.push({ action: "mac", label: game.i18n.localize("TOTT.Chat.MAC"), icon: "fa-solid fa-hat-wizard" });
-    else buttons.push({ action: "save", label: game.i18n.format("TOTT.Chat.RollSave", { save: C.compoundAttributes[s.save.attribute]?.label ?? s.save.attribute, dc }), icon: "fa-solid fa-shield", data: { save: s.save.attribute, dc } });
+    else if (rollUnder) buttons.push({ action: "rollUnder", label: game.i18n.format("TOTT.Chat.RollUnderButton", { attr: attrLabel }), icon: "fa-solid fa-arrow-down-short-wide", data: { attr: s.save.attribute } });
+    else buttons.push({ action: "save", label: game.i18n.format("TOTT.Chat.RollSaveNoDC", { save: attrLabel }), secret: `DC ${dc}`, icon: "fa-solid fa-shield", data: { save: s.save.attribute, dc } });
     if (this.hasDamage) buttons.push({ action: "damage", label: game.i18n.localize("TOTT.Chat.RollDamage"), icon: "fa-solid fa-burst" });
     if (s.healing?.formula) buttons.push({ action: "healing", label: game.i18n.localize("TOTT.Chat.RollHealing"), icon: "fa-solid fa-heart" });
     for (const c of s.conditions ?? []) buttons.push({ action: "condition", label: C.conditions[c]?.name ?? c, icon: "fa-solid fa-person-burst", data: { status: c } });
     const description = await foundry.applications.ux.TextEditor.implementation.enrichHTML(s.description ?? "", { relativeTo: this });
     const effect = C.saveEffects[s.save.onSuccess];
     return postInfoCard({
-      actor: this.actor, item: this, title: this.name, subtitle: mac ? C.resolutionTypes.mac : `${C.compoundAttributes[s.save.attribute]?.label ?? ""} DC ${dc}${effect ? ` · ${game.i18n.localize("TOTT.Chat.OnSuccess")}: ${effect}` : ""}`,
+      actor: this.actor, item: this, title: this.name,
+      subtitle: mac ? C.resolutionTypes.mac : rollUnder ? `${game.i18n.localize("TOTT.Roll.RollUnderShort")}: ${attrLabel}${effect ? ` · ${game.i18n.localize("TOTT.Chat.OnSuccess")}: ${effect}` : ""}`
+        : `${attrLabel}${effect ? ` · ${game.i18n.localize("TOTT.Chat.OnSuccess")}: ${effect}` : ""}`,
+      subtitleSecret: mac || rollUnder ? "" : `DC ${dc}`,
       description, tags: this.chatTags(), buttons,
-      flags: { save: { type: s.save.attribute, dc, effect: s.save.onSuccess, damageType: s.damage?.parts?.[0]?.type }, level, extraDamage }
+      flags: { save: { type: s.save.attribute, dc, effect: s.save.onSuccess, damageType: s.damage?.parts?.[0]?.type, rollUnder }, level, extraDamage }
     });
   }
 
@@ -778,20 +844,20 @@ export default class TotTItem extends Item {
   /* -------------------------------------------- */
 
   /** Equipment with several actions: choose the main use or one of the extra actions. */
-  async chooseAction({ event } = {}) {
+  async chooseAction({ event, modes = null } = {}) {
     const s = this.system;
-    const C = CONFIG.TOTT;
+    modes ??= this.useModes();
+    const esc = (t) => foundry.utils.escapeHTML?.(String(t ?? "")) ?? String(t ?? "");
     const choice = await DialogV2.wait({
       window: { title: this.name, icon: "fa-solid fa-list" },
+      classes: ["tott", "tott-use-dialog"],
       content: `<p>${game.i18n.localize("TOTT.Item.ChooseAction")}</p>`,
-      buttons: [
-        { action: "main", label: `${game.i18n.localize("TOTT.Item.MainAction")} (${C.activationTypes[s.activation.type] ?? ""})`, default: true },
-        ...s.actions.map((a, i) => ({ action: `a${i}`, label: `${a.name || `${game.i18n.localize("TOTT.Item.Action")} ${i + 1}`} (${C.activationTypes[a.activationType] ?? ""})` }))
-      ],
+      buttons: modes.map((m, i) => ({ action: m.id, label: m.hint ? `${esc(m.label)} — ${esc(m.hint)}` : esc(m.label), icon: m.icon, default: i === 0 })),
       rejectClose: false
     });
     if (!choice) return null;
-    if (choice === "main") return this.activate({ event });
+    if (choice === "main") return this.#useMain({ event });
+    if (["one", "two", "thrown"].includes(choice)) return this.#useMain({ event, mode: choice });
     const action = s.actions[Number(choice.slice(1))];
     const res = action.resource;
     if (res && res !== "none") {

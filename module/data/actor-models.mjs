@@ -102,6 +102,7 @@ export function creatureSchema() {
     movementUsed: num(0, { min: 0 }),
     moveActionsUsed: int(0, { min: 0 }),
     hustleFatigue: int(0, { min: 0 }),
+    movementMode: str(""),
     miscMods: obj(Object.fromEntries(Object.values(CONFIG.TOTT.miscAdjust).flat().map(e => [e.store, obj({ bonus: num(0), override: nullNum() })]))),
     senses: obj({ ...Object.fromEntries(Object.keys(CONFIG.TOTT.allSenses).map(k => [k, num(0)])), special: str("") }),
     size: str("medium"),
@@ -165,6 +166,10 @@ class CreatureData extends foundry.abstract.TypeDataModel {
 
 export class CharacterData extends CreatureData {
   static migrateData(source) {
+    // 0.3.7: Hunger / Thirst were never tracked before; an untouched 0 means full.
+    const n = source.needs;
+    if (n?.food && n.food.value === 0 && !n.daysWithoutFood) n.food.value = null;
+    if (n?.water && n.water.value === 0 && !n.daysWithoutWater) n.water.value = null;
     const d = source.details;
     if (d) {
       if (typeof d.height === "string") {
@@ -224,8 +229,9 @@ export class CharacterData extends CreatureData {
       /** Free languages taken through extra-language slots (Intelligence / Wisdom). */
       freeLanguages: obj({ spoken: strArr(), written: strArr() }),
       needs: obj({
-        food: obj({ value: num(0), max: num(2) }),
-        water: obj({ value: num(0), max: num(2) }),
+        /** Hunger / Thirst; null means full (the maximum from the formula). */
+        food: obj({ value: nullNum(null), max: num(2) }),
+        water: obj({ value: nullNum(null), max: num(2) }),
         sleep: obj({ value: num(0), max: num(1) }),
         daysWithoutFood: int(0), daysWithoutWater: int(0), daysWithoutSleep: int(0)
       }),

@@ -46,7 +46,69 @@ function wornArmor(actor) {
   return "none";
 }
 
-/** The rest window: returns { quality, armor, dice: {faces: n}, attrs: {path: n}, meditate } or null. */
+/** Owned items that can be eaten (list = CONFIG.TOTT.restFood) or drunk (restDrink) during a rest, by name. */
+export function mealItems(actor, list) {
+  return actor.items.filter(i => i.type === "equipment" && (Number(i.system.quantity) || 0) > 0
+    && list.some(([t, st]) => i.system.equipmentType === t && (st === "*" || i.system.subtype === st)))
+    .sort((a, b) => a.name.localeCompare(b.name, game.i18n.lang));
+}
+
+/**
+ * Eat and drink at the end of a rest (Chapter 15.6). Eating an item raises Hunger by 1 (up to its maximum) and
+ * drinking raises Thirst by 1. Going without on a Long Rest lowers each by 1. Starving / Dehydrated follow
+ * Hunger / Thirst below half.
+ */
+async function eatAndDrink(actor, kind, choice, update, lines) {
+  const needs = actor.system.needs;
+  if (!needs) return;
+  const C = CONFIG.TOTT;
+  let food = Number(needs.food.value) || 0, water = Number(needs.water.value) || 0;
+  const consume = async (id) => {
+    const it = id ? actor.items.get(id) : null;
+    if (!it || (Number(it.system.quantity) || 0) <= 0) return null;
+    const q = (Number(it.system.quantity) || 0) - 1;
+    if (q <= 0 && it.system.destroyOnEmpty) await it.delete();
+    else await it.update({ "system.quantity": q });
+    return it.name;
+  };
+  const ate = await consume(choice.food);
+  if (ate) {
+    food = Math.min(needs.food.max, food + 1);
+    update["system.needs.daysWithoutFood"] = 0;
+    lines.push(F("TOTT.Rest.Line.Ate", { item: ate, value: food, max: needs.food.max }));
+  } else if (kind === "long") {
+    food -= 1;
+    update["system.needs.daysWithoutFood"] = (needs.daysWithoutFood || 0) + 1;
+    lines.push(F("TOTT.Rest.Line.NoFood", { value: food, max: needs.food.max }));
+  }
+  const drank = await consume(choice.drink);
+  if (drank) {
+    water = Math.min(needs.water.max, water + 1);
+    update["system.needs.daysWithoutWater"] = 0;
+    lines.push(F("TOTT.Rest.Line.Drank", { item: drank, value: water, max: needs.water.max }));
+  } else if (kind === "long") {
+    water -= 1;
+    update["system.needs.daysWithoutWater"] = (needs.daysWithoutWater || 0) + 1;
+    lines.push(F("TOTT.Rest.Line.NoDrink", { value: water, max: needs.water.max }));
+  }
+  // Conditions that cost extra Hunger each rest (Pregnant, 2nd and 3rd Trimester).
+  for (const [cond, n] of Object.entries(C.conditionMechanics.restHungerLoss?.[kind] ?? {})) {
+    if (actor.statuses.has(cond)) { food -= n; lines.push(F("TOTT.Rest.Line.ExtraHunger", { n, condition: C.conditions[cond]?.name ?? cond })); }
+  }
+  update["system.needs.food.value"] = food;
+  update["system.needs.water.value"] = water;
+  choice._needs = { food, water, foodMax: needs.food.max, waterMax: needs.water.max };
+}
+
+/** Starving below half Hunger, Dehydrated below half Thirst (after a rest). */
+async function syncNeeds(actor, n) {
+  if (!n || !actor.isOwner) return;
+  const set = async (id, on) => { if (CONFIG.TOTT.conditions[id] && actor.statuses.has(id) !== on) await actor.toggleStatusEffect(id, { active: on }); };
+  await set("starving", n.food < n.foodMax / 2);
+  await set("dehydrated", n.water < n.waterMax / 2);
+}
+
+/** The rest window: returns { quality, armor, dice: {faces: n}, attrs: {path: n}, meditate, food, drink } or null. */
 async function restDialog(actor, kind) {
   const sys = actor.system;
   const C = CONFIG.TOTT;
@@ -64,12 +126,21 @@ async function restDialog(actor, kind) {
     <input type="number" name="hd-${p.faces}" value="0" min="0" max="${Math.min(p.available, limit)}" data-hd></div>`).join("") || `<p class="hint">${L("TOTT.Rest.NoHitDiceLeft")}</p>`;
   const attrRows = damaged.length ? `<fieldset><legend>${L("TOTT.Rest.RestoreAttributes")}</legend><p class="hint">${L("TOTT.Rest.RestoreAttributesHint")}</p>
     ${damaged.map(a => `<div class="form-group"><label>${a.label} <small>(−${a.damage})</small></label><input type="number" name="attr|${a.path}" value="0" min="0" max="${a.damage}" data-attr></div>`).join("")}</fieldset>` : "";
-  const armorRow = kind === "long" ? `<div class="form-group"><label>${L("TOTT.Rest.ArmorWorn")}</label><select name="armor">${opt({ none: L("TOTT.Rest.Armor.none"), medium: L("TOTT.Rest.Armor.medium"), heavy: L("TOTT.Rest.Armor.heavy") }, armor)}</select></div>` : "";
+  const meal = (list, name, label, noneLabel) => {
+    const items = mealItems(actor, list);
+    return `<div class="form-group"><label>${L(label)}</label><select name="${name}"><option value="">${L(noneLabel)}</option>${items.map(i => `<option value="${i.id}">${foundry.utils.escapeHTML?.(i.name) ?? i.name} (${i.system.quantity})</option>`).join("")}</select></div>`;
+  };
+  const mealRows = sys.needs ? `<fieldset><legend>${L("TOTT.Rest.Meals")}</legend>
+    ${meal(C.restFood, "food", "TOTT.Rest.Food", kind === "long" ? "TOTT.Rest.NoFoodLong" : "TOTT.Rest.NoMeal")}
+    ${meal(C.restDrink, "drink", "TOTT.Rest.Drink", kind === "long" ? "TOTT.Rest.NoDrinkLong" : "TOTT.Rest.NoMeal")}
+    <p class="hint">${F(kind === "long" ? "TOTT.Rest.MealsHintLong" : "TOTT.Rest.MealsHintShort", { food: sys.needs.food.value, foodMax: sys.needs.food.max, water: sys.needs.water.value, waterMax: sys.needs.water.max })}</p></fieldset>` : "";
+  const armorRow = kind === "long" ? `<div class="form-group"><label>${L("TOTT.Rest.ArmorWorn")}</label><select name="armor" data-keep-order>${opt({ none: L("TOTT.Rest.Armor.none"), medium: L("TOTT.Rest.Armor.medium"), heavy: L("TOTT.Rest.Armor.heavy") }, armor)}</select></div>` : "";
   const content = `<div class="tott-rest-dialog">
     <p class="hint">${L(kind === "short" ? "TOTT.Rest.ShortHint" : "TOTT.Rest.LongHint")}</p>
     ${blocked.length ? `<p class="warning">${F(kind === "short" ? "TOTT.Rest.NoRecovery" : "TOTT.Rest.HalfRecovery", { conditions: blocked.join(", ") })}</p>` : ""}
-    <div class="form-group"><label>${L(kind === "short" ? "TOTT.Rest.RestQuality" : "TOTT.Rest.SleepQuality")}</label><select name="quality">${opt(qualities, defQuality)}</select></div>
+    <div class="form-group"><label>${L(kind === "short" ? "TOTT.Rest.RestQuality" : "TOTT.Rest.SleepQuality")}</label><select name="quality" data-keep-order>${opt(qualities, defQuality)}</select></div>
     ${armorRow}
+    ${mealRows}
     <fieldset><legend>${F("TOTT.Rest.SpendHitDiceUpTo", { max: limit })}</legend>${diceRows}</fieldset>
     ${attrRows}
     <div class="form-group"><label>${L("TOTT.Rest.Meditate")}</label><input type="checkbox" name="meditate" ${sys.access?.ki ? "" : "disabled"}></div>
@@ -102,7 +173,8 @@ async function restDialog(actor, kind) {
         for (const i of f.querySelectorAll("[data-hd]")) { const n = Number(i.value) || 0; if (n > 0) dice[i.name.slice(3)] = n; }
         const attrs = {};
         for (const i of f.querySelectorAll("[data-attr]")) { const n = Number(i.value) || 0; if (n > 0) attrs[i.name.split("|")[1]] = n; }
-        return { quality: f.elements.quality.value, armor: f.elements.armor?.value ?? "none", dice, attrs, meditate: !!f.elements.meditate?.checked };
+        return { quality: f.elements.quality.value, armor: f.elements.armor?.value ?? "none", dice, attrs, meditate: !!f.elements.meditate?.checked,
+          food: f.elements.food?.value || "", drink: f.elements.drink?.value || "" };
       }
     },
     rejectClose: false
@@ -216,7 +288,9 @@ export async function shortRest(actor, { dialog = true, choice = null } = {}) {
     lines.push(`${L("TOTT.Resource.Fatigue")} −${fatigue}`, `${L("TOTT.Resource.Exhaustion")} −${exhaustion}`);
   }
   if (r.hp.temp) lines.push(L("TOTT.Rest.Line.TempHP"));
+  await eatAndDrink(actor, "short", choice, update, lines);
   await actor.update(update);
+  await syncNeeds(actor, choice._needs);
   if (f > 0) {
     await actor.resetUses(["round", "encounter", "short"]);
     await actor.refreshActions({ encounter: true });
@@ -318,7 +392,9 @@ export async function longRest(actor, { dialog = true, choice = null } = {}) {
   }
   if (r.hp.temp) lines.push(L("TOTT.Rest.Line.TempHP"));
   const prepared = f > 0 ? actor.items.filter(i => i.type === "spell" && i.system.prepared) : [];
+  await eatAndDrink(actor, "long", choice, update, lines);
   await actor.update(update);
+  await syncNeeds(actor, choice._needs);
   if (prepared.length) await actor.updateEmbeddedDocuments("Item", prepared.map(i => ({ _id: i.id, "system.prepared": false })));
   if (f > 0) {
     await actor.resetUses(["round", "encounter", "short", "long", "day"]);

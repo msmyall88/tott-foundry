@@ -90,6 +90,21 @@ function plainText(html, max = 700) {
   return text.length > max ? `${text.slice(0, max - 1)}…` : text;
 }
 
+/** Enrich HTML for display in the creator (links, inline rolls). */
+async function enrich(html) {
+  if (!html) return "";
+  const TE = foundry.applications?.ux?.TextEditor?.implementation ?? globalThis.TextEditor;
+  try { return await TE.enrichHTML(html, { secrets: false }); } catch { return html; }
+}
+
+/** A class's banner art: its own, else assets/class-banners/<identifier>.webp. */
+export function classBanner(cls) {
+  const s = cls?.system ?? {};
+  if (s.banner) return s.banner;
+  const id = s.identifier || String(cls?.name ?? "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return id ? `systems/tott/assets/class-banners/${id}.webp` : "";
+}
+
 /** The first paragraph of an HTML text. */
 function firstParagraph(html) {
   const m = /<p>(.*?)<\/p>/s.exec(String(html ?? ""));
@@ -149,6 +164,7 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
       refund: CharacterCreator.#onRefund,
       learn: CharacterCreator.#onLearn,
       unlearn: CharacterCreator.#onUnlearn,
+      learnChoice: CharacterCreator.#onLearnChoice,
       language: CharacterCreator.#onLanguage,
       finish: CharacterCreator.#onFinish
     }
@@ -204,6 +220,11 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
 
   #owned(type) {
     return this.actor.items.filter(i => i.type === type);
+  }
+
+  /** The race / background / profession / class picked on its own step (not one taken as an extra choice). */
+  #main(type) {
+    return this.#owned(type).filter(i => !i.getFlag?.("tott", "creatorPower"));
   }
 
   static #sourceOf(item) {
@@ -330,6 +351,7 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
         const members = races.filter(r => r.system.folk === key);
         return {
           key, label, img: `systems/tott/assets/folk/${key}.webp`, races: members.map(r => r.name).sort().join(", "),
+          description: plainText(C.folkDescriptions?.[key] ?? "", 900),
           available: members.length > 0, racial: members.length ? CharacterCreator.#folkRacial(key, features, members) : null,
           picked: owned?.system.folk === key
         };
@@ -339,10 +361,11 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
 
     const folk = view === "races" ? this.progress.folk : (owned?.system.folk ?? "");
     const all = folk === "all";
-    ctx.folk = all ? { key: "all", label: L("TOTT.Creator.AllRaces"), all: true } : { key: folk, label: C.folkTypes[folk] ?? folk, img: `systems/tott/assets/folk/${folk}.webp` };
+    ctx.folk = all ? { key: "all", label: L("TOTT.Creator.AllRaces"), all: true } : { key: folk, label: C.folkTypes[folk] ?? folk, img: `systems/tott/assets/folk/${folk}.webp`, description: C.folkDescriptions?.[folk] ?? "" };
 
     if (view === "ethnicity") {
       ctx.banners = (owned.system.banners ?? []).filter(Boolean);
+      ctx.raceInfo = { headline: owned.system.headline, blurb: owned.system.blurb, description: await enrich(owned.system.description) };
       ctx.ethnicities = (owned.system.ethnicities ?? []).map((e, i) => ({
         index: i, name: e.name, trait: e.trait, selected: owned.system.ethnicity === i,
         bonuses: Object.entries(e.bonuses ?? {}).filter(([, v]) => v).map(([k, v]) => `${(C.primaryAttributes[k] ?? C.compoundAttributes[k])?.abbr ?? k} ${v > 0 ? "+" : ""}${v}`).join(", "),
@@ -368,6 +391,7 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
         drTypes: s.drTypes ?? {}, picked: owned && (CharacterCreator.#sourceOf(owned) === r.uuid || owned.name === r.name),
         ethnicityCount: (s.ethnicities ?? []).length, folkLabel: C.folkTypes[s.folk] ?? s.folk,
         racial: CharacterCreator.#raceFeat(r, featureDocs),
+        headline: s.headline ?? "", blurb: s.blurb || "", description: plainText(s.description, 900),
         notes: s.quickNotes || "", search: `${r.name} ${C.folkTypes[s.folk] ?? s.folk}`.toLowerCase()
       };
     });
@@ -459,6 +483,17 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
     return [...map.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([label, list]) => ({ label, rows: list.sort((a, b) => a.name.localeCompare(b.name)) }));
   }
 
+  /** The chosen background / profession / class: name, art, summary and its description. */
+  async #chosenPanel(item, extra = {}) {
+    if (!item) return null;
+    const C = CONFIG.TOTT;
+    const s = item.system;
+    const summary = item.type === "class" ? [C.classTypes[s.classType] ?? s.classType, s.hitDie].filter(Boolean).join(" · ")
+      : item.type === "profession" ? [C.primaryAttributes[s.attribute]?.label, this.#skillText(s)].filter(Boolean).join(" · ")
+        : [s.category, this.#skillText(s)].filter(Boolean).join(" · ");
+    return { name: item.name, img: item.img, summary, notes: s.quickNotes || "", description: await enrich(s.description), ...extra };
+  }
+
   async #backgroundContext() {
     const f = this.progress.filters.background;
     const docs = await this.#documents("background");
@@ -468,7 +503,7 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
     }));
     const categories = Object.fromEntries([...new Set(rows.map(r => r.category).filter(Boolean))].sort().map(c => [c, c]));
     if (f.category) rows = rows.filter(r => r.category === f.category);
-    return { owned: this.#owned("background"), groups: CharacterCreator.#group(rows, "category"), categories };
+    return { owned: this.#owned("background"), chosen: await this.#chosenPanel(this.#main("background")[0]), extra: await this.#extraChoices(["background"]), groups: CharacterCreator.#group(rows, "category"), categories };
   }
 
   /* ---------- Religion & deity ---------- */
@@ -535,14 +570,14 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
     if (f.wageMax !== "" && f.wageMax !== null && Number(f.wageMax) > 0) rows = rows.filter(r => r.wage <= Number(f.wageMax));
     if (f.sex === "open") rows = rows.filter(r => !r.sex);
     else if (f.sex) rows = rows.filter(r => r.sex === f.sex);
-    const prof = this.#owned("profession")[0];
+    const prof = this.#main("profession")[0];
     let sets = [];
     if (prof && (prof.system.toolsA || prof.system.toolsB)) {
       sets = await Promise.all(Object.entries({ a: prof.system.toolsA, b: prof.system.toolsB }).filter(([, t]) => t)
         .map(async ([k, t]) => ({ key: k, label: k.toUpperCase(), checked: this.progress.equipment.profession === k, items: await this.#resolve(t) })));
     }
     return {
-      owned: this.#owned("profession"), groups: CharacterCreator.#group(rows, "typeLabel"), types, sets, setGroup: "profession",
+      owned: this.#owned("profession"), chosen: await this.#chosenPanel(prof), extra: await this.#extraChoices(["profession"]), groups: CharacterCreator.#group(rows, "typeLabel"), types, sets, setGroup: "profession",
       attributes: Object.fromEntries(Object.entries(C.primaryAttributes).map(([k, a]) => [k, a.label])),
       sexFilters: { female: L("TOTT.Creator.FemaleOnly"), male: L("TOTT.Creator.MaleOnly"), open: L("TOTT.Creator.OpenToAll") }
     };
@@ -624,7 +659,7 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
       sets = await Promise.all(Object.entries(opts).filter(([, t]) => t).map(async ([k, t]) => ({ key: k, label: k.toUpperCase(), checked: this.progress.equipment.class === k, items: await this.#resolve(t) })));
     }
     return {
-      ...base, owned: this.#owned("class"), list: rows, typeSelect, dice, sets, setGroup: "class",
+      ...base, owned: this.#owned("class"), chosen: await this.#chosenPanel(cls, { banner: classBanner(cls) }), list: rows, typeSelect, dice, sets, setGroup: "class",
       classType: all ? { key: "all", label: L("TOTT.Creator.AllClasses"), img: C.creatorIcons?.allClasses, all: true } : CharacterCreator.#classTypeInfo(type),
       resourceChoices: Object.fromEntries(C.accessResources.map(r => [r, C.resources[r]?.label ?? r])),
       sorts: { name: L("TOTT.Creator.Sort.Name"), hitDie: L("TOTT.Creator.Sort.HitDie"), ...(all ? { type: L("TOTT.Creator.Sort.Type") } : {}) }
@@ -769,6 +804,7 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
       };
     };
     return {
+      extra: await this.#extraChoices(["feat", "flaw"]),
       free, chosenFeats: this.progress.feats.length, flawCount: this.progress.flaws.length,
       needFlaw: this.method === "hardcore" && !this.progress.flaws.length, featTypes, reqChoices, flawTypes,
       feats: feats.map(d => row(d, "feats")).filter(r => f.req !== "met" || r.met || r.chosen).sort((a, b) => (b.met - a.met) || a.name.localeCompare(b.name)),
@@ -1013,6 +1049,7 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
         : sort === "slot" ? ((a.slotLabel || "~").localeCompare(b.slotLabel || "~") || byName(a, b)) : byName(a, b));
     const bought = this.progress.purchases.filter(p => this.actor.items.has(p.itemId)).map(p => ({ ...p, priceText: CharacterCreator.#coinText(p.cost) }));
     return {
+      extra: await this.#extraChoices(["item"]),
       packages: this.progress.packages?.given ?? [], missing: this.progress.packages?.missing ?? [],
       purse, purseText: CharacterCreator.#coinText(purse), store: rows, bought,
       shopTypes: { weapon: L("TYPES.Item.weapon"), armor: L("TYPES.Item.armor"), equipment: L("TYPES.Item.equipment") },
@@ -1027,29 +1064,47 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
   /* ---------- 4k Spells, maneuvers & abilities ---------- */
 
   /** What the character's features let them learn now. */
-  #allowances() {
+  #allowances(kinds = null) {
     const data = this.actor.getRollData();
     const faith = String(this.actor.system.details?.faith?.domains ?? "").split(/[,;]/).map(lc).filter(Boolean);
     const out = [];
     for (const it of this.actor.items) {
-      if (it.type !== "feature" || it.system.disabled) continue;
+      // Features, races, classes, backgrounds and professions can each let the character choose things.
+      if (!it.system?.learns?.length || (it.type === "feature" && it.system.disabled)) continue;
       (it.system.learns ?? []).forEach((l, i) => {
         const count = Math.max(0, Math.floor(evalCount(l.count, data)));
         if (!count) return;
         const tokens = String(l.filter ?? "").split(/[,;]/).map(lc).filter(Boolean);
         const filters = tokens.flatMap(t => t === "faith" ? faith : [t]);
+        if (kinds && !kinds.includes(l.kind)) return;
         out.push({ id: `${it.id}.${i}`, kind: l.kind, count, minLevel: l.minLevel ?? 0, maxLevel: l.maxLevel ?? 10, filters, faithOnly: tokens.includes("faith"), source: it.name, note: l.note });
       });
     }
     return out;
   }
 
+  /** Whether a document is of an allowance's kind (feat / flaw are features; item is any weapon, armor or equipment). */
+  static #isKind(doc, kind) {
+    if (kind === "feat" || kind === "flaw") return doc.type === "feature" && doc.system.featureType === kind;
+    if (kind === "item") return ["weapon", "armor", "equipment"].includes(doc.type);
+    return doc.type === kind;
+  }
+
   static #fits(doc, a) {
-    if (doc.type !== a.kind) return false;
+    if (!CharacterCreator.#isKind(doc, a.kind)) return false;
+    const power = a.kind in CONFIG.TOTT.powerKinds;
     const lvl = Number(doc.system.level) || 0;
-    if (lvl < a.minLevel || lvl > a.maxLevel) return false;
+    if (power && (lvl < a.minLevel || lvl > a.maxLevel)) return false;
     if (!a.filters.length) return !a.faithOnly;
     const s = doc.system;
+    if (!power) {
+      // Name, category, type, sub-type, weapon or armor category and keywords.
+      const C = CONFIG.TOTT;
+      const tags = [doc.name, ...String(s.category ?? "").split(/\s*,\s*/), s.equipmentType, s.subtype, s.classType, C.equipmentTypes?.[s.equipmentType],
+        C.weaponCategories?.[s.category]?.label ?? C.weaponCategories?.[s.category], C.armorCategories?.[s.category]?.label ?? C.armorCategories?.[s.category],
+        C.skillCategories?.[s.category], ...(s.keywords ?? [])].filter(x => typeof x === "string" && x).map(lc);
+      return a.filters.some(f => tags.includes(f));
+    }
     const keys = doc.type === "spell" ? [s.domain, s.school, s.subschool] : doc.type === "maneuver" ? [s.school] : [s.classification];
     const tags = keys.flatMap(k => String(k ?? "").split(/[,;]/)).map(lc).filter(Boolean);
     const labels = tags.map(t => lc(CONFIG.TOTT.spellDomains[t] ?? CONFIG.TOTT.spellSchools[t]?.label ?? CONFIG.TOTT.maneuverSchools[t] ?? t));
@@ -1067,12 +1122,37 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
     return { left, learned };
   }
 
+  /**
+   * Extra choices that features, the race, class, background or profession allow on this step (feats, flaws,
+   * backgrounds, professions, items): each with what is left and the matching compendium entries.
+   */
+  async #extraChoices(kinds) {
+    const allowances = this.#allowances(kinds);
+    if (!allowances.length) return null;
+    const { left, learned } = this.#learnedPlan(allowances);
+    const docsFor = async (kind) => kind === "item" ? [...await this.#documents("weapon"), ...await this.#documents("armor"), ...await this.#documents("equipment")]
+      : (kind === "feat" || kind === "flaw") ? await this.#documents("feature", kind) : await this.#documents(kind);
+    const cache = new Map();
+    const owned = new Set(this.actor.items.map(i => `${i.type}:${lc(i.name)}`));
+    const rows = [];
+    for (const a of allowances) {
+      if (!cache.has(a.kind)) cache.set(a.kind, await docsFor(a.kind));
+      const options = cache.get(a.kind).filter(d => CharacterCreator.#fits(d, a) && (a.kind === "item" || !owned.has(`${d.type}:${lc(d.name)}`)))
+        .map(d => ({ uuid: d.uuid, name: d.name })).sort((x, y) => x.name.localeCompare(y.name));
+      rows.push({ ...a, left: left.get(a.id), kindLabel: CONFIG.TOTT.learnKinds[a.kind] ?? a.kind, filterText: a.filters.join(", "), options });
+    }
+    const chosen = learned.filter(i => allowances.some(a => CharacterCreator.#isKind(i, a.kind)))
+      .map(i => ({ id: i.id, name: i.name, img: i.img })).sort((x, y) => x.name.localeCompare(y.name));
+    return { rows, chosen };
+  }
+
   async #powersContext() {
     const C = CONFIG.TOTT;
     const f = this.progress.filters.powers;
-    const kind = f.kind || "spell";
-    const allowances = this.#allowances();
-    const { left, learned } = this.#learnedPlan(allowances);
+    const kind = f.kind in C.powerKinds ? f.kind : "spell";
+    const allowances = this.#allowances(Object.keys(C.powerKinds));
+    const { left, learned: allLearned } = this.#learnedPlan(allowances);
+    const learned = allLearned.filter(i => i.type in C.powerKinds);
     const can = (d) => game.user.isGM || allowances.some(a => left.get(a.id) > 0 && CharacterCreator.#fits(d, a));
     const docs = await this.#documents(kind);
     const ownedNames = new Set(this.actor.items.filter(i => i.type === kind).map(i => lc(i.name)));
@@ -1110,7 +1190,7 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
         : sort === "weapon" ? (last(a.weaponLabel).localeCompare(last(b.weaponLabel)) || byLevel(a, b))
           : sort === "keyword" ? (last(a.keywordLabel).localeCompare(last(b.keywordLabel)) || byLevel(a, b)) : byLevel(a, b));
     return {
-      kind, kinds: C.learnKinds, allowances: allowances.map(a => ({ ...a, left: left.get(a.id), kindLabel: C.learnKinds[a.kind],
+      kind, kinds: C.powerKinds, allowances: allowances.map(a => ({ ...a, left: left.get(a.id), kindLabel: C.learnKinds[a.kind],
         levels: a.minLevel === a.maxLevel ? `${a.minLevel}` : `${a.minLevel}–${a.maxLevel}`, filterText: a.filters.join(", ") })),
       hasAllowance: allowances.length > 0, learned: learned.map(i => ({ id: i.id, name: i.name, img: i.img, typeLabel: L(`TYPES.Item.${i.type}`) })),
       rows, showList: allowances.length > 0 || game.user.isGM,
@@ -1279,8 +1359,8 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
     if (!type) return;
     const doc = await fromUuid(uuid);
     if (!doc) return;
-    const owned = this.#owned(type);
-    if (owned.some(i => CharacterCreator.#sourceOf(i) === uuid || i.name === doc.name)) return;
+    const owned = this.#main(type);
+    if (this.#owned(type).some(i => CharacterCreator.#sourceOf(i) === uuid || i.name === doc.name)) return;
     if (type === "class" && owned.length > 1) return ui.notifications.warn(L("TOTT.Creator.Warn.Classes"));
     if (type === "profession" && doc.system.sex && this.actor.system.details.sex && doc.system.sex !== this.actor.system.details.sex && !game.user.isGM) {
       return ui.notifications.warn(F("TOTT.Creator.Warn.ProfessionSex", { sex: CONFIG.TOTT.sexes[doc.system.sex] ?? doc.system.sex }));
@@ -1591,6 +1671,28 @@ export default class CharacterCreator extends HandlebarsApplicationMixin(Applica
     foundry.utils.setProperty(data, "_stats.compendiumSource", uuid);
     foundry.utils.setProperty(data, "flags.tott.creatorPower", uuid);
     await this.actor.createEmbeddedDocuments("Item", [data]);
+    this.render();
+  }
+
+  /** Take an extra choice (feat, background, item…) from the dropdown of its allowance. */
+  static async #onLearnChoice(event, target) {
+    const row = target.closest("[data-allowance]");
+    const uuid = row?.querySelector("select")?.value;
+    if (!uuid) return ui.notifications.warn(L("TOTT.Creator.Warn.PickFirst"));
+    const doc = await fromUuid(uuid);
+    if (!doc) return;
+    const allowances = this.#allowances();
+    const a = allowances.find(x => x.id === row.dataset.allowance);
+    const { left } = this.#learnedPlan(allowances);
+    if (!game.user.isGM && (!a || !(left.get(a.id) > 0) || !CharacterCreator.#fits(doc, a))) return ui.notifications.warn(L("TOTT.Creator.Warn.NoAllowance"));
+    const data = doc.toObject();
+    delete data._id;
+    foundry.utils.setProperty(data, "_stats.compendiumSource", uuid);
+    foundry.utils.setProperty(data, "flags.tott.creatorPower", uuid);
+    if (CONFIG.TOTT.physicalTypes.includes(data.type)) data.system.location = "carried";
+    await this.actor.createEmbeddedDocuments("Item", [data], { tottCreator: true });
+    if (["background", "profession"].includes(data.type)) this.progress.skillsApplied = false;
+    await this.#save();
     this.render();
   }
 

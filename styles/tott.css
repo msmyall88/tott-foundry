@@ -902,6 +902,9 @@
 #tott-carousel .card-move.hustle .mv-rem, #tott-carousel .card-move.hustle i { color: #c96a00; }
 #tott-carousel .card-move.hustle .mv-bar span { background: #e08a1e; }
 #tott-carousel .card-move.over .mv-rem, #tott-carousel .card-move.over i { color: var(--tott-failure); }
+#tott-carousel .card-move.sprint .mv-rem, #tott-carousel .card-move.sprint i { color: #b3407f; }
+#tott-carousel .card-move.sprint .mv-bar span { background: #b3407f; }
+#tott-carousel .card-move.spent .mv-rem { color: var(--tott-ink-light); }
 #tott-carousel .dots-empty { color: var(--tott-ink-light); opacity: 0.6; line-height: 9px; }
 #tott-carousel .card-actions { display: flex; flex-direction: column; gap: 1px; border-top: 1px dotted var(--tott-border); padding-top: 2px; }
 #tott-carousel .card-action { display: flex; align-items: center; gap: 3px; font-size: 9px; }
@@ -983,3 +986,98 @@
 .tott-vision-auto fieldset:not(.tott-vision) .form-group:has([name="sight.visionMode"]) { opacity: 0.45; }
 .tott-bar-toggle { display: inline-flex; align-items: center; gap: 3px; flex: 0 0 auto; white-space: nowrap; font-size: var(--font-size-12, 12px); }
 .tott-bars { margin-top: 6px; }
+
+/* ---------- 0.3.7: containers ---------- */
+.tott .item-table tr.in-container td { background: rgba(0, 0, 0, 0.035); }
+.tott .item-table .contained-mark { font-size: 10px; color: var(--tott-ink-light); margin-right: 3px; }
+.tott .item-table td.col-img:has(.contained-mark) { white-space: nowrap; }
+.tott .item-table .container-info { font-size: 10px; color: var(--tott-ink-light); font-style: italic; }
+.tott .item-table .container-info.over, .tott .container-contents .over { color: var(--tott-failure); font-weight: 700; }
+.tott .item-table tr.is-container.drag-over td { outline: 1px dashed var(--tott-gold); background: rgba(195, 154, 28, 0.12); }
+.tott .container-contents .contents-list { list-style: none; margin: 0; padding: 0; }
+.tott .container-contents .contents-list li { display: flex; align-items: center; gap: 6px; padding: 2px 0; border-bottom: 1px dotted var(--tott-border); }
+.tott .container-contents .contents-list img { width: 20px; height: 20px; border: none; }
+.tott .container-contents .contents-list .weight { margin-left: auto; color: var(--tott-ink-light); }
+
+/* ---------- 0.3.7: race sheet ---------- */
+.tott .race-headline { font-family: var(--tott-font-head, serif); font-size: 15px; font-weight: 700; color: var(--tott-ink); letter-spacing: 0.02em; margin: 2px 0 4px; border-bottom: 1px solid var(--tott-border); padding-bottom: 3px; }
+.tott .race-blurb { margin: 0 0 8px; color: var(--tott-ink-light); line-height: 1.35; }
+.tott .race-view-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tott .race-view .race-table.view td { padding: 1px 4px; }
+.tott .race-facts { display: grid; grid-template-columns: max-content 1fr; gap: 2px 8px; margin: 0; }
+.tott .race-facts dt { font-weight: 700; }
+.tott .race-facts dd { margin: 0; }
+.tott .ethnicity-view-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px; }
+.tott .ethnicity-view { border: 1px solid var(--tott-border); border-radius: 4px; padding: 4px 6px; display: flex; flex-direction: column; gap: 2px; }
+.tott .ethnicity-view.selected { border-color: var(--tott-gold); box-shadow: 0 0 0 1px var(--tott-gold) inset; }
+.tott .ethnicity-view .bonuses { font-size: 11px; color: var(--tott-success, #3a6b2a); }
+.tott .ethnicity-view .trait { font-size: 11px; font-style: italic; }
+.tott .grant-chip { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; padding: 1px 5px; border: 1px solid var(--tott-border); border-radius: 10px; background: rgba(0, 0, 0, 0.04); margin: 1px 2px 1px 0; }
+.tott .ethnicity-drop { margin-top: 4px; min-height: 22px; padding: 2px 4px; border: 1px dashed var(--tott-border); border-radius: 4px; }
+.tott .ethnicity-drop .drop-hint { font-size: 11px; color: var(--tott-ink-light); font-style: italic; }
+.tott .race-defenses { display: flex; flex-wrap: wrap; gap: 4px; }
+.tott .race-defenses .def { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; padding: 1px 6px; border-radius: 10px; border: 1px solid var(--tott-border); }
+.tott .race-defenses .def img { width: 16px; height: 16px; border: none; }
+.tott .race-defenses .def.good { background: rgba(58, 107, 42, 0.12); }
+.tott .race-defenses .def.bad { background: rgba(150, 30, 30, 0.12); }
+
+/* ---------- 0.3.7: creator descriptions ---------- */
+.tott .race-headline-line { font-weight: 600; }
+.tott .race-blurb-line { display: block; font-size: 12px; color: var(--tott-ink-light); line-height: 1.3; margin: 1px 0 2px; }
+.tott .folk-description { font-size: 12px; margin-bottom: 4px; }
+.tott .folk-description p { margin: 0 0 4px; }
+.tott .creator-race-info { margin: 4px 0 8px; }
+.tott .creator-race-info .race-description { font-size: 12px; }
+.tott .creator-race-info .race-description summary { cursor: pointer; font-weight: 600; }
+.tott .creator-chosen { border: 1px solid var(--tott-gold); border-radius: 6px; padding: 6px 8px; margin: 0 0 8px; background: rgba(195, 154, 28, 0.06); }
+.tott .creator-chosen .class-banner { display: block; width: 100%; max-height: 180px; object-fit: cover; border: none; border-radius: 4px; margin-bottom: 6px; }
+.tott .creator-chosen .chosen-head { display: flex; gap: 8px; align-items: flex-start; }
+.tott .creator-chosen .chosen-head img { width: 42px; height: 42px; border: none; }
+.tott .creator-chosen .chosen-head .summary, .tott .creator-chosen .chosen-head .notes { display: block; font-size: 12px; color: var(--tott-ink-light); }
+.tott .creator-chosen .chosen-description { font-size: 12px; max-height: 220px; overflow-y: auto; margin-top: 4px; }
+.tott .creator-chosen .chosen-description p { margin: 0 0 4px; }
+.tott-tooltip.wide, #tooltip.tott-tooltip.wide { max-width: 420px; text-align: left; white-space: pre-line; }
+.tott .creator-extra-choices { border: 1px solid var(--tott-gold); border-radius: 6px; margin: 0 0 8px; padding: 4px 8px; }
+.tott .creator-extra-choices .extra-choice { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 3px 0; border-bottom: 1px dotted var(--tott-border); }
+.tott .creator-extra-choices .extra-choice .extra-source { flex: 1 1 240px; }
+.tott .creator-extra-choices .extra-choice select { flex: 1 1 200px; max-width: 320px; }
+.tott .creator-extra-choices .extra-choice button { flex: 0 0 auto; width: auto; }
+
+/* ---------- 0.3.7: item-name autocomplete ---------- */
+.tott .form-group:has(> .tott-autocomplete), .tott .form-group:has(input[data-autocomplete]) { position: relative; }
+.tott .tott-autocomplete { position: absolute; z-index: 100; left: 0; right: 0; top: 100%; margin: 0; padding: 2px 0; list-style: none; background: var(--tott-parchment, #f3ead6); border: 1px solid var(--tott-border); box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35); max-height: 220px; overflow-y: auto; }
+.tott .tott-autocomplete li { padding: 2px 8px; cursor: pointer; display: flex; justify-content: space-between; gap: 8px; }
+.tott .tott-autocomplete li:hover, .tott .tott-autocomplete li.active { background: rgba(195, 154, 28, 0.25); }
+.tott .tott-autocomplete .ac-type { font-size: 10px; color: var(--tott-ink-light); }
+
+/* ---------- 0.3.7: chat cards ---------- */
+.tott-card .card-tags .tag.keyword { cursor: help; border-style: dashed; }
+.tott-card .dice-formula[data-tooltip], .tott-card .dice-total[data-tooltip] { cursor: help; }
+.tott-breakdown-tip { max-width: 360px; text-align: left; }
+.tott-breakdown { font-size: 12px; line-height: 1.35; }
+.tott-breakdown .bd-formula { font-family: var(--font-mono, monospace); opacity: 0.8; margin-bottom: 3px; word-break: break-word; }
+.tott-breakdown .bd-terms { display: flex; flex-wrap: wrap; gap: 2px 5px; align-items: baseline; }
+.tott-breakdown .bd-die { white-space: nowrap; }
+.tott-breakdown .bd-res { opacity: 0.8; }
+.tott-breakdown .bd-op { opacity: 0.7; }
+.tott-breakdown ul { margin: 3px 0 0; padding-left: 14px; }
+.tott-breakdown .bd-mods li { color: #b8e0ff; }
+.tott-breakdown .bd-total { margin-top: 3px; border-top: 1px solid rgba(255, 255, 255, 0.3); padding-top: 2px; }
+/* Damage placards: the type art with the result over its upper half (the letter badge stays clear). */
+.tott-card .damage-placards { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 4px 0; }
+.tott-card .damage-roll { display: flex; flex-direction: column; align-items: center; cursor: pointer; padding: 0; border: none; background: none; }
+.tott-card .damage-placard { position: relative; width: 76px; height: 76px; border-radius: 10px; background: radial-gradient(circle at 50% 40%, #4a3a2c, #1d1712 75%); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5), inset 0 0 0 2px #8a6d3b; cursor: help; }
+.tott-card .damage-roll.critical .damage-placard { box-shadow: 0 0 6px #e0b030, inset 0 0 0 2px #e0b030; }
+.tott-card .damage-placard img { width: 100%; height: 100%; border: none; opacity: 0.55; }
+.tott-card .damage-placard .placard-total { position: absolute; left: 0; right: 0; top: 14%; text-align: center; font-size: 28px; font-weight: 800; color: #fff; line-height: 1;
+  text-shadow: 0 0 3px #000, 0 0 6px #000, 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000; pointer-events: none; }
+.tott-card .placard-label { font-size: 11px; font-weight: 700; margin-top: 2px; text-align: center; }
+.tott-card .damage-roll .placard-detail { display: none; width: 100%; min-width: 160px; margin-top: 3px; }
+.tott-card .damage-roll.expanded .placard-detail { display: block; }
+.tott-card .damage-roll.expanded { flex-basis: 100%; }
+.tott-card .card-damage .damage-total { font-weight: 700; }
+/* Apply buttons: larger icons, the words on hover. */
+.tott-card .apply-buttons.icon-buttons { display: flex; flex-wrap: nowrap; gap: 3px; }
+.tott-card .apply-buttons.icon-buttons button { flex: 1 1 0; min-width: 0; height: 30px; padding: 0; display: flex; align-items: center; justify-content: center; }
+.tott-card .apply-buttons.icon-buttons button i { font-size: 16px; margin: 0; }
+.tott-card .dc-secret { font-weight: 700; }
